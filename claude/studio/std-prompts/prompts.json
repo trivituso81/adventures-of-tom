@@ -1,4 +1,16 @@
 {
+ "version": "2.0",
+ "brief": "claude/studio/standard-animations-brief.md",
+ "quantum_s": 0.92,
+ "slow_floor": 0.55,
+ "resolution": "768P",
+ "seed": 1,
+ "prompt_expansion_mode": "disabled",
+ "tiers": {
+  "0": "Stills and Canvas, $0.00",
+  "1": "minimax/h3-max-turbo/image-to-video at $0.04 a second, only after the bake-off passes; minimax/h3-max/image-to-video until then",
+  "2": "minimax/h3-max/image-to-video at $0.08 a second"
+ },
  "keyframes": [
   {
    "code": "grd",
@@ -77,137 +89,204 @@
   {
    "code": "idle",
    "name": "Idle (loop)",
+   "tier": 2,
    "first": "idle",
    "last": "idle",
-   "seconds": 4.0,
-   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, arms hanging loosely, and takes one slow, deep breath: the chest and shoulders rise gently, then fall. They blink once, halfway through. Nothing else moves. The clip ends exactly as it began.",
-   "game": "Loops."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.55,
+   "game": "One breath in 1.67 s, then the standing picture held 2.33 s: a 4.0 s loop (tools/idle_loop.py, --seq).",
+   "prompt": "Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: chest and shoulders rise gently, then settle. One blink at the midpoint. Shoes stay planted. The clip ends exactly as it began.",
+   "words": 39
   },
   {
    "code": "guard",
    "name": "Guard (raise)",
+   "tier": 2,
    "first": "idle",
    "last": "grd",
-   "seconds": 1.0,
-   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest at chin level, the hands staying clear of the face so the nose and eyes stay visible, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.",
-   "game": "Lowering the guard is this clip played backward (free)."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.92,
+   "game": "The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0).",
+   "prompt": "Locked camera, flat grey background. The person raises both forearms and crosses them in an X in front of the chest, a clear grey gap between hands and face, nose, mouth and both eyes visible. Chin tucks, knees bend slightly.",
+   "words": 40
   },
   {
    "code": "guardidle",
    "name": "Guard idle (loop)",
+   "tier": 1,
    "first": "grd",
    "last": "grd",
-   "seconds": 4.0,
-   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: the shoulders rise gently, then fall. They blink once, halfway through. The arms stay crossed. The clip ends exactly as it began.",
-   "game": "Loops while the guard is up."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.55,
+   "game": "One breath in 1.67 s, then the guard picture held 2.33 s: a 4.0 s loop while the guard is up.",
+   "prompt": "Locked camera, flat grey background. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: shoulders rise gently, then settle. One blink at the midpoint. The clip ends exactly as it began.",
+   "words": 39
   },
   {
    "code": "hit",
    "name": "Getting hit",
+   "tier": 0,
    "first": "idle",
    "last": "hit",
-   "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick jolt: the shoulders hunch, the head ducks, the eyes squeeze shut and both hands come up in front of the chest. The motion ends on the last picture, held still.",
-   "game": "Played forward, then backward to stand again (free)."
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, hit",
+   "game": "Stills and Canvas: the game moves from the standing picture to the hit keyframe in 0.12 s, holds 0.35 s and returns in 0.45 s (0.92 s in all), with the hit shake it already draws.",
+   "prompt": null
   },
   {
    "code": "dodge",
    "name": "Dodge",
+   "tier": 0,
    "first": "idle",
    "last": "ddg",
-   "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the person leans far back away from the direction they face, swinging both arms back behind the hips, eyebrows going up. The motion ends on the last picture, held still.",
-   "game": "The game slides the body back and plays the clip backward (free)."
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, ddg",
+   "game": "Stills and Canvas: the dodge keyframe shown with the slide the game already has (b3Slide), 0.92 s in all.",
+   "prompt": null
   },
   {
    "code": "ko1",
    "name": "Knocked out, part 1",
+   "tier": 2,
    "first": "idle",
    "last": "koa",
-   "seconds": 1.4,
-   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down on the spot onto both knees, sitting back on the heels, the head staying above the hips on the same upright centre line while the shoulders slump and the head bows as the eyes close. No spin, no turn, no fall to the side; the arms stay low and never sweep across the face. The motion ends on the last picture, held still.",
-   "game": "Then part 2."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.66,
+   "game": "The kneel in 1.4 s. Then ko2 (Tier 0).",
+   "prompt": "Locked camera, flat grey background. The knees fold and the person sinks straight down on the spot onto both knees. The head stays above the hips on one upright centre line, arms low beside the thighs, eyes closing.",
+   "words": 38
   },
   {
    "code": "ko2",
    "name": "Knocked out, part 2",
+   "tier": 0,
    "first": "koa",
    "last": "kob",
-   "seconds": 1.4,
-   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person sits down onto the ground, the legs sliding out in front, and leans back onto both hands, the head tipping to one side, eyes shut. The motion ends on the last picture, held still.",
-   "game": "The game holds the last picture and draws the stars. Getting up (Pick-Me-Up) is part 2 then part 1 played backward (free)."
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "koa, kob",
+   "game": "Stills and Canvas: from the last picture of ko1 to the kob keyframe in a 0.25 s drop and cross-fade; the game holds kob and draws the stars. Getting up is the reverse, then ko1 backward.",
+   "prompt": null
   },
   {
    "code": "victory",
    "name": "Victory",
+   "tier": 1,
    "first": "idle",
    "last": "vic",
-   "seconds": 2.0,
-   "prompt": "Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person plants both fists on the hips, puffs out the chest, stands tall and lifts the chin as a big grin spreads. They settle into the last picture by 1.2 seconds and hold still.",
-   "game": "The game holds the last picture for the rest of the win."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.76,
+   "game": "Settles in 1.2 s; the game holds the last picture for the rest of the win.",
+   "prompt": "Locked camera, flat grey background. The person plants both fists on the hips, puffs out the chest, stands tall and lifts the chin as a big grin spreads, then holds the pose still. Shoes stay planted.",
+   "words": 36
   },
   {
    "code": "levelup",
    "name": "Level up",
+   "tier": 0,
    "first": "idle",
    "last": "lvl",
-   "seconds": 1.4,
-   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person throws both arms straight up above the head with the fists closed and cheers, mouth wide open, chest lifting. One throw of the arms. The motion ends on the last picture, held still.",
-   "game": "The game holds it through the level-up jingle and draws the glow, then plays it backward (free)."
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, vic, lvl",
+   "game": "The victory clip reused, then ONE accent frame: the lvl keyframe held through the level-up jingle with the glow the game draws. Back down: the victory clip backward.",
+   "prompt": null
   },
   {
    "code": "runstart",
    "name": "Run, start",
+   "tier": 2,
    "first": "idle",
    "last": "runa",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
-   "game": "Stopping is this clip played backward (free)."
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. Stopping is this clip played backward (free).",
+   "prompt": "Locked camera, flat grey background. The person leans forward and breaks into a run on the spot: the leg nearer the viewer steps forward, arms swinging into a running stride. The knees and feet stay clearly apart.",
+   "words": 37
   },
   {
    "code": "runab",
    "name": "Run, stride A to B",
+   "tier": 2,
    "first": "runa",
    "last": "runb",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
-   "game": "With the next clip, loops while the game moves the body in."
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. With the next clip, loops while the game moves the body in.",
+   "prompt": "Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.",
+   "words": 37
   },
   {
    "code": "runba",
    "name": "Run, stride B to A",
+   "tier": 2,
    "first": "runb",
    "last": "runa",
    "seconds": 0.92,
-   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.",
-   "game": "Escape is the same loop mirrored by the game (free)."
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. Escape is the same loop mirrored by the game (free).",
+   "prompt": "Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.",
+   "words": 37
   },
   {
    "code": "give",
    "name": "Give",
+   "tier": 1,
    "first": "idle",
    "last": "giv",
-   "seconds": 1.0,
-   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward a little and reaches out the arm closer to the viewer at chest height, opening the hand palm up, with a warm smile. The hand stays empty. The motion ends on the last picture, held still.",
-   "game": "The game draws the item. Played backward to stand again (free)."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.92,
+   "game": "The reach in 1.0 s. The game draws the item. Played backward to stand again (free).",
+   "prompt": "Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the viewer at chest height, opening the empty hand palm up, with a warm smile, then holds still. Shoes stay planted.",
+   "words": 38
   },
   {
    "code": "cast",
    "name": "Cast",
+   "tier": 2,
    "first": "idle",
    "last": "cst",
-   "seconds": 1.0,
-   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, the hands staying below the jawline and away from the face, eyes fixed ahead. The motion ends on the last picture, held still.",
-   "game": "The game draws the effect. Played backward to stand again (free)."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.92,
+   "game": "The thrust in 1.0 s. The game draws the effect. Played backward to stand again (free).",
+   "prompt": "Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out, fingers spread, hands below the jawline and forward of the torso, eyes fixed ahead.",
+   "words": 39
   },
   {
    "code": "tired",
    "name": "Tired (loop, low health)",
+   "tier": 1,
    "first": "trd",
    "last": "trd",
-   "seconds": 4.0,
-   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with both hands on the knees, the person takes two heavy breaths: the back and shoulders rise and fall. They blink once. The hands stay on the knees. The clip ends exactly as it began.",
-   "game": "Loops. New for the game: it needs a low-health state wired (next card)."
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "endpoint_until_bakeoff_passes": "minimax/h3-max/image-to-video",
+   "speed": 0.55,
+   "game": "One heavy breath in 1.67 s, then the tired picture held 2.33 s: a 4.0 s loop. It needs a low-health state wired.",
+   "prompt": "Locked camera, flat grey background. Bent forward with both hands resting on the knees, the person takes one heavy breath: back and shoulders rise, then fall. One blink. Hands stay on the knees. The clip ends exactly as it began.",
+   "words": 40
   }
  ]
 }

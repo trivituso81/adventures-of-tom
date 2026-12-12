@@ -1,15 +1,43 @@
-# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10; Path B 3-Vibe Mega-Batch, stdanimpathb, 2026-12-11)
+# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10; Path B 3-Vibe Mega-Batch, stdanimpathb, 2026-12-11; v2.0 three-tier routing, pipev2, 2026-12-11)
 
 Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the following idle, guard, guard idle, getting hit, dodge, knocked out, battle victory, level up, running in, give, cast and any other common animations i missed".
+
+## v2.0 at a glance (pipev2, card c-pipev2, Tom 2026-12-11)
+
+Tom (12-11 19:57): "upgrade our pipeline to v2.0 ... Replace the 45-clip Bria-default ($10.70/char) rule with v2.0 3-Tier routing". This file is Path B v2.0. Where it differs from Path B v1.0 (commit 0368478) it wins. The 12 keyframes, the opposite-stride runb wording and the five guardrails are unchanged.
+
+| What | v1.0 (0368478) | v2.0 |
+|---|---|---|
+| Videos per Vibe | 15 on H3 Max, 25.8 s asked | 11 bridges, each asked at exactly 0.92 s; 4 states cost nothing (Tier 0) |
+| Routing | one endpoint for everything | Tier 0 stills and Canvas, $0.00. Tier 1 H3 Max Turbo, $0.04 a second, only after the bake-off passes. Tier 2 H3 Max, $0.08 a second |
+| Length | 0.92 to 4 s asked | 0.92 s always (the least the endpoints make). The game slows a clip, never below 0.55x |
+| Bridge prompts | 40 to 70 words, with lists of what not to do | 40 words or fewer, positive geometry only, no left or right |
+| Cut-out | Bria v3 on every clip that passed, $0.05 a second | Stage 1 local, $0.00. Stage 2 Bria v3 only for a clip the QA gate sends there |
+| QA | outline overlap, anchor, bounds, drift, then the eye | six deterministic checks, then the eye |
+| Quote | one for clips, a second for Bria | ONE ceiling: bridges plus Stage 2 on at most 15% of the clips |
+| Spend safety | balance read before a batch | one run per picture pair, caps, locks, balance leases, a sharded ledger, a WIP cap |
+| Price of a 3-Vibe kit | about $10.70 | ceiling $2.3922 with Turbo, $2.8338 until the bake-off passes |
+
+The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `tools/partsflow_purge_test.py` forbids that folder and the old art factory's QA file name, so the gate is `preexec_gate_v2.py` and nothing is in `scripts/`.
+
+| Tool | What it does | Test |
+|---|---|---|
+| `tools/studio/local_matte_v2.py` | Stage 1 cut-out, $0.00 | `python3 -I tools/studio/local_matte_test.py` |
+| `tools/studio/preexec_gate_v2.py` | the QA gate (six checks, the Stage 2 decision, one telemetry row a clip) | `python3 -I tools/studio/preexec_gate_test.py` |
+| `tools/studio/fal_dispatch.py` | the one door for every paid fal request | `python3 -I tools/studio/fal_dispatch_test.py` |
+| `tools/studio/compile_ledger.py` | adds up the ledger under `art/ledger/` | the same test |
+| `tools/studio/std_prompts_test.py` | this file, `std-prompts/` and `prompts.json` say the same thing | itself |
 
 ## How it works (the Animation Studio method, claude/animation-studio.md)
 
 | Step | Who | Tool | Rule |
 |---|---|---|---|
 | Keyframes | Tom (his own since 12-10, keyframe-brief.md) | Nano Banana 2.1 edit, attach the person's grey idle `art/raw/stage/studio-<who>-idle-grey.png` | 720 x 1280 PNG, flat #808080. Same prompts for every person; the attached picture carries who it is. |
-| Videos | Claude after Tom's go | `minimax/h3-max/image-to-video`, 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip. Length is in the prompt and in `duration`. |
-| Cut-out | Claude, only after a clip passes | `bria/video/background-removal/v3`, $0.05 a second | |
-| Bake | Claude | `tools/clip-bake/bake_clip.py --key exact` | Replaces the person's old clip for that state only after Tom says swap. |
+| Quote and locks | Claude | `tools/studio/fal_dispatch.py plan`, then `reserve` after Tom's go | One ceiling quote for the whole person. One run per picture pair. Section 2 of Path B. |
+| Videos | Claude after Tom's go | Tier 2 `minimax/h3-max/image-to-video`, Tier 1 `minimax/h3-max-turbo/image-to-video`; 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip, asked at 0.92 s. |
+| Cut-out | Claude | Stage 1 `tools/studio/local_matte_v2.py`, $0.00 | Stage 2 `bria/video/background-removal/v3`, $0.05 a second, only for a clip the gate sends there. |
+| QA | Claude | `tools/studio/preexec_gate_v2.py` | Six checks on every clip before Tom sees anything. Section 3 of Path B. |
+| Bake and wire | Claude | `tools/clip-bake/bake_clip.py --key exact --step 1`, then `std-prompts/wiring-template.json` | Replaces the person's old clip for that state only after Tom says swap. |
 
 ## Fixed specs (every set, every Vibe)
 
@@ -17,9 +45,12 @@ Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the 
 |---|---|
 | Frame | 9:16, 720 x 1280 PNG keyframes, flat mid-grey #808080 to every edge |
 | Standing anchor | every keyframe's feet row and feet x-centre within +/- 6 px of the person's (or Vibe's) grey idle anchor; a picture outside is shifted whole (never redrawn) before any clip is paid |
-| Bridges | `minimax/h3-max/image-to-video`, 768P, seed 1, prompt expansion off, first and last frame locked on the two keyframes, one action per clip, length in the prompt and in `duration` |
+| Bridges | 768P, seed 1, prompt expansion off, first and last frame locked on the two keyframes, one action per clip. Tier 2 `minimax/h3-max/image-to-video`, Tier 1 `minimax/h3-max-turbo/image-to-video` |
+| Quantum | every bridge is asked at exactly 0.92 s (`duration` 0.92, the least both endpoints make): 22 pictures at 24 a second. The length is in `duration` only, not in the prompt |
+| Slow-down floor | the game may play a clip at 0.55x at the slowest (1.67 s for one pass). A loop then holds its standing picture |
+| Bridge prompts | 40 words or fewer; positive geometry (say where things are, never a list of what must not happen); no "left" or "right" |
 | Directions | never "left" or "right" in any prompt: near (closest to the viewer) and far (farthest from the viewer), or foreground and background |
-| Matte | `bria/video/background-removal/v3` at $0.05 a second, the default for every standard set, only after a clip passes QA |
+| Matte | Stage 1 local and free on every clip; Stage 2 `bria/video/background-removal/v3` at $0.05 a second only on the QA gate's say, inside the 15% allowance of the quote |
 
 Upload keyframes to `art/raw/keyframes/standard/<who>/<code>.png` (for example `art/raw/keyframes/standard/tom/grd.png`). `idle` means the grey idle picture itself.
 
@@ -44,41 +75,51 @@ Grey idle pictures exist for Tom, Grace, Rose, Deedee, Boppy, TNB and Olivia. Am
 
 **Run keyframes use foreground and background limbs (stdanim2, 2026-12-11).** Nano Banana Pro drew both run strides with the same arm and leg order, so the two frames read as one pose. Runa and runb now say which limb is in front by depth, never by left or right: runa has the foreground arm back behind the hip (shirt clear), the background arm forward at chest height and the foreground leg striding forward over the front of the background leg; runb has the foreground arm swung far forward across the chest covering part of the shirt graphic, the background arm tucked out of sight, the foreground leg kicked back and the background leg striding forward. The two strides therefore swap which arm and leg is in front. Rose Cozy (12-11) confirmed the fix for a left-facing character that drew runb as a copy of runa: drop "running in place" and say counter-rotated shoulders, the near arm bent across the front of the torso at the zipper line and the far arm tucked behind the back (`key-runb.txt` now says it).
 
-## Videos (15 per person, 25.8 s)
+v2.0 uses all 12 keyframes: hit, ddg, kob and lvl are shown as pictures by the game (Tier 0) and are still the last frame nothing is paid for.
 
-| Clip | Animation | First | Last | Seconds | Then the game | Prompt file |
-|---|---|---|---|---|---|---|
-| idle | Idle (loop) | idle | idle | 4 | Loops. | `std-prompts/vid-idle.txt` |
-| guard | Guard (raise) | idle | grd | 1 | Lowering the guard is this clip played backward (free). | `std-prompts/vid-guard.txt` |
-| guardidle | Guard idle (loop) | grd | grd | 4 | Loops while the guard is up. | `std-prompts/vid-guardidle.txt` |
-| hit | Getting hit | idle | hit | 0.92 | Played forward, then backward to stand again (free). | `std-prompts/vid-hit.txt` |
-| dodge | Dodge | idle | ddg | 0.92 | The game slides the body back and plays the clip backward (free). | `std-prompts/vid-dodge.txt` |
-| ko1 | Knocked out, part 1 | idle | koa | 1.4 | Then part 2. | `std-prompts/vid-ko1.txt` |
-| ko2 | Knocked out, part 2 | koa | kob | 1.4 | The game holds the last picture and draws the stars. Getting up (Pick-Me-Up) is part 2 then part 1 played backward (free). | `std-prompts/vid-ko2.txt` |
-| victory | Victory | idle | vic | 2 | The game holds the last picture for the rest of the win. | `std-prompts/vid-victory.txt` |
-| levelup | Level up | idle | lvl | 1.4 | The game holds it through the level-up jingle and draws the glow, then plays it backward (free). | `std-prompts/vid-levelup.txt` |
-| runstart | Run, start | idle | runa | 0.92 | Stopping is this clip played backward (free). | `std-prompts/vid-runstart.txt` |
-| runab | Run, stride A to B | runa | runb | 0.92 | With the next clip, loops while the game moves the body in. | `std-prompts/vid-runab.txt` |
-| runba | Run, stride B to A | runb | runa | 0.92 | Escape is the same loop mirrored by the game (free). | `std-prompts/vid-runba.txt` |
-| give | Give | idle | giv | 1 | The game draws the item. Played backward to stand again (free). | `std-prompts/vid-give.txt` |
-| cast | Cast | idle | cst | 1 | The game draws the effect. Played backward to stand again (free). | `std-prompts/vid-cast.txt` |
-| tired | Tired (loop, low health) | trd | trd | 4 | Loops. New for the game: it needs a low-health state wired (next card). | `std-prompts/vid-tired.txt` |
+## Three-tier routing: the 15 states (v2.0)
+
+| State | Tier | Pictures | Asked | Price | Speed in the game | What the player sees | Prompt file |
+|---|---|---|---|---|---|---|---|
+| idle | 2 | idle to idle | 0.92 s | $0.0736 | 0.55x | One breath in 1.67 s, then the standing picture held 2.33 s: a 4.0 s loop (tools/idle_loop.py, --seq). | `std-prompts/vid-idle.txt` |
+| guard | 2 | idle to grd | 0.92 s | $0.0736 | 0.92x | The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0). | `std-prompts/vid-guard.txt` |
+| guardidle | 1 | grd to grd | 0.92 s | $0.0368 | 0.55x | One breath in 1.67 s, then the guard picture held 2.33 s: a 4.0 s loop while the guard is up. | `std-prompts/vid-guardidle.txt` |
+| hit | 0 | idle, hit | none | $0.00 | | Stills and Canvas: the game moves from the standing picture to the hit keyframe in 0.12 s, holds 0.35 s and returns in 0.45 s (0.92 s in all), with the hit shake it already draws. | none |
+| dodge | 0 | idle, ddg | none | $0.00 | | Stills and Canvas: the dodge keyframe shown with the slide the game already has (b3Slide), 0.92 s in all. | none |
+| ko1 | 2 | idle to koa | 0.92 s | $0.0736 | 0.66x | The kneel in 1.4 s. Then ko2 (Tier 0). | `std-prompts/vid-ko1.txt` |
+| ko2 | 0 | koa, kob | none | $0.00 | | Stills and Canvas: from the last picture of ko1 to the kob keyframe in a 0.25 s drop and cross-fade; the game holds kob and draws the stars. Getting up is the reverse, then ko1 backward. | none |
+| victory | 1 | idle to vic | 0.92 s | $0.0368 | 0.76x | Settles in 1.2 s; the game holds the last picture for the rest of the win. | `std-prompts/vid-victory.txt` |
+| levelup | 0 | idle, vic, lvl | none | $0.00 | | The victory clip reused, then ONE accent frame: the lvl keyframe held through the level-up jingle with the glow the game draws. Back down: the victory clip backward. | none |
+| runstart | 2 | idle to runa | 0.92 s | $0.0736 | 1x | 0.92 s. Stopping is this clip played backward (free). | `std-prompts/vid-runstart.txt` |
+| runab | 2 | runa to runb | 0.92 s | $0.0736 | 1x | 0.92 s. With the next clip, loops while the game moves the body in. | `std-prompts/vid-runab.txt` |
+| runba | 2 | runb to runa | 0.92 s | $0.0736 | 1x | 0.92 s. Escape is the same loop mirrored by the game (free). | `std-prompts/vid-runba.txt` |
+| give | 1 | idle to giv | 0.92 s | $0.0368 | 0.92x | The reach in 1.0 s. The game draws the item. Played backward to stand again (free). | `std-prompts/vid-give.txt` |
+| cast | 2 | idle to cst | 0.92 s | $0.0736 | 0.92x | The thrust in 1.0 s. The game draws the effect. Played backward to stand again (free). | `std-prompts/vid-cast.txt` |
+| tired | 1 | trd to trd | 0.92 s | $0.0368 | 0.55x | One heavy breath in 1.67 s, then the tired picture held 2.33 s: a 4.0 s loop. It needs a low-health state wired. | `std-prompts/vid-tired.txt` |
+
+Per Vibe: 7 Tier 2 bridges ($0.5152) and 4 Tier 1 bridges ($0.1472 on Turbo, $0.2944 on H3 Max until the bake-off passes). Lowering the guard (guard_out) is Tier 0 too: the guard clip played backward at 1.25x.
+
+**Tier 1 is gated on the bake-off.** `minimax/h3-max-turbo/image-to-video` is used for guardidle, victory, give and tired only after the 3-pair A/B bake-off against `minimax/h3-max/image-to-video` passes the gate and Tom's eye. Until then those four run on H3 Max.
+
+**Tier 0 conflicts with a standing rule and waits on Tom's word.** CLAUDE.md, "No painted poses in battle" (Tom 2026-11-20), says no still frame is moved by code in any battle state, and `tools/video_only_test.py` enforces it. Tom's v2.0 direction (12-11 19:57) names Tier 0 "Stills+Canvas for hit, ddg, ko2, guard_out (reversed at 1.25x), and lvl (vic reuse + accent frame)". This brief records the routing he asked for; pipev2 did NOT change CLAUDE.md and built nothing in the game. Lowering the guard by playing the guard clip backward is video and is free today. The four still-based states (hit, dodge, ko2, levelup) are not built, and no session builds them until Tom says in his own words that the 11-20 rule is lifted for them (card c-tier0std1 waits on that; CLAUDE.md and the test change in that card's push). Until then a new Vibe kit leaves those four on the person's existing clips, which the game already falls back to (`b3cOf`).
+
+**Why 0.92 s.** It is the schema minimum of both endpoints, so it is the cheapest clip there is ($0.0736 on H3 Max, $0.0368 on Turbo), and `fal_dispatch.py` refuses a bridge asked at any other length. fal says a clip can come back up to about 0.7 s longer than asked; every 0.92 s request so far came back at 0.917 s (22 pictures). Longer on screen is the game's work: bake every picture (`--step 1`), then slow the clip. At the 0.55x floor a clip still shows 13 pictures a second, above the game's floor of 8 (`B3C_MINPPS`).
 
 ## Free from existing clips (no new video)
 
 | Animation | From |
 |---|---|
-| Lower guard | guard played backward |
-| Get up (Pick-Me-Up) | ko2 then ko1 played backward |
+| Lower guard | guard played backward at 1.25x (0.73 s) |
+| Get up (Pick-Me-Up) | the ko2 pictures in reverse, then ko1 played backward |
 | Stop running | runstart played backward |
 | Escape | run loop mirrored (`b3cMirror`) |
-| Recover from hit, dodge, give, cast | each played backward |
+| Recover from give and cast | each played backward |
 
 Not in this set on purpose: a generic attack (every named move gets its own clips, CLAUDE.md), status poses (asleep, dizzy), talking mouths.
 
-## Path B: the 3-Vibe Mega-Batch (stdanimpathb, Tom 2026-12-11)
+## Path B v2.0: the 3-Vibe Mega-Batch (stdanimpathb, Tom 2026-12-11; v2.0 pipev2, Tom 2026-12-11)
 
-Tom (12-11 19:16): lock in "our Path B 3-Vibe Mega-Batch workflow for all remaining standard battle animation sets". Path B is the default for every person and Vibe still without a set (list at the end). The fixed specs above, the 15-clip table and the free-from-existing table do not change.
+Tom (12-11 19:16): lock in "our Path B 3-Vibe Mega-Batch workflow for all remaining standard battle animation sets". Path B is the default for every person and Vibe still without a set (list at the end). Tom (12-11 19:57) upgraded it to v2.0: sections 2 to 6 below are new, section 1 is as it was.
 
 ### 1. Prompt guardrails for the five codes that failed most
 
@@ -94,46 +135,107 @@ Already written into the prompt files in `std-prompts/` and the full text below 
 
 Decision (stdanimpathb): Tom's runb sample line ("near leg driven forward, far leg extended behind, near arm bent behind torso, far arm swung forward past chest") is the same limb layout as stride A (`key-runa.txt`: near arm back, far arm forward, near leg forward). Written as given, runb would copy runa and the runab and runba bridges would have nothing to move between, the failure stdanim2 fixed. So runb keeps the swapped phase proven on Rose Cozy, in Tom's body-side wording with his knee and foot separation.
 
-### 2. Pre-flight fal balance gate (before every batch)
+v2.0 note: a guardrail's "Forbidden" list is what QA rejects and what a keyframe prompt may say. A BRIDGE prompt says the same thing as positive geometry (ko1: "the head stays above the hips on one upright centre line, arms low beside the thighs"; guard: "a clear grey gap between hands and face"; cast: "hands below the jawline and forward of the torso"; the run bridges: "the knees and feet stay clearly apart").
 
-1. Before job 1 of any H3 Max 768P or Bria v3 batch, add up the exact quote for every clip of every Vibe in the handoff (`python3 tools/polish/spend.py price <endpoint> <n>`; H3 Max at $0.08 a second of requested length, Bria v3 at $0.05 a second of delivered length).
-2. Read the fal balance (fal connector `check_account_status`, or `show_credits`).
-3. The balance must cover 100% of the quote plus a 10% retake buffer (quote x 1.10).
-4. Short: stop before job 1, launch nothing, and report the quote, the buffer, the balance and the shortfall in dollars on one Tom card (ask setup: add fal credits). Nothing is half-run.
-5. Write the quote, buffer and balance read in the batch record next to the job ids.
+### 2. The dispatcher: quote, locks and balance (replaces the pre-flight balance gate of v1.0)
 
-### 3. Risk-tiered QA for a 3-Vibe batch
+Every paid fal request goes through `tools/studio/fal_dispatch.py`. It sends nothing and holds no key; it decides whether a request may be sent and records what happened in `art/ledger/` on main, where every session and Action sees it.
 
-Automated checks on every raw clip, before any eye check:
-
-| Check | Pass |
-|---|---|
-| Start and end anchor parity | outline overlap of the clip's first frame against its first keyframe and its last frame against its last keyframe, 0.95 or more (as in std-deedee-cook-clips-review.md) |
-| Standing anchor | feet row and feet x-centre of the first and last frame within +/- 6 px of the anchor (seated and kneeling ends: the ko keyframe's own feet line) |
-| Pixel bounds | no figure pixel touches the frame edge in any frame; the whole body, hands included, stays inside the frame with a margin |
-| Drift | the feet do not wander off the anchor mid-clip (run clips: the planted foot) |
-
-The report has two tiers:
-
-| Tier | Clips | What happens |
+| Step | Command | What happens |
 |---|---|---|
-| Tier 1: Manual watch required | ko1, cast, guard, runstart, runab, runba, plus any clip of any code that fails an automated check above | Claude extracts and looks at the real frames of every Tier 1 clip (7 or more per clip) and writes a verdict per clip; these are the clips Tom's single watch should look at first. |
-| Tier 2: Auto-cleared low risk | hit, dodge (ddg), give (giv), tired (trd), victory (vic), levelup (lvl) | Cleared by the automated checks alone; spot-checked by eye only if a check flagged it (then it moves to Tier 1). |
+| 1 | the session writes ONE batch file for the person | 33 bridges (11 a Vibe), each with its two pictures, endpoint, 0.92 s, 768P, seed 1 and its prompt |
+| 2 | `python3 -I tools/studio/fal_dispatch.py plan <batch.json>` | the ceiling quote and every refusal reason. Nothing is written |
+| 3 | Tom's go for that exact ceiling | nothing is paid without it |
+| 4 | read the fal balance, then `reserve <batch.json> --session <id> --balance <usd>` | the locks and the lease are pushed, or the batch is refused whole |
+| 5 | send each SEND row once; `sent <job_key> --request-id <id>` at once; `complete <job_key> --cost <usd> --out <file>` when the clip is saved | REUSE rows cost $0.00. A RECOVER row is read from fal by its request id and never sent again |
+| 6 | after the batch's commit: `telemetry <batch_id> <rows.jsonl>`, then `release --session <id>` | the lease is cleared |
 
-idle, guardidle and ko2 are not named by Tom: they follow the automated checks, and a flag moves them to Tier 1.
+| Guarantee | Rule |
+|---|---|
+| One run per picture pair | `MAX_SAME_PAIR_RUNS = 1` for (sha256 of the start picture, sha256 of the end picture, endpoint id). A pair that ran is reused at $0.00, whatever its prompt. A new try needs a changed picture, which is a new pair, a new quote and a new go. No blind re-roll |
+| Hard caps | $0.16 a clip (its bridge plus its own Stage 2 allowance) and $0.45 a custom move (what the ledger already holds for the move plus the batch). A standard kit has the clip cap only |
+| Idempotent | `art/ledger/jobs/<job_key>.json` on origin/main is read before every send: COMPLETED is reused, IN_FLIGHT younger than 15 minutes stops the batch, otherwise an IN_FLIGHT lock is pushed first |
+| Balance leases | `art/ledger/leases/<session_id>.json` holds what a session reserved. A batch goes ahead only when live fal balance less the other sessions' active leases is at least the ceiling x 1.10 |
+| Sharded logs | spend only in `art/ledger/spend/<YYYYMMDD_HHMMSS>_<session_id>_<move_or_char>.jsonl`, telemetry in `art/ledger/telemetry/<batch_id>.jsonl` (14 fields a clip). Append-only, one file per session and move |
+| WIP cap | no new paid quote while 6 custom moves (one Vibe) or one full 3-Vibe standard kit are WIRED_UNSIGNED. The refusal prints the one reel Tom watches |
+
+Facts a session needs:
+
+- **The balance.** The fal connector's `check_account_status` says only ready or blocked. The dollar figure comes from the `costs-sync` Action run by hand with `dry_run` true (it reads fal with the repo's admin key, prints it and writes nothing), or from the newest fal row of `balances` in `data/costs.json` less what was spent since.
+- **The $2 a move alert** (CLAUDE.md, "Pictures on fal") still holds, and so does its rule that every paid fal request is a row of `claude/studio/fal-spend.json`: after `complete`, run the `spend.py add` line it prints (the line carries the job key). `python3 -I tools/studio/compile_ledger.py` counts a request that is in both places once, at the shard's exact figure, and prints ALERT for a move over $2.00. Tom's v2.0 words are "write spend exclusively to" the shards; dropping the older file needs his word and a change to CLAUDE.md, which pipev2 did not make.
+- **The WIP count starts with v2.0.** `art/ledger/wip/` is empty on 12-11; watch cards opened before v2.0 stay on the board and are not counted. A kit is counted from `fal_dispatch.py wip wire` to `wip sign --words "<Tom's words>"`. Only Tom's own words sign.
+- **The reel link.** The dispatcher prints `battle-lab.html?reel=std_<char>` (a kit) or `?reel=batch_<id>` (custom moves). The Battle Lab does not read `reel` yet (card c-reellink1); until then it also prints the links that work today, one per Vibe: `index.html?go=reel&i=<vibe id>`.
+
+### 3. QA: the gate, then the watch groups
+
+`python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code <code> --batch <id> --cost <usd>` runs checks a to e on every clip and decides the matte stage. Check f runs after the bake, before the push (`smoke <manifest.json>`).
+
+| Check | Pass | A failure is |
+|---|---|---|
+| a) Endpoint lock | first frame against the start picture and last frame against the end picture: foreground RMSE 9.0 or less, foot baseline within 4 px | the video (bridge) |
+| b) Mass | opaque area of every frame within 82% to 118% of the straight line from first to last; no frame-to-frame jump of 4.0% or more | the video |
+| c) Debris and webbing | no floating opaque island of 20 to 400 px outside a named prop zone; every enclosed backdrop gap has mean alpha under 0.15 | debris: the video. Webbing: the matte |
+| d) Dual-swatch halo | over #0a0a12 and over #f5f0e6, at most 1.5% of the outer 3 px reads as neutral backdrop grey | the matte |
+| e) Face corridor | the eye-nose-mouth box of the start picture is followed through the clip and never covered for 2 frames or more | the video |
+| f) Battle 3 smoke | the game loads headless with 0 console errors and 0 missing files; each baked clip's length on screen within 0.15 s of plan; a talking mouth really swaps to its `*open` picture and ends closed | the wiring |
+
+| Verdict | When | What happens |
+|---|---|---|
+| PASS | no check failed | bake, wire |
+| ESCALATE_BRIA_V3 | Stage 1 failed ONLY matte measures: silhouette erosion above 3.5%, enclosed webbing above 0.15 alpha, boundary chatter above 2.2% or a flicker island under 64 px, halo above 1.5% | the clip's Stage 2 quote is printed (delivered seconds x $0.05). It is sent through the dispatcher when it fits the batch's 15% allowance; past the allowance Tom gets a new quote |
+| FAIL (bridge) | a, b, debris or e failed | never re-rolled. A changed keyframe makes a new pair; the three-fails rule and the stop-loss count per clip |
+| FAIL (matte) | a Stage 2 matte failed the matte measures | Tom sees the clip with the measure that failed |
+
+How the measures are taken (so a number can be checked by hand): the RMSE is over every pixel that is figure in either picture, 2 px along the outline left out, both blurred 1.2 px first (an H.264 frame is softer than its PNG; unblurred, a locked clip reads 10 to 12). A floating island counts when it is 3 px thick somewhere and lasts 2 frames or is 64 px or more; one that lives a single frame and is smaller is flicker. Chatter is the change of the cut-out between two frames that the figure's own outline did not make. The numbers are in one table, `LIMITS` in the tool; change one only on a replay, and say so in docs/CHANGES.md.
+
+Evidence that changed one number: Tom's 4.0% jump limit fails accepted run, knock-out, hit and dodge clips (4.9% to 10.1% in the Rose Prankster set), because an arm or leg leaving the body adds outline area in one frame with no change of mass. Those codes (hit, dodge, ko1, ko2, runstart, runab, runba) use 12% (`MASS_JUMP_FAST`); every other code keeps 4.0%. The replay table is at the end of this file.
+
+After the gate, Claude still looks at the real frames (7 or more a clip) in this order, and Tom's single watch follows it:
+
+| Watch group | Clips | What happens |
+|---|---|---|
+| A: look first | ko1, cast, guard, runstart, runab, runba, plus any clip the gate flagged | Claude extracts and looks at the frames of every group A clip and writes a verdict per clip |
+| B: cleared by the gate | idle, guardidle, victory, give, tired | spot-checked by eye only if the gate flagged it (then it is group A) |
 
 ### 4. The Mega-Batch: one handoff per person (default)
 
 | Step | One of each for the whole person |
 |---|---|
 | Handoff | Tom sends all 3 Vibes' keyframes at once: raw images or 3 zips, unrenamed. Claude identifies each Vibe and code from the pictures. |
-| Prep | ONE combined prep commit: all three Vibes' keyframes checked, anchored (+/- 6 px), saved to `art/raw/keyframes/standard/<who>-<vibe>/`, clip inputs written. |
-| Clips | ONE consolidated H3 Max 768P quote for all 45 clips, through the balance gate, ONE go from Tom, one run. |
-| QA | ONE risk-tiered QA pass across all 45 clips (section 3). |
-| Matte | ONE consolidated Bria v3 quote ($0.05 a second) for every clip that passed, through the balance gate, ONE go. |
-| Ship | ONE combined push to main: bake, wire each Vibe's states in `B3C_VIBE_STATE`, smoke test, one docs/CHANGES.md heading. ONE Tom watch card for the person (all three Vibes), no separate per-move or per-Vibe watch cards. |
+| Prep | ONE combined prep commit: all three Vibes' keyframes checked, anchored (+/- 6 px), saved to `art/raw/keyframes/standard/<who>-<vibe>/`, the batch file written. |
+| Quote | ONE combined ceiling quote for the 33 bridges: bridges plus Stage 2 on at most 15% of the clips (5 of 33), through the dispatcher. ONE go from Tom. |
+| Clips | one run, each bridge once. |
+| Cut-out and QA | Stage 1 on all 33, the gate on all 33, Stage 2 only on what the gate escalates, inside the allowance. |
+| Ship | ONE combined push to main: bake, the templated wiring of all three Vibes, check f, smoke test, one docs/CHANGES.md heading. `wip wire` the kit. ONE Tom watch card for the person (all three Vibes, one reel), no separate per-move or per-Vibe watch cards. |
 
 Nothing is paid without Tom's go; the stop-loss (two misses the same way) and the three-fails rule still hold per clip. A Vibe whose keyframes are missing from the handoff is named on the prep card and the other two go ahead.
+
+### 5. Matte: Stage 1 local, Stage 2 by exception
+
+Stage 1 (`python3 -I tools/studio/local_matte_v2.py matte <clip.mp4> <outdir> --keyed`), $0.00:
+
+| Step | What it does |
+|---|---|
+| a) Dedup | every frame is keyed by the sha256 of its pixels; a frame seen before (a static hold, a `*open` mouth-swap still, a prop cut-out) is matted once and stored once as a single PNG. A lossy hold (codec noise only) reuses the last matted picture |
+| b) Flood | flood fill inward from all four corners through pixels within Delta-E 8 of the border median (#808080). Grey that no corner reaches (grey clothes, grey props) stays at alpha 1.0. One measured addition: a pixel whose lightness is the backdrop's and whose colour is only a bleed from the figure beside it (H.264 stores colour at half resolution) is backdrop |
+| c) Refine | a neural mask (MIT BiRefNet only; never Bria RMBG 3.0 weights, which are non-commercial) decides two things and nothing else: whether an enclosed grey area is a gap or part of the person, and the soft alpha of the 6 px band along the outline and hair |
+| d) Despill | every pixel with alpha 0.08 to 0.95 is un-premultiplied against the backdrop, so no #808080 is left in an edge pixel to show as a halo over the dark Battle 3 backgrounds |
+
+Where the neural mask comes from (`--refine`):
+
+| Mode | Cost | When |
+|---|---|---|
+| `none` (what `auto` picks in an 8 GB container) | $0.00 | no mask: an enclosed gap is cut only when it is as flat and as light as the backdrop AND walled by clearly coloured figure; the band is solved from colour. Passed the benchmark below on all 6 clips |
+| `frames:<mask video or folder>` | about $0.002 a clip | a mask from the hosted `fal-ai/birefnet/v2/video` ($0.000575 a compute second), sent through the dispatcher. For a clip whose gaps are walled by grey (a grey sleeve against grey trousers), which `none` leaves closed |
+| `onnx` | $0.00 | a local BiRefNet ONNX on a machine with 16 GB or more. It refuses to start with less than 14 GB free |
+
+Measured 12-11 in the 8 GB, 2 core session container: onnxruntime on CPU passed 6 GB on ONE 1024 x 1024 frame with BiRefNet_lite (214 MB of weights) and was stopped; the full BiRefNet-portrait (928 MB) cannot run there. The weights are `onnx-community/BiRefNet-portrait-ONNX` and `onnx-community/BiRefNet_lite-ONNX` (MIT), kept out of the repo in `~/.cache/aot/`.
+
+Stage 2 is `bria/video/background-removal/v3` at $0.05 a second of delivered video, and only the gate sends a clip there (section 3). A Stage 2 matte goes through the same gate with `--matte <matte.webm>`.
+
+### 6. Templated 3-Vibe wiring
+
+`claude/studio/std-prompts/wiring-template.json` is the wiring of ONE Vibe's standard states: the clip id pattern `<owner>_<vibe>_std_<state>`, the kind and speed of each baked clip, and where each Tier 0 state takes its pictures. A kit is that template stamped three times into `B3C_VIBE_STATE` (`data/b3-clips.js`), one push, one test in the pattern of `tools/stdroseprankster_test.py`, then check f with the kit's clip ids. After the push: `python3 -I tools/studio/fal_dispatch.py wip wire --kind std_kit --id std_<char> --char <char> --vibes <a>,<b>,<c> --batch <batch id>`.
 
 ### Who still needs a set (12-11)
 
@@ -151,16 +253,60 @@ Nothing is paid without Tom's go; the stop-loss (two misses the same way) and th
 
 Done: Tom Frequent Flier and Star Baker (9 states wired; victory and levelup not wired), Grace Stage Performer and Craft Artist, Rose Lamby Lover and Prankster, Deedee Home Cook, Neat Freak and Registered Nut. Bobby and Ilan are not installed yet.
 
-## Price per person (booked rates, docs/STUDIO_API.md)
+## Price per person (v2.0; fal list prices checked 2026-12-11)
 
-| Line | Cost |
-|---|---|
-| 12 keyframes (Tom's, Nano Banana at about $0.04) | about $0.48 |
-| 15 clips, 25.8 s at $0.08 a second | $2.06 |
-| 15 cut-outs, Bria v3 at $0.05 a second (delivered length, about 30 s) | about $1.50 |
-| **Claude's fal total** | **about $3.56** per Vibe, about $10.70 for a 3-Vibe Mega-Batch, plus the 10% retake buffer the balance gate holds |
+| Line | One Vibe | 3-Vibe kit |
+|---|---|---|
+| 12 keyframes (Tom's, Nano Banana at about $0.04) | about $0.48 | about $1.44 |
+| 7 Tier 2 bridges, H3 Max, 0.92 s at $0.08 a second ($0.0736 each) | $0.5152 | $1.5456 |
+| 4 Tier 1 bridges, H3 Max Turbo, 0.92 s at $0.04 a second ($0.0368 each) | $0.1472 | $0.4416 |
+| 4 Tier 0 states | $0.00 | $0.00 |
+| Stage 1 cut-out, all 11 | $0.00 | $0.00 |
+| Stage 2 allowance: Bria v3 on at most 15% of the clips (2 of 11, 5 of 33), each at its worst length 1.62 s ($0.081) | $0.1620 | $0.4050 |
+| **Claude's fal ceiling** | **$0.8244** | **$2.3922** |
+| Balance that must be free (ceiling x 1.10) | $0.9068 | $2.6314 |
 
-Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one passes and Tom says swap. Pilot: Tom (the height baseline), then the rest.
+Until the bake-off passes, Tier 1 runs on H3 Max: bridges $0.8096 a Vibe and $2.4288 a kit, ceiling $0.9716 and $2.8338, balance needed $1.0688 and $3.1172. v1.0 was about $3.56 a Vibe and about $10.70 a kit.
+
+Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one passes and Tom says swap.
+
+## The bake-off that gates Tier 1 (quoted 12-11, not run)
+
+Three pairs, each made once on both endpoints at 0.92 s, 768P, seed 1, prompt expansion off, first and last frame locked: 3 x $0.0736 + 3 x $0.0368 = **$0.3312** (no Stage 2 allowance: the raw clips are cut out with Stage 1 and judged by the gate and by eye). Balance needed free: $0.3643.
+
+| Pair | First | Last |
+|---|---|---|
+| Tom Star Baker, sb-idle to ss-A | `art/raw/keyframes/star-baker/sb-idle.png` | `art/raw/keyframes/star-baker/ss-A.png` |
+| Rose Prankster, njb idle to A | `art/raw/stage/studio-rose-silly-idle-grey.png` | `art/raw/keyframes/rose-prankster/njb-A.png` |
+| Deedee, idle to guard | `art/raw/stage/studio-deedee-nurse-idle-grey.png` | `art/raw/keyframes/standard/deedee-nurse/grd.png` |
+
+The batch file is `claude/studio/pipev2-bakeoff.json`. Turbo passes when, on all three pairs, its clip passes the gate wherever the H3 Max clip does and Tom's eye sees no loss. One pair worse is a fail: Tier 1 stays on H3 Max.
+
+## Replay evidence (2026-12-11, $0.00)
+
+Stage 1 against the Bria matte of the same clip (`local_matte_v2.py bench`; refine none):
+
+| Clip | Frames | Matted once | Outline IoU mean | IoU worst | Area vs Bria | Halo local % | Halo Bria % | Edge change local % | Edge change Bria % | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| std-roseprankster-guard-t1 | 39 | 30 | 0.985 | 0.982 | +0.3% | 0.21 | 0.41 | 3.92 | 3.72 | PASS |
+| std-tom-ff-guard-t1 | 39 | 34 | 0.990 | 0.987 | -0.4% | 0.34 | 1.27 | 4.12 | 4.03 | PASS |
+| std-graceart-runab-t1 | 22 | 22 | 0.981 | 0.973 | +0.4% | 0.02 | 0.26 | 24.32 | 24.38 | PASS |
+| std-rosecozy-ko1-t1 | 39 | 32 | 0.990 | 0.987 | +0.2% | 0.07 | 0.05 | 4.82 | 4.74 | PASS |
+| std-tom-baker-cast-t1 | 39 | 23 | 0.983 | 0.971 | -0.0% | 0.52 | 1.11 | 4.19 | 4.16 | PASS |
+| std-graceperf-victory-t1 | 56 | 27 | 0.977 | 0.965 | +1.2% | 0.06 | 0.03 | 3.45 | 3.45 | PASS |
+
+What the frames showed: on Rose the local cut-out keeps a few more fine hair strands than Bria and drops the same grey haze; on Tom it keeps his grey sweatpants whole (the first version of the gap rule punched holes in them, which is why a gap must be walled by coloured figure). The local outline is a touch more stepped than Bria's at full size; the game draws it at under half size.
+
+The gate on 24 stored clips with Stage 1 mattes (Rose Prankster's 15 accepted clips, and Deedee's ko1, guard, cast, run and idle takes):
+
+| Result | Clips | Which |
+|---|---|---|
+| PASS | 18 | 14 of Rose Prankster's 15, Deedee Home Cook ko1 t1, cast t1 and t2, runab |
+| ESCALATE (halo) | 2 | Deedee Registered Nut guard t2 (2.46%) and idle (1.93%): her ash hair leaves grey slivers at the edge |
+| FAIL (mass) | 4 | two takes that were rejected by eye: Deedee Home Cook ko1 t2 (rises to 121% before the kneel) and Deedee Registered Nut guard t1 (arms flung out, jump 4.55%). Two accepted clips just over Tom's limits: Rose Prankster ko1 (118.4% against 118%) and Deedee Home Cook guard t1 (jump 4.31% against 4.0%) |
+| Face corridor | 0 wipes | no stored clip has a covered face; the check is proven on a drawn clip in the test |
+
+Bria's own accepted mattes, put through the same gate, read halo 1.7% to 2.7% on the Rose Prankster clips (Stage 1: 0.9% to 1.3%).
 
 ## Full prompt text
 
@@ -236,92 +382,84 @@ Edit the attached picture of a person on a flat grey background. Keep the person
 Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: mild, comic tiredness. The upper body bent forward a little with both hands resting on the knees, shoulders slumped, head lowered a little with the eyes still looking ahead, heavy-lidded tired eyes, a small sighing frown, natural skin tone. The face keeps its normal shape and colour: not a horror or zombie face, no hollow or dark eyes, no stretched or distorted features.
 ```
 
-### Video idle: Idle (loop) (first idle, last idle)
+### Video idle: Idle (loop) (Tier 2, first idle, last idle, 39 words)
 
 ```
-Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, arms hanging loosely, and takes one slow, deep breath: the chest and shoulders rise gently, then fall. They blink once, halfway through. Nothing else moves. The clip ends exactly as it began.
+Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: chest and shoulders rise gently, then settle. One blink at the midpoint. Shoes stay planted. The clip ends exactly as it began.
 ```
 
-### Video guard: Guard (raise) (first idle, last grd)
+### Video guard: Guard (raise) (Tier 2, first idle, last grd, 40 words)
 
 ```
-Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest at chin level, the hands staying clear of the face so the nose and eyes stay visible, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.
+Locked camera, flat grey background. The person raises both forearms and crosses them in an X in front of the chest, a clear grey gap between hands and face, nose, mouth and both eyes visible. Chin tucks, knees bend slightly.
 ```
 
-### Video guardidle: Guard idle (loop) (first grd, last grd)
+### Video guardidle: Guard idle (loop) (Tier 1, first grd, last grd, 39 words)
 
 ```
-Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: the shoulders rise gently, then fall. They blink once, halfway through. The arms stay crossed. The clip ends exactly as it began.
+Locked camera, flat grey background. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: shoulders rise gently, then settle. One blink at the midpoint. The clip ends exactly as it began.
 ```
 
-### Video hit: Getting hit (first idle, last hit)
+### State hit: Getting hit (Tier 0, no video)
+
+Pictures: idle, hit. Stills and Canvas: the game moves from the standing picture to the hit keyframe in 0.12 s, holds 0.35 s and returns in 0.45 s (0.92 s in all), with the hit shake it already draws.
+
+### State dodge: Dodge (Tier 0, no video)
+
+Pictures: idle, ddg. Stills and Canvas: the dodge keyframe shown with the slide the game already has (b3Slide), 0.92 s in all.
+
+### Video ko1: Knocked out, part 1 (Tier 2, first idle, last koa, 38 words)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick jolt: the shoulders hunch, the head ducks, the eyes squeeze shut and both hands come up in front of the chest. The motion ends on the last picture, held still.
+Locked camera, flat grey background. The knees fold and the person sinks straight down on the spot onto both knees. The head stays above the hips on one upright centre line, arms low beside the thighs, eyes closing.
 ```
 
-### Video dodge: Dodge (first idle, last ddg)
+### State ko2: Knocked out, part 2 (Tier 0, no video)
+
+Pictures: koa, kob. Stills and Canvas: from the last picture of ko1 to the kob keyframe in a 0.25 s drop and cross-fade; the game holds kob and draws the stars. Getting up is the reverse, then ko1 backward.
+
+### Video victory: Victory (Tier 1, first idle, last vic, 36 words)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the person leans far back away from the direction they face, swinging both arms back behind the hips, eyebrows going up. The motion ends on the last picture, held still.
+Locked camera, flat grey background. The person plants both fists on the hips, puffs out the chest, stands tall and lifts the chin as a big grin spreads, then holds the pose still. Shoes stay planted.
 ```
 
-### Video ko1: Knocked out, part 1 (first idle, last koa)
+### State levelup: Level up (Tier 0, no video)
+
+Pictures: idle, vic, lvl. The victory clip reused, then ONE accent frame: the lvl keyframe held through the level-up jingle with the glow the game draws. Back down: the victory clip backward.
+
+### Video runstart: Run, start (Tier 2, first idle, last runa, 37 words)
 
 ```
-Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down on the spot onto both knees, sitting back on the heels, the head staying above the hips on the same upright centre line while the shoulders slump and the head bows as the eyes close. No spin, no turn, no fall to the side; the arms stay low and never sweep across the face. The motion ends on the last picture, held still.
+Locked camera, flat grey background. The person leans forward and breaks into a run on the spot: the leg nearer the viewer steps forward, arms swinging into a running stride. The knees and feet stay clearly apart.
 ```
 
-### Video ko2: Knocked out, part 2 (first koa, last kob)
+### Video runab: Run, stride A to B (Tier 2, first runa, last runb, 37 words)
 
 ```
-Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person sits down onto the ground, the legs sliding out in front, and leans back onto both hands, the head tipping to one side, eyes shut. The motion ends on the last picture, held still.
+Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.
 ```
 
-### Video victory: Victory (first idle, last vic)
+### Video runba: Run, stride B to A (Tier 2, first runb, last runa, 37 words)
 
 ```
-Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person plants both fists on the hips, puffs out the chest, stands tall and lifts the chin as a big grin spreads. They settle into the last picture by 1.2 seconds and hold still.
+Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.
 ```
 
-### Video levelup: Level up (first idle, last lvl)
+### Video give: Give (Tier 1, first idle, last giv, 38 words)
 
 ```
-Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person throws both arms straight up above the head with the fists closed and cheers, mouth wide open, chest lifting. One throw of the arms. The motion ends on the last picture, held still.
+Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the viewer at chest height, opening the empty hand palm up, with a warm smile, then holds still. Shoes stay planted.
 ```
 
-### Video runstart: Run, start (first idle, last runa)
+### Video cast: Cast (Tier 2, first idle, last cst, 39 words)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the leg closer to the viewer steps forward and the arms swing into a running stride. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
+Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out, fingers spread, hands below the jawline and forward of the torso, eyes fixed ahead.
 ```
 
-### Video runab: Run, stride A to B (first runa, last runb)
+### Video tired: Tired (loop, low health) (Tier 1, first trd, last trd, 40 words)
 
 ```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
-```
-
-### Video runba: Run, stride B to A (first runb, last runa)
-
-```
-Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the back leg swings forward and the front leg pushes back, and the arms swap their swing with the elbows bent. The knees and feet stay clearly apart; the legs never touch or cross. The motion ends on the last picture.
-```
-
-### Video give: Give (first idle, last giv)
-
-```
-Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward a little and reaches out the arm closer to the viewer at chest height, opening the hand palm up, with a warm smile. The hand stays empty. The motion ends on the last picture, held still.
-```
-
-### Video cast: Cast (first idle, last cst)
-
-```
-Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out and fingers spread, the hands staying below the jawline and away from the face, eyes fixed ahead. The motion ends on the last picture, held still.
-```
-
-### Video tired: Tired (loop, low health) (first trd, last trd)
-
-```
-Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Bent forward with both hands on the knees, the person takes two heavy breaths: the back and shoulders rise and fall. They blink once. The hands stay on the knees. The clip ends exactly as it began.
+Locked camera, flat grey background. Bent forward with both hands resting on the knees, the person takes one heavy breath: back and shoulders rise, then fall. One blink. Hands stay on the knees. The clip ends exactly as it began.
 ```
