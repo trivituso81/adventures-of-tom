@@ -34406,7 +34406,7 @@
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Performer standard animations: prep, quote 15 clips",
-   "next": "Tom: reply GO in chat on t-stdanim-perf-go to run Stage A (15 raw H3 Max clips). Nothing is paid before that. Bria v3 stays held until the raw clips pass visual QA.",
+   "next": "Tom: open the Grace Performer raw clip reel (sent in chat) and reply with which clips pass. Claude then runs Bria v3 on the passing clips only ($0.05 a second, 30.04 s delivered for all 15 = $1.50) after his GO. Nothing is spent on matting before that.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34419,7 +34419,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim5 in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-perf-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. The 12 keyframes are in art/raw/keyframes/standard/performer/ with the standing anchor art/raw/stage/studio-grace-performer-idle-grey.png; the 15 H3 Max 768P inputs are in claude/studio/std-graceperformer-clips.json (physical motion words only, no left or right words, giv with the bare arm palm up). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-perf-go",
+   "after": "t-stdanim-perf-qa",
    "history": [
     {
      "d": "2026-12-11",
@@ -34436,6 +34436,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO (17:35, in chat) on Stage A. Running 15 raw H3 Max 768P clips, one pass each, no retries; Bria v3 held at $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5b: 15 raw H3 Max 768P clips made once each (seed 1, no retries, none failed), saved as art/raw/clips/std-graceperf-<code>-t1.mp4; spend ledger grace-performer $2.06 (over the $2 alert by $0.06). Actual delivered length 30.04 s (fal returns 0.92 s as 0.917, 1 s and 1.4 s as 1.625, 2 s as 2.333, 4 s as 4.458), so Bria v3 is quoted at $1.502 for all 15. One labeled QA reel sent to Tom (not committed). Bria v3 held at $0.00."
     }
    ]
   },
@@ -34448,7 +34452,7 @@
    "night": false,
    "thread": "anim-grace-1",
    "title": "Grace Artist standard animations: prep, quote 15 clips",
-   "next": "Tom: reply GO in chat on t-stdanim-artist-go to run Stage A (15 raw H3 Max clips). Nothing is paid before that. Bria v3 stays held until the raw clips pass visual QA.",
+   "next": "Tom: open the Grace Artist raw clip reel (sent in chat) and reply with which clips pass. Claude then runs Bria v3 on the passing clips only ($0.05 a second, 30.04 s delivered for all 15 = $1.50) after his GO. Nothing is spent on matting before that.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34461,7 +34465,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim6 in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-artist-go; no fal.ai call (H3 Max) and no Bria call before that GO; Bria v3 only, held until raw H3 Max clip QA passes. The 12 keyframes are in art/raw/keyframes/standard/artist/ with the standing anchor art/raw/stage/studio-grace-artist-idle-grey.png; the 15 H3 Max 768P inputs are in claude/studio/std-graceartist-clips.json (physical motion words only, no left or right words, giv with the bare arm palm up). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-artist-go",
+   "after": "t-stdanim-artist-qa",
    "history": [
     {
      "d": "2026-12-11",
@@ -34474,6 +34478,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO (17:35, in chat) on Stage A. Running 15 raw H3 Max 768P clips, one pass each, no retries; Bria v3 held at $0.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5b: 15 raw H3 Max 768P clips made once each (seed 1, no retries, none failed), saved as art/raw/clips/std-graceart-<code>-t1.mp4; spend ledger grace-artist $2.06 (over the $2 alert by $0.06). Actual delivered length 30.04 s (fal returns 0.92 s as 0.917, 1 s and 1.4 s as 1.625, 2 s as 2.333, 4 s as 4.458), so Bria v3 is quoted at $1.502 for all 15. One labeled QA reel sent to Tom (not committed). Bria v3 held at $0.00."
     }
    ]
   },
@@ -34799,6 +34807,48 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-12T01:39:01+00:00"
+  },
+  {
+   "id": "t-stdanim-perf-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "title": "Grace Performer: say which of 15 raw clips pass",
+   "next": "Open std-graceperformer-qa-reel.mp4 (sent in the chat of 2026-12-11). Clips run in standard order, name and time burned in the top grey margin. Reply in chat with the clip names that pass and the ones to redo. Bria v3 matting for the passing clips costs $0.05 a second (30.04 s delivered for all 15, $1.50); nothing is spent on it until you say GO. This unblocks c-stdanim5.",
+   "blocks": [
+    "c-stdanim5"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanim5b session: all 15 raw H3 Max clips made once, none failed, $2.06 spent."
+    }
+   ]
+  },
+  {
+   "id": "t-stdanim-artist-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-grace-1",
+   "title": "Grace Artist: say which of 15 raw clips pass",
+   "next": "Open std-graceartist-qa-reel.mp4 (sent in the chat of 2026-12-11). Clips run in standard order, name and time burned in the top grey margin. Reply in chat with the clip names that pass and the ones to redo. Bria v3 matting for the passing clips costs $0.05 a second (30.04 s delivered for all 15, $1.50); nothing is spent on it until you say GO. This unblocks c-stdanim6.",
+   "blocks": [
+    "c-stdanim6"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanim5b session: all 15 raw H3 Max clips made once, none failed, $2.06 spent."
+    }
+   ]
   }
  ],
  "sessions": [
