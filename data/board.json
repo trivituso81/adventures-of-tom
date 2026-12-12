@@ -36417,7 +36417,7 @@
   {
    "id": "t-lps-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36440,8 +36440,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf1a (card c-deedeekf1)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 18:41): \"Record my answer on t-lps-bridges-go as GO: spend up to $0.15 on the two bridges (Recommended)\". c-deedeekf2 runs the two bridges now."
     }
-   ]
+   ],
+   "answer": "GO: spend up to $0.15 on the two bridges (Recommended)",
+   "note": "Tom in chat 12-11 18:41: GO, $0.1472 exact, no Bria and no paid retries before he reviews the raw bridges."
   },
   {
    "id": "c-deedeekf2",
@@ -36481,8 +36487,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (18:39) gave the GO in chat and told this session to run the two lps bridges once each. No session link in context."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO in chat; running the two bridges once each."
     }
-   ]
+   ],
+   "waiting_on": null
   },
   {
    "id": "c-wctmatte1",
