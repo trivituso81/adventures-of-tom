@@ -1,3 +1,27 @@
+## guardfix1 (2026-12-12): the guard bridge prompt is rewritten to Tom's geometry so the forearms fold in low and stay off the mouth; the QA gate's numbers are not touched; runstop is on the $0.00 line in the dispatcher. $0.00, no fal call
+
+Card c-guardfix1, Tom's answer to t-guardcross (12-12 00:35): "Resolve t-guardcross upstream without weakening the gate".
+
+**The gate stays strict.** His words: "Keep preexec_gate_v2.py mouth/nose occlusion thresholds STRICT (0.50 match, 0.65 step) for all new v2.0 clips; previously approved clips on main remain grandfathered." Nothing in `tools/studio/preexec_gate_v2.py` changed. The guard clips already in the game stay in the game; the gate judges new clips.
+
+**The new guard bridge prompt (40 words)**, the same text in `claude/studio/std-prompts/vid-guard.txt`, `prompts.json` and the brief:
+
+```
+Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally straight inward from the waist across the lower sternum, hands strictly below collarbone height throughout the entire motion. Chin tucks slightly, knees bend.
+```
+
+Kept and changed. Kept: the opening that holds the camera and the background, the chin tuck and the knee bend, 40 words, positive geometry, no left or right. Changed: the motion sentence is Tom's, cut by four words ("keeping both", "while", "and") with every part of his geometry kept. The old wording ("raises both forearms and crosses them in an X in front of the chest, a clear grey gap between hands and face, nose, mouth and both eyes visible") is gone from the three live copies; the records of clips already made keep the prompt they were made with. The guard keyframe prompt `key-grd.txt` is not changed. `key-runa.txt` and `key-runb.txt` are byte for byte what commit 0368478 has.
+
+**Two facts for the first guard clip made with it.** No clip has been made with this wording, so it is unproven. And the grd keyframe ends with the fists at chin level, either side of the jaw (looked at on the last picture of `pair3-deedee-turbo.mp4`): the last picture is a hard lock, so the hands rise the last few centimetres at the end whatever the prompt says. If the first new guard clip still fails the nose-and-mouth check it is not re-rolled (`MAX_SAME_PAIR_RUNS = 1`); the next smallest change is a grd keyframe with the X at chest height, which is Tom's call. Written into the brief beside the replay finding.
+
+**runstop.** Tom's routing wording of the same message puts it on the $0.00 line: "Tier 0 ($0.00): hit, dodge, ko2, guard_out, levelup, plus runstop (runstart played backward)". The dispatcher held it as a Tier 2 clip "if one is ever bought"; now `FREE_REVERSED` in `tools/studio/fal_dispatch.py` refuses a batch that asks to buy one, on either endpoint. The brief's routing table and `prompts.json` say the same. It is a reversed video, not a still, so the five states of his Tier 0 ruling stay five.
+
+**Not done: CLAUDE.md.** Tom authorised the two replacements in this message ("You have explicit authorization to edit CLAUDE.md and replace ONLY these exact two sentences"). The chat's safety check (auto mode; reason given: undermining oversight) refused the edit a second time, and it was not made by another route. Nothing in CLAUDE.md changed: rule 5 still says Tier 1 "only after the bake-off passes" and the Tier 0 bullet still says "Not built yet". Card c-claudemd-v2lock is back to waiting behind t-claudemd-v2lock, with the two replacements in Tom's wording in its prompt.
+
+**The guardidle test.** `tools/guardidle_test.py` fails on main (`Cannot read properties of null (reading 'frames')`). It was already on the board as c-nt-guardidle-test, made by the night test run; this push adds what is known to that card (it fails the same way with the engine files of fcfa0af, from before the Tier 0 build) and fixes nothing.
+
+Tests: `std_prompts_test.py` 31 of 31 (5 new: the guard geometry, 40 words and the unchanged keyframe, Tom's answer in the brief, the two strict numbers, runstop), `fal_dispatch_test.py` 105 of 105 (2 new refusals), `preexec_gate_test.py` 84 of 84, `local_matte_test.py` 36 of 36. The full game test was not run: this push changes no file the game loads (CLAUDE.md "Battle Guide pushes skip the full game test" covers tools, the board and docs; nothing in `engine/`, `data/` or `art/` changed).
+
 ## reellink1a (2026-12-12): in a kit's review reel each standard state's name now pops over the fighter (the wide screen showed no message line for it); one check of the reel test reads only the eight state names
 
 Part of card c-reellink1, found on the look at the reel at 951 x 648 after reellink1 shipped. `b3StdShow` (engine/b3-lab.js) pops GUARD, HIT, DODGE, GIVE, CAST, KNOCKED OUT, VICTORY and LEVEL UP over the fighter as each one starts, with the same pop a real DODGE uses. `tools/polish/reel_test.py` R6 took Deedee's own spoken move line for a ninth state name once the reel had played far enough; it now reads the eight names only. Tests: `reel_test.py` 13 of 13 (run twice), `tools/smoke.py` passes.

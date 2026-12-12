@@ -29,10 +29,12 @@ and reports back with `sent` and `complete`. What it guarantees, each by a file 
 
   8. TIER ROUTING              (tier1turbo1, card c-tier1turbo1, Tom 2026-12-11 22:46 after the bake-off passed his eye: "Lock t-pipev2-turbo-verdict = YES")
                                Tier 0  hit, dodge, ko2, guard_out, levelup: stills and Canvas, $0.00. A batch that asks to buy one is refused.
+                                       runstop is on the same $0.00 line (Tom 2026-12-12 00:35: "plus runstop (runstart played backward)"): the game
+                                       plays the runstart clip backward, so a batch that asks to buy a runstop is refused too.
                                Tier 1  minimax/h3-max-turbo/image-to-video, $0.04 a second: the standard guard, guardidle, victory, give, cast and tired,
                                        and the FIRST pass of every custom move's bridge.
-                               Tier 2  minimax/h3-max/image-to-video, $0.08 a second: the standard ko1, runstart, runab, runba (runstop if one is ever
-                                       bought) and idle; and ONE fallback for a custom bridge, cleared only when the ledger holds the Tier 1 job of that
+                               Tier 2  minimax/h3-max/image-to-video, $0.08 a second: the standard ko1, runstart, runab, runba and idle;
+                                       and ONE fallback for a custom bridge, cleared only when the ledger holds the Tier 1 job of that
                                        very picture pair with its one run made and a FAIL from QA (`verdict <job_key> "FAIL (<why>)"`, or `fail`).
                                A standard or custom job may leave `endpoint` out: the dispatcher fills it. One that names the wrong endpoint is refused.
                                A bake-off is not routed (it compares the two endpoints on purpose).
@@ -93,9 +95,10 @@ TIER1 = 'minimax/h3-max-turbo/image-to-video'    # $0.04 a second
 TIER2 = 'minimax/h3-max/image-to-video'          # $0.08 a second
 TIER_ENDPOINT = {1: TIER1, 2: TIER2}
 TIER0_STATES = ('hit', 'dodge', 'ko2', 'guard_out', 'levelup')      # stills and Canvas, $0.00: never a paid request
+FREE_REVERSED = {'runstop': 'runstart'}                             # $0.00 too: a bought clip the game plays backward (Tom 2026-12-12 00:35). Never a paid request
 STD_TIER = {'guard': 1, 'guardidle': 1, 'victory': 1, 'give': 1, 'cast': 1, 'tired': 1,       # Tom: "standard guard/guardidle, vic, giv, cst, trd"
-            'ko1': 2, 'runstart': 2, 'runab': 2, 'runba': 2, 'runstop': 2,                    # Tom: "runstart, runab, runba, runstop, ko1"
-            'idle': 2}                                                                        # not named by Tom on 12-11 22:46: it stays where it was
+            'ko1': 2, 'runstart': 2, 'runab': 2, 'runba': 2,                                  # Tom 12-12 00:35: "ko1, runstart, runab, runba, idle"
+            'idle': 2}
 STATE_ALIAS = {'ddg': 'dodge', 'lvl': 'levelup', 'vic': 'victory', 'giv': 'give', 'cst': 'cast', 'trd': 'tired'}   # the keyframe codes Tom uses for them
 # fal list prices per second. Checked 2026-12-11 with the connector's estimate_cost and get_pricing; a new endpoint gets its row before its first paid use.
 PRICES = {('minimax/h3-max/image-to-video', '768P'): 0.08,
@@ -261,6 +264,7 @@ def route(B, j):
     if kind == 'standard':
         st = std_state(j); j['state'] = st
         if st in TIER0_STATES: raise SystemExit('REFUSED job %s: %s is Tier 0 (the person\'s keyframe pictures moved by the game, $0.00). No video is bought for it' % (j.get('clip_code', '?'), st))
+        if st in FREE_REVERSED: raise SystemExit('REFUSED job %s: %s is the %s clip played backward by the game, $0.00 (Tom\'s routing, 2026-12-12). No video is bought for it' % (j.get('clip_code', '?'), st, FREE_REVERSED[st]))
         if st not in STD_TIER: raise SystemExit('REFUSED job %s: "%s" is not a standard state. Give "state": one of %s' % (j.get('clip_code', '?'), st, ', '.join(sorted(STD_TIER))))
         t = STD_TIER[st]; j['tier'] = t
         if not ep: j['endpoint'] = TIER_ENDPOINT[t]

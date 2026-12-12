@@ -7,7 +7,7 @@
  "seed": 1,
  "prompt_expansion_mode": "disabled",
  "tiers": {
-  "0": "Stills and Canvas, $0.00: hit, dodge, ko2, guard_out, levelup",
+  "0": "Stills and Canvas, $0.00: hit, dodge, ko2, guard_out, levelup. Also $0.00: runstop, which is the runstart clip played backward by the game (Tom 2026-12-12 00:35)",
   "1": "minimax/h3-max-turbo/image-to-video at $0.04 a second: guard, guardidle, victory, give, cast, tired, and the first pass of a custom move's bridge (Tom 2026-12-11 22:46, after the bake-off passed)",
   "2": "minimax/h3-max/image-to-video at $0.08 a second: idle, ko1, runstart, runab, runba, and one fallback for a custom bridge whose Tier 1 clip failed QA"
  },
@@ -109,8 +109,9 @@
    "endpoint": "minimax/h3-max-turbo/image-to-video",
    "speed": 0.92,
    "game": "The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0).",
-   "prompt": "Locked camera, flat grey background. The person raises both forearms and crosses them in an X in front of the chest, a clear grey gap between hands and face, nose, mouth and both eyes visible. Chin tucks, knees bend slightly.",
-   "words": 40
+   "prompt": "Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally straight inward from the waist across the lower sternum, hands strictly below collarbone height throughout the entire motion. Chin tucks slightly, knees bend.",
+   "words": 40,
+   "prompt_by": "Tom 2026-12-12 00:35 (card t-guardcross): the forearms fold inward low so the mouth and nose stay in view; the grd keyframe is unchanged"
   },
   {
    "code": "guardidle",

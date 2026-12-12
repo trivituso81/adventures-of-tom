@@ -40042,6 +40042,10 @@
     {
      "d": "2026-12-12",
      "t": "Made by the night test run: guardidle_test newly fails on main. https://github.com/trivituso81/adventures-of-tom/actions/runs/48930405184"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Seen by the chat of 12-11 22:46 and 12-12 00:35 too (Tom: \"Ensure the pre-existing guardidle_test.py failure is logged on the board as a separate non-v2.0 maintenance card\"). What is known: python3 -I tools/guardidle_test.py stops with TypeError: Cannot read properties of null (reading 'frames'). It fails the same way with the engine files of commit fcfa0af, from before the Tier 0 build (tier0std1) and the reel link (reellink1), so neither of those is the cause. The test waits for the owner's clips and then reads the Vibe's own guardidle clip, which is not loaded yet at that moment. Not fixed in that chat, by Tom's word."
     }
    ],
    "prompt": {
@@ -40272,7 +40276,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-12",
    "blocks": [],
-   "next": "In progress: the guard bridge prompt is rewritten to Tom's geometry in the prompt file, prompts.json and the brief; the gate's numbers are not touched. $0.00.",
+   "next": "Shipped as guardfix1: the guard bridge prompt is Tom's geometry now (elbows tucked low at rib level, forearms fold straight inward from the waist across the lower sternum, hands below collarbone height the whole way), 40 words, the same text in the prompt file, prompts.json and the brief. The gate's two mouth numbers stay 0.50 and 0.65 for new clips; clips already in the game stay. Unproven until the first guard clip is made with it (TNB's, card c-tnbkf1): the grd keyframe still ends with the fists at chin level.",
    "prompt": {
     "what": "Makes the one change Tom picked on t-guardcross so a new guard clip does not cover the mouth on the way up. Spends nothing.",
     "before": [
@@ -40294,8 +40298,13 @@
     {
      "d": "2026-12-12",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:35)."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as guardfix1: 256 of 256 studio checks. One call beside the prompt: runstop is on the $0.00 line in the dispatcher, the brief and prompts.json, as Tom's routing wording of 12-12 00:35 has it (a batch that asks to buy one is refused). If the first new guard clip still covers the mouth it is not re-rolled; the next smallest change is a grd keyframe with the X at chest height, Tom's call."
     }
-   ]
+   ],
+   "after": "nothing for Tom: c-tnbkf1"
   },
   {
    "id": "t-tier0-watch",

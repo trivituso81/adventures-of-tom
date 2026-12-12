@@ -106,8 +106,8 @@ check('a standard kit has no move cap: one Vibe is 11 bridges, $0.5888, Stage 2 
 # ---- Tom's tier routing (tier1turbo1, 2026-12-11 22:46: "Lock t-pipev2-turbo-verdict = YES")
 check('routing: Tier 0 is hit, dodge, ko2, guard_out and levelup; Tier 1 is Turbo at $0.04 a second, Tier 2 is H3 Max at $0.08',
       FD.TIER0_STATES == ('hit', 'dodge', 'ko2', 'guard_out', 'levelup') and FD.TIER_ENDPOINT == {1: TURBO, 2: H3} and FD.price(TURBO, '768P') == 0.04 and FD.price(H3, '768P') == 0.08)
-check('routing: Tier 1 is the standard guard, guardidle, victory, give, cast, tired; Tier 2 is ko1, runstart, runab, runba, runstop and idle',
-      sorted(k for k, v in FD.STD_TIER.items() if v == 1) == ['cast', 'give', 'guard', 'guardidle', 'tired', 'victory'] and sorted(k for k, v in FD.STD_TIER.items() if v == 2) == ['idle', 'ko1', 'runab', 'runba', 'runstart', 'runstop'])
+check('routing: Tier 1 is the standard guard, guardidle, victory, give, cast, tired; Tier 2 is ko1, runstart, runab, runba and idle; runstop is on neither (Tom 12-12 00:35: $0.00, runstart played backward)',
+      sorted(k for k, v in FD.STD_TIER.items() if v == 1) == ['cast', 'give', 'guard', 'guardidle', 'tired', 'victory'] and sorted(k for k, v in FD.STD_TIER.items() if v == 2) == ['idle', 'ko1', 'runab', 'runba', 'runstart'] and FD.FREE_REVERSED == {'runstop': 'runstart'})
 S7 = FD.DirStore(os.path.join(T, 'main7')); V1 = batch('tnb1', vibe('ceramicist'), kind='standard'); rows, Sm, ref = FD.plan(S7, V1)
 ep = {r['clip_code'].split('_')[-1]: (r['tier'], r['endpoint'], r['quote_usd']) for r in rows}
 check('routing: a Vibe written with no endpoint is routed by the dispatcher: 6 on Turbo at $0.0368, 5 on H3 Max at $0.0736', not ref and all(ep[s] == (1, TURBO, 0.0368) for s in ('guard', 'guardidle', 'victory', 'give', 'cast', 'tired'))
@@ -124,6 +124,10 @@ t0 = []
 for st in ('hit', 'dodge', 'ddg', 'ko2', 'guard_out', 'levelup', 'lvl'):
     _, code, _ = quiet(batch, 't0_' + st, [job('tnb_pizza_std_' + st, A, B_, None, move='std_tnb')], kind='standard'); t0.append('Tier 0' in str(code))
 check('routing: a batch that asks to BUY a Tier 0 state (hit, dodge or ddg, ko2, guard_out, levelup or lvl) is refused: no video is bought for it', all(t0), t0)
+_, code, _ = quiet(batch, 't0_runstop', [job('tnb_pizza_std_runstop', A, B_, None, move='std_tnb')], kind='standard')
+check('routing: a batch that asks to BUY a runstop is refused: it is the runstart clip played backward, $0.00 (Tom 12-12 00:35)', 'runstart clip played backward' in str(code) and '$0.00' in str(code), code)
+_, code, _ = quiet(batch, 't0_runstop_h3', [job('tnb_pizza_std_runstop', A, B_, H3, move='std_tnb')], kind='standard')
+check('routing: naming H3 Max for the runstop does not clear it either', 'No video is bought for it' in str(code), code)
 _, code, _ = quiet(batch, 'unk', [job('tnb_pizza_std_backflip', A, B_, None, move='std_tnb')], kind='standard')
 check('routing: a standard job that is no standard state is refused', 'not a standard state' in str(code), code)
 check('routing: Tom\'s short codes are read (vic, giv, cst, trd are victory, give, cast, tired) and "state" wins over the clip code',

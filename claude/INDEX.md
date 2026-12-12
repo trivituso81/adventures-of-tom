@@ -954,7 +954,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/std-prompts/key-vic.txt | Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, ha | 2026-12-11 |
 | studio/std-prompts/vid-cast.txt | Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms strai | 2026-12-11 |
 | studio/std-prompts/vid-give.txt | Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the view | 2026-12-11 |
-| studio/std-prompts/vid-guard.txt | Locked camera, flat grey background. The person raises both forearms and crosses them in an X in front of the  | 2026-12-11 |
+| studio/std-prompts/vid-guard.txt | Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally st | 2026-12-11 |
 | studio/std-prompts/vid-guardidle.txt | Locked camera, flat grey background. The person holds the guard, forearms crossed in front of the chest, and t | 2026-12-11 |
 | studio/std-prompts/vid-idle.txt | Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: | 2026-12-11 |
 | studio/std-prompts/vid-ko1.txt | Locked camera, flat grey background. The knees fold and the person sinks straight down on the spot onto both k | 2026-12-11 |
