@@ -226,7 +226,9 @@ def wip(store):
     return [r for r in open_ if r['kind'] == 'custom_move'], [r for r in open_ if r['kind'] == 'std_kit']
 
 
-def reel_link(kind, ident): return '%sbattle-lab.html?reel=%s_%s' % (SITE, 'std' if kind == 'std_kit' else 'batch', safe(ident))
+def reel_link(kind, ident, names=()):
+    """The ONE review link (reellink1): battle-lab.html reads it and plays the whole reel. A kit carries its Vibes, a batch its moves, so the link needs nothing else."""
+    return '%sbattle-lab.html?reel=%s_%s%s' % (SITE, 'std' if kind == 'std_kit' else 'batch', safe(ident), ('&%s=%s' % ('vibes' if kind == 'std_kit' else 'moves', ','.join(safe(n) for n in names))) if names else '')
 
 
 def wip_block(store):
@@ -234,12 +236,12 @@ def wip_block(store):
     moves, kits = wip(store)
     if len(kits) >= WIP_KITS:
         k = kits[0]; vibes = k.get('vibes') or []
-        return ('WIP cap: the standard kit of %s is in the game and not signed off. Tom watches ONE reel, then it is signed: %s%s' %
-                (k.get('char', k['id']), reel_link('std_kit', k.get('char', k['id'])), ''.join('\n  today, per Vibe: %sindex.html?go=reel&i=%s' % (SITE, v) for v in vibes)))
+        return ('WIP cap: the standard kit of %s is in the game and not signed off. Tom watches ONE reel, then it is signed: %s' %
+                (k.get('char', k['id']), reel_link('std_kit', k.get('char', k['id']), vibes)))
     if len(moves) >= WIP_MOVES:
-        b = moves[0].get('batch_id', ''); vibes = sorted({m.get('vibe') for m in moves if m.get('vibe')})
-        return ('WIP cap: %d custom moves are in the game and not signed off (%s). Tom watches ONE reel, then they are signed: %s%s' %
-                (len(moves), ', '.join(m['id'] for m in moves), reel_link('custom_move', b), ''.join('\n  today, per Vibe: %sindex.html?go=reel&i=%s' % (SITE, v) for v in vibes)))
+        b = moves[0].get('batch_id', '')
+        return ('WIP cap: %d custom moves are in the game and not signed off (%s). Tom watches ONE reel, then they are signed: %s' %
+                (len(moves), ', '.join(m['id'] for m in moves), reel_link('custom_move', b, [m['id'] for m in moves])))
     return None
 
 

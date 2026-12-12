@@ -54,7 +54,7 @@ with sync_playwright() as p:
     check('review switch OFF (the game as Tom plays it): the Vibe has no Tier 0 row, a hit does not start one', s['row'] is False and pg.evaluate("([k])=>b3t0Begin(k,'hit')", [key]) == 0)
     pg.evaluate("([k,f])=>{ b3Show({t:'miss',tgt:k,src:f,why:'dodge'}); }", [key, foe]); wait(150); s = st()
     check('review switch OFF: a dodge plays her dodge VIDEO as before (body clip, not Tier 0)', s['body'] is not None and s['body']['kind'] == 'cs' and s['body'].get('state') == 'dodge' and not s['drawn'], s)
-    pg.evaluate("([k])=>{ B3.view.u[k].sh=5; }", [key]); wait(1500); pg.evaluate("([k])=>{ B3.view.u[k].sh=0; }", [key]); wait(120); s = st()
+    pg.evaluate("([k])=>{ B3.view.u[k].sh=5; }", [key]); pg.wait_for_function("([k])=>B3C.gs[k]&&B3C.gs[k].on===true", arg=[key], timeout=20000); wait(1500); pg.evaluate("([k])=>{ B3.view.u[k].sh=0; }", [key]); pg.wait_for_function("([k])=>B3C.gs[k]&&B3C.gs[k].on===false", arg=[key], timeout=20000); s = st()   # read on the first frame drawn after the guard dropped, however busy the machine is
     check('review switch OFF: lowering the guard plays the clip\'s own lowering pictures (ms at or past the lowering mark)', s['gs'] is not None and s['gs']['t0out'] is False and s['gs']['ms'] >= s['gs']['dn'], s['gs'])
     wait(1600)
     # ---- review on
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     wait(900); s = st(); n1 = s['drawn'].get('dodge', 0); wait(300); s2 = st()
     check('DODGE completes: body clear, home again, picture no longer drawn', s['body'] is None and s2['drawn'].get('dodge', 0) == n1 and abs(s2['at']['cx'] - s2['home']) <= 1, (s, s2['drawn']))
     # guard_out: raise the guard, then lower it
-    pg.evaluate("([k])=>{ B3.view.u[k].sh=5; }", [key]); wait(1500); s = snap('3_guard_up'); pg.evaluate("([k])=>{ B3.view.u[k].sh=0; }", [key]); ms = []
+    pg.evaluate("([k])=>{ B3.view.u[k].sh=5; }", [key]); wait(1500); s = snap('3_guard_up'); pg.evaluate("([k])=>{ B3.view.u[k].sh=0; }", [key]); pg.wait_for_function("([k])=>B3C.gs[k]&&B3C.gs[k].on===false", arg=[key], timeout=20000); ms = []
     for i in range(9): wait(70); g = st()['gs']; ms.append(round(g['ms']))
     s = st(); up = s['gs']['up']; need_s = up / 1000.0 / (2 * 1.25)
     check('GUARD_OUT renders: lowering is the rise played BACKWARD (it starts at the top of the rise and only falls: %s ms of a %d ms rise), never the clip\'s own lowering pictures' % (ms[:6], up),

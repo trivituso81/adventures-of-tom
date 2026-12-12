@@ -39143,7 +39143,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "In progress: battle-lab.html reads ?reel= and plays a whole standard kit or a batch of moves as one reel; the per-Vibe link keeps working. $0.00.",
+   "next": "Shipped as reellink1: battle-lab.html?reel=std_<person> plays every Vibe's standard states and moves as one reel, ?reel=batch_<id>&moves=... plays a batch of moves, and index.html?go=reel&i=<vibe> still opens one Vibe. The dispatcher prints the one link. Tom's watch card t-tier0-watch opens with it.",
    "prompt": {
     "what": "Adds one address to the Battle Lab that plays a whole standard kit or a whole batch of moves as one reel. No spend.",
     "before": [
@@ -39165,8 +39165,13 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as reellink1: 13 of 13 in tools/polish/reel_test.py, smoke passes. The first card that uses the link is t-tier0-watch."
     }
-   ]
+   ],
+   "after": "t-tier0-watch"
   },
   {
    "id": "c-rosesize2",
@@ -40242,6 +40247,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by tier0std1 (card c-tier0std1). The link opens once reellink1 has shipped (the same chat, right after)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The link works now: reellink1 shipped."
     }
    ]
   },
@@ -40297,6 +40306,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-claudemd-v2lock",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Let Claude bring CLAUDE.md up to date for pipeline 2.0?",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [
+    "c-claudemd-v2lock"
+   ],
+   "next": "Decide whether a session may change two sentences of CLAUDE.md, the working agreement every session reads. Fact: you asked for the Turbo verdict to be locked in CLAUDE.md too (12-11 22:46), and the Tier 0 card says to change its Not built yet line. The session's safety check refused both edits to that file, so the file still says Tier 1 is used only after the bake-off passes, and that Tier 0 is not built. Nothing depends on it today: rule 5 sends a session to the brief, which has the locked routing, and the dispatcher refuses a wrong route. The two new sentences are written out in the prompt of c-claudemd-v2lock. Say Yes or No in chat, or tap. This unblocks c-claudemd-v2lock.",
+   "choices": [
+    "Yes: make the two edits to CLAUDE.md (Recommended)",
+    "No: leave CLAUDE.md as it is"
+   ],
+   "leads": [
+    "A session replaces the two sentences word for word as written on c-claudemd-v2lock and changes nothing else in the file. $0.00.",
+    "CLAUDE.md keeps its older wording. The brief and the dispatcher carry the routing; the card is retired."
+   ],
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by reellink1 (the last build of the chat of 12-11 22:46): tier1turbo1 and tier0std1 shipped without their CLAUDE.md sentences."
+    }
+   ]
+  },
+  {
+   "id": "c-claudemd-v2lock",
+   "tag": "claudemdv2",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Tools",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "CLAUDE.md: the locked routing and Tier 0 built",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-claudemd-v2lock. Then replace two sentences of CLAUDE.md word for word. $0.00.",
+   "prompt": {
+    "what": "Replaces two sentences of CLAUDE.md with the wording Tom approved on t-claudemd-v2lock. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-claudemd-v2lock, or say Yes in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row A: the exact text is written here)",
+    "effort": "medium (two replacements and a check)",
+    "text": "Tom authorises this session to edit CLAUDE.md for exactly the two replacements below and nothing else in that file. Read card c-claudemd-v2lock with the answer on t-claudemd-v2lock in data/board.json. Your first push is the commit board: start c-claudemd-v2lock. Spend nothing. (1) In CLAUDE.md, section Animation pipeline 2.0, rule 5, replace the words from `three tiers (Tier 0 $0.00,` up to and including `Tier 2 `minimax/h3-max/image-to-video`)` with: three tiers, locked by Tom on 2026-12-11 22:46 after the bake-off passed his eye and enforced by the dispatcher (Tier 0, $0.00 stills and Battle 3 Canvas: hit, dodge, ko2, guard_out, levelup. Tier 1, `minimax/h3-max-turbo/image-to-video` at $0.04 a second: the standard guard, guardidle, victory, give, cast and tired, and the first pass of every 0.92 s custom move bridge. Tier 2, `minimax/h3-max/image-to-video` at $0.08 a second: ko1, runstart, runab, runba and idle, and ONE fallback for a custom bridge whose Tier 1 clip of the same picture pair failed QA, quoted on its own) (2) In CLAUDE.md, section No painted poses in battle, in the bullet that begins Tom's ruling on Tier 0, replace the sentence that begins `Not built yet (card c-tier0std1` and ends `guards until then.` with: Built (tier0std1, 2026-12-11): `engine/b3-tier0.js` plays them for a Vibe listed in `B3C_TIER0` (data/b3-clips.js) from the five pictures `tools/studio/bake_tier0.py` bakes; a row with `review: true` plays only with the review switch on, so a kit's videos stay until Tom says swap. `python3 -I tools/tier0_test.py` and check V5 of `tools/video_only_test.py` guard it. Then check that python3 -I tools/studio/std_prompts_test.py and python3 tools/board_check.py pass, write the heading in docs/CHANGES.md and ship with tools/ship.py claudemdv2. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by reellink1. Waits for Tom's answer on t-claudemd-v2lock."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -170,7 +170,7 @@ for i in range(5): wipcmd('wire', kind='custom_move', id='gg_move_%d' % i, char=
 check('5 unsigned custom moves: no block', FD.wip_block(S3) is None)
 wipcmd('wire', kind='custom_move', id='gg_move_5', char='tom', vibe='tom_gamer', batch='gg1')
 b = FD.wip_block(S3)
-check('6 unsigned custom moves (one Vibe): paid quotes blocked, one reel link ?reel=batch_gg1', b is not None and 'battle-lab.html?reel=batch_gg1' in b, b)
+check('6 unsigned custom moves (one Vibe): paid quotes blocked, ONE reel link that carries the six moves (?reel=batch_gg1&moves=...), no per-Vibe links', b is not None and 'battle-lab.html?reel=batch_gg1&moves=gg_move_0,gg_move_1,gg_move_2,gg_move_3,gg_move_4,gg_move_5' in b and 'go=reel&i=' not in b and b.count('http') == 1, b)
 rows, Sm, ref = FD.plan(S3, batch('bw', [job('w1', A, B_)]), 's')
 check('the WIP block refuses a plan', any('WIP cap' in x for x in ref))
 rows, Sm, ref = FD.plan(S3, batch('bwo', [job('w1', A, B_, move='bakeoff')], kind='bakeoff'), 's')
@@ -181,7 +181,7 @@ wipcmd('sign', id='gg_move_0', words='Tom 12-12: looks good')
 check('one move signed: the block is gone', FD.wip_block(S3) is None)
 wipcmd('wire', kind='std_kit', id='std_tnb', char='tnb', vibes='tnb_ceramic,tnb_longboard,tnb_pizza', batch='std_tnb')
 b = FD.wip_block(S3)
-check('one unsigned 3-Vibe standard kit: blocked, reel ?reel=std_tnb and the three per-Vibe links that work today', b is not None and 'battle-lab.html?reel=std_tnb' in b and b.count('index.html?go=reel&i=') == 3, b)
+check('one unsigned 3-Vibe standard kit: blocked, ONE reel link that carries its three Vibes (?reel=std_tnb&vibes=...), no per-Vibe links', b is not None and 'battle-lab.html?reel=std_tnb&vibes=tnb_ceramic,tnb_longboard,tnb_pizza' in b and 'go=reel&i=' not in b and b.count('http') == 1, b)
 
 # ---- telemetry and the compiler
 rowsf = os.path.join(T, 'tel.jsonl'); row = {'batch_id': 'b1', 'clip_code': 'c1', 'tier': 2, 'duration_s': 0.917, 'cost_usd': 0.0736, 'max_joint_delta_px': 40.1, 'midline_crossover': 0, 'min_hand_face_px': 36.0, 'endpoint_rmse': 7.1,

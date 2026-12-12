@@ -96,11 +96,50 @@ const b3SoloPartner=id=>id==='tom'?'grace':'tom';
 // polishloop1 (claude/studio/polish-loop.md section 7): `reel` true makes the fight a REEL: the fighter plays the Vibe's moves in order, one a turn (Basic, the four Skills, the Capstone),
 // with sound, in the real game; then the fight is the player's, so any move can be played again. It is how Tom watches a whole Vibe once.
 const b3ReelMoves=vibe=>{ const V=B3_VIBES[vibe]; return V?[V.basic,...V.skills].filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon):[]; };
-function b3LabSolo(id,vibe,reel) {
+function b3LabSolo(id,vibe,reel,moves,std) {
   splash.solo={id,vibe};
   const mate=b3SoloPartner(id),book=b3LabBook();
   b3LabGo(0,{party:[id,mate],reserve:undefined,formation:null,foes:[{id:B3_SOLO.foe,row:'front'}],level:B3_SOLO.level,bg:B3_SOLO.bg,rows:undefined,
-    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe),[mate]:JSON.parse(JSON.stringify(book[mate]))},keepLoadout:[id],award:null,reel:reel?b3ReelMoves(vibe):undefined});
+    solo:true,loadouts:{[id]:b3SoloLoadout(id,vibe),[mate]:JSON.parse(JSON.stringify(book[mate]))},keepLoadout:[id],award:null,reel:reel?(moves&&moves.length?moves.slice():b3ReelMoves(vibe)):undefined,reelStd:!!(reel&&std),reelMore:!!(reel&&splash.reelQueue&&splash.reelQueue.length)});
+}
+// reellink1 (card c-reellink1, Tom 2026-12-11): ONE link plays a whole review reel (the links tools/studio/fal_dispatch.py prints when the work-in-progress cap is reached).
+//   battle-lab.html?reel=std_<person>[&vibes=a,b,c]     a standard kit: for each of the person's Vibes (those named, else all), a Solo fight in which the fighter first shows
+//                                                        the standard states one after another (guard up and down, hit, dodge, give, cast, knock-out and up again, victory,
+//                                                        level up: b3StdShow), then plays the Vibe's moves in order; then the next Vibe
+//   battle-lab.html?reel=batch_<id>&moves=m1,m2,...      a batch of custom moves: the moves named, in that order, each in a Solo fight of the Vibe it belongs to
+// After the last one the fight is the player's. index.html?go=reel&i=<vibe id> still opens one Vibe's reel. Add &tier0=1 to see a review row of B3C_TIER0 (engine/b3-tier0.js).
+function b3ReelPlan(name,extra) {
+  const m=/^(std|batch)_(.+)$/.exec(String(name||'')),list=v=>String(v||'').split(',').map(s=>s.trim()).filter(Boolean); if(!m||typeof B3_VIBES==='undefined') return null;
+  if(m[1]==='std') { const all=Object.keys(B3_VIBES).filter(v=>B3_VIBES[v].owner===m[2]),want=list(extra&&extra.vibes).filter(v=>all.includes(v)),V=want.length?want:all;
+    return V.map(v=>({id:m[2],vibe:v,moves:b3ReelMoves(v),std:true})).filter(s=>s.moves.length); }
+  const out=[];
+  for(const sk of list(extra&&extra.moves)) { if(!B3_SKILLS[sk]||B3_SKILLS[sk].soon) continue; const v=Object.keys(B3_VIBES).find(x=>B3_VIBES[x].basic===sk||(B3_VIBES[x].skills||[]).includes(sk)); if(!v) continue;
+    const last=out[out.length-1]; if(last&&last.vibe===v) last.moves.push(sk); else out.push({id:B3_VIBES[v].owner,vibe:v,moves:[sk],std:false}); }
+  return out;
+}
+function b3LabReelStart(S) { b3LabSolo(S.id,S.vibe,true,S.moves,S.std); }
+function b3LabReel(name,extra) { const P=b3ReelPlan(name,extra); if(!P||!P.length) return false; splash.reelQueue=P.slice(1); splash.reelName=name; b3LabReelStart(P[0]); return true; }
+// The fighter's turn after a reel's last move: the next Vibe (or the next group of moves) starts in a fight of its own. False when the queue is empty: the fight is the player's.
+function b3LabReelNext() { const Q=splash.reelQueue; if(!Q||!Q.length) return false; const S=Q.shift(); if(typeof b3t0Review==='function'&&typeof B3T0S!=='undefined') b3t0Review(B3T0S.review);
+  setTimeout(()=>{ try { if(B3.active) b3End('run'); } catch(e) {} b3LabReelStart(S); },350); return true; }
+// The standard states of the fighter's Vibe, shown one after another on the battle screen, each the way a fight starts it. `done` runs when the last one is over.
+function b3StdShow(u,done) {
+  const k=u.key,vu=()=>B3.view&&B3.view.u[k],live=()=>B3.active&&B3.F&&b3Unit(B3.F,k)===u,dur=(st,d)=>{ const id=b3cOf(u.id,st),C=id&&BCLIPS[id]; return C?C.dur/1000:d; };
+  for(const st of ['guard','guardidle','hit','dodge','give','cast','ko','victory','levelup']) b3cWant(b3cOf(u.id,st),30000);
+  const T0=typeof b3t0Begin==='function'?b3t0Begin:()=>0,E=typeof b3t0Of==='function'?b3t0Of(u):null,ko=E&&E.ko1!=null&&BCLIPS[b3cOf(u.id,'ko')]?BCLIPS[b3cOf(u.id,'ko')].ms[E.ko1]/1000+1.6:dur('ko',2)+1.2,vic=dur('victory',1.2)+.6;
+  let t=.5; const at=(d,fn)=>{ b3After(t,()=>{ if(live()) fn(); }); t+=d; };
+  at(2.0,()=>{ b3Say(u.name+': guard.'); u._sh=vu().sh; vu().sh=Math.max(1,vu().sh||0); });
+  at(1.6,()=>{ vu().sh=u._sh||0; });
+  at(1.4,()=>{ b3Say(u.name+': hit.'); if(!T0(k,'hit')) b3cBodyClip(k,'hit'); });
+  at(1.4,()=>{ b3Say(u.name+': dodge.'); if(!T0(k,'dodge')) b3cBodyClip(k,'dodge'); });
+  at(dur('give',1)+.5,()=>{ b3Say(u.name+': give.'); b3cBodyClip(k,'give'); });
+  at(dur('cast',1)+.5,()=>{ b3Say(u.name+': cast.'); b3cBodyClip(k,'cast'); });
+  at(ko,()=>{ b3Say(u.name+': knocked out.'); vu().ko=true; B3P.body[k]={kind:'ko',t0:B3P.t,dur:1e9}; });
+  at(.9,()=>{ vu().ko=false; delete B3P.body[k]; });
+  at(vic,()=>{ b3Say(u.name+': victory.'); B3P.cheerKey=k; B3P.cheerAt=null; });
+  at(2.3,()=>{ b3Say(u.name+': level up.'); b3LvBegin(k,u.id,2.2); });
+  at(.5,()=>{ b3LvEnd(); B3P.cheerKey=null; B3P.cheerAt=null; });
+  b3After(t,()=>{ if(live()&&done) done(); });
 }
 // At the start of every turn in Solo: Pep full for everyone, no Skill resting, every Portable Counter full (Boppy's Leviathan needs 2 Whopper Tally),
 // and the once-a-round limits on the stand-in cleared, so every move in the deck can be used at any time.

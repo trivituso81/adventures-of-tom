@@ -48,6 +48,8 @@ summary i{margin-left:auto;font-style:normal;font-size:12px;color:#b9b3e6;font-w
 <script>
 // battle-lab.html (battlelab2): the Battle Lab's own address and page. Like admin.html it loads no game code: the difficulty toggles sit at
 // the top, every fight is one link, and a tap opens index.html straight into that fight (splashGoTool in engine/splash.js).
+// reellink1: battle-lab.html?reel=std_<person> or ?reel=batch_<id>&moves=... (the review links of tools/studio/fal_dispatch.py) goes straight to that reel in the game.
+(function(){ try { var q=new URLSearchParams(location.search),r=q.get('reel'); if(r) { var u='index.html?go=reel&from=lab&reel='+encodeURIComponent(r); ['moves','vibes','tier0'].forEach(function(k){ if(q.get(k)) u+='&'+k+'='+encodeURIComponent(q.get(k)); }); location.replace(u); } } catch(e) {} })();
 // SOLO sits on top (index.html?go=solo opens its fighter picker); the test fights sit in one collapsed category, a subcategory per chapter.
 // labsolo1 (2026-11-30): the old battle 2 fights (boss fights, Chapter 1 review, clip tests, tryouts) are gone, and the category that held the
 // new battle's fights is now Test fights. The fight names come from data/battle-lab-index.json (node tools/battle_lab_index.js). Default difficulty is HARD.
