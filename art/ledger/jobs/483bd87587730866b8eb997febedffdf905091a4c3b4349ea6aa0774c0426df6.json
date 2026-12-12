@@ -19,9 +19,16 @@
   "seed": 1
  },
  "request_id": "01a268e8-94e1-7e33-b4a8-1968d60e880d",
+ "result": {
+  "completed_at": "2026-12-12T06:21:36Z",
+  "cost_usd": 0.0368,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair1-tom-turbo.mp4",
+  "out_sha256": "083df1d30f67aefe28f37b7a8fa1be100d57438bebac07973218ae465a9f1e13",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/OywP3yUvk8f1AxP-5Fk9m_minimax-h3.mp4"
+ },
  "runs": 1,
  "sent_at": "2026-12-12T06:20:14Z",
  "session_id": "bake-20261211-2215",
- "state": "IN_FLIGHT",
+ "state": "COMPLETED",
  "tier": 1
 }
