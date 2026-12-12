@@ -40438,6 +40438,39 @@
    "blocks": [],
    "created": "2026-12-12",
    "changed": "2026-12-12"
+  },
+  {
+   "id": "c-ssarch1",
+   "tag": "ssarch1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "title": "Script Studio: Stage 0, BLOCKED vs WARNING, refine loop",
+   "next": "Claude builds ssarch1 in tools/script-studio: BLOCKED vs WARNING contract, Stage 0 Chapter Architect, beatId join sync and seed fixes, Wipe Chapter Drafts, trait cooldown, scenePlan writer schema, 4-iteration refinement loop. Tom said no tests for this change.",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"Read CLAUDE.md and inspect tools/script-studio/ on main and studio\""
+   },
+   "after": "nothing for Tom: end",
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Tom said: ship build ssarch1 (Stage 0 Chapter Architect, BLOCKED vs WARNING UX, beatId join sync, Stage 4 bounded 4-iteration refinement loop with trait cooldown), push to main and studio, and \"no need for any testing as part of this change\". New card; started in this session (no session link in context)."
+    }
+   ],
+   "prompt": {
+    "what": "Script Studio ssarch1: Stage 0, BLOCKED vs WARNING, refinement loop.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Opus 5.5 (row E)",
+    "effort": "high",
+    "text": "Read CLAUDE.md and the card c-ssarch1 in data/board.json. Your first push is the commit board: start c-ssarch1. In tools/script-studio: add Stage 0 Chapter Architect (chapter.pipeline.architect), the BLOCKED vs WARNING (Not Blocked) banner contract, beatId keyed join sync with the Chapter 1 and 2 seed migration, Wipe Chapter Drafts, the trait cooldown table in src/lib/context.js, the scenePlan writer schema and the bounded refinement loop in src/lib/stage4.js and runners.js. Rebuild with npm run build, ship as ssarch1, merge main into studio. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "thread": "tool-script"
   }
  ],
  "sessions": [
