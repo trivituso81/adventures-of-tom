@@ -22647,6 +22647,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as deedeekf1c: Deedee dmb bridge 2 retried once with Tom's revised prompt, same failure, stopped, $0.0736"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "dmb: Tom GO 18:54. dmb-M prepped free, two half-bridges 2a and 2b made once each ($0.1472, dmb $0.4416), raw clips and strips pushed, no Bria (deedeekf1d). Tom looks on t-dmb-bridges2ab-qa."
     }
    ],
    "chat": {
@@ -36789,7 +36793,7 @@
   {
    "id": "t-dmb-bridge2-t2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36814,8 +36818,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by dmb bridge 2 t2 session (deedeekf1c)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom 18:54: t2 FAIL confirmed; middle keyframe supplied; GO 2a and 2b at $0.1472; Bria held."
     }
-   ]
+   ],
+   "answer": "Add a middle picture, two bridges (Recommended)",
+   "done": "2026-12-11",
+   "note": "Confirmed FAIL on dmb-bridge2-A-B-t2.mp4 (eyes shut and hand flattened over mouth and nose for 0.42 s). Going with the middle-keyframe fix; new middle keyframe supplied (Gemini), GO on two half-bridges up to $0.16, hold Bria."
   },
   {
    "id": "t-bas2-play",
@@ -36923,6 +36934,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-dmb-bridges2ab-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-deedee-1",
+   "title": "Deedee dmb: look at the two half-bridges 2a and 2b",
+   "next": "Watch art/raw/clips/dmb-bridge2a-A-M-t1.mp4 and dmb-bridge2b-M-B-t1.mp4 (strips beside them in claude/studio/). My look: the hand never covers her mouth or nose, and both ends land on their keyframes; risks are a 0.2 s blink in each and the move finishing early (2a by 0.46 s, 2b by 0.33 s). Tap All good to have me quote Bria v3 for bridges 1, 2a, 2b and 3, or Something is wrong and say which clip and what. Your answer unblocks c-deedeekf1.",
+   "blocks": [
+    "c-deedeekf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the dmb half-bridges session (deedeekf1d)."
+    }
+   ]
   }
  ],
  "sessions": [

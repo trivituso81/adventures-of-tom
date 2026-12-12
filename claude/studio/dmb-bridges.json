@@ -7,7 +7,7 @@
  "slot": "skill1",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Bridges 1 and 3 PASS (Tom, 12-11 18:42). Bridge 2 t1 FAILED (hand over mouth 0.33 s); t2 (prompt-only retry, Tom's revised prompt) made once, measured and looked at: same failure. STOPPED at two misses. No Bria. Total $0.2944.",
+ "status": "Bridges 1 and 3 PASS (t1, kept). Bridge 2 single hop RETIRED after t1 and t2 both failed. Middle keyframe dmb-M.png added (Tom's Gemini picture, prepped free). Two half-bridges 2a (A to M) and 2b (M to B) made once each, raw, for Tom's QA. No Bria. Total $0.4416.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -110,7 +110,8 @@
     "prompt": "In one continuous fluid motion with no pause, her near hand on the side of her SCHOOL NURSE badge lifts off her hip with the open palm angled upward, rises smoothly to touch the flat upturned palm briefly against her forward-puckering lips for a single quick instant without covering her nose or holding over her mouth, and immediately lowers to rest completely flat and horizontal palm-up directly beneath her chin while her lips hold their soft forward pucker and her eyes glance slightly upward over her palm. Her far hand on the side of her pocket with two pens stays firmly planted on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
     "cost_usd": 0.0736,
     "result": "FAIL by my look (see dmb-bridges-qa.md): hand over mouth frames 7 to 16 (0.42 s), eyes closed frames 5 to 16"
-   }
+   },
+   "status": "RETIRED: t1 and t2 both failed (hand flat over mouth and nose). Files kept for reference."
   },
   {
    "name": "dmb3-B-idle",
@@ -136,6 +137,46 @@
    "request_id": "01a26816-0a4d-7531-bc99-35bbf3ddd682",
    "fal_url": "https://v3b.fal.media/files/b/0ab611c4/OikR9AVTiPsSKTKguT_rk_minimax-h3.mp4",
    "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
+  },
+  {
+   "name": "dmb2a-A-M",
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+   "out": "art/raw/clips/dmb-bridge2a-A-M-t1.mp4",
+   "target_on_screen_s": 0.35,
+   "request_id": "01a2682d-69d3-7231-a809-a3936680b378",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6125d/ny16V-I8SXpSdPNYjEtU2_minimax-h3.mp4",
+   "cost_usd": 0.0736,
+   "prompt": "Her near hand on the side of her SCHOOL NURSE badge lifts smoothly off her hip up toward her mouth with the palm open and angled toward her chin, stopping just beneath her puckering lips without ever covering her nose or mouth while her eyes stay wide open. Her far hand on the two-pens pocket side stays firmly on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "<dmb-A.png upload>",
+    "end_image_url": "<dmb-M.png upload>"
+   }
+  },
+  {
+   "name": "dmb2b-M-B",
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-B.png",
+   "out": "art/raw/clips/dmb-bridge2b-M-B-t1.mp4",
+   "target_on_screen_s": 0.3,
+   "request_id": "01a2682d-69d4-7651-8e22-bf58ab7548e3",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6125d/VUphnQWMCm5B4Bqtxl7-V_minimax-h3.mp4",
+   "cost_usd": 0.0736,
+   "prompt": "Her raised near hand on the side of her SCHOOL NURSE badge lowers smoothly from just beneath her puckered lips to rest completely flat and horizontal palm-up under her chin, fingers pointing forward in the direction she is facing, while her lips hold their soft forward pucker and her open eyes glance slightly upward over her palm. Her far hand on the two-pens pocket side stays firmly on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "<dmb-M.png upload>",
+    "end_image_url": "<dmb-B.png upload>"
+   }
   }
  ],
  "timeline": {
@@ -158,9 +199,14 @@
  },
  "after_bridges": "Tom's visual QA on the three raw clips, then a Bria matte GO, then matte, bake and wire.",
  "spent": {
-  "usd": 0.2944,
-  "rows": 4,
-  "ledger": "claude/studio/fal-spend.json (move deedee_makes_it_better, now $0.22; no $2 alert)",
-  "uploads": "keyframes were sent to fal from their public raw.githubusercontent.com links"
+  "usd": 0.4416,
+  "rows": 6,
+  "note": "t1 bridges 0.2208, bridge 2 t2 0.0736, 2a and 2b 0.1472; ledger rows are rounded to cents per row"
+ },
+ "keyframe_M": {
+  "file": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+  "raw": "art/raw/keyframes/deedee-registered-nut/dmb-M-raw.jpeg",
+  "prep": "tools/polish/dmb_prep_m.py: same 0.7542 scale about the feet then shift dx +14, dy -110 (as dmb-A and dmb-B); feet row 1097, feet x 360.0, piccheck PASS (feet row 1096 as A and B)",
+  "cdn": "https://v3b.fal.media/files/b/0ab6125c/GQyoXICV_B25-_F4GU9VB_dmb-M.png"
  }
 }

@@ -5248,6 +5248,22 @@
    "what": "bridge lps1 t2 retry",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:55Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb2a A-M t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:55Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb2b M-B t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

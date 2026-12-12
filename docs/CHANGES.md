@@ -1,3 +1,7 @@
+## deedeekf1d (2026-12-11): Deedee dmb middle keyframe prepped, two half-bridges made once each, $0.1472, no Bria
+
+Card c-deedeekf1. Tom's t2 FAIL confirmed; his middle picture saved as `art/raw/keyframes/deedee-registered-nut/dmb-M.png` with the same 0.7542 scale and shift as dmb-A and dmb-B (`tools/polish/dmb_prep_m.py`, piccheck PASS). Made `art/raw/clips/dmb-bridge2a-A-M-t1.mp4` and `dmb-bridge2b-M-B-t1.mp4` once each (seed 1, Tom's prompts). The single bridge 2 (t1, t2) is retired and kept for reference. dmb total $0.4416. The hand no longer covers the mouth in either clip. Record: `claude/studio/dmb-bridges-qa.md`. No Bria. Full game test skipped: no game file changed.
+
 ## deedeekf3 (2026-12-11): Deedee Little Pinch: bridge 1 retried once with Tom's prompt ($0.0736), bridge 2 locked, waiting on Tom's look
 
 Tom's chat QA: bridge 2 t1 passes and is locked; bridge 1 t1 failed. One prompt-only retry t2: art/raw/clips/lps-bridge1-stand-A-t2.mp4, notes in claude/studio/lps-bridges-run1.md. No Bria, no further retry.
