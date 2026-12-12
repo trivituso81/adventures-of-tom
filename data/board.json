@@ -38495,11 +38495,16 @@
     {
      "d": "2026-12-11",
      "t": "Closed from chat by Tom: All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The note was handed to Claude on card c-note-dmb-watch3."
     }
    ],
    "done": "2026-12-11",
    "answer": "All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked.",
-   "note": "All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked."
+   "note": "All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked.",
+   "note_seen": true
   },
   {
    "id": "b-dmbpolish2",
@@ -38663,6 +38668,37 @@
     {
      "d": "2026-12-11",
      "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
+  },
+  {
+   "id": "c-note-dmb-watch3",
+   "tag": "note-dmb-watch3",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "title": "Your note on: Watch Deedee Makes It Better again (dmbpolish2",
+   "next": "You left a note when you finished \"Watch Deedee Makes It Better again (dmbpolish2)\": All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked.",
+   "prompt": {
+    "what": "Reads the note you left on a finished card and acts on it or answers it.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are in the note and the card history)",
+    "effort": "medium (one small piece of work)",
+    "text": "Read claude/handoff-rules.md. Tom left a note on board card t-dmb-watch3 (Watch Deedee Makes It Better again (dmbpolish2)) when he finished it: All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked.. Read that card's history in data/board.json, work out what the note asks for, do it or rewrite this card for the next session, and tell Tom what you did. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "not started"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by board-sync: Tom finished \"Watch Deedee Makes It Better again (dmbpolish2)\" with a note and the card blocks nothing."
     }
    ],
    "blocks": [],
@@ -42562,8 +42598,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "7ffff8b21de468c38049c6da90162a44d90275f8",
- "synced_at": "2026-12-12T04:30:34+00:00",
+ "synced": "b55f5134c29198699dcef0aee3d0358f395bd6c8",
+ "synced_at": "2026-12-12T04:40:24+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
