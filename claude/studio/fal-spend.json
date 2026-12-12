@@ -5640,6 +5640,46 @@
    "what": "matte bridge 5 (bria v3, 0.917 s)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T03:06Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.03,
+   "what": "Bria v3 matte dmb bridge 1, 16 pictures (0.667 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:06Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.03,
+   "what": "Bria v3 matte dmb bridge 2a, 12 pictures (0.5 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:06Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.02,
+   "what": "Bria v3 matte dmb bridge 2b, 11 pictures (0.458 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:06Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.03,
+   "what": "Bria v3 matte dmb bridge 3, 15 pictures (0.625 s)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:06Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "Bria still cut-outs dmb-A, dmb-Aopen, dmb-B, dmb-prop-bandage (4 x 0.018)",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 4
   }
  ]
 }
