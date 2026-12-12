@@ -37010,29 +37010,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-lghwatch",
    "title": "Lamby Group Hug: watch the wired move and sign off?",
    "theme": "Battle Animations",
@@ -37078,6 +37055,29 @@
     "effort": "medium",
     "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lgh-matte-plan.md, tools/polish/lgh_wire.py and the answer and note on t-lghwatch in data/board.json. Your first push is the commit board: start c-lghfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lgh-bridges.json, run python3 tools/lambyhug_test.py and python3 tools/rose_pace_test.py kingdom_of_ten_thousand_blankets; the spoken second line stays unwritten unless Tom says to add it. If Something is wrong: make only the free wiring change his note names (tools/polish/lgh_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py kingdom_of_ten_thousand_blankets --sizes 951x648, send the film. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
