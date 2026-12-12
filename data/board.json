@@ -35297,7 +35297,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-bake-notes.md and card c-rosekf25 in data/board.json, then change only what Tom's note on t-ssr-play names in data/moves/move-supersonic-raspberry.json through tools/polish/ssr_wire.py, test, record at 951x648 and push. Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf25",
-   "col": "done",
+   "col": "prog",
    "tag": "rosekf25",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -35307,7 +35307,7 @@
     "url": "",
     "opening": "\"Both OK. t-ssr-bridges-qa PASSED on both bridges ... Bria v3 matting spend is approved.\""
    },
-   "next": "Shipped. Matted, baked and wired; waits on Tom: t-ssr-play.",
+   "next": "Fix for t-ssr-play's fail shipped as rosekf25a: lettering moved clear of the damage number, recordings trimmed to the move's first frame. Next: Tom watches again on t-ssr-play.",
    "history": [
     {
      "d": "2026-12-11",
@@ -35328,6 +35328,10 @@
     {
      "d": "2026-12-11",
      "t": "Note: the wct session also created a card named c-rosekf25 and shipped a build tagged rosekf25; the wct work moved to c-wctmatte1 so this card stays the ssr card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (18:19) failed t-ssr-play. Frames showed Rose in the blue tee from 0.3 s to the end; the pink idle was only the recorder pre-roll before the move starts (0.25 s). Real fault fixed: PBBBBBT over the damage number (dy +95 on both blasts). Shipped as rosekf25a, $0.00 spent."
     }
    ],
    "done": "2026-12-11"
@@ -35346,7 +35350,7 @@
    "blocks": [
     "c-rosekf25"
    ],
-   "next": "Watch Rose's Supersonic Raspberry (5.0 s) in the recording sent in chat, or open ADMIN > BATTLE LAB > SOLO > Rose > REEL. Look for: the two PBBBBBT blasts at 1.9 s and 3.2 s, the shake and punch, no rings, Rose's tease before them. (This unblocks c-rosekf25.)",
+   "next": "Watch the two new recordings sent in chat (ssr-fight-big-951x648.mp4, ssr-fight-trio-951x648.mp4), or ADMIN > BATTLE LAB > SOLO > Rose > REEL. Look for: Rose in the blue SILLY tee with hands at her ears from the first frame to the last, both raspberry holds (the wink pose), PBBBBBT under the damage number and never on it, the first PBBBBBT landing with the white flash. (This unblocks c-rosekf25.)",
    "history": [
     {
      "d": "2026-12-11",
@@ -35359,9 +35363,13 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Reopened by rosekf25a: Tom reported a fail on the first recordings; the fix is in the new ones."
     }
    ],
-   "fyi": true
+   "note": "Tom (12-11 18:19): failed visual QA on both recordings; Rose in the pink idle, PBBBBBT over the damage number, hit about 0.1 s late. Zero more fal spend."
   },
   {
    "id": "c-bas2kf1",

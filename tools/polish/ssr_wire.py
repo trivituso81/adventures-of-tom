@@ -44,13 +44,13 @@ steps = [
  {'id': 'blast1', 'at': B1, 'do': 'say', 'kind': 'raspberry_blow'},
  {'at': B1, 'do': 'impact', 'frames': 1, 'style': 'white'},
  {'at': B1, 'do': 'freeze', 'ms': 70, 'for_hit': 1},
- {'at': B1, 'do': 'words', 'text': 'PBBBBBT!', 'where': 'over:target', 'style': 'story', 'size': 3, 'color': '#ffb3d9', 'hold': 0.9},
+ {'at': B1, 'do': 'words', 'text': 'PBBBBBT!', 'where': 'over:target', 'style': 'story', 'size': 3, 'color': '#ffb3d9', 'hold': 0.9, 'dy': 95},
  {'at': B1, 'do': 'shake', 'amp': 5, 'dur': 0.5, 'curve': 'jolt'},
  {'at': B1, 'do': 'punch', 'zoom': 1.12, 'on': 'target', 'in': 0.05, 'hold': 0.15, 'out': 0.3},
  {'at': B1, 'do': 'foe', 'react': 'knock', 'px': 14, 'for_hit': 1},
  {'at': 2.95, 'do': 'sfx', 'sfx': 'whoosh'},
  {'at': B2, 'do': 'say', 'kind': 'raspberry_blow'},
- {'at': B2, 'do': 'words', 'text': 'PBBBBBT!', 'where': 'over:target', 'style': 'story', 'size': 4, 'color': '#ffb3d9', 'hold': 0.9, 'dy': -20},
+ {'at': B2, 'do': 'words', 'text': 'PBBBBBT!', 'where': 'over:target', 'style': 'story', 'size': 4, 'color': '#ffb3d9', 'hold': 0.9, 'dy': 95},
  {'at': B2, 'do': 'shake', 'amp': 7, 'dur': 0.6, 'curve': 'jolt'},
  {'at': B2, 'do': 'punch', 'zoom': 1.2, 'on': 'target', 'in': 0.05, 'hold': 0.2, 'out': 0.35},
  {'at': B2, 'do': 'foe', 'react': 'knock', 'px': 22},
@@ -59,12 +59,12 @@ live = {'timing': {'budget': 5.0, 'impactMs': 1900, 'hitStop': 4}, 'stage': {'st
         'assembly': {'assembling': False, 'budget': 5.0, 'parts': parts,
                      'timing': {'approach': 'stay', 'settle': 0, 'tailSec': 0, 'hits': [{'step': 'blast1', 'plus': 0}]},
                      'stage': {'anchors': {}, 'objects': {}, 'steps': steps}}}
-what = ("rosekf25: Supersonic Raspberry (Skill 1, 5.0 s) on Tom's keyframe bridges ssr1 and ssr2 and the stills ssr-A, ssr-Aopen, ssr-B. Ten parts: in 0.0 to 0.5, the tease 0.5 to 1.6 (Nyah nyah!, mouth swap), "
+what = ("rosekf27 (Tom 12-11 18:19, t-ssr-play): both PBBBBBT words moved 95 px down so they no longer sit on the damage number. rosekf25: Supersonic Raspberry (Skill 1, 5.0 s) on Tom's keyframe bridges ssr1 and ssr2 and the stills ssr-A, ssr-Aopen, ssr-B. Ten parts: in 0.0 to 0.5, the tease 0.5 to 1.6 (Nyah nyah!, mouth swap), "
         "the lean 1.6 to 1.9, blast 1 at 1.9 (the hit), back 2.6 to 2.9, the lean again 2.9 to 3.2, blast 2 at 3.2, back 4.0 to 4.3, A 4.3 to 4.4, bridge 1 backward 4.4 to 5.0. E12 (Tom 12-11 17:52): the ripple rings, "
         "the code-drawn rings of the set piece and the rose/ripple prop are gone; both blasts are PBBBBBT story lettering, a decaying shake, a camera punch, a knock-back, the existing raspberry and whoosh sounds. "
         "Replaces the old two-clip build. The line Nyah nyah! is not baked.")
 d = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'v': 1, 'id': 'move:supersonic_raspberry', 'rev': 0, 'live': None, 'draft': None, 'finished': None, 'log': []}
 d['live'] = live; d['rev'] = d.get('rev', 0) + 1
-d['log'] = [x for x in d['log'] if x.get('rev') != d['rev']] + [{'rev': d['rev'], 'at': '2026-12-11T21:00:00Z', 'by': 'claude', 'what': what}]
+d['log'] = [x for x in d['log'] if x.get('rev') != d['rev']] + [{'rev': d['rev'], 'at': '2026-12-12T02:30:00Z', 'by': 'claude', 'what': what}]
 json.dump(d, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
 print('wrote', p, 'rev', d['rev'], 'parts', round(sum(x['budget'] + x['pad'] for x in parts), 3), 's')

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:supersonic_raspberry",
- "rev": 5,
+ "rev": 6,
  "live": {
   "timing": {
    "budget": 5.0,
@@ -206,7 +206,8 @@
       "style": "story",
       "size": 3,
       "color": "#ffb3d9",
-      "hold": 0.9
+      "hold": 0.9,
+      "dy": 95
      },
      {
       "at": 1.9,
@@ -250,7 +251,7 @@
       "size": 4,
       "color": "#ffb3d9",
       "hold": 0.9,
-      "dy": -20
+      "dy": 95
      },
      {
       "at": 3.2,
@@ -310,6 +311,12 @@
    "at": "2026-12-11T21:00:00Z",
    "by": "claude",
    "what": "rosekf25: Supersonic Raspberry (Skill 1, 5.0 s) on Tom's keyframe bridges ssr1 and ssr2 and the stills ssr-A, ssr-Aopen, ssr-B. Ten parts: in 0.0 to 0.5, the tease 0.5 to 1.6 (Nyah nyah!, mouth swap), the lean 1.6 to 1.9, blast 1 at 1.9 (the hit), back 2.6 to 2.9, the lean again 2.9 to 3.2, blast 2 at 3.2, back 4.0 to 4.3, A 4.3 to 4.4, bridge 1 backward 4.4 to 5.0. E12 (Tom 12-11 17:52): the ripple rings, the code-drawn rings of the set piece and the rose/ripple prop are gone; both blasts are PBBBBBT story lettering, a decaying shake, a camera punch, a knock-back, the existing raspberry and whoosh sounds. Replaces the old two-clip build. The line Nyah nyah! is not baked."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T02:30:00Z",
+   "by": "claude",
+   "what": "rosekf27 (Tom 12-11 18:19, t-ssr-play): both PBBBBBT words moved 95 px down so they no longer sit on the damage number. rosekf25: Supersonic Raspberry (Skill 1, 5.0 s) on Tom's keyframe bridges ssr1 and ssr2 and the stills ssr-A, ssr-Aopen, ssr-B. Ten parts: in 0.0 to 0.5, the tease 0.5 to 1.6 (Nyah nyah!, mouth swap), the lean 1.6 to 1.9, blast 1 at 1.9 (the hit), back 2.6 to 2.9, the lean again 2.9 to 3.2, blast 2 at 3.2, back 4.0 to 4.3, A 4.3 to 4.4, bridge 1 backward 4.4 to 5.0. E12 (Tom 12-11 17:52): the ripple rings, the code-drawn rings of the set piece and the rose/ripple prop are gone; both blasts are PBBBBBT story lettering, a decaying shake, a camera punch, a knock-back, the existing raspberry and whoosh sounds. Replaces the old two-clip build. The line Nyah nyah! is not baked."
   }
  ]
 }
