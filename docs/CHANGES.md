@@ -1,3 +1,7 @@
+## lghlock1 (2026-12-11): Lamby Group Hug locked after Tom's pass on lghfinish1, $0 spent
+
+Card c-lghlock1. Tom (19:26, t-lghwatch2): All good. Ledger row added in claude/animation-studio.md; fal total for the move $0.3582. No game file changed.
+
 ## bas2fix2 (2026-12-11): Rose's Bait & Switch turn 2 back half retimed, lamb arc over Tom
 
 Tom (12-11 19:14): the lamb crossed Tom and vanished while Rose was mid-field. Parts now run giggle 3.6 to 4.5, bridge to 5.0, hop-slide home to 5.65, hold to 7.0; Backup Lamby sits to 4.9 then flies in two legs (up over Tom's head, then down behind Rose), drawn under the people. New fly options `fdx`, `fdy`. Move rev 13. Zero fal or Bria spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r28.

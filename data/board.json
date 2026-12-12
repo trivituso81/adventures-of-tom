@@ -37389,7 +37389,7 @@
    "title": "Lamby Group Hug: check the staging fixes and sign off?",
    "theme": "Battle Animations",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "ask": "animations",
    "thread": "anim-rose-2",
    "created": "2026-12-11",
@@ -37411,21 +37411,24 @@
      "d": "2026-12-11",
      "t": "Created by c-lghfinish1 (shipped as lghfinish1) after Tom's Something is wrong on t-lghwatch."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good: finish and lock it (Recommended)",
+   "note": "Tom (19:26): All good on build lghfinish1 (c2dadd4): Rose 100% unobstructed for 10.0 s, family and badges inside the frame, 25 DAMAGE below the turn bar."
   },
   {
    "id": "c-lghlock1",
    "title": "Rose Lamby Group Hug: lock after your check",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "wait",
+   "col": "done",
    "thread": "anim-rose-2",
    "tag": "lghlock1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on t-lghwatch2. All good: purge anything old left and mark the move finished. Something is wrong: free fix from his note.",
+   "next": "Locked.",
    "prompt": {
     "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -37439,9 +37442,13 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-lghfinish1; waits on t-lghwatch2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lghlock1: Lamby Group Hug LOCKED, ledger row written, $0 spent."
     }
    ],
-   "waiting_on": "tom"
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanimpathb",
