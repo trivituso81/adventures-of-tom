@@ -34650,7 +34650,7 @@
    "night": false,
    "thread": "anim-deedee-3",
    "title": "Deedee Home Cook standard animations: prep, quote 15 clips",
-   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-cook-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-cook-go and supply the Vibe idle picture art/raw/stage/studio-deedee-cook-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "next": "Shipped as stdanimdeedeew: Home Cook is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.85.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34664,7 +34664,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-cook in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-cook-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-cook/ and the 15 clip inputs are in claude/studio/std-deedee-cook-clips.json. Check the idle picture art/raw/stage/studio-deedee-cook-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-deedee-cook-go",
+   "after": "t-stdanim-deedeelook",
    "history": [
     {
      "d": "2026-12-11",
@@ -34693,6 +34693,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookf: ko1 try 3 (seed 42, end frame rescaled to 0.93, never-rise prompt) still rises 40 px (tries 1 and 2 rose 90 and 102 px). Three fails: all tries shown in claude/studio/std-deedee-cook-ko1-all-tries.png. Cook fal total $2.34, OVER $2.00. Bria v3 held ($0.00)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeew: Home Cook baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_cook is $3.85, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs. Ko1 to ko2 scale join fixed free in the bake (ratio 0.930, eased over 12 pictures)."
     }
    ]
   },
@@ -34735,7 +34739,7 @@
    "night": false,
    "thread": "anim-deedee-2",
    "title": "Deedee Neat Freak standard animations: prep, quote 15 clips",
-   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-neat-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-neat-go and supply the Vibe idle picture art/raw/stage/studio-deedee-neat-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "next": "Shipped as stdanimdeedeew: Neat Freak is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.55.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34749,7 +34753,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-neat in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-neat-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-neat/ and the 15 clip inputs are in claude/studio/std-deedee-neat-clips.json. Check the idle picture art/raw/stage/studio-deedee-neat-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-deedee-neat-go",
+   "after": "t-stdanim-deedeelook",
    "history": [
     {
      "d": "2026-12-11",
@@ -34774,6 +34778,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookf: Bria v3 cut-outs for all 15 clips ($1.50, art/raw/clips/cutout/), clean edges, no specks. Neat Freak fal total $3.55, OVER $2.00."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeew: Neat Freak baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_neat is $3.55, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs."
     }
    ]
   },
@@ -34815,7 +34823,7 @@
    "night": false,
    "thread": "anim-deedee-1",
    "title": "Deedee School Nurse standard animations: prep, quote 15",
-   "next": "Keyframes prepped and 15 H3 Max clip inputs written (claude/studio/std-deedee-nurse-clips.json); $0.00 spent. Tom: tap GO on t-stdanim-deedee-nurse-go and supply the Vibe idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png (not in the zip, not in the repo). Bria v3 stays held until raw clip QA.",
+   "next": "Shipped as stdanimdeedeew: School Nurse (Registered Nut) is baked and wired; Tom looks in Battle Lab (t-stdanim-deedeelook). fal total $3.63.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -34829,7 +34837,7 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/animation-studio.md and card c-stdanim-deedee-nurse in data/board.json. Hard guardrails: $0.00 spent until Tom says GO on t-stdanim-deedee-nurse-go; Bria v3 only (bria/video/background-removal/v3, $0.05 a second), never v1, and held until raw H3 Max clip QA passes. The 12 prepped keyframes are in art/raw/keyframes/standard/deedee-nurse/ and the 15 clip inputs are in claude/studio/std-deedee-nurse-clips.json. Check the idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png first (720x1280, #808080, feet row 1097, figure 762 px tall, same outfit as the keyframes). On GO: run each clip once, log every row with python3 tools/polish/spend.py add, check the real frames, make one labeled QA reel, stop before Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "t-stdanim-deedee-nurse-go",
+   "after": "t-stdanim-deedeelook",
    "history": [
     {
      "d": "2026-12-11",
@@ -34850,6 +34858,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as stdanimdeedeecookf: guard try 2 (seed 42) crosses forearms in front with no T-pose. Nurse fal total $2.12, OVER $2.00. Bria v3 held ($0.00) until Tom's visual QA of guard."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as stdanimdeedeew: School Nurse (Registered Nut) baked and wired in Battle 3 (11 states, runstart and tired baked not wired). ALERT: fal spend for std_deedee_nurse is $3.63, over the $2 line. Tom 18:32 approved all 15 raw clips and the Bria v3 cut-outs."
     }
    ]
   },
@@ -37135,6 +37147,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-stdanim-deedeelook",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-deedee-3",
+   "title": "Look at Deedee's three Vibes: battle states",
+   "next": "Open Battle Lab > SOLO > Deedee, then pick each Vibe in turn (Home Cook, Neat Freak, Registered Nut). In the fight watch the idle, Guard, a hit, a dodge, a run on a move, a give or cast, the knock-out (Home Cook: the kneel into the lie-down should have no size pop) and win for the victory and level-up. Look for size pops and grey halos. Tap All good, or Something is wrong and say what.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanimdeedeew session (cards c-stdanim-deedee-cook, -neat, -nurse)."
+    }
+   ]
   }
  ],
  "sessions": [

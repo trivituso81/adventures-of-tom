@@ -5115,46 +5115,6 @@
    "n": 1
   },
   {
-   "at": "2026-12-12T02:40Z",
-   "move": "mega_whoopee_cushion_trap",
-   "usd": 0.07,
-   "what": "bridge wct1 t2",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-12T02:40Z",
-   "move": "mega_whoopee_cushion_trap",
-   "usd": 0.07,
-   "what": "bridge wct5 t2",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-12T02:30Z",
-   "move": "deedee_makes_it_better",
-   "usd": 0.07,
-   "what": "H3 Max 768P bridge dmb1 idle-A t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-12T02:30Z",
-   "move": "deedee_makes_it_better",
-   "usd": 0.07,
-   "what": "H3 Max 768P bridge dmb2 A-B t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
-   "at": "2026-12-12T02:30Z",
-   "move": "deedee_makes_it_better",
-   "usd": 0.07,
-   "what": "H3 Max 768P bridge dmb3 B-idle t1",
-   "endpoint": "minimax/h3-max/image-to-video",
-   "n": 1
-  },
-  {
    "at": "2026-12-12T02:27Z",
    "move": "sofa_cushion_citadel",
    "usd": 0.04,
@@ -5192,6 +5152,286 @@
    "usd": 0.02,
    "what": "Bria still flb-B",
    "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb1 idle-A t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb2 A-B t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb3 B-idle t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.22,
+   "what": "Bria v3 cutout nurse idle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse guard t2 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.22,
+   "what": "Bria v3 cutout nurse guardidle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.05,
+   "what": "Bria v3 cutout nurse hit t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.05,
+   "what": "Bria v3 cutout nurse dodge t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse ko1 t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse ko2 t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.12,
+   "what": "Bria v3 cutout nurse victory t1 (2.33s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse levelup t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.05,
+   "what": "Bria v3 cutout nurse runstart t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.05,
+   "what": "Bria v3 cutout nurse runab t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.05,
+   "what": "Bria v3 cutout nurse runba t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse give t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.08,
+   "what": "Bria v3 cutout nurse cast t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_nurse",
+   "usd": 0.22,
+   "what": "Bria v3 cutout nurse tired t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.22,
+   "what": "Bria v3 cutout cook idle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook guard t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.22,
+   "what": "Bria v3 cutout cook guardidle t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.05,
+   "what": "Bria v3 cutout cook hit t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.05,
+   "what": "Bria v3 cutout cook dodge t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook ko1 t3 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook ko2 t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:34Z",
+   "move": "std_deedee_cook",
+   "usd": 0.12,
+   "what": "Bria v3 cutout cook victory t1 (2.33s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook levelup t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.05,
+   "what": "Bria v3 cutout cook runstart t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.05,
+   "what": "Bria v3 cutout cook runab t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.05,
+   "what": "Bria v3 cutout cook runba t1 (0.92s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook give t1 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "Bria v3 cutout cook cast t2 (1.62s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:35Z",
+   "move": "std_deedee_cook",
+   "usd": 0.22,
+   "what": "Bria v3 cutout cook tired t1 (4.46s transparent webm)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:40Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.07,
+   "what": "bridge wct1 t2",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:40Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.07,
+   "what": "bridge wct5 t2",
+   "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
   },
   {

@@ -1,3 +1,6 @@
+## stdanimdeedeew (2026-12-11): Deedee's Home Cook, Neat Freak and School Nurse standard battle states baked and wired
+
+Baked 12 clips per Vibe (11 wired: idle, hit, dodge, ko, guard, guardidle, run, give, cast, levelup, victory; runstart and tired baked, not wired) from the Bria v3 cut-outs with `tools/clip-bake/std_deedee_bake.py` (Grace recipe, fig-rows 99). Home Cook's ko2 is scaled about its feet by the measured ko1/ko2 height ratio (0.930) and eased back to full size over 12 pictures, so the kneel-to-lie join has no pop (Neat Freak and Nurse measure 1.00 and are untouched). Wired in `B3C_VIBE_STATE` for deedee_cook, deedee_neat, deedee_nurse; test `tools/stddeedee_test.py`. Nurse and Cook Bria v3: $1.50 each; fal totals per Vibe are in claude/studio/fal-spend.json.
 ## deedeekf1e (2026-12-11): Deedee dmb Bria matte quote, trims and bake and wiring plan written, $0 spent
 
 Card c-deedeekf1. Tom (19:00): all four dmb bridges pass raw QA; trims 2a frames 1 to 12 and 2b frames 1 to 11. `claude/studio/dmb-matte-quote.md`: Bria v3 on the four trimmed segments plus four stills, $0.1845 at list price (cap $0.28), then the bake and Battle 3 wiring plan. Nothing paid, no Bria, nothing baked. Full game test skipped: no game file changed.
