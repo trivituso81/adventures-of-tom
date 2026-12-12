@@ -37442,6 +37442,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-stdanimpathb",
+   "tag": "stdanimpathb",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "std-shared",
+   "title": "Lock Path B 3-Vibe Mega-Batch into the standard brief",
+   "next": "In progress: add prompt guardrails (runb, trd, ko1, guard, cast), the fal balance gate, risk-tiered QA and the 3-Vibe Mega-Batch rule to claude/studio/standard-animations-brief.md.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"I approve repo access for: Update claude/studio/standard-animations-brief.md on main to lock in our Path B 3-Vibe Mega-Batch workflow\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by the stdanimpathb session from Tom's chat request (19:16): \"lock in our Path B 3-Vibe Mega-Batch workflow for all remaining standard battle animation sets\". No session link in context, so chat.url is blank."
+    }
+   ],
+   "prompt": {
+    "what": "Add the Path B 3-Vibe Mega-Batch workflow (prompt guardrails, fal balance gate, risk-tiered QA, one-handoff rule) to the standard animations brief. Nothing is paid.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: Tom wrote the rules; this is writing them into a doc)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md and claude/studio/standard-animations-brief.md. Add Tom's Path B 3-Vibe Mega-Batch sections (12-11): hardened prompt guardrails for runb, trd, ko1, guard and cast; the pre-flight fal balance gate (100% of the quote plus 10% retake buffer); risk-tiered QA (Tier 1 manual watch: ko1, cast, guard, runstart, runab, runba and any clip failing the automated checks; Tier 2 auto-cleared: hit, ddg, giv, trd, vic, lvl); and the one-handoff rule for all 3 Vibes of a person. Keep every existing spec. Push to main with a docs/CHANGES.md heading. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
