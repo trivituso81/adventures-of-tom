@@ -5129,6 +5129,30 @@
    "what": "bridge wct5 t2",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb1 idle-A t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb2 A-B t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:30Z",
+   "move": "deedee_makes_it_better",
+   "usd": 0.07,
+   "what": "H3 Max 768P bridge dmb3 B-idle t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

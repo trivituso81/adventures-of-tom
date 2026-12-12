@@ -7,7 +7,7 @@
  "slot": "skill1",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED, NOTHING SPENT (deedeekf1a, 2026-12-11 18:40 PT). All paid calls held until Tom replies GO. Bria matting held until the three raw bridge clips pass visual QA.",
+ "status": "THREE RAW BRIDGES MADE, once each, for Tom's visual QA (deedeekf1b, 2026-12-11 18:35 PT). Tom's GO 12-11 18:29. $0.2208 spent (ledger rows logged). No Bria, not baked, not wired. See claude/studio/dmb-bridges-qa.md.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -72,7 +72,10 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both arms hanging at her sides. Both hands rise from her sides and settle firmly onto her hips as her chin tucks slightly. Her eyes stay open on the camera. The motion ends with both hands on her hips, held still.",
     "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-A.png>"
-   }
+   },
+   "request_id": "01a26816-0a4c-7f60-b110-49117dc6bf90",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/qVan8chbwL6qbrKHMfyDK_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
   },
   {
    "name": "dmb2-A-B",
@@ -94,7 +97,10 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both hands on her hips. The hand on the side of her badge lifts off her hip toward her lips, touches its palm to her lips in a brief kiss, then settles flat and palm-up directly beneath her chin as her lips push forward gently and her chin lifts slightly. The far hand stays on her hip. Her eyes stay open and look over her palm. The motion ends with the palm held flat beneath her chin.",
     "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-A.png>",
     "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-B.png>"
-   }
+   },
+   "request_id": "01a26816-0a4c-73b0-a8f1-b4c3dab5a2ad",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/ZO-Oxe88pqFFvoac7dfDh_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
   },
   {
    "name": "dmb3-B-idle",
@@ -116,7 +122,10 @@
     "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with one palm held flat beneath her chin, the other hand on her hip and her lips pushed forward. Both arms lower smoothly from her chin and hip to hang relaxed at her sides, and her lips return to a soft closed smile. Her eyes stay open on the camera. The motion ends standing with both arms hanging at her sides.",
     "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-B.png>",
     "end_image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>"
-   }
+   },
+   "request_id": "01a26816-0a4d-7531-bc99-35bbf3ddd682",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/OikR9AVTiPsSKTKguT_rk_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
   }
  ],
  "timeline": {
@@ -137,5 +146,11 @@
    "arc": "high, above everyone's heads"
   }
  },
- "after_bridges": "Tom's visual QA on the three raw clips, then a Bria matte GO, then matte, bake and wire."
+ "after_bridges": "Tom's visual QA on the three raw clips, then a Bria matte GO, then matte, bake and wire.",
+ "spent": {
+  "usd": 0.2208,
+  "rows": 3,
+  "ledger": "claude/studio/fal-spend.json (move deedee_makes_it_better, now $0.22; no $2 alert)",
+  "uploads": "keyframes were sent to fal from their public raw.githubusercontent.com links"
+ }
 }

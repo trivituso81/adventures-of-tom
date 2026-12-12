@@ -22631,6 +22631,10 @@
     {
      "d": "2026-12-11",
      "t": "deedeekf1a: Tom sent 6 pictures for lps (not 4); matched by eye: lps-A, lps-Aopen, lps-B, lps-prop-pinch; the grey-flange syringe pair (one standing, one lunge) left out. All figures came 32 percent too big (made from the raw nurse JPEG), so one scale of 0.755 was applied, then feet row 1097 and the anchor's centre (the same step the standard nurse poses used). Mouth-only composite verified, piccheck PASS, claude/studio/lps-bridges.json written, fal estimate $0.1472 exact. Nothing spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO 18:29. Ran the 3 H3 Max bridges once each, $0.2208 logged on deedee_makes_it_better, nothing retried, no Bria (deedeekf1b). Frames checked: first and last frames match their keyframes at 0 px; the kiss in bridge 2 reads as a hand held over the mouth for 0.33 s."
     }
    ],
    "chat": {
@@ -36279,7 +36283,7 @@
   {
    "id": "t-dmb-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36302,8 +36306,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by c-deedeekf1 (deedeekf1a)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 18:29, in chat): GO, cap $0.23, stop before Bria, return the raw clips; the 0.7542 downscale is approved."
     }
-   ]
+   ],
+   "answer": "GO: run the 3 bridges once each, up to $0.23 (Recommended)",
+   "note": "GO. Keep build deedeekf1a (the uniform 0.7542 downscale to match the standard nurse anchor is approved). Run the 3 H3 Max 768P bridges once each ... stop before any Bria matting. Return the raw bridge video clips so we can run visual QA on every bridge before authorizing Bria.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-retry-go",
@@ -36536,6 +36547,27 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-dmb-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-deedee-1",
+   "title": "Deedee Makes It Better: look at the 3 raw bridge clips",
+   "next": "Watch the three raw clips of Deedee Makes It Better (art/raw/clips/dmb-bridge1-idle-A-t1.mp4, dmb-bridge2-A-B-t1.mp4, dmb-bridge3-B-idle-t1.mp4; strips next to them in claude/studio/). Claude's own look: all three land on their keyframes; bridge 2's palm kiss reads as a hand over the mouth for about a third of a second. Tap All good to authorize the Bria v3 mattes (about $0.39 at the ledger rate, quoted before it runs), or Something is wrong and say which bridge and what. This unblocks c-deedeekf1. (Card c-deedeekf1 also carries the lps move; this look is for dmb only.)",
+   "blocks": [
+    "c-deedeekf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-deedeekf1 (deedeekf1b)."
+    }
+   ]
   }
  ],
  "sessions": [
