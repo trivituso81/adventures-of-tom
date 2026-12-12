@@ -19,9 +19,16 @@
   "seed": 1
  },
  "request_id": "01a268e8-951d-7743-abe9-a14e1131e016",
+ "result": {
+  "completed_at": "2026-12-12T06:21:38Z",
+  "cost_usd": 0.0736,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair2-rose-max.mp4",
+  "out_sha256": "353adc43bfbd0d21480a3b6bed699d3be5540200243cbde5974b879f6f2472cb",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/3MQgATTbLgef5b7pse1xp_minimax-h3.mp4"
+ },
  "runs": 1,
  "sent_at": "2026-12-12T06:20:17Z",
  "session_id": "bake-20261211-2215",
- "state": "IN_FLIGHT",
+ "state": "COMPLETED",
  "tier": 2
 }
