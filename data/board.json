@@ -36419,8 +36419,7 @@
    "id": "c-deedeekf2",
    "tag": "deedeekf2",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -36446,6 +36445,10 @@
     {
      "d": "2026-12-11",
      "t": "Session started; ended without shipping: t-lps-bridges-go has no answer yet, so nothing was spent. Still waiting on Tom."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ]
   },
@@ -40493,8 +40496,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "0076dad69a92ecebeed9093cb2d8a24e38eb725b",
- "synced_at": "2026-12-12T02:37:25+00:00",
+ "synced": "97c1cc993cadc9660b586065d1ff7dbc1f53c5f4",
+ "synced_at": "2026-12-12T02:38:01+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
