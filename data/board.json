@@ -38770,29 +38770,6 @@
    "changed": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-oldlist1",
    "tag": "oldlist1",
    "lane": "claude",
@@ -38819,10 +38796,33 @@
    },
    "history": [
     {
-     "at": "2026-12-12T04:49:21Z",
-     "t": "Tom (12-11 20:43): \"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all\""
+     "t": "Tom (12-11 20:43): \"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all\"",
+     "d": "2026-12-12"
     }
    ]
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
