@@ -39064,6 +39064,36 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-filbig2",
+   "title": "Rose Lava: jumps use her own hop video, reversed",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-1",
+   "tag": "filbig2",
+   "night": false,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Replacing the engine bobbing with four bounce parts made from her real hop video (backward, forward, backward, forward); the held-on-toes clip is purged. Zero spend.",
+   "prompt": {
+    "what": "Tom (12-11 20:57): \"the bounce motion should not be the image moving up and down but the same animation she uses to jump on the cushion and then reversed or manipulated as necessary to do the jumping\".",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read data/moves/move-lamby-floor-is-lava.json and claude/studio/fil-big1.md. Your first push is the commit board: start c-filbig2. Four bounce parts of the rose_fil_hop clip (reverse, forward, reverse, forward, 0.55 s each) from 3.0 s to 5.2 s replace the held clip and the engine hops; purge rose_fil_heldb; python3 tools/polish/fil_wire.py, python3 -I tools/movebench/bundle.py, python3 -I tools/movebench/fil_test.py, record 951x648. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made from Tom's 20:57 note on c-filbig1: the jump must be her own hop animation, reversed or manipulated, not the picture moving."
+    }
+   ]
   }
  ],
  "sessions": [
