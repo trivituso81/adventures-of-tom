@@ -22691,6 +22691,10 @@
     {
      "d": "2026-12-11",
      "t": "dmbpolish2 (Tom 12-11 20:24, t-dmb-watch2 Something is wrong): $0 polish of Deedee Makes It Better: bandage launches in front of the palm, lands on a height-proportional arm anchor (target_arm), drawn in a last pass over every glow; glow softer. Watch card t-dmb-watch3. Nothing paid."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Deedee Makes It Better (dmb, Skill 1, deedee_makes_it_better) signed off and LOCKED by Tom 12-11 20:39 (t-dmb-watch3 All good, build dmbpolish2). Spend: $0.63 fal/Bria, $0 voice. Schema, kit_test, smoke clean. No further change without Tom saying so."
     }
    ],
    "chat": {
@@ -38473,7 +38477,7 @@
   {
    "id": "t-dmb-watch3",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -38487,8 +38491,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by dmbpolish2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed from chat by Tom: All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked.",
+   "note": "All good (PASS) (Tom 12-11 20:39, build dmbpolish2, commit 7ffff8b): Deedee Makes It Better signed off and locked."
   },
   {
    "id": "b-dmbpolish2",
