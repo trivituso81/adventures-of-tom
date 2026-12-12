@@ -38791,6 +38791,38 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-oldlist1",
+   "tag": "oldlist1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "thread": "scr-deck",
+   "title": "Battle screen: remove the old ability list on wide screens",
+   "next": "Make every wide-screen fight (Duo sideways, desktop) use only the radial menu, free Skill turns included (Grace's Capstone hands a free turn and the old storybook list came back), and delete the storybook list's wide-screen code, styles and art.",
+   "created": "2026-12-12T04:49:21Z",
+   "changed": "2026-12-12T04:49:21Z",
+   "blocks": [],
+   "prompt": {
+    "what": "Makes every wide-screen fight use only the radial menu (free Skill turns too) and deletes the old storybook list's wide-screen code, styles and art.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the cause and the purge are worked out in the session)",
+    "effort": "high (an uncertain purge across several engine files and tests, one session holds it)",
+    "text": "Read CLAUDE.md and card c-oldlist1 in data/board.json, history included. Your first push is the commit board: start c-oldlist1. On wide screens (Duo unfolded sideways 951 x 648, desktop) the radial menu must be the only ability menu: free Skill turns (a Capstone that grants a free turn), fights started without cfg.radial and the aot-b3-radial switch all fall back to the storybook list in engine/b3-book.js today. Route them to engine/b3-radial.js, then delete the storybook list's wide-only code, CSS and art, update the tests that expected it, run the battle tests and python3 tools/smoke.py, look at the pictures, ship with python3 tools/ship.py oldlist1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed\""
+   },
+   "history": [
+    {
+     "at": "2026-12-12T04:49:21Z",
+     "t": "Tom (12-11 20:43): \"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all\""
+    }
+   ]
   }
  ],
  "sessions": [
