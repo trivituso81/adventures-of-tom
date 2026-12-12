@@ -38866,8 +38866,8 @@
    "theme": "Battle System",
    "thread": "scr-deck",
    "title": "Battle screen: remove the old ability list on wide screens",
-   "next": "Make every wide-screen fight (Duo sideways, desktop) use only the radial menu, free Skill turns included (Grace's Capstone hands a free turn and the old storybook list came back), and delete the storybook list's wide-screen code, styles and art.",
-   "created": "2026-12-12T04:49:21Z",
+   "next": "Shipped oldlist1: on the Duo unfolded and the desktop every fight uses only the radial menu; a free Skill's turn (Grace's Capstone) shows Free tiles with no Back. The storybook list's wide-screen code and styles are deleted. The list still serves upright and short iPhone screens: Tom's choice on t-oldlist-upright decides what happens to it there.",
+   "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
    "prompt": {
@@ -38887,8 +38887,19 @@
     {
      "t": "Tom (12-11 20:43): \"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all\"",
      "d": "2026-12-12"
+    },
+    {
+     "at": "2026-12-12T04:49:21Z",
+     "t": "Tom (12-11 20:43): \"after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all\"",
+     "d": "2026-12-11"
+    },
+    {
+     "d": "2026-12-11",
+     "at": "2026-12-12T06:40:48Z",
+     "t": "Built oldlist1: free Skill turns, fights without cfg.radial and the aot-b3-radial switch all go to the radial menu on wide screens; the wide-only list code (detail scroll, pointer, slide, wide placing, turn title) and about 45 CSS rules deleted; tests changed to match and pass (radial, radialstory, doubleteam, itemspanel, battlecmd). The list stays for upright and short screens: asked Tom on t-oldlist-upright."
     }
-   ]
+   ],
+   "after": "t-oldlist-upright"
   },
   {
    "id": "t-pipev2-bakeoff-go",
@@ -39759,6 +39770,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-oldlist-upright",
+   "title": "The old ability list on the iPhone: keep it or replace it",
+   "theme": "Battle System",
+   "lane": "tom",
+   "col": "up",
+   "ask": "decide",
+   "fyi": true,
+   "next": "Fact: the old storybook ability list is gone from the Duo unfolded and the desktop. It is still the battle menu on the iPhone held upright or sideways and on the folded Duo, because the radial menu was designed for wide screens only. Tap one answer; the next battle-screen session reads it.",
+   "choices": [
+    "Replace it with a radial-style menu for small screens, then delete it (Recommended)",
+    "Keep it on small screens",
+    "Delete it now; I only play battles on the Duo unfolded"
+   ],
+   "leads": [
+    "A new design pass for upright and sideways phones; the old list and its art are deleted once that menu works.",
+    "Nothing changes; small screens keep today's menu.",
+    "Battles on an upright or sideways iPhone would have no ability menu until something replaces it."
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "scr-deck",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "at": "2026-12-12T06:40:48Z",
+     "t": "Made by c-oldlist1 after Tom (12-11 20:43): \"why do these assets and code even exist in the repo still? remove them all\"."
+    }
+   ]
   }
  ],
  "sessions": [

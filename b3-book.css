@@ -91,7 +91,7 @@
 #b3-list .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#e0a428 60%,#b07a14);border-color:#7a4d12}
 #b3-list .row.hi .pc2 .cns i{border-color:#5a3a12}
 #b3-list .row.hi .pc2 .cns i.on{background:radial-gradient(circle at 38% 32%,#ffe9a0,#e0a428 60%,#b07a14);border-color:#6a3f0c;box-shadow:0 0 0 1.5px #fffbe6,0 0 0 2.3px rgba(90,58,18,.75)}
-#b3-list:not(.rib) .row.hi .pc2 .cns{gap:3.5px;margin-right:1px}
+#b3-list .row.hi .pc2 .cns{gap:3.5px;margin-right:1px}
 #b3-list .pc2.no{color:var(--s-coral)}
 #b3-list .pc2.no .cns i:not(.on){border-color:var(--s-coral)}
 #b3-list .pc2.up{color:var(--s-green);font-weight:700}
@@ -101,8 +101,6 @@
 #b3-list .pc2.free{color:var(--s-green);font-weight:800}
 #b3-list .pc2.cmb{color:#8a5a06;font-weight:800}
 #b3-list .row .wk{float:right;clear:right;height:16px;margin-left:12px;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:2px;font:600 12.5px/16px var(--s-text);color:#a8322a;white-space:nowrap}
-#b3-list.nw .row .pc2{margin-left:4px}
-#b3-list.nw .row .wk{margin-left:3px}
 #b3-list .row .wk .hrt{width:14px;height:13px}
 #b3-list .row .tag.rec{float:right;clear:right;margin:1px 0 0 6px}
 #b3-list .row .kd{grid-column:2/4;font:500 12.5px/1.2 var(--s-text);color:#5d4128}
@@ -131,23 +129,16 @@
 #b3-app.sb-short #b3-list .pnl, #b3-app.sb-up #b3-list .pnl{min-height:96px}
 #b3-app.sb-up #b3-list{padding-top:2px}
 #b3-app.sb-up #b3-list .pnl{flex:1 1 auto!important}
-#b3-list .pnl .beak{display:none}
-#b3-app.sb-wide #b3-list .pnl .beak{display:block;position:absolute;right:-9px;width:12px;height:18px;margin-top:-9px;z-index:0;background:linear-gradient(#e9c873,#b98a2e 55%,#8a6218);clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 1px rgba(30,15,5,.5));pointer-events:none}
-#b3-app.sb-wide #b3-list .pnl .beak::after{content:'';position:absolute;left:0;top:2.5px;width:8px;height:13px;background:linear-gradient(#6b4420,#3d2410);clip-path:polygon(0 0,100% 50%,0 100%)}
-#b3-list:not(.rib) .row.hi{padding-right:17px}
-#b3-app.sb-wide #b3-list .rnd{background:linear-gradient(#f8efd6,#e4d2a4);border:1.5px solid #b98a2e;border-top-width:3px;border-radius:2px;color:#4a2d14;height:50px;padding-top:6px;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+#b3-list .row.hi{padding-right:17px}
 /* deckfit3 (Tom 12-01 19:26: "the selected state is still not centered ... it should not make the row bigger ... the frame must be static in size"): the row keeps its
    height when it is highlighted. The gold band picture (band.webp, 121 px tall) is clear for its top 6 px and only a soft shadow below 103 px, so the band uses
    rows 6 to 103 alone (the slice drops the rest): its gold fills exactly the row's box, centred on the name. */
-#b3-list.rib .row.hi>.fr{inset:0 -4px 0 -4px}
-#b3-list.rib .row.hi>.fr.f-band{border-image-slice:6 61 18 25 fill}
 #b3-list .vb .rk{display:flex;gap:0;margin-top:3px}
 #b3-list .vb .rk svg{width:10px;height:10px;display:block;filter:drop-shadow(0 0 2px rgba(255,224,138,.7))}   /* deckfit2: one star per Rank, no dots */
 #b3-list .sec.sv.rkd{min-height:124px}
 #b3-list .sec.sv.rkd .vb{padding-top:27px}
 #b3-list .sec.sv.rkd .vb .art{height:27px;margin-bottom:0}
 #b3-list .sec.sv.rkd .vb .rk{margin-top:2px}
-#b3-list.rib .pnl .more{z-index:7}
 #b3-list .scr{margin-left:-12px;padding-left:65px}
 #b3-list .vb .fr{inset:0;background:center/100% 100% no-repeat}
 #b3-list .vb.v1 .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 132' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f3cd62'/%3E%3Cstop offset='.5' stop-color='%23dba42e'/%3E%3Cstop offset='1' stop-color='%23b97c17'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 11H56V114L29.5 130L3 114Z' fill='url(%23g)' stroke='%236b4518' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M7.5 15H51.5V111.5L29.5 124.5L7.5 111.5Z' fill='none' stroke='%23ffeaa6' stroke-width='1.3' stroke-linejoin='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3C/svg%3E")}
@@ -155,42 +146,7 @@
 #b3-list .vb .fr:after{content:attr(data-m);position:absolute;left:50%;top:3px;height:16px;padding:0 6px;transform:translateX(-50%);box-sizing:border-box;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:900 9.5px/1 var(--s-text);letter-spacing:.4px;text-transform:uppercase;color:#4a2c0c;
   border:1.5px solid #6b4518;border-radius:8px;background:linear-gradient(#fffaea,#ecd8a8);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(40,20,5,.45)}   /* deckfit2: a small plaque that fits MAIN or MINOR, in place of the numbered medallion */
 
-/* ---------- b3port2b (Tom 12-01, comp-1201-select; the mock's block b3storyv): "<Name>'s turn!", the gold row, the detail scroll with Use ---------- */
-#b3-app.sb-wide #b3-list .ttl{font-size:28px;margin-bottom:0;-webkit-text-stroke-width:4px}
-#b3-app.sb-wide #b3-list.rib .row.hi .nm{color:#5a3608}   /* deckfit3: the same weight as unselected, so the name wraps the same */
-#b3-list.rib .row.hi:after{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(circle,#fff 0 1.2px,transparent 1.8px) 62% 30%/40px 40px no-repeat,radial-gradient(circle,#fff 0 1px,transparent 1.6px) 74% 68%/40px 40px no-repeat,
-  radial-gradient(circle,#fff 0 1.4px,transparent 2px) 86% 40%/40px 40px no-repeat,radial-gradient(circle,#fffbe0 0 1px,transparent 1.6px) 48% 72%/40px 40px no-repeat;opacity:.9}
-#b3-list .dscroll{position:absolute;z-index:6;box-sizing:border-box;padding:16px 9px 17px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;filter:drop-shadow(0 3px 4px rgba(30,15,5,.45));transform-origin:50% 0;animation:b3l-dsdrop .2s cubic-bezier(.22,1,.36,1)}
-#b3-list .dscroll.still{animation:none}
-@keyframes b3l-dsdrop{from{transform:scaleY(.15);opacity:.4}to{transform:none;opacity:1}}
-/* deckfit2 (Tom 12-01: "the description in the selected state frame needs to look more like a scroll"): the sheet hangs between two rolled ends with wooden knobs, its paper
-   shaded darker toward the rolls and the edges */
-#b3-list .dscroll .dbg{position:absolute;left:2px;right:2px;top:6px;bottom:6px;z-index:-1;border-left:1.5px solid #b08a4a;border-right:1.5px solid #b08a4a;
-  background:linear-gradient(rgba(150,100,40,.28),transparent 14%,transparent 86%,rgba(150,100,40,.28)),linear-gradient(90deg,rgba(170,120,50,.18),transparent 12%,transparent 88%,rgba(170,120,50,.18)),#f6e8c4}
-#b3-list .dscroll .curl{position:absolute;left:-4px;right:-4px;height:12px;z-index:-1;border:1.5px solid #7a5420;border-radius:6px;background:linear-gradient(#fff4d6,#e3c486 45%,#b98d48 80%,#8f6a30);box-shadow:0 1px 2px rgba(40,20,5,.35)}
-#b3-list .dscroll .curl{bottom:0}
-#b3-list .dscroll .curl.ctop{top:0;bottom:auto}
-#b3-list .dscroll .curl:before,#b3-list .dscroll .curl:after{content:"";position:absolute;top:-1px;width:7px;height:11px;border-radius:3px;border:1.5px solid #4a2d10;background:linear-gradient(#a8743a,#6b4318)}
-#b3-list .dscroll .curl:before{left:-8px}
-#b3-list .dscroll .curl:after{right:-8px}
-#b3-list .dscroll .dtop{display:flex;flex-direction:column;align-items:center;gap:1px;font:700 12.5px/1.2 var(--s-text);color:#3a2410}
-#b3-list .dscroll .dtop .pc2,#b3-list .dscroll .dtop .wk{position:static;float:none;margin:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-#b3-list .dscroll .rp{display:inline-flex;align-items:center;gap:3px;min-height:17px;box-sizing:border-box;padding:2px 8px;border-radius:9px;background:#4a2d14;color:#fff0c6}   /* deckfit3: grows for two flavors (SIZZLE AND CLOBBER spilled out of it) */
-#b3-list .dscroll .rp svg{width:12px;height:12px;flex:none}
-#b3-list .dscroll .rp b{font:800 12.5px/1.15 var(--s-text);letter-spacing:.3px;text-transform:uppercase}
-#b3-list .dscroll .tx{margin:0;font:600 12.5px/15px var(--s-text);color:#2b1a10}
-#b3-list .dscroll .tx .why{color:#8f1d1d}
-#b3-list .dscroll .use{min-width:84px;min-height:44px;margin:-6px 0;padding:0 14px;border:0;background:none;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font:800 15px/1 var(--s-text);color:#fff8dc;text-shadow:0 1px 1px #5a3608;cursor:pointer}
-#b3-list .dscroll .use:before{content:"";position:absolute;left:0;right:0;top:9px;bottom:9px;z-index:-1;border-radius:13px;border:2px solid #7a4d12;background:linear-gradient(#f0c75a,#c98a1c);box-shadow:inset 0 1px 0 #ffe9a8,0 2px 0 #6b4518}
-#b3-list .dscroll .use[disabled]{color:#f1e6c8;cursor:default}
-#b3-list .dscroll .use[disabled]:before{background:linear-gradient(#b9aa86,#93825c);border-color:#6d5a3a;box-shadow:none}
-/* deckfit3: the price and Weak! keep their place (hidden under the scroll), so the name wraps exactly as it does unselected and nothing moves */
-#b3-app.sb-wide #b3-list.rib .row.hi .pc2,#b3-app.sb-wide #b3-list.rib .row.hi .wk{visibility:hidden}
-#b3-app.sb-wide #b3-list .pnl .beak{right:-13px;width:17px;height:26px;margin-top:-13px}
-#b3-app.sb-wide #b3-list .pnl .beak::after{top:4px;width:11px;height:18px}
-
-/* where it lives: a wide screen puts it in the design layer (b3-book.js sets left, top, width and the highest it may grow to); short and upright screens put it in #b3-side, absolutely placed where g.sheet (upright) or g.bar (short) says */
+/* where it lives (oldlist1: never on a wide screen, where the radial menu is the only ability menu): short and upright screens put it in #b3-side, absolutely placed where g.sheet (upright) or g.bar (short) says */
 #battle.v3 #b3-app #b3-lw{flex:1;min-height:0;display:flex;flex-direction:column}
 #battle.v3 #b3-app.sb-up #b3-side,#battle.v3 #b3-app.sb-short #b3-side{pointer-events:none}
 #battle.v3 #b3-app.sb-up #b3-side>*,#battle.v3 #b3-app.sb-short #b3-side>*{pointer-events:auto}

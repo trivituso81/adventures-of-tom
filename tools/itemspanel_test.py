@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """itemspanel1 (card c-itemspanel1, Tom 2026-12-07): the battle Items panel (engine/b3-items.js, b3-items.css). Checks, at the Duo unfolded size (951 x 648) and the desktop size
-(1440 x 900), in Battle Lab fights opened the way Tom opens them (cfg.radial):
+(1440 x 900), in Battle Lab fights:
  I1 Items opens ONE glass panel (no radial columns, no title): a Back chip, the tabs All plus one per group that has an item, each with its count; empty tabs are hidden
  I2 rows: two columns filled row by row; usable first, then unusable, each in the deck's order; an unusable row shows its short reason in place of the count
  I3 description strip: the focused item's name, subtitle, TARGET and WAIT (and DURATION only for an item whose status has one); Use greyed for an unusable item, "Use on everyone" for an everyone item
@@ -37,7 +37,7 @@ def key(pg, c): pg.evaluate("(c)=>b3Key({code:c,preventDefault(){},repeat:false}
 def shot(pg, size, state): pg.screenshot(path=os.path.join(OUT, f'itemspanel-{size}-{state}.png'))
 
 def open_items(pg, big=False, hurt=True, pep=False, bag=None):
-    pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7,radial:true}); }")
+    pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7}); }")
     pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor", timeout=90000); pg.wait_for_timeout(450)
     if big:
         pg.evaluate("""()=>{ const ids=Object.keys(items).filter(id=>b3ItemRow(id)),bag=[]; ids.forEach((id,k)=>{ for(let n=0;n<1+(k%3);n++) bag.push(id); }); B3.cfg.bag.length=0; bag.forEach(x=>B3.cfg.bag.push(x)); }""")

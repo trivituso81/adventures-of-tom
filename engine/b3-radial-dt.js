@@ -2,8 +2,7 @@
 // engine/b3-radial-dt.js: the Double Team screen of the radial menu (card c-doubleteam1, Tom 2026-12-05).
 // Tom: "Build the Double Team menu in the Battle Lab radial menu": the first menu's Double Team entry opens ONE radial column in the first menu's style: a pair
 // header (both portraits, both names, Bond rank and the pair's Bond title) and exactly two move tiles, Double Team (50%) and Super Double Team (100%).
-// Where it shows: Battle Lab fights Tom opens with cfg.radial on a wide screen, like the rest of the radial menu (engine/b3-radial.js); the storybook Combo list
-// stays for story fights and short or upright screens. The rules are not touched: b3RuckusPlan, b3Ruckus and b3ComboNumbers (engine/b3-ruckus.js) decide who can
+// Where it shows: every fight on a wide screen, like the rest of the radial menu (engine/b3-radial.js); the storybook Combo list stays for short or upright screens. The rules are not touched: b3RuckusPlan, b3Ruckus and b3ComboNumbers (engine/b3-ruckus.js) decide who can
 // spend what; this file only reads them. The names come from b3RuckusName (the one source, engine/b3-ruckus.js). Every effect line is built from the pair's own
 // data (data/b3-bonds.js, data/b3-bond-fx.js and the aura statuses of data/b3-bond-aura.js) at the pair's current Bond rank.
 // Hooks into other files: b3RenderRadial calls b3RenderDT when B3.menu is 'combo'; b3RadTap calls b3dtTap; b3CmdPick opens the screen with b3dtOpen (engine/b3-command.js);
@@ -35,10 +34,7 @@ const b3dtSent=t=>{ t=String(t||'').trim(); t=t[0]?t[0].toUpperCase()+t.slice(1)
 // Is the radial menu live on this screen? (the same tests as b3RadWant, without looking at which list is open)
 function b3dtRadial() {
   const g=typeof B3SB!=='undefined'&&B3SB.on?B3SB.g:null;
-  if(!g||g.mode!=='wide'||!B3.F||!B3.cfg||!B3.cfg.radial||!B3.active||!B3.actor) return false;
-  if(typeof b3Granted==='function'&&b3Granted()===B3.actor) return false;
-  try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}
-  return true;
+  return !!(g&&g.mode==='wide'&&B3.F&&B3.active&&B3.actor&&b3Granted()!==B3.actor);
 }
 
 // ---------- The pair: who is next, the Bond, the title, the two halves ----------
@@ -207,14 +203,13 @@ function b3dtDetails() {
 }
 // Double Team's Super tile hits every monster, so its aim marks them all (the Combo list never did). Radial menu only.
 function b3dtAimAll() {
-  if(!B3.cfg||!B3.cfg.radial) return null;
+  if(!b3dtRadial()) return null;
   const e=b3Entry(); return e&&e.ruckus==='full'&&e.can.ok?b3Live(B3.F,'foe').map(t=>t.key):null;
 }
 
 // ---------- The gauge (b3RenderCombo calls this with its element and the stored percent) ----------
 // A gain that carries the gauge over 50 or 100 (engine/b3-play.js, the 'ruckus' beat): the tile flashes once when this screen next shows it as usable (the gauge animates its own crossings, engine/b3-gauge.js). Nothing is saved.
 function b3dtCross(prev,now) {
-  if(!B3.cfg||!B3.cfg.radial) return;
   const R=B3_RULES.ruckus,t=performance.now(); 
   for(const p of [['double',R.doubleTeam],['full',R.full]]) if(prev<p[1]&&now>=p[1]) { B3DT.pend[p[0]]=t; }
 }

@@ -118,11 +118,11 @@ const B3_CMD_ICON={
   run:'<svg viewBox="0 0 24 24"><path d="M3.5 16.5c3-.2 5.2-1.4 6.6-3.6l2.4 1.4c1.4.8 3 1 4.6.6l3.4-.8.6 2.4c.2.8-.3 1.6-1.1 1.8l-9.6 2.2c-2.4.5-4.8-.3-6.6-2z" fill="#f3e2c0" stroke="#4a2a0e" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 9.5l6-4M13 7l5-4.5M11.5 11l6-2" stroke="#e8a63a" stroke-width="1.6" stroke-linecap="round"/></svg>'
 };
 // The command frame inside #b3-list (wide screens beside the acting member; short and upright screens where the list docks).
-function b3CmdHtml(u,wide) {
+function b3CmdHtml(u) {
   const W=B3_FORECAST,rc=b3pOn()?(b3Rec()||null):null,recK=rc?(String(rc.skill).indexOf('ruckus:')===0?'combo':'moves'):null;
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,arc=[0,14,20,14,0],tilt=[4,1.5,0,-1.5,-4];
+  const ttl=u.name;
   const rows=B3_CMD.map((k,i)=>{ const st=b3CmdState(k),hi=B3.cmdSel===i&&B3.keys;
-    return '<button type="button" class="cmr k-'+k+(st.ok?'':' off')+(hi?' hi':'')+(recK===k?' rec':'')+'" data-cmd="'+k+'"'+(st.ok?'':' aria-disabled="true"')+' style="--ax:'+(wide?arc[i]:0)+'px;--tilt:'+(wide?tilt[i]:0)+'deg">'
+    return '<button type="button" class="cmr k-'+k+(st.ok?'':' off')+(hi?' hi':'')+(recK===k?' rec':'')+'" data-cmd="'+k+'"'+(st.ok?'':' aria-disabled="true"')+'>'
       +'<i class="fr f-cribbon"></i><span class="ci">'+B3_CMD_ICON[k]+'</span><b>'+btEsc(W.cmd[k])+'</b>'+(st.ok?'':'<span class="why">'+btEsc(st.why)+'</span>')+(recK===k?'<span class="tag rec">'+W.recTag+'</span>':'')+'</button>'; }).join('');
   return '<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div><div class="cmdv" role="menu">'+rows+'</div>';
 }
@@ -153,18 +153,13 @@ function b3CmdA() {
 }
 
 // ---------- Where the ribbons stand ----------
-// Wide screens: in the list's place, right edge where the list's right edge is (beside the acting member), centred on their shoulders.
-// Short and upright screens: where the list docks (CSS). Called by b3RenderList (engine/b3-book.js) in place of the move list.
-function b3PlaceCmd(el,g,wide,up) {
-  const u=B3.actor,r=wide?g.bar:null,fresh=!BL.shown||BL.actor!==u.key,enter=fresh&&B3.enterList; if(enter) B3.enterList=false;
-  el.innerHTML=b3CmdHtml(u,wide); el.className='cmdm'+(enter?' enter':''); el.dataset.actor=u.key;
-  el.style.display='flex'; el.style.transition='none'; el.style.visibility='hidden';
-  if(wide) {
-    const w=Math.min(r.w,290); Object.assign(el.style,{width:w+'px',left:(r.x+r.w-w)+'px',maxHeight:(r.bottom-r.top)+'px',height:'auto',top:r.top+'px'});
-    const h=el.offsetHeight,y=g.act?g.act.y-h*.42:r.top; el.style.top=Math.round(Math.max(r.top,Math.min(r.bottom-h,y)))+'px';
-  } else el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height='';
-  el.style.visibility='';
-  BL.actor=u.key; BL.x=wide?r.x:null; BL.rib=null; BL.shown=true;
+// Short and upright screens: where the list docks (CSS). Called by b3RenderList (engine/b3-book.js) in place of the move list. (A wide screen has the radial menu's pills.)
+function b3PlaceCmd(el) {
+  const u=B3.actor,fresh=!BL.shown||BL.actor!==u.key,enter=fresh&&B3.enterList; if(enter) B3.enterList=false;
+  el.innerHTML=b3CmdHtml(u); el.className='cmdm'+(enter?' enter':''); el.dataset.actor=u.key;
+  el.style.display='flex'; el.style.transition='none';
+  el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height='';
+  BL.actor=u.key; BL.shown=true;
   el.classList.add('show'); el.style.animation=fresh?'':'none';
 }
 // A bag item's picture: the painted one (data/item-art.js) or its emoji.

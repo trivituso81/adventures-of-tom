@@ -108,6 +108,7 @@ RIBBON_READ = """()=>{ const b=document.querySelector('#b3-app .co.rib b,.co.rib
 
 def part_a(br):
     for name, w, h, q in PAGE_SIZES:
+        if w >= 900: continue   # oldlist1: the wide sizes have the radial Double Team screen (its titles: tools/doubleteam_test.py D4 and D9), not the storybook list
         pg, errs = lab_fight(br, w, h, q, 'new1', 'a')
         t = f'titles {name}'
         check(to_partner(pg), f'{t}: a turn with a partner next came up')

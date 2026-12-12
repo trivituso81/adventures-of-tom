@@ -3,9 +3,9 @@
 // Tom: "implement a new ability menu system laid out like the above, but using totally different graphics ... the abilities should be in a vertical
 // radial layout like in the screenshot, with the minor vibe abilities on the outside and main vibe abilities on the inside, each with a header ...
 // so i can view in battle lab."
-// Where it shows: every fight Tom plays (cfg.radial: set by b3LabGo for Battle Lab fights and by b3sBegin for story fights, radialstory1) on a wide screen (Duo unfolded sideways, desktop), for the command menu
-// (Moves, Combo, Items, Guard, Escape, as one column of pills: radialmenu2) and the Moves list. The Combo list of a fight without cfg.radial, a free Skill's list and the
-// upright and short screens keep the storybook list (engine/b3-book.js b3RenderList), which hands over here.
+// Where it shows: every fight on a wide screen (Duo unfolded sideways, desktop), for the command menu (Moves, Combo, Items, Guard, Escape, as one column of
+// pills: radialmenu2), the Moves list and a free Skill's list (oldlist1, Tom 12-11: the storybook list is gone from wide screens). Only the upright and short
+// screens keep the storybook list (engine/b3-book.js b3RenderList), which hands over here.
 // Layout, in design pixels of #b3-bar: two curved columns of pills directly LEFT of the acting member, bowed around them (the middle pill farthest out,
 // as in Tom's screenshot). Inner column: the Main Vibe (its Basic, its Skills, the Rank locks). Outer column: the Minor Vibe(s); Pick-Me-Up sits at the
 // foot of the outer column, or of the inner one when there is no Minor Vibe. Each column has a header (the Vibe's icon, name, Rank title, Rank stars).
@@ -68,11 +68,8 @@ function b3rTile(state,wells) {
 
 // Wanted on this render? (b3RenderList asks before drawing its own list.)
 function b3RadWant(g) {
-  if(!g||g.mode!=='wide'||!B3SB.on||!B3.F||!B3.cfg||!B3.cfg.radial) return false;
-  if(!B3.active||battle.state!=='command'||B3.ui!=='deck'||!B3.actor||(B3.menu!=='moves'&&B3.menu!=='cmd'&&B3.menu!=='items'&&B3.menu!=='combo')) return false;
-  if(b3Granted()===B3.actor) return false;   // a free Skill's list keeps the storybook list
-  try { if(localStorage.getItem('aot-b3-radial')==='off') return false; } catch(e) {}
-  return true;
+  if(!g||g.mode!=='wide'||!B3SB.on||!B3.F) return false;
+  return !!(B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor&&(B3.menu==='moves'||B3.menu==='cmd'||B3.menu==='items'||B3.menu==='combo'));
 }
 function b3RadEl() {
   let el=$('b3-rad'); const bar=$('b3-bar'); if(!bar) return null;
@@ -149,7 +146,7 @@ function b3rColumns(u) {
     if(x.menu&&x.menu!=='moves') return;
     if(x.grp==='pocket') minor.push({i,x}); else if(x.grp==='basic') basic.push({i,x}); else if(x.grp==='any') any.push({i,x}); else main.push({i,x});
   });
-  inner.rows=basic.concat(main,blLocked(u,V1).map(n=>({lock:n})));
+  inner.rows=basic.concat(main,b3Granted()===u?[]:blLocked(u,V1).map(n=>({lock:n})));   // oldlist1: a free Skill's list shows only what the grant allows
   if(minor.length) {
     const mv=minorV.find(v=>minor.some(r=>B3_VIBES[v].skills.includes(r.x.S.id)||B3_VIBES[v].basic===r.x.S.id))||minorV[0];
     outer.head=mv?{vid:mv,v:b3VibeOf(mv),rank:blVibeRank(u,mv),word:B3R_W.minor}:null;
@@ -184,7 +181,7 @@ function b3rPill(r,have,af,pv,u) {
     +b3rTile(state,wells.length?wells:[B3R_FC.off])
     +'<span class="wl">'+b3rTileIcons(fx)+'</span>'
     +'<span class="nm"><b>'+btEsc(x.name)+'</b>'+wk+'</span>'
-    +'<span class="cp"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
+    +'<span class="cp'+(c.word===''?' wd':'')+'"><b>'+btEsc(c.n)+'</b>'+(c.word===''?'':'<i>'+btEsc(B3_FORECAST.pepWord)+'</i>')+'</span></div>';
 }
 
 // radialmenu6 (Tom 12-05 14:10: "here are all the vibe icons for the abilities menu"): the badge shows his sticker emblem of the Vibe (cream and navy,
@@ -286,7 +283,7 @@ function b3RenderRadial(g) {
     if(L.C.head) h+='<div class="hdw" style="left:'+((L.hx!=null?L.hx:f.x)-30)+'px;top:'+((L.hy!=null?L.hy:L.y0)-(L.C.head.turn?56:P.HH-6))+'px">'+b3rHead(L.C.head)+'</div>';   // the turn plate has no Rank strip, so it sits closer (radialmenu5)
     L.rows.forEach(o=>{ h+='<div class="rpw" style="left:'+o.x+'px;top:'+o.y+'px;width:'+P.PW+'px;height:'+P.PH+'px">'+(o.r.cmd?b3rCmdPill(o.r.cmd,o.r.ci):b3rPill(o.r,have,af,pv,u))+'</div>'; }); });
   // radialmenu4: Back and the Overpep switch are Tom's two navy chips under the outer column (b3rControls); the switch shows once Overpep is open for a move on the list
-  if(!cmd) h+=b3rControls(lay,P,g,B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));
+  if(!cmd&&b3Granted()!==u) h+=b3rControls(lay,P,g,B3.deck.some(x=>(!x.menu||x.menu==='moves')&&x.ov));   // oldlist1: a free Skill has no Back (it must be taken) and no Overpep
   // the ability card: after a tap and hold (or while the keys move the highlight), directly left of that move's pill
   const sel=B3.deck[B3.sel],hiO=cmd?null:lay.flatMap(L=>L.rows).find(o=>!o.r.lock&&!o.r.lbl&&o.r.i===B3.sel),showCard=!cmd&&sel&&sel.S&&hiO&&(B3RAD.peek===B3.sel||B3.keys);
   if(showCard) h+='<div class="rcw" data-cy="'+(hiO.y+P.PH/2)+'" style="left:'+Math.max(6,hiO.x-P.CARD-12)+'px;top:'+top+'px;width:'+P.CARD+'px">'+b3rCard(sel,u,have,cols)+'</div>';

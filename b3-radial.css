@@ -59,6 +59,7 @@
 #b3-rad .rp .cp b{font:900 20px/.9 var(--s-disp)}
 #b3-rad .rp .cp i{font:800 12.5px/1 var(--s-disp);font-style:normal}
 #b3-rad .rp.basic .cp b{font-size:18px}
+#b3-rad .rp .cp.wd b{font-size:13px;letter-spacing:.2px}   /* oldlist1: the word Free (a free Skill's turn) fits inside the navy cost cap */
 #b3-rad .rp.off .nm b,#b3-rad .rp.off .wk{color:var(--r3-grey)}
 #b3-rad .rp.off .wk .hrt{filter:grayscale(1) opacity(.7)}
 #b3-rad .rp.off .wl img{opacity:.85}

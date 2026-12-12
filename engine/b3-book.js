@@ -246,14 +246,13 @@ function b3Set(o) {
 // ================================================================================================================================
 // The list of moves (card c-b3port2; plan "Port to the game" G2 point 4, G4 R3 to R11 and R17, I3 R18 to R23, I4 R28).
 // #b3-list is the mock's #bar: drawn from B3.deck (engine/b3-deck.js) by b3RenderList, which follows the mock's barHtml, sections, secHtml, rowHtml and
-// priceHtml, and its showBar (side note first, the pointer, the 180 ms slide). The class names are the mock's own (.ttl, .pnl, .scr,
-// .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk, .beak, .dscroll); the rules are in b3-book.css.
-// Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen puts it in the
-// side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
+// priceHtml. The class names are the mock's own (.ttl, .pnl, .scr, .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk); the rules are in b3-book.css.
+// Where it lives: only on short and upright screens, in the side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
+// A wide screen never shows it: the radial menu (engine/b3-radial.js) is the only ability menu there (oldlist1, Tom 12-11).
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
 // shows only while it is highlighted (a Combo is chosen in the battle menu's Combo entry). A free Skill's list is one Free section.
 // ================================================================================================================================
-const BL={x:null,actor:null,key:'',shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
+const BL={actor:null,shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
 const blFR=c=>'<i class="fr '+c+'"></i>';
 const blStarArt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
 const blHeart='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c8362c"/></svg>';
@@ -321,16 +320,17 @@ function blSwitchTab() {
 function b3RenderList() {
   if(typeof b3RadHide==='function'&&!(B3SB.on&&b3RadWant(B3SB.g))) b3RadHide();   // radialmenu1
   const el=$('b3-list'),app=$('b3-app'); if(!el||!B3.F||!B3.view) return;
-  const g=B3SB.on?B3SB.g:null,wide=!!g&&g.mode==='wide',up=!!g&&g.mode==='up',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
-  b3ListHome(g);
+  const g=B3SB.on?B3SB.g:null,up=!!g&&g.mode==='up',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
+  b3ListHome();
   app.classList.toggle('rose',b3pOn());
   if(!cmd||B3.menu==='run') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; return; }
-  if(typeof b3RadWant==='function'&&b3RadWant(g)) { el.classList.remove('show'); el.style.display='none'; BL.shown=false; b3RenderRadial(g); return; }   // radialmenu1 and radialmenu2: the Moves list and the command menu of Battle Lab fights on a wide screen (engine/b3-radial.js)
-  if(B3.menu==='cmd') { b3PlaceCmd(el,g,wide,up); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
-  const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn(),side=wide?'rib':false;
+  // oldlist1 (Tom 12-11: "why do these assets and code even exist in the repo still? remove them all"): a wide screen always has the radial menu (engine/b3-radial.js);
+  // this list is drawn only on short and upright screens.
+  if(g&&g.mode==='wide') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; if(b3RadWant(g)) b3RenderRadial(g); return; }
+  if(B3.menu==='cmd') { b3PlaceCmd(el); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
+  const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn();
   const pv=B3.pvNow,os=b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[],rec=rose?(b3Rec()||null):null;
   const partner=blPartner(u),names={a:u.name,p:partner};
-  let rib=null;
   const price=(x,r)=>{
     if(r.free) return '<span class="pc2 free">'+W.free+'</span>';
     if(x.ruckus) return '<span class="pc2 cmb">'+x.P.cost+'%</span>';
@@ -347,22 +347,16 @@ function b3RenderList() {
     if(hi&&af.length&&pv&&pv.P) { const T=pv.P.tgts; peeve=af.some(t=>T[t.key]&&T[t.key].peeve); resist=!peeve&&af.length===1&&!!(T[af[0].key]&&T[af[0].key].resist); }
     else if(!hi&&x.S&&x.S.power) peeve=bxPeeve(x,false,u);
     const recMe=rose&&rec&&rec.skill===x.id;
-    // deckfit3: on a wide screen the highlighted row's own Weak! line is the unselected one (hidden under its scroll), so highlighting a row never changes its height;
-    // the scroll says what the aimed monster takes
-    const pvRow=side==='rib'&&hi?(x.S&&x.S.power?bxPeeve(x,false,u):false):null;
-    const wkRow=pvRow==null?null:pvRow?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const wk=peeve?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':resist?'<span class="wk">'+btEsc(bxW(W.resist,{flavor:''}).trim())+'</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const ic=x.item?'<span class="em it">'+b3ItemPicHtml(x.item)+'</span>':rose?'<span class="em">'+(x.ruckus?bpIcon('b3_ruckus',28):fl.map(f=>bpIcon(B3P_FLAV[f],28)).join(''))+'</span>':blFlIcon(fl[0]||'support');
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
     const kind=bxKind(x);
     const txt=btEsc(bxW((hi&&det?desc:short)||'',names))+(hi&&why&&(x.ruckus||x.item)?' <b class="why">'+btEsc(why[0].toUpperCase()+why.slice(1))+'.</b>':'');
-    // v12overpep: the Overpep pill (spec 2.3 and 2.7): above Use on the scroll, at the foot of the open line on the other screens. Not in Rose Mode (the entry has no `ov` there).
+    // v12overpep: the Overpep pill (spec 2.3 and 2.7), at the foot of the open line. Not in Rose Mode (the entry has no `ov` there).
     const ovp=hi&&x.ov?'<button type="button" class="ovp'+(x.over?' on':'')+(x.ov.why&&!x.over?' no':'')+'" data-over="1" aria-pressed="'+!!x.over+'" title="'+btEsc(x.over?W.ovOn:x.ov.why||W.ovHint)+'"><b>'+btEsc(W.ovName)+'</b><span>'+btEsc(bxW(W.ovCost,{n:B3_RULES.overpep.pep}))+'</span></button>':'';
-    if(hi) rib={ovp,top:price(x,r)+wk,id:i,poor:!!why,use:x.item&&x.S.target==='all_family'?W.itUseAll:W.use,
-      plq:x.item?'<span class="rp it"><b>'+btEsc(W.itCat[x.cat])+'</b></span>':'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?(x.P.partner?bxW(W.withP,{p:x.P.partner.name}):W.badge.combo):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
-    const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt+ovp:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
+    const line=hi||det?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt+ovp:btEsc(bxW(short,names)))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
-      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+(wkRow==null?wk:wkRow)+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
+      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+wk+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
   };
   const sec=s=>{
     const spine=s.vibe?(()=>{ const art=blVibeArt(s.vid),rk=s.vibe&&!b3IsFree(s.vid)?blVibeRank(u,s.vid):0;
@@ -376,62 +370,30 @@ function b3RenderList() {
   const hasMin=!free&&B3.menu==='moves'&&blHasMinor(u),he=B3.deck[B3.sel]; if(!hasMin) BL.tab='main'; else if(he&&(!he.menu||he.menu==='moves')) BL.tab=blTabOf(he);
   const secs=blSections(u,free,BL.tab),otherTab=BL.tab==='minor'?'main':'minor',
     pen=hasMin?'<button type="button" class="pen '+otherTab+'" data-pen="'+otherTab+'" aria-label="'+btEsc(W.penTip[otherTab])+'" title="'+btEsc(W.penTip[otherTab])+'"><i></i><b>'+btEsc(W.pen[otherTab])+'</b></button>':'';
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+pen+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const ttl=u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+pen+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
-  const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
-  const r=up||g&&g.mode==='short'?null:g.bar;
+  const slide=BL.shown?null:'in';
   const enter=slide==='in'&&B3.enterList; B3.enterList=false;   // the first list of a fight comes in with the turn bar (deckfit2, b3IntroIn)
-  el.innerHTML=frame; el.className=(side?'rib':'')+(free?'':' hasbk')+(det?' det':'')+(r&&r.w<300?' nw':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
+  el.innerHTML=frame; el.className=(free?'':'hasbk')+(det?' det':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
   el.style.display='flex'; el.style.visibility='hidden';
   const scr=el.querySelector('.scr');
-  // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
-  const sliding=wide&&BL.slideAt&&performance.now()-BL.slideAt<260&&BL.x===r.x;
-  if(wide) { Object.assign(el.style,{width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:'auto'}); if(!sliding) el.style.left=r.x+'px'; }   // (b3port5: the else belonged to the first if, so a render during the slide wiped the width and the top and the list jumped to the corner)
-  else { el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height=''; }
+  el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height='';
   // rows sit inside sections, so the highlighted row is measured against the scroll box
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
   if(hiEl) { const abs=e=>{ let y=0; for(let n=e;n;n=n.offsetParent) y+=n.offsetTop; return y; },inS=e=>abs(e)-abs(scr)-scr.clientTop,   // layout positions, not screen rectangles: the rotated iPhone turns the screen's axes
-      top=inS(hiEl)-6,bt=ds&&!side?ds:hiEl,bot=inS(bt)+bt.offsetHeight+8;
+      top=inS(hiEl)-6,bt=ds||hiEl,bot=inS(bt)+bt.offsetHeight+8;
     if(bot>scr.scrollTop+scr.clientHeight) scr.scrollTop=bot-scr.clientHeight; if(top<scr.scrollTop) scr.scrollTop=top; }
   const upd=()=>{ const m=el.querySelector('.more'),left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;
     if(left&&!m) { const e=document.createElement('span'); e.className='more'; e.textContent=W.moreBelow; el.querySelector('.pnl').appendChild(e); } else if(!left&&m) m.remove(); };
   upd(); scr.onscroll=upd;
-  // the pointer on the frame's right edge, at the acting member's shoulder height (wide screens)
-  const pn=el.querySelector('.pnl');
-  if(wide&&g.act&&pn) { const bk=document.createElement('i'); bk.className='beak'; const y=g.act.y-r.top-pn.offsetTop; bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px'; pn.appendChild(bk); }
-  BL.rib=rib; b3PlaceScroll(el,scr,g,r,rib,det);
-  const so=scr.onscroll; scr.onscroll=()=>{ so&&so(); b3PlaceScroll(el,scr,g,r,BL.rib,det,true); };
-  // a turn change slides the list from where it stood to the new member (180 ms)
-  const ox=BL.x,nx=wide?r.x:null; BL.x=nx;
-  el.style.visibility='';
-  if(wide&&slide==='slide'&&ox!=null&&Math.abs(ox-nx)>1) { el.style.transition='none'; el.style.left=ox+'px'; void el.offsetWidth; el.style.transition='left .18s ease-out'; el.style.left=nx+'px'; BL.slideAt=performance.now(); }
-  else if(!sliding) el.style.transition='none';
-  el.classList.add('show'); if(side) el.classList.add('rib'); if(det) el.classList.add('det');
-  el.style.animation=slide==='in'||slide==='slide'?'':'none'; BL.shown=true;
+  el.style.visibility=''; el.style.transition='none';
+  el.classList.add('show'); if(det) el.classList.add('det');
+  el.style.animation=slide==='in'?'':'none'; BL.shown=true;
 }
-// The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select, R29 to R35; the mock's placeScroll). The gold row stays in the list; a
-// parchment scroll hangs from its right end, 7 px inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with
-// Details on) and the Use button. It may hang below the frame, never onto a party card or off the screen: it slides up along the frame's edge instead.
-function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
-  const old=bar.querySelector('.dscroll'); if(old) old.remove(); const hi=scr.querySelector('.row.hi');
-  if(!g||g.mode!=='wide'||!hi||!rib) return;
-  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
-  if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
-  const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
-  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p>'+(rib.ovp||'')+'<button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+btEsc(rib.use||B3_FORECAST.use)+'</button><i class="curl"></i>';
-  bar.appendChild(d);
-  const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
-  Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});
-  // measured from its laid-out size: the drop-down animation starts squashed
-  const d0=d.getBoundingClientRect(),dr={left:d0.left,right:d0.left+d.offsetWidth*z,top:d0.top,bottom:d0.top+d.offsetHeight*z}; let lim=innerHeight-6;
-  for(const e of document.querySelectorAll('#b3-cards .pc')) { const c=e.getBoundingClientRect(); if(c.width&&dr.right>c.left+2&&dr.left<c.right-2) lim=Math.min(lim,c.top-6); }
-  if(dr.bottom>lim) { top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z); d.style.top=top+'px'; }
-  const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length+':'+det; if(moved||BL.key===key) d.classList.add('still'); BL.key=key;
-}
-// Where the list lives: a wide screen puts it in the design layer; a short or upright screen puts it in #b3-side, which is placed at the mock's own spot.
-function b3ListHome(g) {
+// Where the list lives: in #b3-lw, which a short or upright screen places at the mock's own spot (a wide screen hides it, oldlist1).
+function b3ListHome() {
   const el=$('b3-list'); if(!el) return;
-  const want=g&&g.mode==='wide'?$('b3-bar'):$('b3-lw'); if(want&&el.parentNode!==want) { want.appendChild(el); BL.x=null; }
+  const want=$('b3-lw'); if(want&&el.parentNode!==want) want.appendChild(el);
 }
 
 // ================================================================================================================================

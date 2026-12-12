@@ -2,7 +2,7 @@
 // engine/b3-items.js: the battle Items panel (card c-itemspanel1, Tom 2026-12-07; it replaced the radial Items screen of radialitems1).
 // Tom: "Replace the current battle Items screen ... with ONE compact smoky-glass panel built for browsing items, plus a lightweight targeting state that uses the real
 // party cards / enemy. Landscape only (Surface Duo unfolded sideways, desktop). The panel may cover the battlefield."
-// Where it shows: the same screens and fights as the radial menu (b3RadWant in engine/b3-radial.js: wide screens, cfg.radial), when B3.menu is 'items'. The storybook list keeps
+// Where it shows: the same screens and fights as the radial menu (b3RadWant in engine/b3-radial.js: wide screens), when B3.menu is 'items'. The storybook list keeps
 // the Items list of every other screen. Nothing here changes a rule: the entries are the deck's own item entries (b3ItemEntries, engine/b3-command.js), the aim step is the
 // deck's (b3AimOpts, b3Use), the previews come from b3Preview.
 //

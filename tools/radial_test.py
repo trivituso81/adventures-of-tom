@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """radialmenu1: the radial ability menu (engine/b3-radial.js, b3-radial.css). Checks, at the Duo unfolded size and the desktop size, in Battle Lab fights opened
-the way Tom opens them (cfg.radial), for three turns each:
+for three turns each:
  R1 the radial menu shows on the Moves list and the storybook list does not; every move of the Moves list is one pill
  R2 the inner column holds the Main Vibe's moves, the outer column the Minor Vibe's picks (when there are any); each column has a header
  R3 no two pills overlap; every pill, header and the title are on the screen; no pill covers the acting member
@@ -13,7 +13,7 @@ the way Tom opens them (cfg.radial), for three turns each:
  R10 (radialmenu4) the tiles, headers, chips and brackets are Tom's v3 pieces (art/ui/radial3/), the well tinted per flavor, the Basic on the gold-glow tile
  R9 (radialmenu3) the Overpep switch: shown beside Back, a tap turns it on, the moves that can be Overpepped show their Overpep cost, and a tap on one uses it Overpepped
  R11 (itemspanel1) Items opens the glass panel (tools/itemspanel_test.py has its checks; radialitems1's R11 to R19 are gone); R20 the first menu's Combo ribbon reads Double Team and opens its screen
- R5 a fight started without cfg.radial (every older test) keeps the storybook list
+ R5 (oldlist1) every fight on a wide screen has the radial menu, and a free Skill's turn is radial too: no storybook list, no Back, no locks, every tile Free
  R6 no page errors; every graphic it asks for loads
 Writes tools/shots/radial-<size>-t<turn>.png.  Run: python3 tools/radial_test.py
 """
@@ -78,7 +78,7 @@ def wait_cmd(pg):
 def items_checks(pg, name, w, h):
     # itemspanel1 (Tom 2026-12-07): the radial Items screen (R11 to R19) was replaced by the Items panel; its checks are in tools/itemspanel_test.py.
     # What stays here: the first menu's ribbon names (R20) and the Double Team screen opening from it.
-    pg.evaluate("()=>b3LabReset()"); pg.evaluate("()=>{ b3Lab(0,{seed:7,radial:true}); }"); wait_cmd(pg)
+    pg.evaluate("()=>b3LabReset()"); pg.evaluate("()=>{ b3Lab(0,{seed:7}); }"); wait_cmd(pg)
     nm = pg.evaluate("()=>[...document.querySelectorAll('#b3-rad .rp.cmd .nm b')].map(e=>e.textContent)")
     check(nm == ['Abilities', 'Double Team', 'Items', 'Guard', 'Escape'], f'{name} R20: the first menu reads Abilities, Double Team, Items, Guard, Escape {nm}')
     pg.evaluate("()=>{ B3.F.ruckus=100; b3Render(); }"); pg.wait_for_timeout(200)
@@ -96,12 +96,19 @@ with sync_playwright() as p:
         ctx = br.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1); pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(f'http://127.0.0.1:{PORT}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab", timeout=60000)
-        # R5 first: a fight without cfg.radial keeps the storybook list
+        # R5 first (oldlist1): any fight on a wide screen is radial, and a free Skill's turn too
         pg.evaluate("()=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; if(layout.rotated) toggleLayout(); b3Lab(0,{seed:7}); }")
         wait_turn(pg)
-        v = pg.evaluate(LOOK)
-        check(not v['on'] and v['listShown'], f'{name} R5: a fight without cfg.radial shows the storybook list, not the radial menu')
-        pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7,radial:true}); }")
+        c = pg.evaluate("()=>({menu:B3.menu,on:document.getElementById('b3-rad').classList.contains('on'),list:getComputedStyle(document.getElementById('b3-list')).display!=='none'})")
+        check(c['on'] and not c['list'], f'{name} R5: a fight on a wide screen shows the radial menu, never the storybook list {c}')
+        pg.evaluate("()=>{ window.__LE.b3Set({free:{maxPep:6,free:true}}); b3OpenDeck(); }"); pg.wait_for_timeout(300)
+        fr = pg.evaluate("""()=>({menu:B3.menu,list:getComputedStyle(document.getElementById('b3-list')).display!=='none',on:document.getElementById('b3-rad').classList.contains('on'),
+          tiles:[...document.querySelectorAll('#b3-rad .rp[data-i]')].map(p=>p.querySelector('.cp b').textContent),locks:document.querySelectorAll('#b3-rad .rp.lock').length,
+          back:!!document.querySelector('#b3-rad .bk')})""")
+        check(fr['menu'] == 'moves' and fr['on'] and not fr['list'] and fr['tiles'] and all(t == 'Free' for t in fr['tiles']) and not fr['locks'] and not fr['back'],
+              f'{name} R5: a free Skill\'s turn is the radial menu with only Free tiles, no locks and no Back {fr}')
+        pg.screenshot(path=os.path.join(OUT, f'radial-{name}-free.png'))
+        pg.evaluate("()=>{ window.__LE.b3Set({free:false}); b3LabReset(); b3Lab(0,{seed:7}); }")
         for turn in range(3):
             wait_turn(pg, f'{name} turn {turn}')
             v = pg.evaluate(LOOK); tag = f'{name} turn {turn} ({v["actor"]})'

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """doubleteam1: the Double Team screen of the radial menu (engine/b3-radial-dt.js, b3-radial-dt.css; card c-doubleteam1, Tom 2026-12-05). Checks, at the Duo unfolded
-size (951 x 648) and the desktop size (1440 x 900), in Battle Lab fights opened with cfg.radial:
+size (951 x 648) and the desktop size (1440 x 900), in Battle Lab fights:
  D1 the first menu's Double Team pill opens ONE column (a pair header and exactly two tiles, no extra window, no storybook list); the cursor opens on Double Team,
     whatever the gauge says; every part is on the screen and nothing overlaps the acting member
  D2 availability follows the stored gauge (not rounded): below 50 neither tile, 50 to 99 only Double Team, 100 both; a tile that cannot be used shows ONE short reason
@@ -32,7 +32,7 @@ def check(ok, what):
     print(('ok   ' if ok else 'FAIL ') + what)
     if not ok: fails.append(what)
 
-BOOT = "()=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; if(layout.rotated) toggleLayout(); b3Lab(0,Object.assign({seed:7,radial:true},window.__opt||{})); }"
+BOOT = "()=>{ b3LabReset(); splash.active=false; document.getElementById('splash').hidden=true; if(layout.rotated) toggleLayout(); b3Lab(0,Object.assign({seed:7},window.__opt||{})); }"
 def start(pg, opt=None):
     pg.evaluate("o=>{ window.__opt=o||{}; }", opt)
     pg.evaluate(BOOT)
@@ -165,11 +165,11 @@ with sync_playwright() as p:
         pg.evaluate("()=>{ B3DT.pend={}; }")
         saved = pg.evaluate("()=>JSON.stringify(Object.keys(localStorage).filter(k=>/dt|double/i.test(k)))")
         check(saved == '[]', f'{name} D10: nothing about the flash is saved ({saved})')
-        # a storybook (non-radial) fight keeps the storybook Combo list and its own gauge
+        # oldlist1: every fight on a wide screen opens this screen; the storybook Combo list never shows here
         pg.evaluate("()=>{ b3LabReset(); b3Lab(0,{seed:7}); }"); pg.wait_for_function("()=>B3.active&&battle.state==='command'&&B3.ui==='deck'&&B3.actor", timeout=90000); pg.wait_for_timeout(400)
         gauge(pg, 60); pg.evaluate("()=>b3CmdPick('combo')"); pg.wait_for_timeout(400)
         sb = pg.evaluate("()=>({menu:B3.menu,rad:document.getElementById('b3-rad')?document.getElementById('b3-rad').classList.contains('on'):false,list:getComputedStyle(document.getElementById('b3-list')).display!=='none'})")
-        check(sb['menu'] == 'combo' and not sb['rad'] and sb['list'] , f'{name} D1: a fight without cfg.radial keeps the storybook Combo list ({sb})')
+        check(sb['menu'] == 'combo' and sb['rad'] and not sb['list'], f'{name} D1: any fight shows the Double Team screen, never the storybook Combo list ({sb})')
         check(not errs, f'{name}: no page errors {errs[:3]}')
         ctx.close()
 
