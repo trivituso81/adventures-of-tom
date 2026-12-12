@@ -40401,7 +40401,7 @@
    "id": "c-route3lock1",
    "tag": "route3lock1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "thread": "tool-studio",
    "night": false,
@@ -40409,7 +40409,7 @@
    "created": "2026-12-12",
    "changed": "2026-12-12",
    "blocks": [],
-   "next": "Write Tom's post-watch routing into the dispatcher, the brief and the prompt files: Tier 0 is lowering the guard, the run stop and the dodge; the hit and the level up are Turbo bridges, the knock-out's second half is an H3 Max bridge. Recompute a Vibe's and a kit's ceiling. $0.00.",
+   "next": "In progress: the post-watch routing goes into the dispatcher, the brief, prompts.json and the wiring template, with bridge prompts for the hit, ko2 and the level up, and the new ceilings. $0.00.",
    "prompt": {
     "what": "Locks the routing Tom gave after his Tier 0 watch in the dispatcher, the brief and the prompts. Spends nothing.",
     "before": [
@@ -40427,6 +40427,10 @@
     {
      "d": "2026-12-12",
      "t": "Made in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:55)."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:55)."
     }
    ],
    "after": "nothing for Tom: c-tnbkf1"
