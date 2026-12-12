@@ -39607,12 +39607,12 @@
    "id": "c-animpace1",
    "tag": "animpace1",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
    "title": "Battle pacing: talk over action, live holds, tiered effects",
-   "next": "Building in five parts (animpace1a to animpace1e), $0.00: (a) Tom's new motion minimums in the docs and a pacing test that measures all 57 assembled moves and never lets one get worse; (b) one shared painted effects kit with a preset per tier, and the old code-drawn bursts, blobs, blinks and flashes replaced; (c) held poses get small life (lean, settle, squash, slow camera drift) and fast parts get afterimages; (d) the spoken line starts over the action instead of a frozen pose, piloted on Hold On, It's Paused! first; (e) all 57 measured again and one reel for Tom. No new pictures, clips or sounds. Fix 4 (paid character bridges for the 8 Capstones and 24 other moves) stays on hold.",
+   "next": "Part animpace1a shipped. Next: write Tom's override text into the standing docs (first push), then parts animpace1b to animpace1e, one push each, $0.00. Fix 4 stays on hold.",
    "created": "2026-12-11",
    "changed": "2026-12-12",
    "blocks": [],
@@ -39627,7 +39627,7 @@
     ],
     "model": "Claude Fable 5.2 (row E, condition 3: Tom's work order names Fable)",
     "effort": "xhigh (many engine files, move files, docs and tests that touch each other; Tom's work order names xhigh)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md, claude/battle-spec-v12.1.md section 2.8 and the work order claude/animpace1-workorder.md, then card c-animpace1 in data/board.json. Your first push is the commit board: start c-animpace1. Continue with the first part of the work order that docs/CHANGES.md does not show as shipped (animpace1a to animpace1e, one push per part, the tests named in the work order before each push). Spend nothing: no fal, no ElevenLabs, no new pictures, clips or sounds. Fix 4 stays on hold. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, docs/MOVE_FILES.md, claude/battle-spec-v12.1.md section 2.8 and the work order claude/animpace1-workorder.md, then card c-animpace1 in data/board.json. Your first push is the commit board: start c-animpace1. First write Tom's approved overrides (card history, 12-11 21:45, and claude/animpace1-workorder.md) into CLAUDE.md, claude/animation-studio.md, claude/battle-spec-v12.1.md 2.8, claude/studio/polish-loop.md, docs/MOVE_FILES.md and claude/canon-addendum.md (part animpace1a left this undone). Then continue with the first part of the work order that docs/CHANGES.md does not show as shipped (animpace1a to animpace1e, one push per part, the tests named in the work order before each push). Spend nothing: no fal, no ElevenLabs, no new pictures, clips or sounds. Fix 4 stays on hold. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
@@ -39645,6 +39645,10 @@
     {
      "d": "2026-12-12",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Rescue decided START NEXT: part animpace1a is shipped; parts b to e (painted effects kit, live holds, talk over action, re-measure and reel) are engine work for Fable 5.2 xhigh, too big for a rescue. The override text in CLAUDE.md, animation-studio.md, battle-spec-v12.1.md 2.8, polish-loop.md, MOVE_FILES.md and canon-addendum.md is still unwritten (auto mode blocked it earlier); the next session writes it first, quoting Tom's 12-11 21:45 overrides from the card history and claude/animpace1-workorder.md."
     }
    ],
    "after": "nothing for Tom: end",
@@ -39654,8 +39658,7 @@
     "why": "Quiet: the conversation may have stopped",
     "url": "https://claude.ai/code/cse_01RXeukGVbzU9Kd1Mbb3pnpC",
     "prev": ""
-   },
-   "started_at": "2026-12-12T08:07:04+00:00"
+   }
   },
   {
    "id": "t-pipev2-turbo-verdict",
