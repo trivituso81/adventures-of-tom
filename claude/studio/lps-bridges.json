@@ -55,43 +55,99 @@
   "needle_note": "if the video model refuses the needle, the syringe is drawn with its orange cap on (brief)"
  },
  "timeline": [
-  {"s": [0.0, 0.45], "what": "her run video takes her to the monster (exists, not paid)"},
-  {"s": [0.45, 0.95], "what": "bridge 1 (standing to lps-A), speed 1.84x"},
-  {"s": [0.95, 2.8], "what": "hold lps-A / lps-Aopen, line 0.95 to 2.75 s"},
-  {"s": [2.8, 3.05], "what": "bridge 2 (lps-A to lps-B), speed 3.68x; the hit lands at 3.05 s with lps-prop-pinch at the needle tip on the monster's front (a punch, Pinched)"},
-  {"s": [3.05, 3.1], "what": "hold lps-B"},
-  {"s": [3.1, 3.35], "what": "bridge 2 played backward, free"},
-  {"s": [3.35, 3.62], "what": "bridge 1 played backward, free (syringe goes behind her back, arms hang down)"},
-  {"s": [3.62, 4.0], "what": "her run video takes her home (exists, not paid)"}
+  {
+   "s": [
+    0.0,
+    0.45
+   ],
+   "what": "her run video takes her to the monster (exists, not paid)"
+  },
+  {
+   "s": [
+    0.45,
+    0.95
+   ],
+   "what": "bridge 1 (standing to lps-A), speed 1.84x"
+  },
+  {
+   "s": [
+    0.95,
+    2.8
+   ],
+   "what": "hold lps-A / lps-Aopen, line 0.95 to 2.75 s"
+  },
+  {
+   "s": [
+    2.8,
+    3.05
+   ],
+   "what": "bridge 2 (lps-A to lps-B), speed 3.68x; the hit lands at 3.05 s with lps-prop-pinch at the needle tip on the monster's front (a punch, Pinched)"
+  },
+  {
+   "s": [
+    3.05,
+    3.1
+   ],
+   "what": "hold lps-B"
+  },
+  {
+   "s": [
+    3.1,
+    3.35
+   ],
+   "what": "bridge 2 played backward, free"
+  },
+  {
+   "s": [
+    3.35,
+    3.62
+   ],
+   "what": "bridge 1 played backward, free (syringe goes behind her back, arms hang down)"
+  },
+  {
+   "s": [
+    3.62,
+    4.0
+   ],
+   "what": "her run video takes her home (exists, not paid)"
+  }
  ],
  "bridges": [
   {
    "name": "lps1-stand-A",
    "paid": true,
-   "window_s": [0.45, 0.95],
+   "window_s": [
+    0.45,
+    0.95
+   ],
    "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
    "last": "art/raw/keyframes/deedee-registered-nut/lps-A.png",
-   "out": "art/raw/clips/lps-bridge1-stand-A-t1.mp4",
-   "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+   "out": "art/raw/clips/lps-bridge1-stand-A-t2.mp4",
+   "prompt": "Deedee keeps both feet planted firmly in place and keeps her eyes open throughout. Her far arm first swings swiftly behind her hip so her far hand goes behind her lab coat, then her far hand emerges from behind her hip gripping the clear plastic syringe with bright orange plunger and lifts it cleanly up to shoulder height with the silver needle pointing straight up. At the same time, the hand on the side of her SCHOOL NURSE badge lifts smoothly across her torso so its index finger touches the side of the syringe barrel.",
    "input": {
     "duration": 0.92,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true,
-    "prompt": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+    "prompt": "Deedee keeps both feet planted firmly in place and keeps her eyes open throughout. Her far arm first swings swiftly behind her hip so her far hand goes behind her lab coat, then her far hand emerges from behind her hip gripping the clear plastic syringe with bright orange plunger and lifts it cleanly up to shoulder height with the silver needle pointing straight up. At the same time, the hand on the side of her SCHOOL NURSE badge lifts smoothly across her torso so its index finger touches the side of the syringe barrel.",
     "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
     "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/lps-A.png>"
    },
    "plays": "Syringe comes out from behind her back to shoulder height. Also played backward, free, at 3.35 to 3.62 s. Risks: the syringe must come out from behind her back and not appear from nowhere; the badge is covered by the near forearm at the end (lps-A hides it, as drawn).",
    "request_id": null,
    "fal_url": null,
-   "frames_seen": null
+   "frames_seen": null,
+   "prompt_t1_failed": "Locked camera, flat grey background. A woman in her seventies with a chin-length wavy light-brown bob, gold hoop earrings, a long off-white lab coat open over a navy scrub top and navy scrub trousers, a burgundy stethoscope around her neck, a white ID badge on the lapel nearest the camera, and off-white slip-on sneakers. She starts standing with both arms hanging at her sides. Her far hand comes out from behind her back holding a clear plastic syringe with a bright orange plunger and a short silver needle, and lifts it to shoulder height with the barrel vertical and the needle pointing up. At the same time her near hand rises in front of her chest and its index finger touches the side of the barrel. Her feet stay planted in the same place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+   "t1_note": "t1 (art/raw/clips/lps-bridge1-stand-A-t1.mp4, request 01a26821-4f9d-75a0-a13c-5770ad9f7f5e) FAILED Tom QA 12-11 18:49: syringe appeared low at her far thigh with a ghost smudge on frame 1, eyes shut mid-swing. t2 is the one prompt-only retry Tom approved ($0.0736, cap $0.10). Bridge 2 t1 PASSED and is locked."
   },
   {
    "name": "lps2-A-B",
    "paid": true,
-   "window_s": [2.8, 3.05],
+   "window_s": [
+    2.8,
+    3.05
+   ],
    "first": "art/raw/keyframes/deedee-registered-nut/lps-A.png",
    "last": "art/raw/keyframes/deedee-registered-nut/lps-B.png",
    "out": "art/raw/clips/lps-bridge2-A-B-t1.mp4",
@@ -109,7 +165,8 @@
    "plays": "The lunge and the jab; the game fires the hit at 3.05 s with lps-prop-pinch at the needle tip. Also played backward, free, at 3.1 to 3.35 s. Risks: the big pose change in 0.92 s (feet slide apart and a deep lunge); the syringe must stay the same one (clear barrel, orange plunger) and end level with the needle forward; the near hand must end on her hip.",
    "request_id": null,
    "fal_url": null,
-   "frames_seen": null
+   "frames_seen": null,
+   "status": "PASS (Tom 12-11 18:49), locked as lps-bridge2-A-B-t1.mp4, no retry"
   }
  ],
  "after_bridges": {
