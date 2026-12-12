@@ -39645,6 +39645,10 @@
     {
      "d": "2026-12-12",
      "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Still running in its first conversation (00:15 Los Angeles time). Part b (engine/b3-fxkit.js, the painted effects kit, the retro purge, 13 moves raised to their payoff layers) is built and tested and is being put on top of tier0std1 before its push; parts c, d and e follow in the same conversation. Note for the rescue session: this card did not stop. Change nothing on it and build none of it."
     }
    ],
    "after": "nothing for Tom: end",
