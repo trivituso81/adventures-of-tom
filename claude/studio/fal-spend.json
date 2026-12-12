@@ -4465,6 +4465,126 @@
    "what": "rounding correction: Bria v3 0.05 per second, 30.042 s = 1.502",
    "endpoint": "bria/video/background-removal/v3",
    "n": 15
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.32,
+   "what": "H3 Max 768P idle t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "H3 Max 768P guard t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.32,
+   "what": "H3 Max 768P guardidle t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.07,
+   "what": "H3 Max 768P hit t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.07,
+   "what": "H3 Max 768P dodge t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.11,
+   "what": "H3 Max 768P ko1 t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.11,
+   "what": "H3 Max 768P ko2 t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.16,
+   "what": "H3 Max 768P victory t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.11,
+   "what": "H3 Max 768P levelup t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.07,
+   "what": "H3 Max 768P runstart t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.07,
+   "what": "H3 Max 768P runab t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.07,
+   "what": "H3 Max 768P runba t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "H3 Max 768P give t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.08,
+   "what": "H3 Max 768P cast t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:59Z",
+   "move": "std_deedee_cook",
+   "usd": 0.32,
+   "what": "H3 Max 768P tired t1",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }
