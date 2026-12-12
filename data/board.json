@@ -35332,6 +35332,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (18:19) failed t-ssr-play. Frames showed Rose in the blue tee from 0.3 s to the end; the pink idle was only the recorder pre-roll before the move starts (0.25 s). Real fault fixed: PBBBBBT over the damage number (dy +95 on both blasts). Shipped as rosekf25a, $0.00 spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Part shipped as rosekf25a: Rose's Supersonic Raspberry fix: PBBBBBT no longer sits on the damage number, recordings start at the move"
     }
    ],
    "done": "2026-12-11"
@@ -40504,8 +40508,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "97c1cc993cadc9660b586065d1ff7dbc1f53c5f4",
- "synced_at": "2026-12-12T02:38:01+00:00",
+ "synced": "ab91bddc71cb88480943d7a4ba07726fc3b84c15",
+ "synced_at": "2026-12-12T02:39:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
