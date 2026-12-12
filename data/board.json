@@ -36681,16 +36681,14 @@
   {
    "id": "t-wct-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-3",
    "title": "wct: spend $0.2292 on the Bria matte for five bridges?",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "blocks": [
-    "c-wctmatte2"
-   ],
+   "blocks": [],
    "next": "All five wct raw bridges are passed. Bria matte (bria/video/background-removal/v3, $0.05 per second of video, 5 clips x 0.917 s = 4.583 s) costs $0.2292 in all ($0.0458 each), cap $0.24. The earlier $0.65 estimate used the retired v1 rate. The held stills are not in this quote. After the matte a session bakes and wires the move (small cushion slide, line Everybody sit down!, rings dropped, pink erase rule for bridge 2) and stops for your watch. Nothing is spent until you answer. This unblocks c-wctmatte2.",
    "choices": [
     "GO: spend up to $0.24 on the five mattes (Recommended)",
@@ -36704,23 +36702,30 @@
     {
      "d": "2026-12-11",
      "t": "Created by wctmatte1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (18:45): GO, combined hard cap $0.35. Run by wctmatte2: $0.337 spent."
     }
-   ]
+   ],
+   "fyi": true,
+   "answer": "GO: spend up to $0.24 on the five mattes (Recommended)",
+   "done": "2026-12-11"
   },
   {
    "id": "c-wctmatte2",
    "tag": "wctmatte2",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
    "title": "Rose wct: matte, bake and wire the Whoopee-Cushion Trap",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "nothing for Tom: end",
+   "after": "t-wct-play",
    "blocks": [],
-   "next": "Waits on Tom: t-wct-matte-go. Then matte the five bridges once each and bake and wire the move.",
+   "next": "Shipped as wctmatte2: 5 mattes, 6 cutouts, baked, wired to the 10.0 s timeline, recorded at 951x648. Waits on Tom: t-wct-play.",
    "prompt": {
     "what": "Matte Rose's five wct bridges once each, then bake and wire the Mega Whoopee-Cushion Trap.",
     "before": [
@@ -36729,7 +36734,14 @@
     "model": "Claude Sonnet 5.5 (row B: precedents bst, fil, lbp, ssr)",
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/polish-loop notes in claude/studio/polish-loop.md, claude/studio/wct-bridges.json (matte_quote, wiring_locks) and the bst and ssr bake notes. If t-wct-matte-go is answered GO, run bria/video/background-removal/v3 (background_color Transparent) once on each of the five bridge clips in art/raw/clips/, log each with tools/polish/spend.py, look at the mattes, then bake and wire with the four locks (small cushion slide wct-prop-smallcushion.png 1.9 to 2.6 s; line whoopee_sit on wct-A and wct-Aopen, wct-Dopen staged, Excuse YOU unwired; drop the 2.4 s rings step; pink-rubber erase rule for bridge 2 at 1.9 s in tools/clip-bake/bake_clip.py), record it per the polish loop, add Tom's watch card. No retry. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "wctmatte2: Tom GO. Matted 5 bridges and cut out 6 stills once each ($0.337 of the $0.35 cap), pink erase rule added, 9 clips and the small cushion baked, move wired to the locked 10.0 s timeline, rings dropped, wct_test passes, recorded at 951x648."
+    }
+   ]
   },
   {
    "id": "t-lps-bridges-qa",
@@ -37086,6 +37098,29 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-wct-play",
+   "title": "Watch Rose's Mega Whoopee-Cushion Trap",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "play",
+   "where": "phone",
+   "thread": "anim-rose-3",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-wctmatte2"
+   ],
+   "fyi": true,
+   "next": "Watch the two recordings sent in chat (wct-fight-big-951x648.mp4, wct-fight-trio-951x648.mp4), or ADMIN > BATTLE LAB > SOLO > Rose > REEL. Look for: the cushion vanishing from her hands as the small cushion slides away (no double cushion), it growing under the monsters by 3.4 s, Everybody sit down! at the start, the toot at 4.2 s, cushion gone by 8.0 s, no drawn rings.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by wctmatte2 (card c-wctmatte2)."
+    }
+   ]
   }
  ],
  "sessions": [

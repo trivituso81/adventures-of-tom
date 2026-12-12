@@ -16,7 +16,7 @@
 //   exit     {dur}                     the flat cushion fades off the ground
 // The damage and every debuff are the move's hit (timing.hits), shown by the stage player at the blast; the status pills follow 220 ms apart (timing.pills).
 const B3WP={on:false,src:null,cut:null,cush:null,burst:null,mtf:{},noSpark:false};
-const B3WP_PIC={full:'rose/cushion3q',flat:'rose/cushionflat',burst:'rose/tubaburst'};
+const B3WP_PIC={full:'rose/cushion3q',flat:'rose/cushionflat',burst:'rose/tubaburst'};   // wctmatte2: a launch may carry `small` (a baked prop, e.g. rose/wct_smallcushion) that slides in and grows into the full cushion over `grow` seconds
 const B3WP_FLIP=false;   // set true if the cushion pictures come back with the nozzle on the left (it must point right, toward the middle of the field)
 const B3WP_INK='rgba(43,33,26,.40)';
 function b3wpReset() { Object.assign(B3WP,{on:false,src:null,cut:null,cush:null,burst:null,mtf:{},noSpark:false}); if(typeof BF!=='undefined') BF.big=1; }
@@ -28,7 +28,7 @@ function b3wpAspect(key,dflt) { const A=B3G.A[key]; return A&&A.D&&A.D.w&&A.D.h?
 function b3wpPicBottom(key,x,y,w,o) {
   o=o||{}; const h=w/b3wpAspect(key,1.6),al=o.alpha==null?1:o.alpha; if(al<=.002) return;
   gfx.save(); gfx.translate(x,y); gfx.scale(o.sx||1,o.sy||1);
-  if(!b3gDraw1(key,0,-h/2,{w,h},0,{alpha:al,flip:B3WP_FLIP})&&b3gPink()&&!B3G.A[key]) b3gDrawPink({name:key.split('/')[1],size:{w,h}},0,-h/2,0,1,al);
+  if(!b3gDraw1(key,0,-h/2,{w,h},0,{alpha:al,flip:o.flip!=null?o.flip:B3WP_FLIP})&&b3gPink()&&!B3G.A[key]) b3gDrawPink({name:key.split('/')[1],size:{w,h}},0,-h/2,0,1,al);
   gfx.restore();
 }
 const b3wpFoes=()=>{ try { return B3.F.foes.filter(f=>B3P.foe[f.key]&&B3.view.u[f.key]&&!B3.view.u[f.key].ko).map(f=>f.key); } catch(e) { return []; } };
@@ -64,8 +64,8 @@ function b3wpDo(a,ctx,now) {
     case 'launch': {
       const G=b3wpGeo(); if(!G) break; let s; try { s=b3Spot(src); } catch(e) { s=null; }
       const x0=s?s.x-12:500,y0=s?Math.min(320,s.base+4):G.y;
-      B3WP.cush=Object.assign(G,{t0:now,x0,y0,dur:.85,sit:null,blast:null,exit:null}); b3Sfx('whoosh');
-      b3After(.85,()=>b3Sfx('bump'));
+      B3WP.cush=Object.assign(G,{t0:now,x0,y0,dur:a.dur||.85,small:a.small||null,grow:a.small?(a.grow||.8):0,sit:null,blast:null,exit:null}); b3Sfx('whoosh');
+      b3After(a.dur||.85,()=>b3Sfx('bump'));
       break; }
     case 'callout': b3wpCallout(a.text||'Whoopee Trap!',a.ms||1050); break;
     case 'sit': {   // dead silent: no sound on purpose
@@ -101,6 +101,13 @@ function b3wpDrawBack(t) {
   if(C) {
     const e=t-C.t0; if(e>=0) {
       let x=C.x,y=C.y,sx=1,sy=1,al=1,key=B3WP_PIC.full;
+      if(C.small&&e<C.dur+C.grow) {   // wctmatte2: the small cushion slides from Rose's hands to under the monsters, then grows into the full one (a crossfade with a size change), nothing else is drawn
+        const w0=C.w*.3,q=e<C.dur?b3wpOut(e/C.dur):1,g=e<C.dur?0:b3wpEase((e-C.dur)/C.grow),w=w0+(C.w-w0)*g; x=C.x0+(C.x-C.x0)*q; y=C.y0+(C.y-C.y0)*q;
+        gfx.save(); gfx.globalAlpha=Math.min(1,e/.08); ellipse(x,y-2,w*.46,Math.max(3,w*.05),B3WP_INK); gfx.restore();
+        b3wpPicBottom(C.small,x,y,w,{alpha:(1-g)*Math.min(1,e/.08),flip:false});
+        if(g>0) b3wpPicBottom(B3WP_PIC.full,x,y,w,{alpha:g});
+        return;
+      }
       if(e<C.dur) { const q=b3wpOut(e/C.dur); x=C.x0+(C.x-C.x0)*q; y=C.y0+(C.y-C.y0)*q; al=Math.min(1,e/.08); sx=1+.08*(1-q); sy=1-.06*(1-q); }   // skimming along the ground, stretched a little by the speed
       else if(e<C.dur+.3) { const q=(e-C.dur)/.3; sx=1+.06*Math.sin(Math.PI*q)*(1-q); sy=1-.05*Math.sin(Math.PI*q)*(1-q); x=C.x-6*Math.sin(Math.PI*q)*(1-q); }   // the skid: a little overshoot and settle
       if(C.sit!=null&&t>=C.sit&&(C.blast==null||t<C.blast)) { const q=b3wpEase((t-C.sit-.16)/.26); sx=1+.14*q; sy=1-.16*q; }   // bulges as the monsters settle onto it

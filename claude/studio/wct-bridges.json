@@ -9,7 +9,7 @@
  "banner_s": 1.5,
  "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "12-11 18:45 all five bridges PASSED. Bria matte QUOTED $0.2292 (cap $0.24), NOT RUN, waits on t-wct-matte-go.",
+ "status": "all five bridges matted and cut out ($0.337 of cap $0.35), baked and wired (wctmatte2); waits on t-wct-play.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",

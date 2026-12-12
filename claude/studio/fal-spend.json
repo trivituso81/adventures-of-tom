@@ -5288,6 +5288,54 @@
    "what": "Bria matte lgh bridge 3 (0.917 s at 0.05/s)",
    "endpoint": "bria/video/background-removal/v3",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-A",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-Aopen",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-B",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-C",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-D",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:46Z",
+   "move": "mega_whoopee_cushion_trap",
+   "usd": 0.02,
+   "what": "still cutout wct-smallcushion",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 1
   }
  ]
 }

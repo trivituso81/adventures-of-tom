@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:mega_whoopee_cushion_trap",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "clip": "rose_whoopee",
@@ -29,37 +29,102 @@
   },
   "assembly": {
    "assembling": false,
-   "budget": 6.15,
+   "budget": 10.0,
    "parts": [
     {
-     "id": "slide",
-     "clip": "rose_prank_slide",
-     "budget": 1.5,
+     "id": "b1",
+     "clip": "rose_wct_b1",
+     "budget": 0.6,
      "at": "home",
-     "start": 0,
-     "speed": 1.6,
-     "marks": {
-      "say": {
-       "f": 0.1
-      },
-      "push": {
-       "f": 0.78
-      }
+     "pad": 0,
+     "action": "Standing to A: hands go behind her back and the pink cushion comes round; she ends crouched holding it (bridge wct1, 22 pictures).",
+     "speed": 1.5283,
+     "first": "hero"
+    },
+    {
+     "id": "talk",
+     "clip": "rose_wct_helda",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "action": "A held, crouched with the cushion: \"Everybody sit down!\" from 0.6 s on the wct-A and wct-Aopen mouth swap, following the baked line, held to 1.6 s.",
+     "lipsync": {
+      "line": "rose|Everybody sit down!",
+      "sec": 1.92,
+      "hold": 1.0,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
      }
     },
     {
-     "id": "giggle",
-     "clip": "rose_prank_pose",
-     "budget": 1.0,
+     "id": "b2",
+     "clip": "rose_wct_b2",
+     "budget": 0.4,
      "at": "home",
-     "start": 4.75,
-     "speed": 1.6
+     "pad": 0,
+     "action": "A to B: she lets go of the cushion, which slides away along the ground (painted out of the clip from picture 8; the game draws it), and she ends with open empty palms (bridge wct2).",
+     "speed": 2.2925
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_wct_heldb",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "action": "B held: crouched, open empty palms, watching the cushion go.",
+     "speed": 1.4286
+    },
+    {
+     "id": "b3",
+     "clip": "rose_wct_b3",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "B to C: she stands and covers her ears, laughing (bridge wct3).",
+     "speed": 2.2925
+    },
+    {
+     "id": "heldc",
+     "clip": "rose_wct_heldc",
+     "budget": 3.0,
+     "at": "home",
+     "pad": 0,
+     "action": "C held: hands over her ears, eyes shut, laughing, while the trap goes off.",
+     "speed": 0.6667
+    },
+    {
+     "id": "b4",
+     "clip": "rose_wct_b4",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "action": "C to D: hands come down to her hips (bridge wct4).",
+     "speed": 2.2925
+    },
+    {
+     "id": "heldd",
+     "clip": "rose_wct_heldd",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "action": "D held: hands on hips, proud smirk.",
+     "speed": 0.9091
+    },
+    {
+     "id": "b5",
+     "clip": "rose_wct_b5",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "action": "D to standing: hands off her hips and clasped in front of her waist, standing (bridge wct5).",
+     "speed": 1.5283
     }
    ],
    "timing": {
     "approach": "stay",
     "hits": [
-     5.43
+     4.2
     ],
     "stagger": 0.14,
     "wrap": 0,
@@ -71,7 +136,7 @@
    "stage": {
     "steps": [],
     "setpiece": {
-     "dur": 9.97,
+     "dur": 10.0,
      "dim": 0.6,
      "steps": [
       {
@@ -103,17 +168,20 @@
        "in": 0.4
       },
       {
-       "at": "slide.say",
+       "at": 0.6,
        "do": "say",
        "kind": "whoopee_sit"
       },
       {
-       "at": "slide.push",
+       "at": 1.75,
        "do": "whoopee",
-       "beat": "launch"
+       "beat": "launch",
+       "small": "rose/wct_smallcushion",
+       "dur": 0.85,
+       "grow": 0.8
       },
       {
-       "at": 2.04,
+       "at": 2.0,
        "do": "cam",
        "zoom": 1.22,
        "on": "targets",
@@ -121,73 +189,64 @@
        "free": true
       },
       {
-       "at": 2.04,
+       "at": 2.0,
        "do": "sfx",
        "sfx": "whoosh"
       },
       {
-       "at": 3.21,
+       "at": 3.4,
        "do": "whoopee",
        "beat": "callout",
        "text": "Whoopee Trap!",
        "ms": 1050
       },
       {
-       "at": 4.81,
+       "at": 3.7,
        "do": "whoopee",
        "beat": "sit"
       },
       {
-       "at": 5.43,
+       "at": 4.2,
        "do": "whoopee",
        "beat": "blast",
        "stop": 2.8,
        "pop": 1.5
       },
       {
-       "at": 5.43,
+       "at": 4.2,
        "do": "shake",
        "amp": 14,
        "dur": 0.3
       },
       {
-       "at": 6.93,
+       "at": 7.4,
        "do": "whoopee",
        "beat": "exit",
-       "dur": 0.8
+       "dur": 0.6
       },
       {
-       "at": 6.93,
+       "at": 8.4,
        "do": "stepout",
        "px": 0,
        "in": 1.0
       },
       {
-       "at": 8.39,
+       "at": 9.3,
        "do": "dim",
        "amount": 0,
-       "out": 0.38
+       "out": 0.6
       },
       {
-       "at": 8.39,
+       "at": 9.3,
        "do": "spot",
        "amount": 0,
-       "out": 0.38
+       "out": 0.6
       },
       {
-       "at": 8.39,
+       "at": 9.3,
        "do": "cam",
        "zoom": 1,
-       "in": 0.38
-      },
-      {
-       "at": 2.4,
-       "do": "rings",
-       "on": "self_front",
-       "n": 3,
-       "dur": 1.0,
-       "px": 150,
-       "color": "#ffb3d9"
+       "in": 0.6
       }
      ]
     },
@@ -243,6 +302,15 @@
        "art-factory/refs/rose.png"
       ],
       "words": "golden brass tuba sound wave rings spreading flat across the ground, crooked storybook musical notes and comic dust puffs"
+     },
+     "rose/wct_smallcushion": {
+      "name": "Small whoopee cushion (slides in)",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.2
+      },
+      "video": "art/raw/keyframes/rose-prankster/wct-prop-smallcushion-cut.png (Tom's keyframe wct-prop-smallcushion, Bria cut-out), baked by bake_stage.py --bg alpha"
      }
     }
    }
@@ -280,6 +348,12 @@
    "at": "2026-12-02T14:40:00Z",
    "by": "claude",
    "what": "whoopee1 (Tom's work order 12-02): a 6.8 s three-act Capstone from three cutouts (engine/b3-whoopee.js): cut-in and dim, 1.34 push on Rose and her crouch-push clip, the 3/4 cushion slides right to left from her feet to under the monsters, whip-pan at 1.22, Whoopee Trap! callout, 420 ms sit-down, tuba blast at 4.37 with the hit and every debuff at once, giggle clip as she slides home, 0 ms hang. Deleted: the brace and pose parts' old steps, PFFFFRT!, the white flash, the pink glow and MASTER OF MISCHIEF."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T19:10:00-08:00",
+   "by": "claude",
+   "what": "wctmatte2: Mega Whoopee-Cushion Trap on Tom's five bridges (22 pictures each) and the stills wct-A, wct-Aopen, wct-B, wct-C, wct-D, on his locked 10.0 s timeline after the kept 1.5 s banner: bridge 1 0.0 to 0.6, the line Everybody sit down! from 0.6 to 1.6 on the A mouth swap, bridge 2 1.6 to 2.0, B held to 3.4, bridge 3 3.4 to 3.8, C held to 6.8, bridge 4 6.8 to 7.2, D held to 9.4, bridge 5 9.4 to 10.0. The small cushion (baked prop rose/wct_smallcushion) slides from her hands from 1.75 s (the cushion leaves her hands at picture 8 of bridge 2 and is painted out of the clip from there, bake_clip.py --erase pink:8) to under the monsters by 2.6 s and grows into the kept mega cushion by 3.4 s; the toot, hit, camera punch and shake are at 4.2 s; the cushion fades out by 8.0 s; the drawn rings step is dropped. Replaces the clips rose_prank_slide and rose_prank_pose."
   }
  ]
 }

@@ -3,6 +3,7 @@
 // One entry for each baked line whose mouth follows its loudness: B3LIP["<voice>|<line>"]={sec, step, env} (env: 1 where the voice is loud, one per `step` seconds).
 const B3LIP={};
 B3LIP["grace|Do NOT smudge it!"]={"sec":2.72,"step":0.05,"env":[0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,1,1]};
+B3LIP["rose|Everybody sit down!"]={"sec":1.92,"step":0.05,"env":[0,0,0,0,1,1,0,1,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,1,1,1]};
 B3LIP["rose|Grape!"]={"sec":1.12,"step":0.05,"env":[0,0,0,0,0,1,1,1,1,1]};
 B3LIP["rose|Lemon!"]={"sec":1.44,"step":0.05,"env":[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]};
 B3LIP["rose|Let's build a pillow fort, Lambys!"]={"sec":2.48,"step":0.05,"env":[0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,1,1,1,0,0,1,1,1,1,0,1,1,1]};
