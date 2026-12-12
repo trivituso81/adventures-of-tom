@@ -39184,6 +39184,89 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-gracefix1",
+   "tag": "gracefix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "thread": "anim-grace-2",
+   "title": "Grace moves: QA fixes from your 12-11 list",
+   "next": "Free fixes built: Triple-Threat clips rebaked at Grace's standing size; Safety-Scissor and Cartwheel travel to the monster; line starts with the attack in Scissor, Violin and Stickers with effects through the line; glue stream from the nozzle; easel faces Grace and a bigger Portrait finish; sounds registered for violin, glue, claps, kick, hip hop and scrunchie (synth plays until the files are made). Waiting on Tom cards t-gracefix-sounds and t-gracefix-video for the paid parts.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-gracefix-sounds",
+   "prompt": {
+    "what": "Grace QA follow-up if Tom reports a miss on the watch.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: spec and sound edits)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, card c-gracefix1 and tools/polish/gracefix_wire.py. Fix only what Tom's report names, record at 951x648, ship. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (chat, 20:52): grace move user qa (Tom 12-11 20:52): craft artist idle baselined to GBF size; safety scissor approach; violin amateur sound; stickers attack and speech at the same time (all moves); glue gun not coming out of gun; easel faces Grace and capstone effects; jazz cartwheel to the enemy; 5678 more sfx; hip hop does not look like hip hop; scrunchy sfx; triple thread more character animation."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
+    }
+   ]
+  },
+  {
+   "id": "t-gracefix-sounds",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "anim-grace-2",
+   "fyi": true,
+   "ask": "setup",
+   "title": "Make Grace's 7 new sounds (about 11 seconds)",
+   "next": "Run the sfx-gen Action once: GitHub > Actions > sfx-gen > Run workflow > dry_run false. It makes violinScreech, glueSquirt, danceClap, kickWhoosh, hipHit, hipBeat and scrunchieShimmer from data/sfx-clips.js (about 11 s of sound, one try each) and commits them. Until then the game plays a synthesized stand-in for each. Then watch Ovs (violin), Bedazzle-Gun, Five-Six-Seven-Eight, Hip-Hop and Good Scrunchie.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-gracefix1: paid step, only your tap."
+    }
+   ]
+  },
+  {
+   "id": "t-gracefix-video",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "anim-grace-2",
+   "fyi": true,
+   "ask": "decide",
+   "title": "Hip-Hop and Encore Finale need new video",
+   "next": "Decision: do you want me to write beat sheets and keyframe pictures for new videos of these two (more character animation, a real hip hop dance)? Each is a paid Animation Studio batch (pictures, then clips) that needs your paste. Reply in chat with 'redo hip hop' and/or 'redo triple threat' and I will write the plan first, nothing paid until you approve it.",
+   "choices": [
+    "Redo both (Recommended)",
+    "Redo Hip-Hop only",
+    "Redo Triple-Threat only"
+   ],
+   "leads": [
+    "Plan pages for both moves, nothing paid yet",
+    "Plan page for Hip-Hop only",
+    "Plan page for the Encore Finale only"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-gracefix1: the sounds, speed and travel fixes are free; a different dance needs new clips."
+    }
+   ]
   }
  ],
  "sessions": [
