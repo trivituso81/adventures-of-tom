@@ -36643,29 +36643,6 @@
    "rerun_at": "2026-12-12T02:34:02+00:00"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "t-wct-matte-go",
    "lane": "tom",
    "col": "up",
@@ -36717,6 +36694,29 @@
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/polish-loop notes in claude/studio/polish-loop.md, claude/studio/wct-bridges.json (matte_quote, wiring_locks) and the bst and ssr bake notes. If t-wct-matte-go is answered GO, run bria/video/background-removal/v3 (background_color Transparent) once on each of the five bridge clips in art/raw/clips/, log each with tools/polish/spend.py, look at the mattes, then bake and wire with the four locks (small cushion slide wct-prop-smallcushion.png 1.9 to 2.6 s; line whoopee_sit on wct-A and wct-Aopen, wct-Dopen staged, Excuse YOU unwired; drop the 2.4 s rings step; pink-rubber erase rule for bridge 2 at 1.9 s in tools/clip-bake/bake_clip.py), record it per the polish loop, add Tom's watch card. No retry. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
