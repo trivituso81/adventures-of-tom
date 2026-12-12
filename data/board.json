@@ -37621,7 +37621,7 @@
    "id": "c-bas2fix2",
    "tag": "bas2fix2",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-1",
@@ -37640,6 +37640,10 @@
     {
      "d": "2026-12-11",
      "t": "bas2fix2: parts retimed to his schedule; lamb is two legs, both drawn under the people: up over Tom (4.9 to 5.4) then a drop to Rose waist height (5.4 to 5.65). New fly options fdx and fdy. Zero spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as bas2fix2: Rose's Bait & Switch turn 2 back half retimed, lamb arc over Tom"
     }
    ],
    "prompt": {
@@ -41565,8 +41569,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "0368478a683df7e3d7147651172f50a925674633",
- "synced_at": "2026-12-12T03:25:34+00:00",
+ "synced": "5b68e84de02f88c74b7d76d4be0bf7235745f23c",
+ "synced_at": "2026-12-12T03:27:48+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
