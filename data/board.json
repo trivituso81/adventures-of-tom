@@ -35277,6 +35277,29 @@
      "t": "Started: Tom (17:19) sent the Fort Lamby keyframes zip (six files, three of them not Rose); (17:54) sent the missing closed-lip standing frame, mapped the files, approved a 16 px shift for flb-B and confirmed the lamby_fort line. Free prep, bridges file and quote, then stop for his GO. No session link in context, so chat url is blank."
     }
    ]
+  },
+  {
+   "id": "svc-voice-gen",
+   "service": "voice-gen",
+   "lane": "elevenlabs",
+   "col": "prog",
+   "theme": "Tools",
+   "title": "voice-gen is running",
+   "next": "voice-gen is running",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48916237121",
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen started."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
