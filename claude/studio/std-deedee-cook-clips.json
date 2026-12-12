@@ -126,7 +126,7 @@
    "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
    "last": "art/raw/keyframes/standard/deedee-cook/koa.png",
    "input": {
-    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person lowers onto one knee, the front foot planted flat and the back knee on the ground with the rear sneaker tucked behind, the head bowing and the eyes closing, the front hand coming to rest on the raised front knee and thigh and the back arm hanging down alongside the apron hem. The motion ends on the last picture, held still.",
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees buckle and the hips sink straight down in one smooth downward motion, the head and shoulders descending with them and the body never rising, hopping or stretching taller, until the person is kneeling on one knee, the front foot planted flat and the back knee on the ground with the rear sneaker tucked behind, the head bowing and the eyes closing, the front hand coming to rest on the raised front knee and thigh and the back arm hanging down alongside the apron hem. The motion ends on the last picture, held still.",
     "duration": 1.4,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
@@ -278,7 +278,7 @@
    "first": "art/raw/stage/studio-deedee-cook-idle-grey.png",
    "last": "art/raw/keyframes/standard/deedee-cook/cst.png",
    "input": {
-    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one smooth motion the person raises both open hands in front of the chest, below the chin, fingers spread naturally, feet planted, the mouth closed in a calm smile. Nothing glows and no effect appears. The motion ends on the last picture, held still.",
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one smooth motion both elbows bend upward together and both open hands rise at the same time: the far hand (nose side) opens out beside the shoulder with the palm facing the viewer, the near hand rises in front of the chest with the palm facing the viewer, fingers spread naturally, neither arm stays hanging at the side. Feet planted, the mouth closed in a calm smile. Nothing glows and no effect appears. The motion ends on the last picture, held still.",
     "duration": 1.0,
     "resolution": "768P",
     "prompt_expansion_mode": "disabled",
@@ -315,6 +315,7 @@
   "Words: none of the two screen-direction words appears in any clip (checked by substring, zero hits); arms and legs are named by distance from the viewer (\"far\", \"near\") and by the side marks Tom gave.",
   "give: the far arm (nose / apron-pocket side) extends forward with an open empty palm up; the near arm bends gently and rests near the waist (matches giv.png).",
   "levelup: elbows low, fists to shoulder height, never above the chin (the same tight geometry that passed Rose on her retry); the lvl keyframe has the fists at shoulder height.",
-  "Bria v3 matting stays HELD after H3 Max until raw clip visual QA passes."
+  "Bria v3 matting stays HELD after H3 Max until raw clip visual QA passes.",
+  "ko1 and cast prompts tightened 2026-12-11 after Home Cook QA (ko1 rose before kneeling; cast raised one hand only)."
  ]
 }
