@@ -35290,7 +35290,7 @@
    "id": "c-rosekf26",
    "tag": "rosekf26",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35321,8 +35321,13 @@
     {
      "d": "2026-12-11",
      "t": "rosekf26: flb-A, flb-Aopen, flb-B identified, prepped (flb-A shifted 2 px, flb-B 16 px as Tom approved), piccheck PASS, flb-Aopen mouth and jaw only; cozyrosie3 draws the fort from separate game props so 0 new props, lamby_fort kept (its baked clip is 2.51 s against a 1.4 s window, flagged); claude/studio/flb-bridges.json written, 2 bridges quoted $0.1472, nothing spent. Waits on t-flb-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf26: Rose's Fort Lamby remake: three keyframes prepped and committed, two bridges quoted $0.1472, nothing paid"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-flb-bridges-go",
@@ -35350,8 +35355,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf26 (card c-rosekf26)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-lgh-falcredits",
@@ -39383,8 +39393,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "062149897632e6559572d359bef71c7e74195809",
- "synced_at": "2026-12-12T02:04:32+00:00",
+ "synced": "a3242ddb526edaff432cedde35eace84da709bf3",
+ "synced_at": "2026-12-12T02:05:30+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
