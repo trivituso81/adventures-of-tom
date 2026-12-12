@@ -39268,7 +39268,7 @@
    "id": "c-rank1pep",
    "tag": "rank1pep",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle System",
    "thread": "rules-vibes",
    "title": "Rank 1 = Basic + one Skill; fights start at 0 Pep",
@@ -39297,9 +39297,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rank1pep: rankUnlock s2 2, s3 3, s4 4; a Skill row's own rank (b3SkillRank) for the two reordered kits; b3StartPep (0, Rose Mode 4). Sim check 6468 checks pass; NEW 1 3.9 to 8.4 turns, NEW 4 10.3 to 13.8, The Big One 5.13 to 5.42 rounds, all won. Nothing retuned (balance stays deferred)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rank1pep: Rank 1 is the Basic plus one Skill, and fights start with 0 Pep (4 in Rose Mode)"
     }
    ],
-   "after": "t-rank1pep-play"
+   "after": "t-rank1pep-play",
+   "done": "2026-12-11"
   },
   {
    "id": "t-rank1pep-play",
@@ -43237,8 +43242,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "9fa1d428072496e8e161e9ea244f931d4950373e",
- "synced_at": "2026-12-12T05:23:55+00:00",
+ "synced": "3b3f0d5a3a0b7c04ab439064daefecbbf43465a7",
+ "synced_at": "2026-12-12T05:55:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
