@@ -35954,7 +35954,7 @@
   {
    "id": "t-flb-matte-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-2",
@@ -35979,14 +35979,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by rosekf29 (card c-rosekf29)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered GO up to $0.16, locked timeline, keep cozyrosie3 props and effects, run full tests and record the 951x648 clip. Run by rosekf30."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "GO: matte B1, the B2 retry and the 3 stills, then bake and wire, up to $0.16 (Recommended)",
+   "note": "Tom (18:25): \"GO confirmed on t-flb-matte-go (up to $0.16 cap; list $0.1269 for B1 trimmed to 19 frames, B2 retry trimmed to 16 frames, and 3 stills). Keep the locked 7.0 s timeline (lamby_fort line at 0.5 s for full 2.51 s, flb-A/flb-Aopen hold 0.5 to 3.1 s, B2 retry 3.1 to 3.6 s, flb-B hold 3.6 to 5.4 s, reversed B2 5.4 to 5.9 s, flb-A hold 5.9 to 6.4 s, reversed B1 6.4 to 7.0 s), keep all cozyrosie3 fort props (art/stage/rose-cushionwall.webp, art/stage/rose-lambypillow.webp), effects, sounds, and tags as-is, run full move/smoke tests, and record the 951x648 Battle Lab watch clip for final sign-off.\""
   },
   {
    "id": "c-rosekf30",
    "tag": "rosekf30",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35995,7 +36002,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on t-flb-matte-go. Then matte once each (cap $0.16), bake, wire on Tom's locked timeline, stop for his watch.",
+   "next": "Matting the trimmed B1 and B2 retry and the 3 stills once each (cap $0.16), then baking and wiring Fort Lamby on Tom's locked timeline.",
    "chat": {
     "url": "none in context",
     "opening": "created by c-rosekf29"
@@ -36013,6 +36020,10 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-rosekf29 as the follow-on to Tom's matte GO."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (18:25) GO on t-flb-matte-go, up to $0.16."
     }
    ]
   },
