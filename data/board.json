@@ -35285,7 +35285,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-bake-notes.md and card c-rosekf25 in data/board.json, then change only what Tom's note on t-ssr-play names in data/moves/move-supersonic-raspberry.json through tools/polish/ssr_wire.py, test, record at 951x648 and push. Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf25",
-   "col": "up",
+   "col": "done",
    "tag": "rosekf25",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -35308,6 +35308,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf25: Rose's Supersonic Raspberry matted, baked and wired, 5.0 s, no rings, $0.2373 of matte, waiting on Tom's watch"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf25: Rose's Whoopee-Cushion Trap: bridges 1 and 5 made once each, $0.1472, raw clips ready for Tom's look"
     }
    ],
    "done": "2026-12-11"
@@ -36319,8 +36323,13 @@
     {
      "d": "2026-12-11",
      "t": "Created by rosekf24d."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
-   ]
+   ],
+   "fyi": true
   },
   {
    "id": "t-stdanim-gracelook",
@@ -40317,8 +40326,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "98539c1cc498d497b9444aa3adf129afcff698f4",
- "synced_at": "2026-12-12T02:28:13+00:00",
+ "synced": "44f14a0fff2743db696cc845c92494569cbbf4c5",
+ "synced_at": "2026-12-12T02:33:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
