@@ -19,9 +19,16 @@
   "seed": 1
  },
  "request_id": "01a268e8-94e1-7e33-b4a8-1959109fa47e",
+ "result": {
+  "completed_at": "2026-12-12T06:21:44Z",
+  "cost_usd": 0.0736,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair3-deedee-max.mp4",
+  "out_sha256": "b91e4a46e64b12f26436dc08692f189c91890fd292efae0d125976f32947e590",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/hdYsHBAIv88W1aVXpIW_X_minimax-h3.mp4"
+ },
  "runs": 1,
  "sent_at": "2026-12-12T06:20:22Z",
  "session_id": "bake-20261211-2215",
- "state": "IN_FLIGHT",
+ "state": "COMPLETED",
  "tier": 2
 }
