@@ -36759,7 +36759,7 @@
    "changed": "2026-12-11",
    "thread": "anim-deedee-1",
    "tag": "deedeekf3",
-   "next": "Waits on Tom: t-lps-bridges-qa. Then quote the matte, or retry one bridge once, or change what his note names.",
+   "next": "Ran bridge 1 retry t2 once ($0.0736). Syringe now comes from behind her hip; eyes still shut for about the first 12 of 22 pictures. Waits on Tom QA card t-lps-b1t2-qa. No Bria, no more retries.",
    "prompt": {
     "what": "Acts on Tom's QA of the two lps bridges: quotes the Bria matte, or retries one bridge once, as his answer says.",
     "before": [
@@ -36773,8 +36773,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf2 (card c-deedeekf2)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Bridge 1 t2 made once (fal 01a26828-2816-78f2-9dac-cbabcf258605), $0.0736, ledger $0.21. Syringe comes from behind her hip, then to shoulder height with finger on barrel; eyes still shut in about the first 12 of 22 pictures. Bridge 2 t1 locked. Nothing else spent."
     }
-   ]
+   ],
+   "after": "t-lps-b1t2-qa"
   },
   {
    "id": "t-dmb-bridge2-t2",
@@ -36848,6 +36853,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lps-b1t2-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Little Pinch: look at bridge 1 retry (t2)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-deedeekf4"
+   ],
+   "next": "Claude made bridge 1 once more with your prompt ($0.0736; total for the move $0.21) and sent the clip and filmstrip in chat (art/raw/clips/lps-bridge1-stand-A-t2.mp4, claude/studio/lps-bridge1-t2-strip.jpg). The syringe no longer appears low at her thigh: her far arm goes behind her hip and the syringe comes out in the hand at shoulder height, needle up, finger on the barrel. Her eyes are still shut for about the first 12 of 22 pictures. Bridge 2 (t1) stays locked. Nothing more is spent. Another bridge 1 retry is $0.0736; the Bria matte for the two clips plus 3 stills is about $0.146, quoted again first. Say your answer in chat; it is recorded here. This unblocks c-deedeekf4.",
+   "choices": [
+    "Bridge 1 t2 OK: quote the matte (Recommended)",
+    "Retry bridge 1 once more: my note says what to change (up to $0.10)",
+    "Something else is off: my note says what"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then stops for your GO.",
+    "Claude changes only what your note names and retries once, then shows you the frames.",
+    "Claude reads your note and changes only that."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf3 (card c-deedeekf3)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf4",
+   "lane": "claude",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "title": "Deedee Little Pinch: act on Tom's bridge 1 t2 QA",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "waiting_on": "tom",
+   "thread": "anim-deedee-1",
+   "tag": "deedeekf4",
+   "next": "Waits on Tom: t-lps-b1t2-qa. Then quote the matte, or retry bridge 1 once, as his answer says.",
+   "prompt": {
+    "what": "Acts on Tom's QA of bridge 1 t2: quotes the Bria matte or retries bridge 1 once.",
+    "before": [
+     "Tom answers t-lps-b1t2-qa in chat; the session records it on the card."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/lps-bridges-run1.md, claude/studio/lps-bridges.json, card c-deedeekf4 and t-lps-b1t2-qa in data/board.json. First push: board: start c-deedeekf4, recording Tom's chat answer on t-lps-b1t2-qa. Do what his answer says: matte quote first (no paid matte before his GO), or one retry of bridge 1 with only the change he names (up to $0.10); this would be the third bridge 1 try, so show every try with why it failed and the plan (three-fails rule). Log spend with tools/polish/spend.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf3 (card c-deedeekf3)."
+    }
+   ]
   }
  ],
  "sessions": [
