@@ -38437,6 +38437,35 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-lghhug2",
+   "title": "Rose Lamby Group Hug: Lambies on both sides, hug burst",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-2",
+   "tag": "lghhug2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Restaging: left and right Lamby start on either side of the monster, barely overlapping it, squeeze in, and a hug burst comes out of the monster as the hit. Zero spend.",
+   "prompt": {
+    "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-lghwatch."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lgh-matte-plan.md, tools/polish/lgh_wire.py and the answer and note on t-lghwatch in data/board.json. Your first push is the commit board: start c-lghfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lgh-bridges.json, run python3 tools/lambyhug_test.py and python3 tools/rose_pace_test.py kingdom_of_ten_thousand_blankets; the spoken second line stays unwritten unless Tom says to add it. If Something is wrong: make only the free wiring change his note names (tools/polish/lgh_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py kingdom_of_ten_thousand_blankets --sizes 951x648, send the film. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (20:28) \"i hate it - the 2 lambys overlap completely. they should start on either side of the enemy barely overlapping even if the left one is slightly off screen and then hug and there should be special effect hug coming out of the monster after the hug which is the hit\". Reopens the lock of Lamby Group Hug."
+    }
+   ]
   }
  ],
  "sessions": [
