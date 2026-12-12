@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""pipev2 and pipev2fix1 test of tools/studio/preexec_gate_v2.py: every check must pass a clean drawn clip and fail the one fault made for it, with the
+"""pipev2, pipev2fix1, halofix1 and gatefind1 test of tools/studio/preexec_gate_v2.py: every check must pass a clean drawn clip and fail the one fault made for it, with the
 right verdict and fault layer; then the three-stage matting ladder (Stage 0 local, Stage 1 hosted fal-ai/birefnet/v2/video, Stage 2 Bria v3) with a MOCKED
-send, so nothing reaches fal. Drawn frames only (tools/studio/studio_fixtures.py), then check f against the real game with clips that are already on main.
+send, so nothing reaches fal. Drawn frames (tools/studio/studio_fixtures.py), the six bake-off clips on main for the two gatefind1 regressions, then check f against the real game with clips that are already on main.
 No network, $0.00.
 Run (repo root): python3 -I tools/studio/preexec_gate_test.py [--no-smoke]     prints FAILS: [] when all pass"""
 import json, os, subprocess, sys, tempfile
@@ -100,6 +100,74 @@ check('e) a sleeve across the face for three frames: face_wipe, bridge, FAIL, fi
 one = [FX.figure(pose=i / 7, seed=i, wipe=(i == 4)) for i in range(8)]; R, f, v = run(one)
 check('e) one covered frame alone is not a wipe (2 frames or more)', 'face_wipe' not in codes(f), R['e_face_corridor'])
 
+# ---- gatefind1 (Tom 2026-12-11 22:46, card t-gatefind-go): the two misses the bake-off showed
+check('gatefind1: the two new numbers of the nose-and-mouth measure are on file beside Tom\'s (0.50 match, 0.65 step), and none of his changed', G.LIMITS['mouth_ncc'] == 0.50 and G.LIMITS['mouth_step'] == 0.65 and G.LIMITS['face_ncc'] == 0.30 and G.LIMITS['face_frames'] == 2 and G.LIMITS['halo_pct'] == 1.5)
+N10 = 10
+def eclip(**f): return [FX.figure(pose=i / (N10 - 1), seed=i, eyes=True, **{k: (v(i) if callable(v) else v) for k, v in f.items()}) for i in range(N10)]
+ec = eclip(); ee = G.find_eyes(ec[0], G.silhouette(ec[0])); mbx = G.mouth_box(ee, ec[0].shape)
+check('gatefind1 face: the two eyes of the start picture are found, and the nose-and-mouth box sits under them: the mouth is in it, the eyes are not', ee is not None and [e[:2] for e in ee] == [(170, 178), (214, 178)]
+      and mbx[0] < FX.MOUTH_AT[0] < mbx[2] and mbx[1] < FX.MOUTH_AT[1] < mbx[3] and mbx[1] > 178 + 7, (ee, mbx))
+R, f, v = run(ec)
+check('gatefind1 face: a clean clip with eyes passes; the box is placed from the eyes of both pictures and matches all the way', not f and R['e_face_corridor']['mouth']['placed'] and R['e_face_corridor']['mouth']['box_from'] == 'eyes of the start and end pictures'
+      and R['e_face_corridor']['mouth']['covered_run_frames'] == 0 and R['e_face_corridor']['mouth']['min_match'] > 0.9, (f, R['e_face_corridor']))
+cov = eclip(cover=lambda i: 4 <= i <= 6); R, f, v = run(cov); mc = R['e_face_corridor']['mouth']
+check('gatefind1 face: a sleeve over the NOSE AND MOUTH for three frames, eyes in view: the whole face box still says not covered (the old miss), the nose-and-mouth box says covered on 5, 6, 7: face_wipe, bridge, FAIL',
+      R['e_face_corridor']['covered_run_frames'] == 0 and R['e_face_corridor']['min_face_match'] > G.LIMITS['face_ncc'] and mc['covered_frames'] == [5, 6, 7] and mc['first_covered_frame'] == 5 and mc['min_step'] < G.LIMITS['mouth_step']
+      and 'face_wipe' in codes(f) and v == ('FAIL', 'bridge', 'face_wipe') and not R['e_face_corridor']['pass'], (v, R['e_face_corridor']))
+R, f, v = run(eclip(cover=lambda i: i == 5))
+check('gatefind1 face: one covered frame alone is not a cover (2 frames or more)', 'face_wipe' not in codes(f) and R['e_face_corridor']['mouth']['covered_run_frames'] == 1, R['e_face_corridor']['mouth'])
+R, f, v = run(eclip(mouth_open=lambda i: 0.7 * max(0.0, 1 - abs(i - 4.5) / 4.5))); mc = R['e_face_corridor']['mouth']
+check('gatefind1 face: a mouth that opens wide and shuts again matches neither picture mid-clip (%.2f) but arrives smoothly (least step %.2f): a face that changed, NOT a cover: PASS' % (mc['min_match'], mc['min_step']),
+      mc['min_match'] < G.LIMITS['mouth_ncc'] and mc['min_step'] >= G.LIMITS['mouth_step'] and mc['covered_run_frames'] == 0 and 'face_wipe' not in codes(f), mc)
+pl = [FX.figure(pose=i / (N10 - 1), seed=i, cover=(4 <= i <= 6)) for i in range(N10)]; R, f, v = run(pl); mc = R['e_face_corridor']['mouth']
+check('gatefind1 face: with no pair of eyes in either picture the box is NOT placed, the report says so and how to give it, and the clip is judged by the whole face box alone', mc['placed'] is False and '--mouth-box' in mc['why'] and 'face_wipe' not in codes(f), mc)
+R, f, v = run(pl, mouth_box_=mbx); mc = R['e_face_corridor']['mouth']
+check('gatefind1 face: the same clip with the box given by hand is caught', mc['placed'] and mc['box_from'] == 'given' and mc['covered_run_frames'] == 3 and 'face_wipe' in codes(f), mc)
+BK = os.path.join(ROOT, 'art/raw/clips/pipev2-bakeoff'); BJ = {j['file']: j for j in json.load(open(os.path.join(ROOT, 'claude/studio/pipev2-bakeoff.json')))['jobs']}
+def real(name):
+    j = BJ[name]; fr_, fps_, lossy_ = LM.read_frames(os.path.join(ROOT, j['out'])); h_, w_ = fr_[0].shape[:2]; return fr_, lossy_, G.fit_key(os.path.join(ROOT, j['start']), w_, h_), G.fit_key(os.path.join(ROOT, j['end']), w_, h_)
+if all(os.path.exists(os.path.join(BK, n)) for n in BJ):
+    for name in ('pair3-deedee-max.mp4', 'pair3-deedee-turbo.mp4'):
+        fr_, _, ks_, ke_ = real(name); mc = G.mouth_corridor(fr_, ks_, ke_); old = G.face_corridor(fr_, [np.ones(fr_[0].shape[:2], bool)] * len(fr_), G.auto_face_box(ks_, G.silhouette(ks_)))
+        check('gatefind1 REGRESSION %s: the forearm over mouth and nose on pictures 10 and 11 is flagged (covered %s, least match %.2f, least step %.2f); the whole face box alone read not covered (%.2f)' % (name, mc['covered_frames'], mc['min_match'], mc['min_step'], old['min_face_match']),
+              mc['placed'] and 10 in mc['covered_frames'] and 11 in mc['covered_frames'] and mc['covered_run_frames'] >= 2 and mc['first_covered_frame'] == 10 and old['covered_run_frames'] == 0, mc)
+        if name.endswith('turbo.mp4'):
+            sil = [np.dstack([a, (G.silhouette(a) * 255).astype(np.uint8)]) for a in fr_]; R, f = G.run_checks(fr_, sil, ks_, ke_, G.STAGE0, code='guard'); v = G.verdict_of(f, G.STAGE0)
+            check('gatefind1 REGRESSION %s: the gate\'s verdict is FAIL, a fault of the video (face_wipe), never sent up the matting ladder' % name, 'face_wipe' in codes(f) and v[0] == 'FAIL' and v[1] == 'bridge' and not R['e_face_corridor']['pass'], (v, f))
+    for name in ('pair1-tom-max.mp4', 'pair1-tom-turbo.mp4', 'pair2-rose-max.mp4', 'pair2-rose-turbo.mp4'):
+        fr_, _, ks_, ke_ = real(name); mc = G.mouth_corridor(fr_, ks_, ke_)
+        check('gatefind1 REGRESSION %s: a clean clip, no picture covered (least match %.2f): passes' % (name, mc['min_match']), mc['placed'] and mc['covered_run_frames'] == 0 and mc['covered_frames'] == [] and mc['min_match'] >= G.LIMITS['mouth_ncc'], mc)
+else: print('skip gatefind1 face regressions: art/raw/clips/pipev2-bakeoff is not in this checkout')
+
+# gatefind1 halo: a grey that belongs to the locked pictures is the picture's own
+def wide2(frames, rgbas, ks_, ke_, idx):
+    """The same cut-out made 2 px too wide, judged by the same count: the control that must still fail."""
+    own = G.own_greys([ks_, ke_]); out = []
+    for i in idx:
+        a2 = cv2.dilate((rgbas[i][..., 3] > 127).astype(np.uint8), np.ones((5, 5), np.uint8)) * 255; fl = LM.flood(frames[i]); out.append(G.halo_swatches(np.dstack([frames[i], a2]), fl[1] & ~fl[0], own, fl[4])['both'])
+    return out
+jar = FX.clip(8, jar=True); jm = matte(jar, 'jar'); R, f, v = run(jar, [x.copy() for x in jm]); d = R['d_halo']
+check('gatefind1 halo: a glass jar whose see-through rim is the backdrop\'s own grey behind its outline read %.1f%% before; that grey is the picture\'s own (Stage 0 locks it as interior grey): %.2f%% now, PASS' % (d['before_own_grey_max_pct'], d['max_pct']),
+      jm[0][FX.JAR_AT[1], FX.JAR_AT[0], 3] == 255 and d['before_own_grey_max_pct'] > 1.5 and d['own_grey_max_pct'] > 1.5 and d['max_pct'] <= 1.5 and d['pass'] and not f, (f, d))
+wj = wide2(jar, jm, jar[0], jar[-1], (0, 4, 7))
+check('gatefind1 halo: the jar clip with its cut-out made 2 px too wide still FAILS decisively (%.0f%%): backdrop the flood reaches is never the picture\'s own' % min(wj), min(wj) > 20.0, wj)
+so = FX.clip(8, sole=True); sm = matte(so, 'sole'); R, f, v = run(so, [x.copy() for x in sm]); d = R['d_halo']
+check('gatefind1 halo: a light grey sole line that IS in the start and end pictures read %.1f%% before; it matches their own border grey: %.2f%% now, PASS' % (d['before_own_grey_max_pct'], d['max_pct']), d['before_own_grey_max_pct'] > 1.5 and d['max_pct'] <= 1.5 and not f, (f, d))
+R, f, v = run(so, [x.copy() for x in sm], start=good[0], end=good[-1]); d = R['d_halo']
+check('gatefind1 halo: the same grey line when the locked pictures do NOT have it is not theirs: %.1f%%, halo, up the ladder' % d['max_pct'], d['max_pct'] > 1.5 and 'halo' in codes(f) and v[0] == 'ESCALATE_BIREFNET_V2', (v, d))
+R, f, v = run(good, halo)
+check('gatefind1 halo: the drawn 2 px residual #808080 rim of a plain figure still fails as before (nothing of it is set aside)', R['d_halo']['max_pct'] > 1.5 and R['d_halo']['own_grey_max_pct'] == 0 and R['d_halo']['max_pct'] == R['d_halo']['before_own_grey_max_pct'] and 'halo' in codes(f), R['d_halo'])
+if all(os.path.exists(os.path.join(BK, n)) for n in BJ):
+    for name, worst in (('pair1-tom-max.mp4', 10), ('pair1-tom-turbo.mp4', 9)):
+        fr_, lossy_, ks_, ke_ = real(name); idx = [0, worst, 11, 21]; sub = [fr_[i] for i in idx]; rep_, rg_, use_, _, _ = LM.matte_frames(sub, lossy_, os.path.join(T, 'p1' + name), 24.0, refine='none', quiet=True); cut = [rg_[j] for j in use_]
+        own = G.own_greys([ks_, ke_]); hh = []
+        for a, c in zip(sub, cut):
+            fl = LM.flood(a); hh.append(G.halo_swatches(c, fl[1] & ~fl[0], own, fl[4]))
+        now, before = max(x['both'] for x in hh), max(x['before_own_grey'] for x in hh); wd = wide2(sub, cut, ks_, ke_, range(len(sub)))
+        check('gatefind1 REGRESSION %s: the grey glass rim of the jar and the grey shoes are the picture\'s own: halo %.2f%% (1.5%% or less); the count before read %.2f%% (over it)' % (name, now, before), now <= 1.5 and before > 1.5, (now, before))
+        check('gatefind1 REGRESSION %s: its cut-out made 2 px too wide still FAILS decisively (%.0f%% to %.0f%%)' % (name, min(wd), max(wd)), min(wd) > 20.0, wd)
+else: print('skip gatefind1 halo regressions: art/raw/clips/pipev2-bakeoff is not in this checkout')
+
 # ---- the matte measures that decide Stage 2
 ero = [x.copy() for x in base]
 for x in ero: x[440:560, 150:236, 3] = 0
@@ -140,7 +208,7 @@ check('check(): the same failure of a Stage 1 cut-out carries the Stage 2 quote 
 fr = FX.clip(8, fringe=True)                                   # the fault Stage 0 cannot solve: a 5 px neutral grey fringe along the body and a leg
 fd = os.path.join(T, 'fringedir'); os.makedirs(fd)
 for i, a in enumerate(fr): cv2.imwrite(os.path.join(fd, 'f%04d.png' % (i + 1)), a)
-fsp, fep = os.path.join(T, 'fs.png'), os.path.join(T, 'fe.png'); cv2.imwrite(fsp, fr[0]); cv2.imwrite(fep, fr[-1])
+fsp, fep = os.path.join(T, 'fs.png'), os.path.join(T, 'fe.png'); cv2.imwrite(fsp, good[0]); cv2.imwrite(fep, good[-1])   # the locked pictures are the CLEAN ones: the fringe is in the video only (were it in them, it would be the picture's own grey, gatefind1)
 def maskdir(name, masks):
     m = os.path.join(T, name); os.makedirs(m)
     for i, x in enumerate(masks): cv2.imwrite(os.path.join(m, 'm%04d.png' % (i + 1)), (np.clip(x, 0, 1) * 255).astype(np.uint8))
@@ -213,7 +281,7 @@ check('LADDER: when the mask was only asked for and its cut-out fails, the passi
 FD = G.FD; LS4 = FD.DirStore(os.path.join(T, 'ledger')); mp4 = os.path.join(T, 'fringe.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', os.path.join(fd, 'f%04d.png'), '-c:v', 'libx264', '-qp', '0', '-pix_fmt', 'yuv444p', mp4], check=True)
 pa, pb = os.path.join(T, 'ka.png'), os.path.join(T, 'kb.png'); open(pa, 'wb').write(b'key-a'); open(pb, 'wb').write(b'key-b'); bj = os.path.join(T, 'e2e.json')
-json.dump({'batch_id': 'e2e', 'kind': 'standard', 'char': 'tom', 'jobs': [{'clip_code': 'grd', 'move': 'std_tom', 'endpoint': 'minimax/h3-max/image-to-video', 'start': pa, 'end': pb, 'duration_s': 0.92, 'resolution': '768P', 'seed': 1, 'prompt': 'p'}]}, open(bj, 'w'))
+json.dump({'batch_id': 'e2e', 'kind': 'standard', 'char': 'tom', 'jobs': [{'clip_code': 'grd', 'state': 'guard', 'move': 'std_tom', 'start': pa, 'end': pb, 'duration_s': 0.92, 'resolution': '768P', 'seed': 1, 'prompt': 'p'}]}, open(bj, 'w'))   # no endpoint: the dispatcher routes the guard to Tier 1
 import contextlib, io
 def hush(fn, *a, **k):
     buf = io.StringIO(); code = None; val = None
@@ -221,7 +289,7 @@ def hush(fn, *a, **k):
         try: val = fn(*a, **k)
         except SystemExit as e: code = e.code
     return val, code, buf.getvalue()
-EB = FD.load_batch(bj); hush(FD.cmd_reserve, LS4, EB, 'e2e-A', 5.0); kb = EB['jobs'][0]['job_key']; hush(FD.cmd_sent, LS4, kb, 'e2e-A', 'req-bridge'); hush(FD.cmd_complete, LS4, kb, 'e2e-A', 0.0736, mp4)
+EB = FD.load_batch(bj); hush(FD.cmd_reserve, LS4, EB, 'e2e-A', 5.0); kb = EB['jobs'][0]['job_key']; hush(FD.cmd_sent, LS4, kb, 'e2e-A', 'req-bridge'); hush(FD.cmd_complete, LS4, kb, 'e2e-A', 0.0368, mp4)
 def through_dispatcher(mask, bria):
     calls = []
     def send(job):
@@ -233,14 +301,14 @@ def through_dispatcher(mask, bria):
         return {'path': path, 'cost_usd': q}
     return send, calls
 send, calls = through_dispatcher(BADMASK, GOODBRIA)
-rep = G.ladder(mp4, fsp, fep, 'guard', send=send, batch='e2e', cost=0.0736, quiet=True)
+rep = G.ladder(mp4, fsp, fep, 'guard', send=send, batch='e2e', cost=0.0368, quiet=True)
 csha = FD.sha_file(mp4); j1 = FD.jload(LS4, 'art/ledger/jobs/%s.json' % FD.job_key(csha, '', FD.STAGE1)); j2 = FD.jload(LS4, 'art/ledger/jobs/%s.json' % FD.job_key(csha, '', FD.STAGE2))
 check('END TO END: the gate\'s own reports clear each step at the dispatcher: BiRefNet SEND first, then Bria v3 SEND, and the clip passes at Stage 2', calls == [(1, BIREF, 'SEND'), (2, BRIA, 'SEND')] and rep['verdict'] == 'PASS' and rep['telemetry']['matte_stage_used'] == 'stage2_bria_v3'
       and G.sha_file(mp4) == csha, (calls, rep['verdict'], rep['ladder']))
 shard = [json.loads(l) for l in LS4.read(LS4.ls('art/ledger/spend')[0]).decode().strip().split('\n')]; lease = FD.jload(LS4, 'art/ledger/leases/e2e-A.json')
 check('END TO END: the ledger holds it all in order: both matte jobs COMPLETED with one run each, Stage 1 carrying the verdict that opened Stage 2, three rows in ONE spend shard, the lease counting both steps',
-      j1['state'] == j2['state'] == 'COMPLETED' and j1['runs'] == j2['runs'] == 1 and j1['verdict'].startswith('ESCALATE_BRIA_V3') and len(LS4.ls('art/ledger/spend')) == 1 and [r['endpoint'] for r in shard] == ['minimax/h3-max/image-to-video', BIREF, BRIA]
-      and len(lease['matte_used']['stage1']) == 1 and len(lease['matte_used']['stage2']) == 1 and FD.spent_on(LS4, 'std_tom') == FD.money(0.0736 + 0.002 + shard[2]['usd']) <= FD.CAP_CLIP_USD, (j1.get('verdict'), shard, lease))
+      j1['state'] == j2['state'] == 'COMPLETED' and j1['runs'] == j2['runs'] == 1 and j1['verdict'].startswith('ESCALATE_BRIA_V3') and len(LS4.ls('art/ledger/spend')) == 1 and EB['jobs'][0]['endpoint'] == FD.TIER1 and [r['endpoint'] for r in shard] == ['minimax/h3-max-turbo/image-to-video', BIREF, BRIA]
+      and len(lease['matte_used']['stage1']) == 1 and len(lease['matte_used']['stage2']) == 1 and FD.spent_on(LS4, 'std_tom') == FD.money(0.0368 + 0.002 + shard[2]['usd']) <= FD.CAP_CLIP_USD, (j1.get('verdict'), shard, lease))
 send, calls = through_dispatcher(BADMASK, GOODBRIA); rep = G.ladder(mp4, fsp, fep, 'guard', send=send, quiet=True)
 check('END TO END: the same clip again costs nothing: both steps are REUSED from the ledger, nothing is sent twice', calls == [(1, BIREF, 'REUSE'), (2, BRIA, 'REUSE')] and rep['matte_cost_usd'] == 0.0 and len(shard) == len(LS4.read(LS4.ls('art/ledger/spend')[0]).decode().strip().split('\n')), (calls, rep['matte_cost_usd']))
 

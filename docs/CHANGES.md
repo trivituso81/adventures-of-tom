@@ -1,3 +1,74 @@
+## gatefind1 (2026-12-11): the QA gate now fails a hand or forearm over the mouth and nose, and no longer counts a picture's own grey (a glass rim, grey shoes) as leftover background. Both proven on the six bake-off clips and replayed on 26 stored ones. $0.00
+
+Card c-gatefind1, Tom's answer on t-gatefind-go (12-11 22:46): "Fix BOTH misses on t-gatefind-go in tools/studio/preexec_gate_v2.py ($0.00)". No fal call. No limit of Tom's changed.
+
+**Face (check e).** The whole face box kept matching while the eyes stayed in view, so a forearm over Deedee's mouth and nose passed. The nose and mouth now have a box of their own (`mouth_corridor`): it is placed under the two eyes of the start picture and of the end picture (`find_eyes`, a deterministic dark-round-blob search, no model), followed forward from the start and backward from the end, and a frame's match is the better of the two.
+
+| Rule | Number | Evidence from the replay of 84 stored clips |
+|---|---|---|
+| A frame matches neither picture | match under 0.50 (`mouth_ncc`, new) | covered frames read 0.25 to 0.47; every clean clip stays at 0.50 or more |
+| and the change came abruptly | it matches the frame before under 0.65 (`mouth_step`, new) | the frame a hand arrives on reads 0.22 to 0.49; a mouth that opens wide (4 give and cast clips, 0.41 to 0.49 against the pictures) reads 0.84 or more frame to frame, so it is not a cover |
+| or it matches nothing at all | under 0.30 however it came (`face_ncc`, Tom's, unchanged) | |
+| for | 2 frames or more (`face_frames`, Tom's, unchanged) | one blurred frame of a passing fist is not a cover |
+
+When neither picture shows two eyes (a profile, shut eyes) the box is not placed: the report says so and `--mouth-box x0,y0,x1,y1` gives it by hand.
+
+**Halo (check d).** Both Tom clips read over 1.5% because of grey that is the picture's own. Two kinds are now set aside (`halo_swatches`, `own_greys`): grey that Stage 0 itself locks as interior grey (backdrop-coloured in the raw frame but closed in, not reachable from the corners: the see-through glass of the jar behind its outline), and a grey of the locked start or end picture's own border (the jar's rim, grey shoes), matched by colour within Delta-E 3 and only when it is over the flood's Delta-E 8 from the backdrop. Backdrop the flood reaches is never set aside, so a cut-out made too wide cannot hide behind either.
+
+**Regression proof (in `tools/studio/preexec_gate_test.py`, on the clips on main).**
+
+| Clip | Before | Now |
+|---|---|---|
+| pair3-deedee-max.mp4 | face not covered (whole box 0.49), PASS | covered on pictures 10, 11, 12, 13 (least match 0.38, least step 0.05): FAIL, face_wipe, a fault of the video |
+| pair3-deedee-turbo.mp4 | face not covered (0.53), PASS | covered on pictures 10, 11, 12 (0.35, 0.10): FAIL, face_wipe |
+| pair1-tom-max.mp4 | halo 2.10%, not passed | halo 0.11% (2.09% set aside as the picture's own grey): PASS. Its cut-out made 2 px too wide: 30% to 35% |
+| pair1-tom-turbo.mp4 | halo 1.69%, not passed | halo 0.10%: PASS. Made 2 px too wide: 32% to 36% |
+| pair 1 and pair 2, all four clips | no picture covered | no picture covered (least match 0.66 to 0.78) |
+
+**Replay: old and new verdict of the 6 bake-off clips and the 26 stored clips of halofix1** (free Stage 0 cut-out, each clip's own start and end pictures). 22 stay PASS, 4 stay FAIL, 2 go from not passed to PASS (the Tom pair), 4 go from PASS to FAIL (a real cover of the mouth in each, looked at frame by frame). The cut-out made 2 px too wide reads 19% to 46% on every clip (limit 1.5%).
+
+| Clip | Old verdict | New verdict | Halo before % | Halo now % | Cut-out 2 px too wide, halo % | Least nose-and-mouth match | Pictures covered |
+|---|---|---|---|---|---|---|---|
+| pair1-tom-max | ESCALATE_BIREFNET_V2 (halo) | PASS | 2.10 | 0.11 | 30 to 35 | 0.68 | none |
+| pair1-tom-turbo | ESCALATE_BIREFNET_V2 (halo) | PASS | 1.69 | 0.10 | 32 to 36 | 0.66 | none |
+| pair2-rose-max | PASS | PASS | 0.29 | 0.11 | 25 to 31 | 0.76 | none |
+| pair2-rose-turbo | PASS | PASS | 0.28 | 0.06 | 25 to 28 | 0.78 | none |
+| pair3-deedee-max | PASS | FAIL (face_wipe) | 0.13 | 0.02 | 34 to 38 | 0.38 | 10,11,12,13 |
+| pair3-deedee-turbo | PASS | FAIL (face_wipe) | 0.10 | 0.02 | 35 to 38 | 0.35 | 10,11,12 |
+| roseprankster-idle-t1 | PASS | PASS | 0.32 | 0.29 | 22 to 34 | 0.73 | none |
+| roseprankster-guard-t1 | PASS | FAIL (face_wipe) | 0.21 | 0.08 | 24 to 28 | 0.42 | 11,12,13,23 |
+| roseprankster-guardidle-t1 | PASS | PASS | 0.33 | 0.09 | 20 to 30 | 0.79 | none |
+| roseprankster-hit-t1 | PASS | PASS | 0.22 | 0.16 | 24 to 30 | 0.59 | none |
+| roseprankster-dodge-t1 | PASS | PASS | 0.17 | 0.09 | 27 to 30 | 0.75 | none |
+| roseprankster-ko1-t1 | FAIL (mass) | FAIL (mass) | 0.15 | 0.06 | 19 to 30 | 0.80 | none |
+| roseprankster-ko2-t1 | PASS | PASS | 0.30 | 0.07 | 21 to 26 | not placed |  |
+| roseprankster-victory-t1 | PASS | PASS | 0.18 | 0.07 | 27 to 32 | 0.75 | none |
+| roseprankster-levelup-t1 | PASS | PASS | 0.17 | 0.08 | 22 to 28 | 0.71 | none |
+| roseprankster-runstart-t1 | PASS | PASS | 0.20 | 0.05 | 21 to 26 | 0.90 | none |
+| roseprankster-runab-t1 | PASS | PASS | 0.38 | 0.08 | 21 to 24 | 0.85 | none |
+| roseprankster-runba-t1 | PASS | PASS | 0.23 | 0.06 | 24 to 26 | 0.80 | none |
+| roseprankster-give-t1 | PASS | PASS | 0.22 | 0.11 | 24 to 30 | 0.84 | none |
+| roseprankster-cast-t1 | PASS | PASS | 0.29 | 0.13 | 25 to 30 | 0.78 | none |
+| roseprankster-tired-t1 | PASS | PASS | 0.17 | 0.09 | 27 to 30 | 0.78 | none |
+| deedee-cook-ko1-t1 | PASS | PASS | 0.10 | 0.04 | 28 to 30 | 0.82 | none |
+| deedee-cook-ko1-t2 | FAIL (mass) | FAIL (mass) | 0.13 | 0.05 | 29 to 31 | 0.81 | none |
+| deedee-cook-guard-t1 | FAIL (mass) | FAIL (mass+face_wipe) | 0.19 | 0.06 | 30 to 33 | 0.25 | 17,18,19,20,21,22 |
+| deedee-cook-cast-t1 | PASS | PASS | 0.06 | 0.03 | 32 to 33 | 0.50 | none |
+| deedee-cook-cast-t2 | PASS | PASS | 0.07 | 0.05 | 31 to 32 | 0.52 | none |
+| deedee-cook-runab-t1 | PASS | PASS | 0.15 | 0.10 | 26 to 30 | 0.92 | none |
+| deedee-nurse-guard-t1 | FAIL (mass) | FAIL (mass+face_wipe) | 0.13 | 0.04 | 36 to 39 | 0.29 | 19,20,21,22 |
+| deedee-nurse-guard-t2 | PASS | FAIL (face_wipe) | 0.10 | 0.01 | 32 to 38 | 0.37 | 15,16,17,18 |
+| deedee-nurse-idle-t1 | PASS | PASS | 0.05 | 0.03 | 29 to 39 | 0.73 | none |
+| tom-ff-guard-t1 | PASS | PASS | 0.72 | 0.02 | 38 to 46 | 0.71 | none |
+| tom-baker-cast-t1 | PASS | PASS | 0.80 | 0.04 | 32 to 35 | 0.77 | none |
+
+**What the replay found beyond the two misses.** 7 of the 8 guard clips made so far have a hand or forearm over the mouth on the way up, the two in the game included (Deedee Registered Nut, baked from take 2, and Rose Prankster, whose crossed hands hide her mouth on pictures 11 to 13). Nothing in the game changes: the gate judges new clips. But a new kit's guard bridge, as prompted today, is likely to FAIL, and a failed bridge is never re-rolled. That decision is Tom's: card t-guardcross. One clip's box was not placed (Rose Prankster ko2, which starts kneeling with her eyes down).
+
+- **Tests.** `python3 -I tools/studio/preexec_gate_test.py` 84 of 84 (24 new: the eyes and the box, a sleeve over nose and mouth that the old check misses and the new one catches, one covered frame alone, a mouth that opens wide, no eyes, the box given by hand, the six bake-off clips, a glass jar and a grey sole that are the picture's own, the same sole when the locked pictures do not have it, the 2 px residual rim, the cut-outs made too wide). The fringe clip of the ladder tests now has clean start and end pictures: the fringe is a fault baked into the video, and in the locked pictures it would be the picture's own grey. `fal_dispatch_test.py` 103, `local_matte_test.py` 36, `std_prompts_test.py` 26: 249 of 249 in tools/studio.
+- **Files.** `tools/studio/preexec_gate_v2.py` (`find_eyes`, `mouth_box`, `ncc_at`, `mouth_corridor`, `own_greys`, `in_table`, `halo_swatches`, one flood per frame in `run_checks`, `--mouth-box`), `tools/studio/studio_fixtures.py` (eyes with whites, a sleeve over the mouth, a mouth that opens, a glass jar, a grey sole), the brief's check table.
+
+Not run: `tools/smoke.py` (no file the game loads changed).
+
 ## tier1turbo1 (2026-12-11): Tom's bake-off verdict is locked in: six standard states and every custom bridge's first pass go to the half-price Turbo model, and the dispatcher now routes and refuses by tier. $0.00
 
 Card c-tier1turbo1, Tom's answer on t-pipev2-turbo-verdict (12-11 22:46): "Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames). ... Lock t-pipev2-turbo-verdict = YES". No fal call.

@@ -39732,7 +39732,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "In progress: the face check gets a nose-and-mouth measure and the halo count stops taking the picture's own grey things for backdrop, each proven on the six bake-off clips and replayed on the stored ones. $0.00.",
+   "next": "Shipped as gatefind1. The face check now has a nose-and-mouth box of its own (both Deedee bake-off clips FAIL on pictures 10 and 11) and the halo count sets aside a picture's own grey (both Tom clips read 0.11% and 0.10%); a cut-out made 2 px too wide still reads 19% to 46%. The replay also showed 7 of the 8 guard clips made so far cover the mouth on the way up: t-guardcross.",
    "prompt": {
     "what": "Corrects two checks of the QA gate that the bake-off clips showed to be wrong, by Tom's answer on t-gatefind-go, with a replay as proof. Spends nothing.",
     "before": [
@@ -39762,8 +39762,13 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as gatefind1: 84 of 84 gate checks, old and new verdict of 32 clips in docs/CHANGES.md. Two new numbers beside Tom's, set on the replay: 0.50 (match) and 0.65 (step). Hands Tom the card t-guardcross."
     }
-   ]
+   ],
+   "after": "t-guardcross"
   },
   {
    "id": "c-bakeoffsbs",
@@ -40146,6 +40151,69 @@
     "text": "Read CLAUDE.md and the card c-nt-polish-wct-test in data/board.json with its history. Your first push is the commit board: start c-nt-polish-wct-test.\n\nThe night test run (tools/night/tests.json) found that the test polish_wct_test newly fails on main (run of 2026-12-12, https://github.com/trivituso81/adventures-of-tom/actions/runs/48930405184). Command: python3 -I tools/polish/wct_test.py\n\nLast lines of its output:\nPASS W1 the parts add to 10.0 s 10.0\nPASS W2 the timeline is Tom's locked one {'b1': (0, 0.6), 'talk': (0.6, 1.6), 'b2': (1.6, 2.0), 'heldb': (2.0, 3.4), 'b3': (3.4, 3.8), 'heldc': (3.8, 6.8), 'b4': (6.8, 7.2), 'heldd': (7.2, 9.4), 'b5': (9.4, 10.0)}\nPASS W3 no part is outside 0.25 to 4x\nPASS W4 the drawn rings step is gone\nPASS W5 the small cushion slides 1.745 to 2.6 and grows to 3.4\nPASS W6 the toot, hit and shake are at 4.2 s\nPASS W7 the cushion is gone by 8.0 s\nPASS W8 the line is said at 0.6 s and is a kept line\nPASS W9 Excuse YOU is not wired\nPASS W10 banner, fart, burst and mega pictures are kept\nPASS W11 rose_wct_b1 is baked and loaded\nPASS W11 rose_wct_helda is baked and loaded\nPASS W11 rose_wct_b2 is baked and loaded\nPASS W11 rose_wct_heldb is baked and loaded\nPASS W11 rose_wct_b3 is baked and loaded\nPASS W11 rose_wct_heldc is baked and loaded\nPASS W11 rose_wct_b4 is baked and loaded\nPASS W11 rose_wct_heldd is baked and loaded\nPASS W11 rose_wct_b5 is baked and loaded\nPASS W12 the small cushion is baked and loaded\nPASS W13 bridge 2 was baked with the cushion painted out from picture 8\nPASS W14 the engine draws the small cushion and its growth\nPASS W15 the line has a loudness envelope\nFAIL W16 no legacy ring burst anywhere\nPASS W17 the toot puff is baked and loaded\nPASS W18 the mega cushion is drawn mirrored (nozzle left)\nPASS W19 the toy cushion is in front and full opacity from its first frame\nPASS W21 the toy cushion is in front only while it slides (e(C.dur); the grow is drawn on the ground layer under the monsters\nPASS W22 the toy starts at .39 of Rose height (about 52 px wide at 951, measured on the recording)\nPASS W20 a damage number is kept under the turn bar\nFAILED\n\nCommits on main since this test last passed (newest first):\n(not known: no earlier passing night)\n\nReproduce it, find which commit broke it, fix forward (never revert a stamped build: that breaks the cache tags and the build history), run the test again and python3 tools/smoke.py, and give the build ntfix-polish-wct-test a docs/CHANGES.md heading. If the test is out of date because the game was changed on purpose, fix the test instead and say so in the heading. If you cannot fix it in one session, set known_fail with the reason in tools/night/tests.json and write why on the card.  Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-guardcross",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Guard clips: the forearms cross the mouth on the way up. Change what?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-guardfix1"
+   ],
+   "next": "Decide what changes before the next kit's guard clip is bought. Fact: the QA gate now fails a clip whose hand or forearm covers the mouth for 2 pictures or more (your fix of 12-11 22:46). Replayed on the stored clips, 7 of the 8 guard clips made so far do that on the way up into the X: both bake-off clips, Deedee Home Cook, Neat Freak and both Registered Nut takes, and Rose Prankster's (her crossed hands hide her mouth on pictures 11 to 13). Grace Craft Artist's is the one clean one. The clips in the game stay as they are. A new guard clip made with today's prompt is likely to FAIL the gate at $0.0368 a try, and a failed bridge is never re-rolled. Frames: claude/studio/pipev2-bakeoff/zoom_pair3.jpg. Say your answer in chat, or tap. This unblocks c-guardfix1.",
+   "choices": [
+    "Rewrite the guard bridge prompt: the forearms rise in front of the chest and the X forms under the chin (Recommended)",
+    "Lower the guard pose itself: the X at chest height, in a new guard keyframe prompt",
+    "Let a guard clip pass with a short cover of the mouth",
+    "Leave it as it is"
+   ],
+   "leads": [
+    "A session rewrites the 40-word guard bridge prompt as positive geometry, at $0.00, and the next kit's guard is made with it. No clip has proven the wording yet: it is the cheapest thing to try first.",
+    "A session rewrites the guard keyframe prompt so the wrists sit at chest height; you make the new guard keyframe for each new Vibe. Existing kits keep their guard.",
+    "A session adds an allowance to the face check for the guard only (a cover of up to a set number of pictures passes), set on a replay. You see each guard clip with the cover in it.",
+    "Nothing changes. The next guard clip is bought and judged; if it covers the mouth it fails and its keyframe has to change before a second one is bought."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by gatefind1 (card c-gatefind1). Evidence: the replay table in docs/CHANGES.md gatefind1 and the brief, section 3."
+    }
+   ]
+  },
+  {
+   "id": "c-guardfix1",
+   "tag": "guardfix1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Guard clips: make the change Tom picks",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-guardcross. Then make the one change he picks so a new kit's guard clip keeps the mouth in view. $0.00.",
+   "prompt": {
+    "what": "Makes the one change Tom picked on t-guardcross so a new guard clip does not cover the mouth on the way up. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-guardcross, or say it in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written here; a test catches mistakes)",
+    "effort": "medium (one small change with its test)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0; Image and video prompts: clean, each thing once; Fix a miss with the smallest change), claude/studio/standard-animations-brief.md (the guard rows, section 1 guardrails, section 3 and the note Every guard clip but one fails), docs/CHANGES.md gatefind1 (the replay table), tools/studio/preexec_gate_v2.py (mouth_corridor) and card c-guardfix1 with the answer on t-guardcross in data/board.json. Your first push is the commit board: start c-guardfix1. Spend nothing and send nothing to fal. Do only what his answer names. Bridge prompt: rewrite claude/studio/std-prompts/vid-guard.txt (and the same text in prompts.json and the brief) in 40 words or fewer, positive geometry, no left or right, one change from the present text: the forearms rise in front of the chest and the X forms under the chin, the mouth and nose in view all the way; keep the rest of the prompt word for word. Keyframe: change key-grd.txt the same way (the wrists at chest height) and say on the card that new Vibes need a new guard keyframe. Allowance: add a guard-only allowance to mouth_corridor set on a replay of the eight stored guard clips, keep every number of LIMITS, and add tests. Leave it: retire this card and say so. Run python3 -I tools/studio/std_prompts_test.py and the gate test (PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers), and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by gatefind1 (card c-gatefind1). Waits for Tom's answer on t-guardcross."
+    }
+   ]
   }
  ],
  "sessions": [
