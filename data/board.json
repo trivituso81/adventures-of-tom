@@ -37568,7 +37568,7 @@
   {
    "id": "t-lps-watch2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -37577,16 +37577,25 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "thread": "anim-deedee-1"
+   "thread": "anim-deedee-1",
+   "answer": "All good",
+   "note": "Tom in chat 12-11 19:36: All good. Little Pinch! Syringe Poke (lps, build lpspolish1, commit 207fd6f) signed off and locked; keep the 27 px lunge step, 40 px standoff, 1.7x starburst, local flashes and the School Nurse preload wait as-is.",
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom in chat 12-11 19:36: All good; lps locked"
+    }
+   ]
   },
   {
    "id": "c-note-lps-watch",
    "tag": "note-lps-watch",
    "lane": "claude",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Your note on: Watch Deedee's Little Pinch Syringe Poke",
-   "next": "You left a note when you finished \"Watch Deedee's Little Pinch Syringe Poke\": Tom in chat 12-11 19:22: Something is wrong: outfit swaps (default rust-red top and beige trousers in idle, run, return; lab coat only in the lps clips), she stands too close to the monster, the foot ",
+   "next": "Retired: Tom signed off lps on t-lps-watch2 (All good); its 5 issues shipped in lpspolish1.",
    "prompt": {
     "what": "Reads the note you left on a finished card and acts on it or answers it.",
     "before": [
@@ -37604,11 +37613,16 @@
     {
      "d": "2026-12-11",
      "t": "Added by board-sync: Tom finished \"Watch Deedee's Little Pinch Syringe Poke\" with a note and the card blocks nothing."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Retired by Claude: superseded by the lpspolish1 fixes and Tom's All good on t-lps-watch2"
     }
    ],
    "blocks": [],
    "created": "2026-12-11",
-   "changed": "2026-12-11"
+   "changed": "2026-12-11",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bas2fix2",
