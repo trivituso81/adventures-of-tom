@@ -39627,7 +39627,7 @@
    "id": "c-tier1turbo1",
    "tag": "tier1turbo1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -39669,9 +39669,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as tier1turbo1. Not done: rule 5 in CLAUDE.md still has the old wording; the session's safety check refused the edit to that file, so it waits for Tom's OK in chat. The brief and the dispatcher carry the routing."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as tier1turbo1: Tom's bake-off verdict is locked in: six standard states and every custom bridge's first pass go to the half-price Turbo model, and the dispatcher now routes and refuses by tier. $0.00"
     }
    ],
-   "after": "nothing for Tom: c-gatefind1"
+   "after": "nothing for Tom: c-gatefind1",
+   "done": "2026-12-11"
   },
   {
    "id": "t-gatefind-go",
@@ -43734,8 +43739,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "d00a3485ce4adf5ed31db94a04d75cf10113982e",
- "synced_at": "2026-12-12T06:41:50+00:00",
+ "synced": "bed8e4b70d6527e9ce678fd80b215e7110ac213a",
+ "synced_at": "2026-12-12T06:56:58+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
