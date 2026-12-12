@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamby_floor_is_lava",
- "rev": 6,
+ "rev": 7,
  "live": {
   "timing": {
    "budget": 7.0,
@@ -167,7 +167,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.62
+       "h": 0.93
       },
       "video": "art/raw/keyframes/rose-lamby-lover/fil-prop-lava-cut.png (Tom's keyframe fil-prop-lava, Bria cut-out), baked by bake_stage.py --bg alpha"
      },
@@ -176,7 +176,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.4
+       "h": 0.6
       },
       "video": "art/raw/keyframes/rose-lamby-lover/fil-prop-cushion-cut.png (Tom's keyframe fil-prop-cushion, Bria cut-out), baked by bake_stage.py --bg alpha"
      },
@@ -247,6 +247,13 @@
       "dy": 3,
       "under": true,
       "squish": true,
+      "squishAt": [
+       0.6,
+       1.15,
+       1.65,
+       2.15,
+       2.65
+      ],
       "hold": 4.0,
       "fade": 0.5
      },
@@ -254,8 +261,56 @@
       "at": 2.86,
       "do": "stepout",
       "px": 0,
-      "py": -9,
+      "py": -13,
       "in": 0.1
+     },
+     {
+      "at": 3.05,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 3.05,
+      "do": "hop",
+      "on": "self",
+      "px": 20,
+      "dur": 0.5
+     },
+     {
+      "at": 3.55,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 3.55,
+      "do": "hop",
+      "on": "self",
+      "px": 20,
+      "dur": 0.5
+     },
+     {
+      "at": 4.05,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 4.05,
+      "do": "hop",
+      "on": "self",
+      "px": 20,
+      "dur": 0.5
+     },
+     {
+      "at": 4.55,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 4.55,
+      "do": "hop",
+      "on": "self",
+      "px": 20,
+      "dur": 0.5
      },
      {
       "id": "splash",
@@ -380,6 +435,12 @@
    "at": "2026-12-11T12:30:00-08:00",
    "by": "claude",
    "what": "fil approved by Tom 12-11 12:27 (build filfix1, commit 017c501) at 7.0 s with the gold shield glow under at alpha 0.45 and the splash tboost 1.7; no old body clip, job or prompt is played or kept; the assembly is the move; the spoken line is not baked"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T20:40:00-08:00",
+   "by": "claude",
+   "what": "rosekf16: The Floor Is Lava! (Skill 3, 7.0 s) on Tom's keyframe bridges fil1 (19 pictures) and fil2 (22) and the stills fil-A, fil-Aopen, fil-B, with the lava floor, cushion and splash drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.5 s, the floor turns to lava at 1.0 s, the cushion at 2.4 s, the hop 2.6 to 3.0 onto the cushion, the splash and the hit at 3.4 s, the cushion glows 3.6 to 4.4, four jumps on the cushion 3.05 to 5.05, the hop back 5.2 to 5.6, bridge 1 backward 6.4 to 7.0). The spoken line is not baked. filbig1 (rev 7, Tom 12-11 20:31): the lava floor is 50% bigger (h 0.62 to 0.93) and the cushion too (h 0.4 to 0.6, Rose lifted 13 px), Rose jumps four times on the cushion, the cushion squashes at each landing."
   }
  ]
 }

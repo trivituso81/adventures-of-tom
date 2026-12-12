@@ -71,7 +71,14 @@ check('F4 the line is in data/lines.js word for word', 'The floor is LAVA! Get o
 check('F4 the say step plays it', any(s.get('do') == 'say' and s.get('kind') == 'floor_is_lava' for s in A['stage']['steps']))
 check('F4 no voice clip is baked for the line (it stays unbaked)', not os.path.exists(os.path.join(ROOT, 'data', 'voice', 'floor_is_lava.js')))
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-check('F6 the move is marked finished by Tom (filfinish1) at the file\'s own revision', (spec.get('finished') or {}).get('by') == 'tom' and spec['finished'].get('rev') == spec['rev'], spec.get('finished'))
+check('F6 the move was signed off by Tom (filfinish1, rev 6); a later revision waits for his next watch', (spec.get('finished') or {}).get('by') == 'tom' and spec['finished'].get('rev') <= spec['rev'], spec.get('finished'))
+OBJ = A['stage']['objects']; STP = A['stage']['steps']
+check('F7 filbig1: the lava is 50% bigger (h 0.93) and the cushion too (h 0.6)', abs(OBJ['rose/floorlava-lava']['size']['h'] - .93) < 1e-9 and abs(OBJ['rose/floorlava-cushion']['size']['h'] - .6) < 1e-9, (OBJ['rose/floorlava-lava']['size'], OBJ['rose/floorlava-cushion']['size']))
+HP = sorted(x['at'] for x in STP if x.get('do') == 'hop' and x.get('on') == 'self')
+check('F7 filbig1: Rose jumps four times on the cushion, from 3.0 s, every jump lands by 5.2 s', len(HP) == 4 and HP[0] >= 3.0 and all(x.get('dur', .3) <= .5 for x in STP if x.get('do') == 'hop' and x.get('on') == 'self') and HP[-1] + .5 <= 5.2 + 1e-9, HP)
+CU = [x for x in STP if x.get('do') == 'pop' and x.get('asset') == 'rose/floorlava-cushion']
+check('F7 filbig1: the cushion squashes at every landing (squishAt), the last squash within its stay', len(CU) == 1 and len(CU[0].get('squishAt', [])) >= 4 and max(CU[0]['squishAt']) + .3 <= CU[0]['hold'], CU)
+check('F7 filbig1: a boing at every take-off', sorted(x['at'] for x in STP if x.get('do') == 'sfx' and x.get('sfx') == 'boing') == HP, '')
 check('F5 index.html loads the five clips and the three stage scripts', all(('data/clips/rose_fil_%s.js' % k) in idx for k in CLIPS) and all(('data/stage/rose-floorlava-%s.js' % k) in idx for k in STAGE))
 check('F5 the Nerds Toss file is a different move', json.load(open(os.path.join(ROOT, 'data', 'moves', 'move-the-floor-is-lava.json'), encoding='utf-8'))['id'] == 'move:the_floor_is_lava')
 print('FAILS:', fails); sys.exit(1 if fails else 0)

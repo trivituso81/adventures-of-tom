@@ -7,7 +7,7 @@
  "slot": "skill-3",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "SIGNED OFF by Tom 12-11 12:27 and LOCKED (filfinish1). Matted, baked and wired (rosekf16), free fixes filfix1; move total $0.3406; spoken line unbaked.",
+ "status": "Signed off by Tom 12-11 12:27 (rev 6, filfinish1). Rev 7 (filbig1, Tom 12-11 20:31): lava and cushion 50% bigger, four jumps on the cushion; free; waits on Tom's watch t-filwatch2. Move total $0.3406; spoken line unbaked.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
