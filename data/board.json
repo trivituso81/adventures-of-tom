@@ -35298,12 +35298,12 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-flb-bridges-go",
    "chat": {
     "url": "flb keyframes zip, 2026-12-11",
     "opening": "\"Continue the flb prep (Rose Fort Lamby). I approve repo access for trivituso81/adventures-of-tom.\""
    },
-   "next": "Free prep of Fort Lamby keyframes in progress (flb-A, flb-Aopen, flb-B), then bridges file and quote. Nothing paid.",
+   "next": "Keyframes prepped and committed, cozyrosie3 props and line read, two bridges quoted $0.1472 (about $0.293 with the Bria matte). Nothing spent. Waits on Tom: t-flb-bridges-go.",
    "prompt": {
     "what": "Run Rose's Fort Lamby (flb) two H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -35317,6 +35317,39 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (17:19) sent the Fort Lamby keyframes zip (six files, three of them not Rose); (17:54) sent the missing closed-lip standing frame, mapped the files, approved a 16 px shift for flb-B and confirmed the lamby_fort line. Free prep, bridges file and quote, then stop for his GO. No session link in context, so chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf26: flb-A, flb-Aopen, flb-B identified, prepped (flb-A shifted 2 px, flb-B 16 px as Tom approved), piccheck PASS, flb-Aopen mouth and jaw only; cozyrosie3 draws the fort from separate game props so 0 new props, lamby_fort kept (its baked clip is 2.51 s against a 1.4 s window, flagged); claude/studio/flb-bridges.json written, 2 bridges quoted $0.1472, nothing spent. Waits on t-flb-bridges-go."
+    }
+   ]
+  },
+  {
+   "id": "t-flb-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-2",
+   "title": "Fort Lamby: spend $0.1472 on two bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf26"
+   ],
+   "next": "Your three flb pictures are prepped and pass the checks: Rose standing with Lamby and an open palm (closed and open mouth) and Rose sitting cross-legged. Two paid bridges (standing to A, A to B) on fal H3 Max 768P cost $0.1472 before the Bria matte (worst case about $0.26; the matte is about $0.146 more after your QA). The other two bridges are the same clips played backward, free. Nothing is spent until you answer. Two things to know: the baked line Let's build a pillow fort, Lambys! is 2.51 s, longer than the 1.4 s mouth window in the plan, so the wiring will need one call from you later; and in flb-B her face turns more toward the viewer than in flb-A. Tap one answer. This unblocks c-rosekf26.",
+   "choices": [
+    "GO: spend up to $0.15 on the two bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf26 (card c-rosekf26)."
     }
    ]
   },

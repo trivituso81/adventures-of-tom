@@ -1,0 +1,177 @@
+{
+ "move": "sofa_cushion_citadel",
+ "move_code": "flb",
+ "name": "Fort Lamby",
+ "who": "rose",
+ "vibe": "lamby_lover",
+ "slot": "skill-4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED 12-11 (rosekf26), nothing paid. Waits on Tom's GO (t-flb-bridges-go). Replaces the rose_lamby_fort build made from Tom's own clip when it ships.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words (hands named by distance from the camera); zero emotion words; positive wording only, no negations; script-checked (prompt_check on each bridge)",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 2,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost on 12-11, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts).",
+  "bria_matte_estimate_usd": 0.146,
+  "bria_matte_basis": "list rates read from fal get_pricing 12-11: bria/video/background-removal/v3 $0.05 per second, fal-ai/bria/background/remove $0.018 per picture. Two bridge mattes at the full 0.92 s ($0.046 each, $0.092) plus three stills flb-A, flb-Aopen, flb-B ($0.054) = $0.146; no prop stills (0 new props). Not a fal quote: the video endpoint has no estimate. Re-quoted after Tom's QA, when the trim is known (a trim only lowers it). Cap if each clip rounds up to 1 s: $0.154.",
+  "all_in_estimate_usd": 0.2932,
+  "suggested_cap_usd": 0.15,
+  "worst_case_usd": 0.2592,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 2); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add sofa_cushion_citadel 0.0736 \"bridge flbN\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "ledger_note": "claude/studio/fal-spend.json has no row for sofa_cushion_citadel yet ($0.00 spent on this move)."
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+ "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as fil, lbp and bst (Tom's work order of 12-11 names it).",
+ "keyframes": {
+  "flb-A": "standing, Lamby (worn grey-beige plush) hugged against her chest below her chin by the near arm (ear side); far arm (nose side) extended forward at chest height with the palm open and facing up; mouth closed, smiling; feet row aligned to 1097 (dy -2)",
+  "flb-Aopen": "flb-A with the mouth open, shouting (mouth-and-jaw-only composite; every other pixel identical to flb-A; her beauty mark rides down 2.5 x 6.0 px with the jaw and is taken from the open picture, one mark in the composite)",
+  "flb-B": "sitting cross-legged on the ground line, upright; near arm hugs Lamby against her chest; far hand rests on her knee; closed-lip smile; lowest row aligned to 1097 (dy -16, approved by Tom)"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "Let's build a pillow fort, Lambys!",
+    "key": "lamby_fort",
+    "start_s": 0.6,
+    "len_s": 1.4,
+    "status": "Rose's existing line, kept word for word (data/lines.js, baked clip in data/voice/rose.js). No voice generated or baked by this card.",
+    "flag": "The baked clip is 2.51 s long, not 1.4 s: started at 0.6 s it ends at about 3.1 s, past the 2.0 s mouth window and into bridge 2 (2.4 to 2.9 s). Decision for wiring, not for the bridges."
+   }
+  ],
+  "mouth": "alternate flb-A and flb-Aopen while the line plays (0.6 to 2.0 s), ending closed"
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.5
+   ],
+   "what": "bridge 1: standing to flb-A (paid)"
+  },
+  {
+   "s": [
+    0.5,
+    2.4
+   ],
+   "what": "hold flb-A, flb-Aopen swapped in for the line (0.6 to 2.0)"
+  },
+  {
+   "s": [
+    2.4,
+    2.9
+   ],
+   "what": "bridge 2: flb-A to flb-B (paid)"
+  },
+  {
+   "s": [
+    2.9,
+    5.4
+   ],
+   "what": "hold flb-B"
+  },
+  {
+   "s": [
+    5.4,
+    5.9
+   ],
+   "what": "bridge 2 played backward (free): flb-B to flb-A"
+  },
+  {
+   "s": [
+    5.9,
+    6.4
+   ],
+   "what": "hold flb-A"
+  },
+  {
+   "s": [
+    6.4,
+    7.0
+   ],
+   "what": "bridge 1 played backward (free): flb-A back to standing"
+  }
+ ],
+ "props": {
+  "cushionwall": "art/stage/rose-cushionwall.webp (kept, cozyrosie3)",
+  "lambypillow": "art/stage/rose-lambypillow.webp (kept, cozyrosie3)",
+  "new_props": "0 (Tom's Dec 11 v3 remake rule)",
+  "path": "cozyrosie3 drew the fort from SEPARATE game-drawn props, not inside Tom's video: data/moves/move-sofa-cushion-citadel.json assembly part 'call' (clip rose_lamby_fort) plus the lasting objects rose/cushionwall and rose/lambypillow, pillow rain, dim, glow, sounds (charge, ding, thud, heal), the FORT! and +25% MAX HP SHIELD tags. fil-prop-cushion and bst-prop-blanket are not needed.",
+  "lamby": "none: Lamby is never separate from her hand"
+ },
+ "bridges": [
+  {
+   "name": "flb1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-cozy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/flb-A.png",
+   "out": "art/raw/clips/flb-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small worn grey-beige plush toy lamb with floppy ears out to her chest and hugs it against her jacket below her chin, while the arm farther from the camera extends forward in front of her to chest height with the palm open and facing up. Her lips stay closed and curve upward at the ends. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She starts standing upright with both hands together in front of her waist. Both hands move behind her back. Then the hand nearer the camera brings a small worn grey-beige plush toy lamb with floppy ears out to her chest and hugs it against her jacket below her chin, while the arm farther from the camera extends forward in front of her to chest height with the palm open and facing up. Her lips stay closed and curve upward at the ends. Her feet stay flat on the ground in the same place. Her eyes stay wide open. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-cozy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/flb-A.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 154
+   },
+   "plays": "Lamby comes out from behind her back to her chest as the far arm extends forward with an open upturned palm (0.0 to 0.5 s). Held flb-A, with flb-Aopen swapped in for the line, 0.5 to 2.4 s. FREE: the same clip played backward is 6.4 to 7.0 s (Lamby goes behind her back, the arm comes down)."
+  },
+  {
+   "name": "flb2-A-B",
+   "paid": true,
+   "window_s": [
+    2.4,
+    2.9
+   ],
+   "first": "art/raw/keyframes/rose-lamby-lover/flb-A.png",
+   "last": "art/raw/keyframes/rose-lamby-lover/flb-B.png",
+   "out": "art/raw/clips/flb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands holding a small worn grey-beige plush toy lamb against her chest with the hand nearer the camera, while the arm farther from the camera extends forward in front of her at chest height with the palm open and facing up. Her knees bend and she lowers straight down to sit on the ground with her legs crossed in front of her. The hand nearer the camera keeps the lamb held against her chest. The hand farther from the camera lowers and rests on her knee. Her lips stay closed and curve upward at the ends. Her eyes stay wide open. She sits on the same spot where she stood. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a pink bow with white fluffy trim on a pink headband, a pink hooded zip jacket printed with white bunnies, a cream ruffled skirt with a small flower print, pink leggings and pink sneakers. She stands holding a small worn grey-beige plush toy lamb against her chest with the hand nearer the camera, while the arm farther from the camera extends forward in front of her at chest height with the palm open and facing up. Her knees bend and she lowers straight down to sit on the ground with her legs crossed in front of her. The hand nearer the camera keeps the lamb held against her chest. The hand farther from the camera lowers and rests on her knee. Her lips stay closed and curve upward at the ends. Her eyes stay wide open. She sits on the same spot where she stood. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-lamby-lover/flb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-lamby-lover/flb-B.png>"
+   },
+   "prompt_check": {
+    "left_right": [],
+    "emotion": [],
+    "negations": [],
+    "words": 167
+   },
+   "plays": "She bends her knees and lowers straight down to sit cross-legged on the ground line with Lamby still hugged and the far hand lowering to her knee (2.4 to 2.9 s). Held flb-B 2.9 to 5.4 s. FREE: the same clip played backward is 5.4 to 5.9 s (she rises back into the standing pose); then flb-A 5.9 to 6.4 s and bridge 1 backward 6.4 to 7.0 s."
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's go; then Tom's visual QA of the 2 raw clips",
+  "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
+ }
+}
