@@ -39282,6 +39282,38 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-rank1pep",
+   "tag": "rank1pep",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle System",
+   "thread": "rules-vibes",
+   "title": "Rank 1 = Basic + one Skill; fights start at 0 Pep",
+   "next": "Building: the Rank ladder moves each Core Skill one Rank later, two kits reorder so the Rank 1 Skill is an attack, and every fight outside Rose Mode starts at 0 Pep.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "chat": {
+    "url": "",
+    "opening": "\"In our battle system, it doesn't seem balanced to me that each character, beyond their basic ability, has two skills\""
+   },
+   "prompt": {
+    "what": "Rank 1 and starting Pep rework.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: rules change across engine files)",
+    "effort": "high",
+    "text": "Read CLAUDE.md and card c-rank1pep in data/board.json, then finish the work its next step names. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (chat, 21:25): \"rank one should just be the basic move, and then one ability on that, unless you're in rose mode ... you start battle with no pep. I think this will teach the user and also create more gameplay fun by trying to build up the pep through the basic attacks ... the other abilities must be reshifted within the five ... I defer to you on really recommending a proposal on how we should shift these around\". No session link in context."
+    }
+   ]
   }
  ],
  "sessions": [
