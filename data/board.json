@@ -40401,7 +40401,7 @@
    "id": "c-route3lock1",
    "tag": "route3lock1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "thread": "tool-studio",
    "night": false,
@@ -40435,9 +40435,14 @@
     {
      "d": "2026-12-12",
      "t": "Shipped as route3lock1: 262 of 262 studio checks. New bridge prompts for hit, ko2 and levelup, from the v1.0 wording that made the clips in the game; no clip has been made with their v2.0 form yet. No dispatcher constant was raised."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as route3lock1: the routing Tom gave after his Tier 0 watch is locked in the dispatcher, the brief and the prompts: the hit and the level up are Turbo bridges, ko2 is an H3 Max bridge, Tier 0 is the dodge and two clips played backward. A Vibe's ceiling is $1.0070, a kit's $2.8590. $0.00, no fal call"
     }
    ],
-   "after": "nothing for Tom: c-tnbkf1"
+   "after": "nothing for Tom: c-tnbkf1",
+   "done": "2026-12-12"
   },
   {
    "id": "c-cookkopop1",
@@ -44565,8 +44570,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "f679812f3b9490bd8964a8d3d9b48f1f25796221",
- "synced_at": "2026-12-12T09:33:03+00:00",
+ "synced": "29fda824b9d381f65bd03918b3d6ec77fd19cb36",
+ "synced_at": "2026-12-12T09:36:42+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
