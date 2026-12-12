@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:little_pinch_syringe_poke",
- "rev": 3,
+ "rev": 4,
  "live": {
   "timing": {
    "budget": 4.0,
@@ -40,6 +40,8 @@
      "at": "target",
      "pad": 0,
      "speed": 3.668,
+     "dx0": 0,
+     "dx": -27,
      "action": "Bridge 2 forward, A to B: the lunge, near arm out, needle level (22 pictures, 2.8 to 3.05 s)."
     },
     {
@@ -54,6 +56,8 @@
        "f": 0
       }
      },
+     "dx0": -27,
+     "dx": -27,
      "action": "lps-B held 0.1 s: the needle reaches the monster, the hit."
     },
     {
@@ -65,6 +69,8 @@
      "reuse": "poke",
      "reverse": true,
      "speed": 4.5896,
+     "dx0": -27,
+     "dx": 0,
      "action": "Bridge 2 played backward, B to A (3.15 to 3.35 s)."
     },
     {
@@ -86,13 +92,19 @@
     "spark": false,
     "hits": [
      "heldb.hit"
-    ]
+    ],
+    "standoff": 40,
+    "plant": true
    },
    "stage": {
     "anchors": {
      "needle": [
       28.1,
       55.6
+     ],
+     "torso": [
+      0,
+      42
      ]
     },
     "objects": {
@@ -101,7 +113,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.3,
+       "h": 0.51,
        "ar": 0.992
       },
       "entry": "stage-deedee-lps_burst",
@@ -112,6 +124,9 @@
      {
       "at": 0.45,
       "do": "flash",
+      "on": "anchor",
+      "anchor": "torso",
+      "r": 0.5,
       "color": "#ffffff",
       "dur": 0.1
      },
@@ -193,6 +208,9 @@
      {
       "at": 3.52,
       "do": "flash",
+      "on": "anchor",
+      "anchor": "torso",
+      "r": 0.5,
       "color": "#ffffff",
       "dur": 0.1
      }
@@ -223,6 +241,12 @@
    "at": "2026-12-11T19:30:00-08:00",
    "by": "claude",
    "what": "deedeekf5: Little Pinch! Syringe Poke (Basic, 4.0 s) on Tom's locked bridge 2 and the stills lps-A, lps-Aopen, lps-B, on his locked timeline: run in 0.45, flash, A held, the line from 0.45 (the baked line is 3.6 s, not 1.8), bridge 2 forward 2.8 to 3.05, hit at 3.05 (punch, Pinched, burst at the needle tip), B held to 3.15 (the schema's 0.1 s floor), bridge 2 backward, A held, flash 3.52, run home 3.62 to 4.0. Bridge 1 dropped."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T19:30:00-08:00",
+   "by": "claude",
+   "what": "lpspolish1: standoff 40 px, plant, burst 1.7x, local flashes; deedeekf5: Little Pinch! Syringe Poke (Basic, 4.0 s) on Tom's locked bridge 2 and the stills lps-A, lps-Aopen, lps-B, on his locked timeline: run in 0.45, flash, A held, the line from 0.45 (the baked line is 3.6 s, not 1.8), bridge 2 forward 2.8 to 3.05, hit at 3.05 (punch, Pinched, burst at the needle tip), B held to 3.15 (the schema's 0.1 s floor), bridge 2 backward, A held, flash 3.52, run home 3.62 to 4.0. Bridge 1 dropped."
   }
  ]
 }

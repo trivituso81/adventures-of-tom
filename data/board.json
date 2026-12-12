@@ -37528,7 +37528,7 @@
    "id": "c-lpspolish1",
    "tag": "lpspolish1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "thread": "anim-deedee-1",
    "fix": true,
@@ -37539,7 +37539,7 @@
    "blocks": [],
    "after": "t-lps-watch2",
    "reports": "Tom 12-11 19:22: outfit continuity (School Nurse clips for idle, run, return), run-in stop 35 to 45 px further back, compensate the 50 px lunge foot slide, burst 1.7x, local flash on Deedee only. Zero spend; keep the matte, the 0.45 s line start and the 0.1 s lps-B hold.",
-   "next": "Zero-spend polish of Little Pinch (5 fixes), then a re-recorded watch.",
+   "next": "Shipped: Little Pinch polished (outfit, distance, lunge step, burst, local flash), $0 spent; waits on Tom's watch (t-lps-watch2).",
    "prompt": {
     "what": "Five zero-spend wiring fixes for Little Pinch.",
     "before": [
@@ -37553,8 +37553,17 @@
     {
      "d": "2026-12-11",
      "t": "Started from Tom chat 12-11 19:22 on t-lps-watch"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Fixed the five items at $0: the preview waits for her Vibe's videos so the lab coat shows throughout, stop 40 px further back with plant, the poke steps 27 px toward the monster, burst 1.7x, flashes local on her chest; move test, full smoke run, re-recorded at 951 x 648."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lpspolish1"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-lps-watch2",
@@ -37564,7 +37573,7 @@
    "ask": "animations",
    "fyi": true,
    "title": "Watch Deedee's Little Pinch again (polish)",
-   "next": "Watch the video returned in chat, then tap All good or Something is wrong on this card.",
+   "next": "Watch the video returned in chat, then open ADMIN > BATTLE GUIDE > Animations > Little Pinch! Syringe Poke > See it in a fight. You should see the lab coat from the first picture to the last, her stop well short of the monster, a local white flash on her only, a bigger burst at the needle and Pinched! at 3.05 s. Tap All good, or Something is wrong and say what you saw.",
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11",

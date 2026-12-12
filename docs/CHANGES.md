@@ -1,3 +1,6 @@
+## lpspolish1 (2026-12-11): Deedee Little Pinch polished: outfit kept from the first picture, stops 40 px further back, lunge step, burst 1.7x, flashes local, $0 spent
+
+Card c-lpspolish1, Tom's Something is wrong on t-lps-watch (12-11 19:22). (1) The first move of a Battle Guide or Lab preview now waits (up to 20 s, `b3FirstTurn`) until the mover's idle and run videos of her main Vibe are loaded: the recording had started before they were, so the default outfit's videos showed; the School Nurse standard clips were already bound. (2) `timing.standoff` 40 and `timing.plant`. (3) `parts[].dx` and `dx0`: the poke steps 27 px toward the monster and back, so the needle meets the monster. (4) The burst is 0.51 of her height (was 0.3). (5) `flash` `on: anchor` is a white flash on her chest only. Docs/MOVE_FILES.md has the new fields. Test `tools/movebench/lps_test.py` B6. Full smoke run (a game change).
 ## lghlock1 (2026-12-11): Lamby Group Hug locked after Tom's pass on lghfinish1, $0 spent
 
 Card c-lghlock1. Tom (19:26, t-lghwatch2): All good. Ledger row added in claude/animation-studio.md; fal total for the move $0.3582. No game file changed.

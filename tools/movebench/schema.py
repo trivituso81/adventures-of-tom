@@ -333,7 +333,7 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk','dx','dx0'): E.append('%s: unknown field %s'%(q,k))
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -350,6 +350,8 @@ def check_parts(parts,path,C,E,W):
         # lipsync turns a part of two still pictures (0 mouth closed, 1 open) into a mouth that follows a spoken line: {line: "<voice>|<text>", sec: seconds of the line by speech synthesis, hold: the least the part lasts, toggle: the least between two changes of the mouth}
         if 'speed' in p: _rng(p['speed'],0.25,13,q+'.speed',E)
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
+        for dk in ('dx','dx0'):
+            if dk in p: _rng(p[dk],-60,60,q+'.'+dk,E)   # lpspolish1: pixels the mover has stepped by the part's end (minus = toward the monsters)
         if 'lipsync' in p:
             lp=p['lipsync']
             if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim','force'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
@@ -432,7 +434,7 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','standoff','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','standoff','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall','plant'): E.append('%s: unknown field %s'%(p,k))
             if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.forward: 4 to 120 pixels, only with approach run or slide (how far toward the monsters a move with no monster to run to goes)')   # zoneone1; polishloop3b slide
             if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
             if 'blendSec' in t and not(isnum(t['blendSec']) and 0<=t['blendSec']<=.5): E.append(p+'.blendSec: 0 to 0.5 seconds: the last picture dissolves into the idle video over that long (bbfix1)')

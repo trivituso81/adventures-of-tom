@@ -114,6 +114,8 @@ function b3FirstSet() {
 }
 function b3FirstTurn(u) {
   const f=B3.cfg.first; if(!f||f.kind!=='move'||u.id!==f.owner) return false;
+  // lpspolish1 (Tom 12-11: Deedee ran in wearing her default outfit): a preview's first move waits (up to 20 s) until the mover's idle and run videos of her main Vibe are loaded, so the Vibe's outfit shows from the first picture to the last
+  { const ids=['idle','run'].map(k=>b3cOf(u.id,k)).filter(Boolean); if(ids.some(id=>!bclipReady(id))&&(B3.cfg.firstWait=(B3.cfg.firstWait||0)+1)<=80) { setTimeout(()=>{ if(B3.active&&B3.cfg.first) b3Flow(); },250); return true; } }
   B3.cfg.first=null;
   const F=B3.F,S=B3_SKILLS[f.move]; if(!S||!(u.basic===S.id||u.skills.includes(S.id)||(S.common&&!S.vibe))) return false;   // pickmeup1: a shared move is on every family member's list
   const O=b3Options(F,u,S).find(o=>!o.no); if(!O) return false;

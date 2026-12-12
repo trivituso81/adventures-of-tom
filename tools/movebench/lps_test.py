@@ -69,4 +69,5 @@ check('B4 the poke plays A to B (first picture 0, last n-1)', pk['f0'] == 0 and 
 check('B4 back plays backward: starts on B, ends on A', bk['f0'] == bk['nb'] - 1 and bk['fl'] == 0, bk)
 idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 check('B5 index.html loads the four clips and the burst', all(('data/clips/deedee_lps_%s.js' % k) in idx for k in CLIPS) and 'data/stage/deedee-lps_burst.js' in idx)
+check('B6 lpspolish1: standoff 40 and plant, the poke steps 27 px toward the monster and back, the burst is 0.51 of her height, the flashes are local on the torso', T.get('standoff') == 40 and T.get('plant') is True and [(p.get('dx0'), p.get('dx')) for p in parts if p['id'] in ('poke', 'heldb', 'back')] == [(0, -27), (-27, -27), (-27, 0)] and S['objects']['deedee/lps_burst']['size']['h'] == 0.51 and all(s.get('on') == 'anchor' and s.get('anchor') == 'torso' for s in S['steps'] if s.get('do') == 'flash'), (T, S['objects']))
 print('FAILS:', fails); sys.exit(1 if fails else 0)

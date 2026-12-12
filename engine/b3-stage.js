@@ -8,7 +8,7 @@
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],hops:[],tfs:[],run:null,hits:0,guest:null,held:[],rolls:[],ghosts:{}};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],lflash:[],hops:[],tfs:[],run:null,hits:0,guest:null,held:[],rolls:[],ghosts:{}};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -286,7 +286,8 @@ function b3gDo(a,ctx0,t0) {
       const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
     case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null,curve:a.curve||null,freq:a.freq>0?a.freq:0}; break;   // polishloop1: `curve` jolt (hard, gone in a third of the time), rumble (swells then dies) or even; `freq` (shakes a second) makes it a steady judder instead of a random one   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
     case 'flash':
-      if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
+      if(a.on==='anchor'&&a.anchor) { try { const P0=b3gPts(a.anchor,ctx)[0]; if(P0) B3G.lflash.push({x:P0.x,y:P0.y,r:Math.max(30,b3gH(ctx.src)*(a.r||.75)),t0:now,dur:a.dur||.1,color:a.color||'#ffffff'}); } catch(e) {} }   // lpspolish1 (Tom 12-11: the white flash fogged the whole battlefield): `on: anchor` is a white flash on one place, an anchor of the move (the mover's chest), `r` its radius as a share of the mover's height, and the rest of the field is untouched
+      else if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
       else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
@@ -419,7 +420,7 @@ const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||nu
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
   const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[],fwd=!fm&&!onFoe&&(TM.approach==='run'||TM.approach==='slide')&&typeof TM.forward==='number'&&TM.forward>0?Math.min(120,TM.forward):0;
-  let t=0,lastTarget=-1,there=false,CL0=null;
+  let t=0,lastTarget=-1,there=false,CL0=null,plantAt=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
   R.parts.forEach((p,i)=>{
     const baked=!!BCLIPS[p.clip];let CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p);const dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
@@ -430,8 +431,9 @@ function b3gPlan(R,head,env) {
     for(let pl=1;pl<=p.plays;pl++) {
       const T0=travel&&!there?TM.approachSec:0,back=travel&&i===lastTarget&&pl===p.plays?TM.returnSec:0,pad=stand?0:(typeof p.pad==='number'?p.pad:.12);   // reservecard1: p.pad is the hold on the part's last picture, .12 s unless the move file says less (Reserve Card Flex: 0, so its seven states meet exactly)
       let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) jx=Math.max(0,jx-Math.min(60,rt.px||0)); if(typeof TM.standoff==='number') jx+=TM.standoff; }   // bas2fix1: timing.standoff, pixels away from the monsters (plus) or toward them (minus) from where she would stand   // snbpolish1: timing.reachTall {minH, px}: a monster at least minH tall is stood up to px closer, so a fingertip lands on it
+      if(travel&&TM.plant===true&&!fwd) { if(plantAt) { jx=plantAt.x; jy=plantAt.y; } else plantAt={x:jx,y:jy}; }   // lpspolish1 (Tom 12-11: the front foot slid about 50 px in the lunge): timing.plant keeps every part at the first part's place, so the feet stay where the run stopped (each picture sits on the part's own standing middle) and a part's own reach no longer moves her
       if(jx===undefined&&!fm) { jx=home.cx; jy=home.base; }   // rosekf10: this stay-in-place branch had been swallowed by the comment above, so a move with timing.approach stay drew its mover at no place (NaN)
-      plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel});
+      plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel,dx0:typeof p.dx0==='number'?p.dx0:null,dx1:typeof p.dx==='number'?p.dx:null});   // lpspolish1: parts[].dx (px, minus = toward the monsters) is where the mover has moved to by the part's end, dx0 where it starts (the last part's dx; 0): a smooth step across the part
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
       if(travel) there=true;
       t+=T0+dur+pad+back;
@@ -442,8 +444,8 @@ function b3gPlan(R,head,env) {
     for(const q of plays) {
       const go=()=>{ if(q.stand) return;
         if(fm) { B3P.fa[src].cl={id:q.p.clip,C:q.CL,t0:B3P.t,dur:q.dur}; return; }
-        if(q.travel) B3G.at={key:src,cx:q.jx,base:q.jy};
-        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
+        if(q.travel) B3G.at={key:src,cx:q.jx+(q.dx1||0),base:q.jy};
+        B3P.body[src]={kind:'cmove',t0:B3P.t,T0:q.T0,jx:q.jx,jy:q.jy,dx0:q.dx0,dx1:q.dx1,C:q.CL,back:q.back,pad:q.pad,blend:q.blend||0,dur:q.T0+q.dur+q.pad+q.back,slide:TM.approach==='slide'}; };   // polishloop3b (rule E37): approach slide glides there and back on the part's own first and last pictures, no run video
       if(q.at<=.001) go(); else b3After(q.at,go);
     }
   }};
@@ -867,6 +869,7 @@ function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=
 function b3gDrawGlows(t,under) {   // filfix1: the front pass (under falsy) draws the glows over the people; the back pass (under true) draws only the `under` ones, a pool on the ground behind them
   if(!under) { B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur); }
   // mpmkf5: the filled square covers the whole gradient (it was a fixed 160 px box that cut a big monster's glow into a light rectangle)
+  if(!under) { B3G.lflash=B3G.lflash.filter(f=>t-f.t0<f.dur); for(const f of B3G.lflash) { if(t<f.t0) continue; const q=(t-f.t0)/f.dur,al=Math.min(1,q*5,(1-q)*2.5)*.95; gfx.save(); gfx.globalAlpha=al; const r=gfx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r); r.addColorStop(0,f.color); r.addColorStop(.35,f.color); r.addColorStop(1,'rgba(255,255,255,0)'); gfx.fillStyle=r; gfx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2); gfx.restore(); } }
   for(const g of B3G.glows) { if(!!g.under!==!!under||t<g.t0||t-g.t0>=g.dur) continue; const s=b3Spot(g.key),q=(t-g.t0)/g.dur; gfx.save(); gfx.globalCompositeOperation='lighter';
     const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color;
     if(g.under) { const R=Math.max(34,b3gH(g.key)*.6),cy=s.base-4,fade=Math.min(1,q*6,(1-q)*3); gfx.globalAlpha=Math.min(g.a||.3,.55)*fade; gfx.translate(s.x,cy); gfx.scale(1,.42); const r=gfx.createRadialGradient(0,0,2,0,0,R); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(-R,-R,R*2,R*2); gfx.restore(); continue; }
@@ -915,7 +918,7 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
 function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3gDrawGlows(t,true); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
 function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); b3gDrawRolls(t,'top'); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.quietHit=0; B3G.ghosts={}; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gReset() { B3G.quietHit=0; B3G.ghosts={}; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.lflash=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 
 // ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------
 // Six stage actions any move file may use, so a move is staged like a finished animation and not only moved around the field:
