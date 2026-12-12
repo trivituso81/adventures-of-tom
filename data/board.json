@@ -36772,12 +36772,11 @@
   {
    "id": "c-deedeekf3",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Deedee Little Pinch: act on Tom's bridge QA",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "waiting_on": null,
    "thread": "anim-deedee-1",
    "tag": "deedeekf3",
    "next": "Waits on Tom: t-lps-bridges-qa. Then quote the matte, or retry one bridge once, or change what his note names.",
