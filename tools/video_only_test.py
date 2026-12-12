@@ -7,6 +7,9 @@
 #   V3 a whole NEW BATTLE fight with the four of them, played by pressing A until it ends (portrait), then the same in landscape: only clip
 #      pictures are drawn for them
 #   V4 nothing is drawn for them before their idle video is loaded (no painted stand-in while loading)
+#   V5 (tier0std1, Tom's ruling of 2026-12-11 21:09) the one kind of still that may be drawn for them in a fight is a Tier 0 picture: a cut-out of the person's own keyframe
+#      (a clip of B3C_TIER0, data/b3-clips.js), and only for hit, dodge, ko2 and levelup (guard_out is video). In this whole test, which plays the game as Tom plays it
+#      (review switch off), none is drawn: a kit's videos stay until he says swap. tools/tier0_test.py plays the five states with the switch on.
 # Pictures: video-only-<id>.png (one strip per fighter: stance, low, dodge, strike, cast, give, knock-out), video-only-fight-portrait.png,
 # video-only-fight-landscape.png.
 import threading, http.server, socketserver, functools, os, io
@@ -26,7 +29,8 @@ def need(c,w):
 SETUP="""()=>{ if(window.__dm) return;
   window.__dm=b3DrawMember; window.__ds=drawSprite; window.__in=null; window.__bad={}; window.__n={};
   b3DrawMember=function(u,t,p){ window.__in=b3cVideoOnly(u)?u.id:null; try { return window.__dm(u,t,p); } finally { window.__in=null; } };
-  drawSprite=function(fr){ const w=window.__in; if(w) { window.__n[w]=(window.__n[w]||0)+1; if(!(fr&&fr._clip)) { const sp=BATTLE_SPRITES[w]||{},nm=Object.keys(sp).find(k=>sp[k]===fr||(Array.isArray(sp[k])&&sp[k].includes&&sp[k].includes(fr)))||'rows';
+  window.__t0=0; const T0=new Set(Object.values(typeof B3C_TIER0!=='undefined'?B3C_TIER0:{}).map(e=>'clip_'+e.clip));
+  drawSprite=function(fr){ const w=window.__in; if(fr&&fr._paint) { const pa=fr._paint.a,pid=typeof pa==='string'?pa:(pa&&pa.id)||''; if(T0.has(pid)) window.__t0++; } if(w) { window.__n[w]=(window.__n[w]||0)+1; if(!(fr&&fr._clip)) { const sp=BATTLE_SPRITES[w]||{},nm=Object.keys(sp).find(k=>sp[k]===fr||(Array.isArray(sp[k])&&sp[k].includes&&sp[k].includes(fr)))||'rows';
       (window.__bad[w]=window.__bad[w]||[]).push(window.__tag+':'+nm); } } return window.__ds.apply(this,arguments); };
   window.__u=b3Update; window.__slow=1; b3Update=function(dt){ return window.__u(dt*window.__slow); };
   window.__step=async(dt)=>{ window.__u(dt); await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); };
@@ -95,11 +99,15 @@ with sync_playwright() as pw:
         (mid or shot(pg)).save(os.path.join(OUT,f'video-only-fight-{lay}.png'))
         drawn={w:pg.evaluate("(w)=>window.__n[w]||0",w) for w in IDS}
         need(all(v>0 for v in drawn.values()),f'V3 {lay}: not all four were drawn: {drawn}')
+        t0=pg.evaluate("()=>window.__t0||0"); need(t0==0,f'V5 {lay}: {t0} Tier 0 pictures were drawn with the review switch off')
         for w in IDS:
             bad=pg.evaluate("(w)=>window.__bad[w]||[]",w); need(not bad,f'V3 {lay} {w}: painted frames drawn: {sorted(set(bad))[:8]}')
         print('  ',lay,'fight drawn',drawn,'still running' if pg.evaluate("()=>B3.active") else 'ended')
         if pg.evaluate("()=>B3.active"): leave()
         pg.evaluate("()=>{ window.__bad={}; window.__n={}; }")
     need(not errs,f'page errors: {errs[:3]}')
+    src=open(os.path.join(ROOT,'engine/b3-tier0.js'),encoding='utf-8').read(); tbl=open(os.path.join(ROOT,'data/b3-clips.js'),encoding='utf-8').read()
+    need("const B3T0_STATES=['hit','dodge','ko2','guard_out','levelup'];" in src and "const B3T0_PIC={stand:0,hit:1,dodge:2,ko2:3,levelup:4};" in src,'V5 the Tier 0 states are not exactly hit, dodge, ko2, guard_out, levelup')
+    need('B3C_TIER0=' in tbl and all('review:true' in row for row in __import__('re').findall(r'\w+:\{clip:[^}]*\}',tbl[tbl.index('B3C_TIER0='):tbl.index('B3C_TIER0=')+2000].split(';')[0]) if any(w in row for w in ('tom','grace','rose','deedee'))),'V5 a kit of Tom, Grace, Rose or Deedee is Tier 0 in story fights without review:true (their videos stay until Tom says swap)')
     br.close()
 print('FAILS:',fails)

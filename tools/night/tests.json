@@ -2263,6 +2263,12 @@
       "minutes": 2
     },
     {
+      "id": "tier0_test",
+      "cmd": "python3 -I tools/tier0_test.py",
+      "group": "g6",
+      "minutes": 2
+    },
+    {
       "id": "stddeedee_test",
       "cmd": "python3 -I tools/stddeedee_test.py",
       "group": "g6",

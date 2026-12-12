@@ -229,8 +229,10 @@ function b3cGuarding(u) {
 // held again. Going up in the middle of a lowering (or down in the middle of a rise) starts from the picture of the same height.
 function b3cGuardFrame(C,key,on,t,I) {
   const G=B3C.gs[key]||(B3C.gs[key]={on:false,t0:-99,from:0}),up=C.ms[C.rise],dn=C.ms[C.lower];
-  if(on!==G.on) { const was=b3cGuardMs(C,G,t); G.on=on; G.t0=t;
-    G.from=on?(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
+  if(on!==G.on) { const was=b3cGuardMs(C,G,t),wasOut=!!G.t0out; G.on=on; G.t0=t;
+    // tier0std1 (guard_out): for a Vibe whose row in B3C_TIER0 has it, lowering is the RISE played backward, eased (b3cGuardMs), not the clip's own lowering pictures.
+    G.t0out=!on&&typeof b3t0GuardOut==='function'&&b3t0GuardOut(key); G.t0up=was<up?was:up;
+    G.from=on?(wasOut?Math.max(0,Math.min(up,was)):(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0)):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
   const ms=b3cGuardMs(C,G,t);
   // guardidle1 (Tom 2026-12-05): once the rise is done and while the guard stays up, the guard idle video (I, the owner's 'guardidle' state) loops
   // from its first picture, which is the pose the rise ends on; when the guard ends, the lowering plays from the pose as before.
@@ -244,10 +246,11 @@ function b3cGuardMs(C,G,t) {
   const e=(t-G.t0)*1000,up=C.ms[C.rise],dn=C.ms[C.lower],K=B3C_GUARD_SPEED;
   if(G.on) { const r=G.from+e*K; if(r<up) return r; const len=dn-up,q=(e-Math.max(0,up-G.from)/K)%(2*len); return up+Math.max(0,q<len?q:2*len-q-1); }   // stdanim3: the turn of the hold's back-and-forth can land a fraction of a millisecond under `up` (2*len-q-1 with q just under 2*len), which showed one picture of the rise between two guard idle pictures; never below `up`
   if(G.t0<-90) return 0;
+  if(G.t0out) { const q=e*K*B3T0.guard_out.speed/Math.max(1,up); return q>=1?0:Math.max(0,G.t0up*(1-b3t0E(q))); }   // tier0std1: back down the rise, 1.25 times as fast as it rose, eased at both ends
   const r=G.from+e*K; return r<C.dur?r:0;
 }
 // Is the guard clip showing anything right now (up, holding, or still lowering)? When not, the idle loop shows (wanch1).
-function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; return (t-G.t0)*1000*B3C_GUARD_SPEED+G.from<C.dur; }
+function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; if(G.t0out) return (t-G.t0)*1000*B3C_GUARD_SPEED*B3T0.guard_out.speed<C.ms[C.rise]; return (t-G.t0)*1000*B3C_GUARD_SPEED+G.from<C.dur; }
 // idea-tomgrace: a family member in B3_VIDEO_ONLY (data/b3-clips.js) is drawn from videos only, never a painted frame.
 function b3cVideoOnly(u) { return !!u&&typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(u.id); }
 // The video picture that stands in for a painted one (video-only members). reach: a reaching move began at t0, so their give video plays

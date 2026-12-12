@@ -162,10 +162,10 @@ function b3Show(b) {
     const quiet=(typeof b3hgNoSpark==='function'&&b3hgNoSpark())||(typeof b3wpNoSpark==='function'&&b3wpNoSpark());   // whoopee1 (and lambyhug1): the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
     if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); a.flashUntil=own||quiet?0:now+.09; b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
-      else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); b3Ouch(b); }
+      else if(!(typeof b3t0Begin==='function'&&b3t0Begin(b.tgt,'hit'))&&!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); b3Ouch(b); }   // tier0std1: a Vibe with a Tier 0 hit plays its keyframe picture (engine/b3-tier0.js)
     if(!own&&!quiet) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
   }
-  else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
+  else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!(typeof b3t0Begin==='function'&&b3t0Begin(b.tgt,'dodge'))&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
   else if(b.t==='status') {
     // The new status is a slim pill over the head (engine/b3-book.js coStatus).
     if(!vu.st.includes(b.id)) vu.st.push(b.id);
@@ -609,6 +609,7 @@ function b3KoDraw(u,sp,cx,base,t,koE) {
 // Is this family member (by key) standing in a guard video right now?
 function b3GuardShown(key) { const u=b3Unit(B3.F,key); return !!(u&&b3cGuardClip(u)&&b3cGuarding(u)); }
 function b3DrawMember(u,t) {
+  if(typeof b3t0Draw==='function'&&b3t0Draw(u,t)) return;   // tier0std1: a Tier 0 state of this member's Vibe (hit, dodge, ko2, levelup) is drawn from their keyframe picture
   const sp=b3Sp(u),home=b3PartyHome(u),vu=B3.view.u[u.key],A=B3P.body[u.key];
   let cx=home.cx,base=home.base,fk=B3_BODY.idle,flash=false,hop=0,CF=null;
   if(vu.ko) {

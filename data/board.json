@@ -39084,7 +39084,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "In progress: the five Tier 0 states play from the person's keyframe pictures in the battle engine, shown on Deedee's Registered Nut behind a review switch; her kit's videos stay in story fights until Tom says swap. $0.00.",
+   "next": "Shipped as tier0std1: hit, dodge, knock-out part 2, lowering the guard and level up play from a person's own keyframe pictures (engine/b3-tier0.js), baked by tools/studio/bake_tier0.py. Deedee's Registered Nut shows them behind a review switch; no story fight changed. Tom watches them on t-tier0-watch.",
    "prompt": {
     "what": "Builds the Tier 0 standard states (hit, dodge, knock-out part 2, lowering the guard, level up) from keyframe pictures in the battle engine, as Tom approved on 12-11. Spends nothing.",
     "before": [
@@ -39122,8 +39122,13 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as tier0std1: 25 of 25 in tools/tier0_test.py (all five states render and complete in a real fight, zero errors), video_only_test and smoke pass. Not done: the line Not built yet in CLAUDE.md (the session's safety check refused edits to that file; it waits for Tom's OK)."
     }
-   ]
+   ],
+   "after": "t-tier0-watch"
   },
   {
    "id": "c-reellink1",
@@ -40236,6 +40241,57 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-tier0-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "std-shared",
+   "title": "Watch the five Tier 0 states on Deedee",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-tier0swap1"
+   ],
+   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1 on the Duo unfolded sideways. Deedee (Registered Nut) stands in a Solo fight and shows her standard states one after another, each named in the message line: guard, hit, dodge, give, cast, knocked out, victory, level up. Then she plays her moves and the fight is yours. Judge the five that are now pictures moved by the game, not videos: the hit (a wince with a recoil and a flash), the dodge (a lunge to the side with two ghosts), the knock-out's second half (she sits down after the kneel, with stars), lowering the guard (the rise played backward) and the level up (fists up with a hop in the glow). All good means they may replace her videos for those states; Something is wrong takes your words to a fix card. Nothing in a story fight has changed yet. This unblocks c-tier0swap1.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by tier0std1 (card c-tier0std1). The link opens once reellink1 has shipped (the same chat, right after)."
+    }
+   ]
+  },
+  {
+   "id": "c-tier0swap1",
+   "tag": "tier0swap1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "std-shared",
+   "title": "Tier 0: swap Deedee's Registered Nut after Tom's watch",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's All good on t-tier0-watch. Then take review off Deedee's Registered Nut row so her hit, dodge, knock-out part 2, guard lowering and level up are the Tier 0 pictures in every fight. $0.00.",
+   "prompt": {
+    "what": "After Tom's All good on t-tier0-watch, turns the Tier 0 states on for Deedee's Registered Nut in every fight. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-tier0-watch (All good)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written here; a test catches mistakes)",
+    "effort": "medium (one small change with its tests)",
+    "text": "Read CLAUDE.md (No painted poses in battle with Tom's ruling of 2026-12-11; Animation pipeline 2.0), claude/studio/standard-animations-brief.md (Tier 0 is built), engine/b3-tier0.js, data/b3-clips.js (B3C_TIER0) and card c-tier0swap1 with the answer and note on t-tier0-watch in data/board.json. Your first push is the commit board: start c-tier0swap1. Spend nothing. In data/b3-clips.js remove review:true from the deedee_nurse row of B3C_TIER0 and say in the comment above it that Tom said swap (his words, the date). Change tools/tier0_test.py so its switch-off part expects the row to be live in every fight, and tools/video_only_test.py V5 so Deedee's Registered Nut is the one kit of the four allowed without review. Do not bake or wire Tier 0 for any other kit unless his note names it. Run python3 -I tools/tier0_test.py, python3 -I tools/video_only_test.py and python3 tools/smoke.py, look at tools/shots/tier0_strip.png, and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by tier0std1 (card c-tier0std1). Waits for Tom's answer on t-tier0-watch."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -138,5 +138,18 @@
    "hold_s": 2.33,
    "wired": false
   }
- ]
+ ],
+ "tier0": {
+  "built": "tier0std1 (2026-12-11): engine/b3-tier0.js plays hit, dodge, ko2, guard_out and levelup; the timings in the states above are B3T0 there",
+  "bake": "python3 -I tools/studio/bake_tier0.py <owner> <owner>_<vibe>_std_t0 --idle <grey idle anchor.png> --keys <folder with hit.png ddg.png kob.png lvl.png>",
+  "pictures": [
+   "stand",
+   "hit",
+   "ddg",
+   "kob",
+   "lvl"
+  ],
+  "row": "B3C_TIER0['<vibe id>']={clip:'<owner>_<vibe>_std_t0'} in data/b3-clips.js (add review:true to keep a kit's older videos in story fights until Tom says swap; ko1:<picture> only when the knock-out clip also holds an older ko2 video)",
+  "test": "python3 -I tools/tier0_test.py"
+ }
 }
