@@ -1,39 +1,49 @@
 #!/usr/bin/env python3
-"""tools/studio/local_matte_v2.py (pipev2, card c-pipev2, Tom 2026-12-11): the $0.00 Stage 1 cut-out of an Animation Studio clip or still on flat grey #808080.
+"""tools/studio/local_matte_v2.py (pipev2, card c-pipev2; the three-stage ladder pipev2fix1, card c-pipev2fix1, Tom 2026-12-11): the cut-out of an Animation Studio
+clip or still on flat grey #808080. It is Stage 0 of the matting ladder, and it is run again on top of the Stage 1 mask.
 
-Stage 1 (free, the default for every standard set and custom move; claude/studio/standard-animations-brief.md v2.0, "Matte"):
+THE LADDER (claude/studio/standard-animations-brief.md v2.0; the QA gate tools/studio/preexec_gate_v2.py decides each step, tools/studio/fal_dispatch.py is the
+only door for the two paid ones):
+  Stage 0  $0.00            this tool with --refine none: steps a, b and d below, plus the free gap rule of step c.
+  Stage 1  about $0.002     the hosted fal-ai/birefnet/v2/video (MIT BiRefNet) makes a mask, ONLY when Stage 0 failed the gate's matte checks or neural edge
+                            refinement was asked for by name. This tool then runs again with --refine frames:<mask>: the flood outline, the interior-grey
+                            protection and the despill are Stage 0's own; the mask decides only the enclosed gaps and the 6 px band. Then the gate again.
+  Stage 2  $0.05 a second   bria/video/background-removal/v3, ONLY when Stage 1 also failed the gate. Never Bria RMBG 3.0 weights (non-commercial).
+
+What this tool does:
   a) DEDUP    every frame is keyed by the sha256 of its decoded pixels. A frame seen before (a static hold, a *open mouth-swap still, a prop cut-out that is
               used in three moves) is matted once and stored once as a single PNG; frames.json maps every clip frame to its PNG. A lossy video never repeats
               a frame exactly, so a frame that differs from the last matted one by codec noise only (--hold-tol, mean absolute difference per channel)
               is a hold and reuses that picture too.
   b) FLOOD    the backdrop colour is the median of the frame border. A flood fill runs inward from all four corners through pixels within Delta-E 8
-              (CIE76) of it. Only what the flood reaches is background: grey that is not connected to a corner (a grey shirt, a grey prop, a gap between
-              an arm and the body) stays locked at alpha 1.0 at this step.
-  c) REFINE   a neural mask (MIT-licensed BiRefNet; never Bria RMBG weights, which are non-commercial) is used for two things only: deciding whether an
-              ENCLOSED grey area is a real gap (cut) or part of the person (kept), and the soft alpha of the 6 px band along the outline and hair.
-              It never moves the outline the flood found. Sources, in order: --refine frames:<dir or video> (a mask made elsewhere, for example the hosted
-              fal-ai/birefnet/v2/video), --refine onnx (a local BiRefNet ONNX, see RAM below), --refine none (no neural mask: enclosed gaps are cut only
-              when they are as flat and as grey as the backdrop itself, the band is solved from colour alone, and the report says so).
+              (CIE76) of it. Only what the flood reaches is background: grey that is not connected to a corner (a grey shirt, a grey prop) is INTERIOR
+              GREY and stays locked at alpha 1.0.
+  c) GAPS AND THE BAND
+              Stage 0 (no mask): an enclosed grey area is cut only when it is the backdrop itself (as flat and as light as the border) AND walled by
+              clearly coloured figure; everything else enclosed stays locked. The 6 px band along the outline is solved from colour.
+              Stage 1 (a mask): the mask decides an enclosed area, but may cut it only when its lightness is the backdrop's (a shaded or textured grey
+              area is never cut, whatever the mask says: the interior-grey protection), and it decides the faint pixels of the 6 px band (soft hair, a
+              grey fringe). It never moves the outline the flood found and never touches anything deeper than the band.
   d) DESPILL  every pixel with alpha 0.08 to 0.95 is un-premultiplied against the backdrop (colour = backdrop + (pixel - backdrop) / alpha), so no #808080
               is left in an edge pixel to show as a halo over the dark Battle 3 backgrounds. Below 0.08 is cut, above 0.95 is solid.
 
 RAM (measured 2026-12-11 in the 8 GB, 2 core session container): onnxruntime on CPU passed 6 GB on ONE 1024 x 1024 frame with BiRefNet_lite (214 MB of
-weights) and was stopped; the full BiRefNet-portrait (928 MB) cannot run there. --refine onnx therefore refuses to start with less than --min-ram-gb of
-free memory (default 14) and says so; --refine auto falls back to none. A machine with 16 GB or more can run it at $0.00.
+weights) and was stopped, so the mask of Stage 1 is made by the hosted endpoint. --refine onnx (a local BiRefNet, the same mask at $0.00) refuses to start
+with less than --min-ram-gb of free memory (default 14); --refine auto falls back to none.
 
-Output (in <outdir>): a0001.png ... one RGBA PNG per UNIQUE frame (straight alpha, despilled colour); frames.json (the map, the counts, the settings);
-with --keyed also k0001.png ... one per clip frame in the form `bake_clip.py --key exact` and the std_*_bake.py scripts take (alpha above 127 keeps the
-despilled colour, everything else is exact #FF00FF); with --webm FILE a VP9 clip with alpha, the same form Bria delivers.
+Output (in <outdir>): a0001.png ... one RGBA PNG per UNIQUE frame (straight alpha, despilled colour); frames.json (the map, the counts, the settings, and
+`stage`: stage0 without a mask, stage1 with one); with --keyed also k0001.png ... one per clip frame in the form `bake_clip.py --key exact` and the
+std_*_bake.py scripts take (alpha above 127 keeps the despilled colour, everything else is exact #FF00FF); with --webm FILE a VP9 clip with alpha.
 
 Usage (repo root):
-  python3 -I tools/studio/local_matte_v2.py matte <clip.mp4 | frames dir | picture.png> <outdir> [--refine auto|none|onnx|frames:<path>] [--keyed] [--webm FILE]
-  python3 -I tools/studio/local_matte_v2.py bench <raw.mp4> <bria matte.webm> <outdir>     compares Stage 1 with an existing Bria matte, prints PASS or FAIL
+  python3 -I tools/studio/local_matte_v2.py matte <clip.mp4 | frames dir | picture.png> <outdir> [--refine none|frames:<mask video or folder>|onnx|auto] [--keyed] [--webm FILE]
+  python3 -I tools/studio/local_matte_v2.py bench <raw.mp4> <bria matte.webm> <outdir>     compares Stage 0 with an existing Bria matte, prints PASS or FAIL
 Test: python3 -I tools/studio/local_matte_test.py"""
 import argparse, glob, hashlib, json, os, subprocess, sys, tempfile
 import numpy as np
 import cv2
 
-VERSION = 'local_matte_v2/1'
+VERSION = 'local_matte_v2/2'
 DE_FLOOD = 8.0          # b) Delta-E to the border median that still counts as backdrop
 BAND_PX = 6             # c) the outline and hair band the neural mask may soften
 RING_PX = 2.0           # the part of the band solved from colour when no neural mask is given
@@ -126,18 +136,26 @@ def enclosed(like, outside):
 FLAT = {'strict': (1.0, 1.2, 2.0, 24.0), 'normal': (1.5, 1.5, 2.5, 18.0), 'loose': (2.25, 2.25, 3.75, 12.0)}   # median L, L spread floor, spread as a multiple of the border's, wall Delta-E
 
 
-def flat_like_backdrop(dl, de, m, bstd, level='normal'):
-    """--refine none rule: an enclosed area is a real gap only when (1) its lightness IS the backdrop's: the median within 1.5 L of the border median and
-    no more lightness texture than the border has (a painted grey shirt is shaded, the backdrop is not; lightness only, because colour bleeds into a narrow
-    gap), and (2) it is WALLED by clearly coloured figure: three quarters of the 3 px around it are Delta-E 18 or more from the backdrop. Rule 2 is
-    what keeps grey clothes whole (measured on Tom's grey sweatpants, whose flat patches are surrounded by more grey, Delta-E 9 to 15).
-    Levels: 'normal' is the rule the matte cuts by. 'loose' is the same rule half as tight: a gap that passes only loosely is cut when the frame before
-    or after cut the same gap (so a gap on the edge of the rule does not blink). 'strict' is what the QA gate calls a gap for certain."""
-    med, floor, mult, wall = FLAT[level]; v = dl[m]
-    if not (abs(float(np.median(v))) <= med and float(v.std()) <= max(floor, mult * bstd)): return False
+def flat_luma(dl, m, bstd, level='normal'):
+    """The lightness half of the gap rule: the area's median lightness within the level's distance of the border median and no more lightness texture
+    than the border has. A painted grey shirt is shaded, the backdrop is not. Lightness only, because colour bleeds into a narrow gap."""
+    med, floor, mult, _ = FLAT[level]; v = dl[m]
+    return abs(float(np.median(v))) <= med and float(v.std()) <= max(floor, mult * bstd)
+
+
+def walled(de, m, level='normal'):
+    """The wall half of the gap rule: three quarters of the 3 px around the area are at least the level's Delta-E from the backdrop, so the area is closed in
+    by clearly coloured figure and not by more grey (Tom's grey sweatpants, whose flat patches are surrounded by grey of Delta-E 9 to 15)."""
     ys, xs = np.nonzero(m); y0, y1, x0, x1 = max(0, ys.min() - 4), ys.max() + 5, max(0, xs.min() - 4), xs.max() + 5
     sub = m[y0:y1, x0:x1]; ring = (cv2.dilate(sub.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0) & ~sub
-    return bool(ring.any()) and float(np.percentile(de[y0:y1, x0:x1][ring], 25)) >= wall
+    return bool(ring.any()) and float(np.percentile(de[y0:y1, x0:x1][ring], 25)) >= FLAT[level][3]
+
+
+def flat_like_backdrop(dl, de, m, bstd, level='normal'):
+    """The Stage 0 gap rule: an enclosed area is a real gap only when its lightness IS the backdrop's (flat_luma) and it is WALLED by clearly coloured
+    figure (walled). Levels: 'normal' is the rule Stage 0 cuts by. 'loose' is the same rule half as tight: a gap that passes only loosely is cut when the
+    frame before or after cut the same gap (so a gap on the edge of the rule does not blink). 'strict' is what the QA gate calls a gap for certain."""
+    return flat_luma(dl, m, bstd, level) and walled(de, m, level)
 
 
 # ---------- c) neural mask ----------
@@ -204,19 +222,20 @@ def colour_alpha(a, fig, ys, xs, bb):
 
 
 def analyse(a, neural=None):
-    """Pass 1 of a frame: the flood and the enclosed areas, each judged. Returns a dict; `cut` are the gaps cut for certain, `maybe` the ones that pass only
-    the loose rule (decided by the neighbouring frames, see matte_frames)."""
+    """Pass 1 of a frame: the flood and the enclosed areas, each judged (the Stage 0 rule always; with a mask also the mask, under the interior-grey protection).
+    Returns a dict; `cut` are the gaps cut for certain, `maybe` the ones that pass only the loose rule (decided by the neighbouring frames, see matte_frames)."""
     outside, like, de, bb, bl, corners, dl, ch = flood(a); bstd = float(border_px(dl[..., None]).std()); lbl, comps = enclosed(like, outside)
-    cut = np.zeros_like(outside); maybe = np.zeros_like(outside); kept = 0; ncut = 0
+    cut = np.zeros_like(outside); maybe = np.zeros_like(outside); kept = 0; ncut = 0; nmask = 0
     for i, area in comps:
         m = lbl == i
-        if neural is not None:
-            if float(neural[m].mean()) < 0.5: cut |= m; ncut += 1
-            else: kept += 1
-        elif flat_like_backdrop(dl, de, m, bstd): cut |= m; ncut += 1
+        # Stage 0's own rule holds at every stage: flat as the backdrop AND walled by colour. Stage 1 adds: an area Stage 0 could not call (walled by
+        # grey) is cut when the mask calls it background, but only when its lightness is the backdrop's. A shaded or textured grey area is never cut,
+        # whatever the mask says: the interior-grey protection.
+        if flat_like_backdrop(dl, de, m, bstd): cut |= m; ncut += 1
+        elif neural is not None and float(neural[m].mean()) < 0.5 and flat_luma(dl, m, bstd, 'loose'): cut |= m; ncut += 1; nmask += 1
         elif flat_like_backdrop(dl, de, m, bstd, 'loose'): maybe |= m
         else: kept += 1
-    return {'outside': outside, 'like': like, 'de': de, 'bb': bb, 'dl': dl, 'ch': ch, 'corners': corners, 'cut': cut, 'maybe': maybe, 'kept': kept, 'ncut': ncut}
+    return {'outside': outside, 'like': like, 'de': de, 'bb': bb, 'dl': dl, 'ch': ch, 'corners': corners, 'cut': cut, 'maybe': maybe, 'kept': kept, 'ncut': ncut, 'nmask': nmask}
 
 
 def settle(P, i):
@@ -239,7 +258,7 @@ def solve(a, neural=None, refine_name='none', debug=None, pre=None, cut=None):
     if pre is None: pre = analyse(a, neural)
     if cut is None: cut = pre['cut']
     outside, like, de, bb, dl, ch = pre['outside'], pre['like'], pre['de'], pre['bb'], pre['dl'], pre['ch']
-    info = {'corners': pre['corners'], 'pockets_cut': pre['ncut'], 'pockets_kept': pre['kept'], 'pocket_px_cut': int(cut.sum()), 'pocket_rule': 'neural' if neural is not None else 'flat'}
+    info = {'corners': pre['corners'], 'pockets_cut': pre['ncut'], 'pockets_kept': pre['kept'], 'pocket_px_cut': int(cut.sum()), 'pocket_rule': 'flat+mask' if neural is not None else 'flat', 'pockets_cut_by_mask': pre.get('nmask', 0)}
     bg = outside | cut; fig = ~bg; silhouette = ~outside
     d_in = cv2.distanceTransform(fig.astype(np.uint8), cv2.DIST_L2, 5)
     alpha = fig.astype(np.float32); peel = np.zeros_like(fig)
@@ -249,20 +268,26 @@ def solve(a, neural=None, refine_name='none', debug=None, pre=None, cut=None):
     if len(ys):
         ac, reach = colour_alpha(a, fig, ys, xs, bb); sure = reach >= 30.0
         acm = np.ones(fig.shape, np.float32); acm[ys, xs] = np.where(sure, ac, 1.0)
-        see = np.zeros_like(fig); see[ys, xs] = sure & (ac < 0.5)
-        if neural is not None: see &= neural < 0.5                      # with a mask, colour AND mask must both say see-through
+        unsure = np.zeros_like(fig); unsure[ys, xs] = ~sure               # nearly backdrop-coloured and no pure colour within 3 px: colour has no opinion
+        see = np.zeros_like(fig); see[ys, xs] = sure & (ac < 0.5); weak = np.zeros_like(fig)
+        if neural is not None:
+            # Stage 1: where colour has an opinion, colour AND mask must both say see-through. Where colour has none (a band pixel within Delta-E 20 of the
+            # backdrop: a neutral grey fringe reads to the colour line as a light grey thing of its own, and the haze of soft hair as nothing), the mask
+            # alone decides. Only inside the 6 px band, and only what the backdrop can reach (PEEL below).
+            weak[ys, xs] = True; weak &= (de < FAINT_DE) | unsure; weak &= ~see
+            see = (see | weak) & (neural < 0.5)
         # PEEL: a see-through pixel is cut only when it is joined to the backdrop through other see-through pixels (a tinted contact shadow under a shoe,
         # the haze round soft hair). A mid-grey pixel of an inner edge that the backdrop cannot reach stays solid.
         n2, l2 = cv2.connectedComponents((bg | see).astype(np.uint8), connectivity=4); peel = see & np.isin(l2, np.unique(l2[bg]))
         alpha[peel] = acm[peel]
+        if neural is not None: alpha[peel & weak] = neural[peel & weak]
         ring = fig & (d_in <= RING_PX) & ~peel
         core_near = cv2.dilate((fig & (d_in > RING_PX)).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
-        unsure = np.zeros_like(fig); unsure[ys, xs] = ~sure
         alpha[ring & ~unsure] = acm[ring & ~unsure]                      # the anti-aliased outline itself
-        faint = ring & unsure                                            # nearly backdrop-coloured and no pure colour beside it
-        if neural is not None: alpha[faint] = neural[faint]
-        else: alpha[faint & ~core_near] = 0.0                            # a faint wisp with no solid figure within 3 px is cut; a faint rim of a solid area stays
-        info['peeled_px'] = int(peel.sum()); info['faint_cut_px'] = int((faint & ~core_near).sum()) if neural is None else 0
+        faint = ring & unsure
+        if neural is not None: alpha[faint] = np.minimum(alpha[faint], neural[faint])   # Stage 1: the mask's own soft edge on what is left of the faint outline
+        else: alpha[faint & ~core_near] = 0.0                            # Stage 0: a faint wisp with no solid figure within 3 px is cut; a faint rim of a solid area stays
+        info['peeled_px'] = int(peel.sum()); info['faint_cut_px'] = int((faint & ~core_near).sum()) if neural is None else int((peel & weak).sum())
     # Islands the matte itself made: an opaque piece that is no longer joined to the main figure. Under SPECK_PX it is noise. Up to ISLAND_PX it is cut when it
     # WAS joined to the figure in the flood silhouette (a wisp tip whose stem was peeled); a piece that floats in the raw frame too is left for the QA gate.
     n3, l3, st3, _ = cv2.connectedComponentsWithStats((alpha > 0.5).astype(np.uint8), connectivity=8)
@@ -328,7 +353,7 @@ def matte(src, outdir, refine='auto', model=None, min_ram=14.0, hold_tol=None, w
 
 
 def matte_frames(frames, lossy, outdir, fps=None, refine='auto', model=None, min_ram=14.0, hold_tol=None, want_keyed=False, webm=None, quiet=False, name='frames'):
-    """Stage 1 on frames already in memory. Returns (report, RGBA of each unique frame, the unique index each clip frame uses, the frames, the flood silhouettes)."""
+    """The cut-out on frames already in memory (Stage 0 with refine none, Stage 1 with a mask). Returns (report, RGBA of each unique frame, the unique index each clip frame uses, the frames, the flood silhouettes)."""
     n = len(frames); src = name
     tol = (HOLD_TOL if lossy else 0.0) if hold_tol is None else hold_tol
     uniq, use, why = dedup(frames, tol); fn, rname, note = pick_refine(refine, model, min_ram, n)
@@ -361,14 +386,14 @@ def matte_frames(frames, lossy, outdir, fps=None, refine='auto', model=None, min
         for f in glob.glob(os.path.join(d, '*.png')): os.remove(f)
         os.rmdir(d)
     rep = {'version': VERSION, 'source': os.path.basename(src), 'frames': n, 'unique': len(uniq), 'reused_by_hash': why.count('hash'), 'reused_as_hold': why.count('hold'),
-           'hold_tol': tol, 'fps': fps, 'size': [frames[0].shape[1], frames[0].shape[0]], 'refine': rname, 'refine_note': note, 'stage': 'local',
+           'hold_tol': tol, 'fps': fps, 'size': [frames[0].shape[1], frames[0].shape[0]], 'refine': rname, 'refine_note': note, 'stage': 'stage0' if rname == 'none' else 'stage1',
            'map': [j + 1 for j in use], 'pockets_cut': sum(i['pockets_cut'] for i in infos), 'pockets_kept': sum(i['pockets_kept'] for i in infos), 'flicker_islands_cut': flick, 'unique_frames': infos}
     json.dump(rep, open(os.path.join(outdir, 'frames.json'), 'w'), indent=1)
-    if not quiet: print('local matte: %d frames, %d matted (%d reused by hash, %d holds), refine %s (%s), enclosed gaps cut %d, kept %d -> %s' % (n, len(uniq), rep['reused_by_hash'], rep['reused_as_hold'], rname, note, rep['pockets_cut'], rep['pockets_kept'], outdir))
+    if not quiet: print('local matte (%s): %d frames, %d matted (%d reused by hash, %d holds), refine %s (%s), enclosed gaps cut %d, kept %d -> %s' % (rep['stage'], n, len(uniq), rep['reused_by_hash'], rep['reused_as_hold'], rname, note, rep['pockets_cut'], rep['pockets_kept'], outdir))
     return rep, rgbas, use, frames, sils
 
 
-# ---------- bench: Stage 1 against an existing Bria matte ----------
+# ---------- bench: Stage 0 against an existing Bria matte ----------
 def halo_pct(rgba, bb=(128.0, 128.0, 128.0)):
     """Share of the outer 3 px of the cut-out that still reads as backdrop grey: neutral (chroma under 6) and within 12 L of the backdrop, AND at least 10 Delta-E
     nearer to the backdrop than to the figure colour 4 px further in (so a grey-haired person is not a halo). Measured on the straight colour, the way the baker keeps it."""

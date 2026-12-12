@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """pipev2: drawn stand-in frames for the tests of tools/studio (no repo art, no network). A small painted-looking figure on flat #808080 with video noise:
 skin face with eyes and a mouth, orange hair, a blue body, an arm that forms an ENCLOSED backdrop gap walled by blue, tan legs, dark shoes. Options add the
-things the matte must not get wrong: a shaded grey patch and an exact-#808080 flat patch surrounded by more grey (Tom's sweatpants), a gap walled by grey."""
+things the matte must not get wrong: a shaded grey patch and an exact-#808080 flat patch surrounded by more grey (Tom's sweatpants), a gap walled by grey,
+and (pipev2fix1) a wide grey fringe along the body and one leg, the fault the free Stage 0 cut-out cannot solve from colour and the Stage 1 mask can."""
 import numpy as np
 import cv2
 
@@ -16,12 +17,18 @@ SHADED_AT = (180, 300)               # centre of the shaded grey patch (grey=Tru
 GREYGAP_AT = (110, 330)              # centre of the gap walled by grey (grey_gap=True)
 
 
-def figure(pose=0.0, dx=0, dy=0, scale=1.0, grey=False, grey_gap=False, noise=0.8, seed=0, wipe=False, blob=None):
-    """One frame, BGR uint8. pose 0..1 lifts the arm. wipe paints a sleeve across the face. blob=(x, y, r) adds a strong floating red dot."""
+FRINGE = (154, 154, 154)             # the fringe colour: neutral, Delta-E 10 from the backdrop (over the flood's 8, so the flood stops at it)
+FRINGE_AT = (147, 400)               # a pixel inside the fringe along the body's side (fringe=True)
+
+
+def figure(pose=0.0, dx=0, dy=0, scale=1.0, grey=False, grey_gap=False, noise=0.8, seed=0, wipe=False, blob=None, fringe=False):
+    """One frame, BGR uint8. pose 0..1 lifts the arm. wipe paints a sleeve across the face. blob=(x, y, r) adds a strong floating red dot.
+    fringe draws a 5 px neutral grey rim along the outer side of the body and one leg (a wide backdrop-grey halo baked into the video)."""
     S = 3; im = np.empty((H * S, W * S, 3), np.uint8); im[...] = GREY
     def P(x, y): return (int(round((192 + (x - 192) * scale + dx) * S)), int(round((640 + (y - 640) * scale + dy) * S)))   # scale about the feet
     def rect(x0, y0, x1, y1, c): cv2.rectangle(im, P(x0, y0), P(x1, y1), c, -1, cv2.LINE_AA)
     r = lambda v: int(round(v * scale * S))
+    if fringe: rect(145, 250, 150, 610, FRINGE)                             # along the body's and the leg's outer side
     rect(150, 250, 234, 440, BODY)                                         # body
     rect(152, 440, 186, 610, LEG); rect(198, 440, 232, 610, LEG)           # legs
     rect(140, 610, 190, 640, SHOE); rect(194, 610, 244, 640, SHOE)         # shoes

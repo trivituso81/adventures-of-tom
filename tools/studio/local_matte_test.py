@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""pipev2 test of tools/studio/local_matte_v2.py on drawn frames (tools/studio/studio_fixtures.py). No network, no model download, $0.00.
+"""pipev2 and pipev2fix1 test of tools/studio/local_matte_v2.py (Stage 0 of the matting ladder, and what it does with a Stage 1 mask) on drawn frames
+(tools/studio/studio_fixtures.py). The Stage 1 mask is a drawn one: no network, no model download, nothing sent to fal, $0.00.
 Run (repo root): python3 -I tools/studio/local_matte_test.py     prints FAILS: [] when all pass"""
 import json, os, subprocess, sys, tempfile
 import numpy as np
@@ -57,7 +58,7 @@ png = os.path.join(T, 'still.png'); cv2.imwrite(png, FX.figure(noise=0)); out = 
 r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'local_matte_v2.py'), 'matte', png, out, '--keyed'], capture_output=True, text=True)
 k = cv2.imread(os.path.join(out, 'k0001.png')); al = cv2.imread(os.path.join(out, 'a0001.png'), cv2.IMREAD_UNCHANGED); J = json.load(open(os.path.join(out, 'frames.json')))
 mag = (k == np.array([255, 0, 255])).all(-1)
-check('command line: a still PNG is matted, frames.json says refine none and stage local', r.returncode == 0 and J['refine'] == 'none' and J['stage'] == 'local' and J['version'] == LM.VERSION, r.stderr[-300:])
+check('command line: a still PNG is matted, frames.json says refine none and stage0', r.returncode == 0 and J['refine'] == 'none' and J['stage'] == 'stage0' and J['version'] == LM.VERSION, r.stderr[-300:])
 check('keyed frames: exact #FF00FF wherever alpha is 127 or less, the figure nowhere magenta', (mag == (al[..., 3] <= 127)).all())
 
 # ---- c) a neural mask, when one is given, decides the enclosed areas
@@ -65,11 +66,28 @@ g = FX.figure(grey=True, grey_gap=True); r0, i0, _ = LM.solve(g)
 check('without a mask a gap walled by GREY is kept (it cannot be told from grey clothes)', at(r0, FX.GREYGAP_AT) == 255)
 mask = np.ones(g.shape[:2], np.float32); mask[LM.flood(g)[0]] = 0; cv2.rectangle(mask, (92, 310), (128, 352), 0.0, -1)     # a mask that calls that gap background and the grey clothes figure
 r1, i1, _ = LM.solve(g, mask, 'frames')
-check('with a mask that gap is cut, and the grey clothes patch stays', at(r1, FX.GREYGAP_AT) == 0 and at(r1, FX.FLAT_AT) == 255 and i1['pocket_rule'] == 'neural', (at(r1, FX.GREYGAP_AT), at(r1, FX.FLAT_AT)))
+check('with a mask that gap is cut, and the grey clothes patch stays', at(r1, FX.GREYGAP_AT) == 0 and at(r1, FX.FLAT_AT) == 255 and i1['pocket_rule'] == 'flat+mask' and i1['pockets_cut_by_mask'] == 1, (at(r1, FX.GREYGAP_AT), at(r1, FX.FLAT_AT)))
 md = os.path.join(T, 'mask'); os.makedirs(md); cv2.imwrite(os.path.join(md, 'm0001.png'), (mask * 255).astype(np.uint8)); gd = os.path.join(T, 'g'); os.makedirs(gd); cv2.imwrite(os.path.join(gd, 'f0001.png'), g)
 rep, rg, _, _, _ = LM.matte(gd, os.path.join(T, 'gm'), refine='frames:' + md, quiet=True)
 check('--refine frames:<dir> reads a mask made elsewhere (the hosted BiRefNet route)', rep['refine'] == 'frames' and at(rg[0], FX.GREYGAP_AT) == 0)
 check('the mask never moves the outline the flood found: figure core and backdrop are unchanged', at(r1, FX.BODY_AT) == 255 and at(r1, (5, 5)) == 0 and abs(int((r1[..., 3] > 127).sum()) - int((r0[..., 3] > 127).sum())) < 0.03 * (r0[..., 3] > 127).sum())
+
+# ---- the ladder (pipev2fix1): what Stage 1 may and may not do on top of Stage 0
+check('Stage 1 keeps Stage 0\'s own gap cut even when the mask calls that gap figure (the flat-and-walled rule holds at every stage)', at(r1, FX.GAP_AT) == 0 and float(mask[FX.GAP_AT[1], FX.GAP_AT[0]]) == 1.0, at(r1, FX.GAP_AT))
+wrong = mask.copy(); cv2.rectangle(wrong, (156, 276), (204, 324), 0.0, -1); cv2.rectangle(wrong, (176, 330), (210, 350), 0.0, -1)     # a mask that calls the shaded grey patch and a piece of the blue body background
+rw, iw, _ = LM.solve(g, wrong, 'frames')
+check('interior-grey protection after Stage 1: a shaded grey patch the mask calls background stays alpha 255', at(rw, FX.SHADED_AT) == 255 and at(rw, (170, 300)) == 255, (at(rw, FX.SHADED_AT), iw))
+check('Stage 1 touches nothing deeper than the 6 px band: body and sweatpants grey the mask calls background stay alpha 255', at(rw, (192, 340)) == 255 and at(rw, (166, 366)) == 255)
+fr = FX.figure(fringe=True); clean = FX.figure(); f0, _, _ = LM.solve(fr)
+check('Stage 0 cannot solve a 5 px neutral grey fringe from colour: it stays solid (the QA gate then fails the halo)', at(f0, FX.FRINGE_AT) == 255)
+gm = cv2.GaussianBlur((~LM.flood(clean)[0]).astype(np.float32), (0, 0), 1.2)                       # a soft mask of the figure without the fringe, as a hosted BiRefNet returns
+f1, j1, _ = LM.solve(fr, gm, 'frames'); area = lambda r: int((r[..., 3] > 127).sum())
+check('Stage 1: the mask calls the fringe background, so it is cut; the body beside it is untouched and the area is the clean figure\'s within 1%', at(f1, FX.FRINGE_AT) == 0 and at(f1, (153, 400)) == 255 and abs(area(f1) - area(LM.solve(clean)[0])) < 0.01 * area(f1), (at(f1, FX.FRINGE_AT), area(f1), area(LM.solve(clean)[0])))
+f2, _, _ = LM.solve(fr, (~LM.flood(fr)[0]).astype(np.float32), 'frames')
+check('Stage 1 with a mask that calls the fringe figure keeps it (the gate fails it again: that is the only road to Stage 2)', at(f2, FX.FRINGE_AT) == 255)
+check('despill runs again at Stage 1: nothing under 0.08 or over 0.95 is left mixed', not ((f1[..., 3] > 0) & (f1[..., 3] < int(0.08 * 255))).any() and not ((f1[..., 3] > int(0.95 * 255) + 1) & (f1[..., 3] < 255)).any())
+rep0 = LM.matte_frames([clean], False, os.path.join(T, 's0'), refine='none', quiet=True)[0]
+check('frames.json names the stage: stage0 without a mask, stage1 with one', rep0['stage'] == 'stage0' and rep['stage'] == 'stage1', (rep0['stage'], rep['stage']))
 
 # ---- RAM guard of the local ONNX route
 fake = os.path.join(T, 'model.onnx'); open(fake, 'wb').write(b'x')
