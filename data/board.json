@@ -38288,7 +38288,7 @@
   {
    "id": "t-rn4-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -38311,14 +38311,21 @@
     {
      "d": "2026-12-11",
      "t": "Added by c-deedeekf1 (deedeekf1g)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 20:20, in chat): GO on c-deedeekf6, cap $1.05."
     }
-   ]
+   ],
+   "answer": "GO: run all 13 bridges once each, up to $1.05 (Recommended)",
+   "note": "GO (Tom 20:20 in chat). Locked: scale 0.755 (0.7553 ccm) and shift approved; tmb Bridge 1 matches tmb-A; ccm-B kept; two-layer wbt-prop-folded kept; wbt line is the zip version \"Bundle up! Warm beats cold.\" 1.6 s. One run per bridge, no retry, stop on a billing error, no Bria, no per-move watch cards.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-deedeekf6",
    "tag": "deedeekf6",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-deedee-1",
@@ -38326,7 +38333,6 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "waiting_on": "tom",
    "next": "Waits on Tom's GO (t-rn4-bridges-go). Then run the 13 bridges once each, log spend per move, return the raw clips. No Bria, no retry.",
    "prompt": {
     "what": "Runs the 13 H3 Max bridges of Deedee's asw, ccm, wbt and tmb once each and stops for Tom's look at the raw clips.",
@@ -38341,6 +38347,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf1g (card c-deedeekf1); waits on t-rn4-bridges-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO in chat (20:20): running the 13 bridges once each, cap $1.05, no Bria. Locked: scale and shift, tmb B1 to the tmb-A picture, ccm-B as is, two-layer folded blanket, wbt line \"Bundle up! Warm beats cold.\" 1.6 s."
     }
    ]
   },
