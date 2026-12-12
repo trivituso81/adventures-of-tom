@@ -39096,29 +39096,6 @@
    "done": "2026-12-11"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-pipev2fix1",
    "tag": "pipev2fix1",
    "lane": "claude",
@@ -39154,6 +39131,29 @@
     "effort": "xhigh (rules that touch each other across three tools, the brief and CLAUDE.md; Tom's prompt names xhigh)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md and card c-pipev2fix1 in data/board.json. Your first push is the commit board: start c-pipev2fix1. Spend nothing on fal. (1) Lock a three-stage cut-out ladder across tools/studio/local_matte_v2.py, tools/studio/preexec_gate_v2.py and tools/studio/fal_dispatch.py: Stage 0 free (frame hash dedup, four-corner flood fill within Delta-E 8 with interior grey locked, despill over alpha 0.08 to 0.95); Stage 1 the hosted fal-ai/birefnet/v2/video at about $0.002 a clip, sent through the dispatcher with the same locks, lease and spend shards, whenever Stage 0 fails the gate's matte checks or neural refinement is asked for, then the interior-grey protection, despill and the gate again; Stage 2 Bria v3 at $0.05 a second only when Stage 1 also fails. Never Bria RMBG 3.0 weights. Add offline mocked tests that prove a clean Stage 0 passes at $0.00, a Stage 0 halo failure goes to the hosted BiRefNet first, and Bria v3 fires only after Stage 1 also fails. (2) Tom authorised it: write the 2.0 rules into CLAUDE.md as mandatory (every fal video and matting call of a session through tools/studio/fal_dispatch.py, the local cut-out and the QA gate on every clip, the brief, the ladder, the work-in-progress cap), and make the publish workflow ignore art/ledger. (3) Record Tom's ruling on t-tier0-rule (Tier 0 approved; the ban on painted portraits and illustrations stays), close it and unblock c-tier0std1 without building it. (4) Keep the 12% area jump for the seven fast codes and 4.0% for the rest, and read the fal balance again against the $0.3643 the bake-off needs. Run the tests, ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    }
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
