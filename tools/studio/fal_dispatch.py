@@ -27,13 +27,25 @@ and reports back with `sent` and `complete`. What it guarantees, each by a file 
                                A ceiling quote carries Stage 1 for every bridge and Stage 2 for at most 15% of them (none for a bake-off); `escalate`
                                spends only from that allowance of the session's own lease, so a matte step never needs a second go and never passes the ceiling.
 
+  8. TIER ROUTING              (tier1turbo1, card c-tier1turbo1, Tom 2026-12-11 22:46 after the bake-off passed his eye: "Lock t-pipev2-turbo-verdict = YES")
+                               Tier 0  hit, dodge, ko2, guard_out, levelup: stills and Canvas, $0.00. A batch that asks to buy one is refused.
+                               Tier 1  minimax/h3-max-turbo/image-to-video, $0.04 a second: the standard guard, guardidle, victory, give, cast and tired,
+                                       and the FIRST pass of every custom move's bridge.
+                               Tier 2  minimax/h3-max/image-to-video, $0.08 a second: the standard ko1, runstart, runab, runba (runstop if one is ever
+                                       bought) and idle; and ONE fallback for a custom bridge, cleared only when the ledger holds the Tier 1 job of that
+                                       very picture pair with its one run made and a FAIL from QA (`verdict <job_key> "FAIL (<why>)"`, or `fail`).
+                               A standard or custom job may leave `endpoint` out: the dispatcher fills it. One that names the wrong endpoint is refused.
+                               A bake-off is not routed (it compares the two endpoints on purpose).
+
 Every write is one commit made on top of the newest origin/main and pushed without touching the working tree; a refused push (main moved) is checked again
 from the new main, so two sessions cannot both take one lock.
 
 Batch file (written by the session, see claude/studio/standard-animations-brief.md v2.0):
   {"batch_id": "bake1", "kind": "custom" | "standard" | "bakeoff", "char": "tom", "matte_allowance": true,
-   "jobs": [{"clip_code": "ss1", "move": "sweet_swirl", "tier": 2, "endpoint": "minimax/h3-max/image-to-video", "start": "art/raw/.../a.png",
-             "end": "art/raw/.../b.png", "duration_s": 0.92, "resolution": "768P", "seed": 1, "prompt": "..."}]}
+   "jobs": [{"clip_code": "ss1", "move": "sweet_swirl", "start": "art/raw/.../a.png", "end": "art/raw/.../b.png",
+             "duration_s": 0.92, "resolution": "768P", "seed": 1, "prompt": "..."}]}
+  A standard job says which state it is with "state" (idle, guard, guardidle, ko1, victory, runstart, runab, runba, give, cast, tired), or ends its
+  clip_code with it (tnb_ceramicist_std_guard). "tier" and "endpoint" are filled from the routing; a bake-off job names its own endpoint.
 
 Usage (repo root):
   python3 -I tools/studio/fal_dispatch.py plan <batch.json>                                    the quote and every refusal reason; writes nothing
@@ -76,6 +88,15 @@ STAGE_INPUT = {1: {'model': 'Portrait', 'operating_resolution': '1024x1024', 'ou
                    'video_quality': 'high', 'video_write_mode': 'balanced', 'sync_mode': False},
                2: {'background_color': 'Transparent', 'output_container_and_codec': 'webm_vp9', 'preserve_audio': False, 'auto_zoom': False}}
 LEDGER = 'art/ledger'
+# Tom's three-tier routing (2026-12-11 22:46, card t-pipev2-turbo-verdict: the 3-pair bake-off passed the gate and his eye).
+TIER1 = 'minimax/h3-max-turbo/image-to-video'    # $0.04 a second
+TIER2 = 'minimax/h3-max/image-to-video'          # $0.08 a second
+TIER_ENDPOINT = {1: TIER1, 2: TIER2}
+TIER0_STATES = ('hit', 'dodge', 'ko2', 'guard_out', 'levelup')      # stills and Canvas, $0.00: never a paid request
+STD_TIER = {'guard': 1, 'guardidle': 1, 'victory': 1, 'give': 1, 'cast': 1, 'tired': 1,       # Tom: "standard guard/guardidle, vic, giv, cst, trd"
+            'ko1': 2, 'runstart': 2, 'runab': 2, 'runba': 2, 'runstop': 2,                    # Tom: "runstart, runab, runba, runstop, ko1"
+            'idle': 2}                                                                        # not named by Tom on 12-11 22:46: it stays where it was
+STATE_ALIAS = {'ddg': 'dodge', 'lvl': 'levelup', 'vic': 'victory', 'giv': 'give', 'cst': 'cast', 'trd': 'tired'}   # the keyframe codes Tom uses for them
 # fal list prices per second. Checked 2026-12-11 with the connector's estimate_cost and get_pricing; a new endpoint gets its row before its first paid use.
 PRICES = {('minimax/h3-max/image-to-video', '768P'): 0.08,
           ('minimax/h3-max-turbo/image-to-video', '768P'): 0.04,
@@ -223,11 +244,38 @@ def wip_block(store):
 
 
 # ---------- planning ----------
+def std_state(j):
+    """The standard state a job is for: its `state`, else the last word of its clip_code (tnb_ceramicist_std_guard -> guard)."""
+    s = str(j.get('state') or '').strip().lower() or re.split(r'[^a-z0-9]+', str(j.get('clip_code', '')).lower().replace('guard_out', 'guardout'))[-1]
+    s = 'guard_out' if s == 'guardout' else s
+    return STATE_ALIAS.get(s, s)
+
+
+def route(B, j):
+    """Fills a job's tier and, when it is left out, its endpoint from Tom's routing. A job that names another endpoint keeps it and carries `route_refusal`,
+    which `plan` prints. A matte job (Stage 1 or Stage 2) and a bake-off job are not routed."""
+    kind = B.get('kind'); ep = j.get('endpoint')
+    if kind == 'bakeoff' or ep in (STAGE1, STAGE2): return
+    if kind == 'standard':
+        st = std_state(j); j['state'] = st
+        if st in TIER0_STATES: raise SystemExit('REFUSED job %s: %s is Tier 0 (the person\'s keyframe pictures moved by the game, $0.00). No video is bought for it' % (j.get('clip_code', '?'), st))
+        if st not in STD_TIER: raise SystemExit('REFUSED job %s: "%s" is not a standard state. Give "state": one of %s' % (j.get('clip_code', '?'), st, ', '.join(sorted(STD_TIER))))
+        t = STD_TIER[st]; j['tier'] = t
+        if not ep: j['endpoint'] = TIER_ENDPOINT[t]
+        elif ep != TIER_ENDPOINT[t]: j['route_refusal'] = '%s: %s is Tier %d and goes to %s, not %s (Tom\'s routing, 2026-12-11)' % (j.get('clip_code', '?'), st, t, TIER_ENDPOINT[t], ep)
+    elif kind == 'custom':
+        if not ep: j['endpoint'] = ep = TIER1
+        if ep == TIER1: j['tier'] = 1
+        elif ep == TIER2: j['tier'] = 2; j['fallback'] = True     # cleared in `plan` only when the Tier 1 clip of this very pair failed QA
+        else: raise SystemExit('REFUSED job %s: a custom move\'s bridge is made on %s (Tier 1, first pass) or once on %s (Tier 2, the fallback), not %s' % (j.get('clip_code', '?'), TIER1, TIER2, ep))
+
+
 def load_batch(path):
     B = json.load(open(path)); base = ROOT
     if not re.fullmatch(r'[A-Za-z0-9_.-]{1,60}', B.get('batch_id', '')): raise SystemExit('batch_id must be 1 to 60 letters, digits, dot, dash or underscore')
     if B.get('kind') not in ('custom', 'standard', 'bakeoff'): raise SystemExit('kind is custom, standard or bakeoff')
     for j in B['jobs']:
+        route(B, j)
         for k in ('clip_code', 'endpoint', 'start', 'duration_s'):
             if k not in j: raise SystemExit('job %s: %s is missing' % (j.get('clip_code', '?'), k))
         j.setdefault('move', B.get('char', B['batch_id'])); j.setdefault('resolution', ''); j.setdefault('tier', 2)
@@ -256,6 +304,14 @@ def plan(store, B, session='', at=None):
         if j['job_key'] in seen:
             refusals.append('%s: the same picture pair and endpoint as %s in this batch (MAX_SAME_PAIR_RUNS = %d)' % (j['clip_code'], seen[j['job_key']], MAX_SAME_PAIR_RUNS)); r['action'] = 'BLOCKED'; rows.append(r); continue
         seen[j['job_key']] = j['clip_code']
+        if j.get('route_refusal'): refusals.append(j['route_refusal'])
+        if j.get('fallback'):         # Tier 2 for a custom bridge: one shot, and only after the Tier 1 clip of this very picture pair failed QA
+            J1 = jload(store, '%s/jobs/%s.json' % (LEDGER, job_key(j['start_sha256'], j['end_sha256'], TIER1)))
+            failed = bool(J1) and int(J1.get('runs', 0)) >= 1 and (J1.get('state') == 'FAILED' or (J1.get('state') == 'COMPLETED' and str(J1.get('verdict', '')).strip().upper().startswith('FAIL')))
+            if failed: r['note'] = 'Tier 2 fallback, once: the Tier 1 clip of this pair failed QA (%s)' % (J1.get('verdict') or J1.get('failure', {}).get('why', ''))
+            else: refusals.append('%s: a custom bridge goes to Tier 1 first (%s). Tier 2 (%s) is ONE fallback, only after the Tier 1 clip of this very picture pair failed QA; the ledger has %s' % (j['clip_code'], TIER1, TIER2,
+                                  'no Tier 1 job for this pair' if not J1 else 'its Tier 1 job as %s with verdict "%s"%s' % (J1.get('state'), J1.get('verdict', ''),
+                                  ' (a cut-out that fails goes up the matting ladder, not to Tier 2)' if str(J1.get('verdict', '')).startswith('ESCALATE') else '')))
         if j['endpoint'] == STAGE2:   # the ladder holds for a Bria job written into a batch too: Stage 1 must have run on this clip and failed the gate
             J1 = jload(store, '%s/jobs/%s.json' % (LEDGER, job_key(j['start_sha256'], '', STAGE1)))
             if not (J1 and J1.get('state') == 'COMPLETED' and str(J1.get('verdict', '')).startswith('ESCALATE_BRIA_V3')):

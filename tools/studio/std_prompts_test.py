@@ -16,10 +16,20 @@ K = {k['code']: k for k in P['keyframes']}; V = {v['code']: v for v in P['videos
 check('prompts.json is v2.0: quantum 0.92 s, slow-down floor 0.55', P.get('version') == '2.0' and P.get('quantum_s') == 0.92 and P.get('slow_floor') == 0.55)
 check('12 keyframes and 15 states', len(K) == 12 and len(V) == 15, (len(K), len(V)))
 check('every keyframe prompt is the same in its file, in prompts.json and in the brief', all(txt('key-%s.txt' % c) == k['prompt'].strip() and k['prompt'].strip() in brief for c, k in K.items()))
-T = {t: sorted(c for c, v in V.items() if v['tier'] == t) for t in (0, 1, 2)}
+T = {t: sorted(c for c, v in V.items() if v['tier'] == t) for t in (0, 1, 2)}; BR = [c for c in V if V[c]['tier'] > 0]
 check('Tier 0 is hit, dodge, ko2, levelup (stills and Canvas, no video, no prompt file)', T[0] == ['dodge', 'hit', 'ko2', 'levelup'] and all(V[c]['prompt'] is None and not os.path.exists(os.path.join(SP, 'vid-%s.txt' % c)) for c in T[0]), T[0])
-check('Tier 1 (H3 Max Turbo, after the bake-off) is guardidle, victory, give, tired', T[1] == ['give', 'guardidle', 'tired', 'victory'] and all(V[c]['endpoint'] == 'minimax/h3-max-turbo/image-to-video' and V[c]['endpoint_until_bakeoff_passes'] == 'minimax/h3-max/image-to-video' for c in T[1]), T[1])
-check('Tier 2 (H3 Max) is idle, guard, cast, ko1, runstart, runab, runba', T[2] == ['cast', 'guard', 'idle', 'ko1', 'runab', 'runba', 'runstart'] and all(V[c]['endpoint'] == 'minimax/h3-max/image-to-video' for c in T[2]), T[2])
+check('Tier 1 (H3 Max Turbo, locked by Tom 12-11 22:46) is guard, guardidle, victory, give, cast, tired', T[1] == ['cast', 'give', 'guard', 'guardidle', 'tired', 'victory'] and all(V[c]['endpoint'] == 'minimax/h3-max-turbo/image-to-video' for c in T[1]), T[1])
+check('the bake-off gate is gone from prompts.json: no endpoint_until_bakeoff_passes, and Tom\'s lock is on file', not any('endpoint_until_bakeoff_passes' in v for v in P['videos']) and P.get('routing_locked', {}).get('card') == 't-pipev2-turbo-verdict' and 'after the bake-off passes' not in json.dumps(P['tiers']))
+check('Tier 2 (H3 Max) is idle, ko1, runstart, runab, runba', T[2] == ['idle', 'ko1', 'runab', 'runba', 'runstart'] and all(V[c]['endpoint'] == 'minimax/h3-max/image-to-video' for c in T[2]), T[2])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fal_dispatch as FD
+check('the dispatcher routes every state as prompts.json says (tier and endpoint) and holds the same Tier 0 states, with guard_out',
+      all(FD.STD_TIER[c] == V[c]['tier'] and FD.TIER_ENDPOINT[V[c]['tier']] == V[c]['endpoint'] for c in BR) and sorted(set(FD.TIER0_STATES) - {'guard_out'}) == T[0] and 'guard_out' in FD.TIER0_STATES)
+rows = {m.group(1): int(m.group(2)) for m in re.finditer(r'^\| (\w+) \| (\d) \| ', brief, re.M)}
+heads = {c: [l for l in brief.split('\n') if l.startswith('### Video %s:' % c)] for c in BR}
+check('the brief\'s routing table and its prompt headings give every state the tier of prompts.json', all(rows.get(c) == V[c]['tier'] for c in V) and all(len(heads[c]) == 1 and ('(Tier %d, first' % V[c]['tier']) in heads[c][0] for c in BR), rows)
+check('the brief prices a Vibe at the routed figures (bridges $0.5888, ceiling $0.7728, kit $2.2374) and no longer says Tier 1 waits for the bake-off',
+      all(x in brief for x in ('$0.5888', '**$0.7728**', '**$2.2374**', '$0.8501', '$2.4611')) and not any(x in brief for x in ('only after the bake-off passes', 'until the bake-off passes', 'Tier 1 is gated on the bake-off')))
+check('the brief quotes Tom\'s routing and says how the one fallback is cleared', 'plus default first pass for 0.92s upper-body/prop custom move bridges' in brief and 'single-shot fallback escalation only if a complex custom bridge fails Tier 1 QA' in brief and 'FAIL (<why>)' in brief)
 B = [c for c in V if V[c]['tier'] > 0]
 check('every bridge prompt is the same in its file, in prompts.json and in the brief', all(txt('vid-%s.txt' % c) == V[c]['prompt'] and V[c]['prompt'] in brief for c in B))
 check('every bridge is asked at exactly 0.92 s and never slowed below 0.55x', all(V[c]['seconds'] == 0.92 and 0.55 <= V[c]['speed'] <= 1.0 for c in B))
@@ -41,6 +51,8 @@ check('the brief still carries the stdanimpathb decision on runb (opposite phase
 check('the brief is v2.0 and names the tools where they live', 'v2.0' in brief.split('\n')[0] and all(t in brief for t in ('tools/studio/local_matte_v2.py', 'tools/studio/preexec_gate_v2.py', 'tools/studio/fal_dispatch.py', 'tools/studio/compile_ledger.py')))
 check('the brief no longer makes Bria the default, and has no em dash', 'the default for every standard set, only after a clip passes QA' not in brief and '—' not in brief)
 W = json.load(open(os.path.join(SP, 'wiring-template.json')))
+WT = {s['state']: s['tier'] for s in W['states']}
+check('the wiring template labels each state with its routed tier (guard and cast are Tier 1 now)', all(WT[c] == V[c]['tier'] for c in WT if c in V) and WT['guard'] == 1 and WT['cast'] == 1 and WT['ko'] == 2 and WT['run'] == 2, WT)
 check('the wiring template covers every state once and bakes every picture', sorted(s['state'] for s in W['states']) == sorted(['idle', 'guard', 'guardidle', 'hit', 'dodge', 'ko', 'victory', 'levelup', 'run', 'give', 'cast', 'tired']) and W['bake']['step'] == 1 and W['clip_id'] == '<owner>_<vibe>_std_<state>')
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

@@ -39635,7 +39635,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "In progress: Tom said YES (12-11 22:46). Tier 1 on Turbo is guard, guardidle, victory, give, cast and tired, and the first pass of a custom move's bridge; Tier 2 on H3 Max is ko1 and the three run clips (and idle, which he did not move), plus one fallback for a custom bridge that failed Tier 1 QA. Written into the brief, prompts.json, the dispatcher and CLAUDE.md. $0.00.",
+   "next": "Shipped as tier1turbo1: the routing Tom locked on 12-11 22:46 is in the brief, prompts.json, the wiring template and the dispatcher, which now routes and refuses by tier. One Vibe's ceiling is $0.7728, a kit's $2.2374.",
    "prompt": {
     "what": "Writes Tom's bake-off verdict into the standard animations brief and its prompt file. Spends nothing.",
     "before": [
@@ -39665,8 +39665,13 @@
     {
      "d": "2026-12-11",
      "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as tier1turbo1. Not done: rule 5 in CLAUDE.md still has the old wording; the session's safety check refused the edit to that file, so it waits for Tom's OK in chat. The brief and the dispatcher carry the routing."
     }
-   ]
+   ],
+   "after": "nothing for Tom: c-gatefind1"
   },
   {
    "id": "t-gatefind-go",

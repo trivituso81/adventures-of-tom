@@ -1,4 +1,4 @@
-# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10; Path B 3-Vibe Mega-Batch, stdanimpathb, 2026-12-11; v2.0 three-tier routing, pipev2, 2026-12-11)
+# Standard battle animations: keyframe and video prompts (stdanim1, 2026-12-10; Path B 3-Vibe Mega-Batch, stdanimpathb, 2026-12-11; v2.0 three-tier routing, pipev2, 2026-12-11; Tier 1 locked on Turbo, tier1turbo1, 2026-12-11)
 
 Card c-stdanim1. Tom (12-10 23:51): "animation creation prompts for each of the following idle, guard, guard idle, getting hit, dodge, knocked out, battle victory, level up, running in, give, cast and any other common animations i missed".
 
@@ -8,17 +8,19 @@ Tom (12-11 19:57): "upgrade our pipeline to v2.0 ... Replace the 45-clip Bria-de
 
 pipev2fix1 (card c-pipev2fix1, Tom 12-11 21:09): the cut-out is a three-stage ladder (section 5), Tier 0 is approved (his ruling is quoted under the routing table), and these rules are mandatory for every session (CLAUDE.md, "Animation pipeline 2.0").
 
+tier1turbo1 (card c-tier1turbo1, Tom 12-11 22:46): the bake-off passed ("Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames)"), so Tier 1 is H3 Max Turbo now, and it is wider than the bake-off's four states: guard and cast move to it, and so does the first pass of a custom move's bridge. `tools/studio/fal_dispatch.py` routes and refuses by this table.
+
 | What | v1.0 (0368478) | v2.0 |
 |---|---|---|
 | Videos per Vibe | 15 on H3 Max, 25.8 s asked | 11 bridges, each asked at exactly 0.92 s; 4 states cost nothing (Tier 0) |
-| Routing | one endpoint for everything | Tier 0 stills and Canvas, $0.00. Tier 1 H3 Max Turbo, $0.04 a second, only after the bake-off passes. Tier 2 H3 Max, $0.08 a second |
+| Routing | one endpoint for everything | Tier 0 stills and Canvas, $0.00. Tier 1 H3 Max Turbo, $0.04 a second (6 states, and a custom bridge's first pass). Tier 2 H3 Max, $0.08 a second (5 states, and one fallback for a custom bridge that failed Tier 1 QA) |
 | Length | 0.92 to 4 s asked | 0.92 s always (the least the endpoints make). The game slows a clip, never below 0.55x |
 | Bridge prompts | 40 to 70 words, with lists of what not to do | 40 words or fewer, positive geometry only, no left or right |
 | Cut-out | Bria v3 on every clip that passed, $0.05 a second | A three-stage ladder: Stage 0 local, $0.00. Stage 1 the hosted BiRefNet, about $0.002 a clip, only for a clip whose Stage 0 cut-out fails the QA gate. Stage 2 Bria v3 only for a clip whose Stage 1 cut-out fails too |
 | QA | outline overlap, anchor, bounds, drift, then the eye | six deterministic checks, then the eye |
 | Quote | one for clips, a second for Bria | ONE ceiling: bridges, plus Stage 1 on every clip, plus Stage 2 on at most 15% of the clips |
 | Spend safety | balance read before a batch | one run per picture pair, caps, locks, balance leases, a sharded ledger, a WIP cap |
-| Price of a 3-Vibe kit | about $10.70 | ceiling $2.4582 with Turbo, $2.8998 until the bake-off passes |
+| Price of a 3-Vibe kit | about $10.70 | ceiling $2.2374 (bridges $1.7664) |
 
 The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `tools/partsflow_purge_test.py` forbids that folder and the old art factory's QA file name, so the gate is `preexec_gate_v2.py` and nothing is in `scripts/`.
 
@@ -36,7 +38,7 @@ The tools are in `tools/studio/`. Tom's prompt named `scripts/`; the repo test `
 |---|---|---|---|
 | Keyframes | Tom (his own since 12-10, keyframe-brief.md) | Nano Banana 2.1 edit, attach the person's grey idle `art/raw/stage/studio-<who>-idle-grey.png` | 720 x 1280 PNG, flat #808080. Same prompts for every person; the attached picture carries who it is. |
 | Quote and locks | Claude | `tools/studio/fal_dispatch.py plan`, then `reserve` after Tom's go | One ceiling quote for the whole person. One run per picture pair. Section 2 of Path B. |
-| Videos | Claude after Tom's go | Tier 2 `minimax/h3-max/image-to-video`, Tier 1 `minimax/h3-max-turbo/image-to-video`; 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip, asked at 0.92 s. |
+| Videos | Claude after Tom's go | Tier 1 `minimax/h3-max-turbo/image-to-video`, Tier 2 `minimax/h3-max/image-to-video`, as the dispatcher routes them; 768P, prompt expansion off, seed 1, first and last frame locked | One action per clip, asked at 0.92 s. |
 | Cut-out | Claude | Stage 0 `tools/studio/local_matte_v2.py`, $0.00 | Stage 1 `fal-ai/birefnet/v2/video`, about $0.002 a clip, then Stage 2 `bria/video/background-removal/v3`, $0.05 a second, each only on the gate's say and only through the dispatcher. |
 | QA | Claude | `tools/studio/preexec_gate_v2.py` | Six checks on every clip before Tom sees anything. Section 3 of Path B. |
 | Bake and wire | Claude | `tools/clip-bake/bake_clip.py --key exact --step 1`, then `std-prompts/wiring-template.json` | Replaces the person's old clip for that state only after Tom says swap. |
@@ -84,7 +86,7 @@ v2.0 uses all 12 keyframes: hit, ddg, kob and lvl are shown as pictures by the g
 | State | Tier | Pictures | Asked | Price | Speed in the game | What the player sees | Prompt file |
 |---|---|---|---|---|---|---|---|
 | idle | 2 | idle to idle | 0.92 s | $0.0736 | 0.55x | One breath in 1.67 s, then the standing picture held 2.33 s: a 4.0 s loop (tools/idle_loop.py, --seq). | `std-prompts/vid-idle.txt` |
-| guard | 2 | idle to grd | 0.92 s | $0.0736 | 0.92x | The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0). | `std-prompts/vid-guard.txt` |
+| guard | 1 | idle to grd | 0.92 s | $0.0368 | 0.92x | The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0). | `std-prompts/vid-guard.txt` |
 | guardidle | 1 | grd to grd | 0.92 s | $0.0368 | 0.55x | One breath in 1.67 s, then the guard picture held 2.33 s: a 4.0 s loop while the guard is up. | `std-prompts/vid-guardidle.txt` |
 | hit | 0 | idle, hit | none | $0.00 | | Stills and Canvas: the game moves from the standing picture to the hit keyframe in 0.12 s, holds 0.35 s and returns in 0.45 s (0.92 s in all), with the hit shake it already draws. | none |
 | dodge | 0 | idle, ddg | none | $0.00 | | Stills and Canvas: the dodge keyframe shown with the slide the game already has (b3Slide), 0.92 s in all. | none |
@@ -96,12 +98,22 @@ v2.0 uses all 12 keyframes: hit, ddg, kob and lvl are shown as pictures by the g
 | runab | 2 | runa to runb | 0.92 s | $0.0736 | 1x | 0.92 s. With the next clip, loops while the game moves the body in. | `std-prompts/vid-runab.txt` |
 | runba | 2 | runb to runa | 0.92 s | $0.0736 | 1x | 0.92 s. Escape is the same loop mirrored by the game (free). | `std-prompts/vid-runba.txt` |
 | give | 1 | idle to giv | 0.92 s | $0.0368 | 0.92x | The reach in 1.0 s. The game draws the item. Played backward to stand again (free). | `std-prompts/vid-give.txt` |
-| cast | 2 | idle to cst | 0.92 s | $0.0736 | 0.92x | The thrust in 1.0 s. The game draws the effect. Played backward to stand again (free). | `std-prompts/vid-cast.txt` |
+| cast | 1 | idle to cst | 0.92 s | $0.0368 | 0.92x | The thrust in 1.0 s. The game draws the effect. Played backward to stand again (free). | `std-prompts/vid-cast.txt` |
 | tired | 1 | trd to trd | 0.92 s | $0.0368 | 0.55x | One heavy breath in 1.67 s, then the tired picture held 2.33 s: a 4.0 s loop. It needs a low-health state wired. | `std-prompts/vid-tired.txt` |
 
-Per Vibe: 7 Tier 2 bridges ($0.5152) and 4 Tier 1 bridges ($0.1472 on Turbo, $0.2944 on H3 Max until the bake-off passes). Lowering the guard (guard_out) is Tier 0 too: the guard clip played backward at 1.25x.
+Per Vibe: 5 Tier 2 bridges ($0.3680) and 6 Tier 1 bridges ($0.2208), $0.5888 in all. Lowering the guard (guard_out) is Tier 0 too: the guard clip played backward at 1.25x.
 
-**Tier 1 is gated on the bake-off.** `minimax/h3-max-turbo/image-to-video` is used for guardidle, victory, give and tired only after the 3-pair A/B bake-off against `minimax/h3-max/image-to-video` passes the gate and Tom's eye. Until then those four run on H3 Max.
+**The routing is locked (Tom, 2026-12-11 22:46, card t-pipev2-turbo-verdict).** His words: "Tier 0 ($0.00 Stills + Battle 3 Canvas): hit, ddg, ko2, guard_out, lvl. Tier 1 ($0.04/s h3-max-turbo 768P, 0.92s): standard guard/guardidle, vic, giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom move bridges. Tier 2 ($0.08/s h3-max 768P, 0.92s): runstart, runab, runba, runstop, ko1, plus single-shot fallback escalation only if a complex custom bridge fails Tier 1 QA."
+
+| Tier | Endpoint | Standard states | Custom (named) moves |
+|---|---|---|---|
+| 0 | none, $0.00 | hit, dodge, ko2, guard_out, levelup | |
+| 1 | `minimax/h3-max-turbo/image-to-video`, $0.0368 a bridge | guard, guardidle, victory, give, cast, tired | the first pass of every 0.92 s bridge |
+| 2 | `minimax/h3-max/image-to-video`, $0.0736 a bridge | ko1, runstart, runab, runba, idle | ONE fallback for a bridge whose Tier 1 clip failed QA |
+
+Three calls made where his list is silent, each the smallest reading: **idle** is in neither of his lists and stays on Tier 2, where it was. **runstop** is not a clip of its own: stopping is runstart played backward at $0.00, and the dispatcher holds runstop as Tier 2 if one is ever bought. A **whole-body custom bridge** (a run, a jump, a fall) takes the same path as any custom bridge, Turbo first.
+
+**The dispatcher enforces it.** A standard or custom job may leave `endpoint` out and the dispatcher fills it. A standard state asked on the other endpoint is refused, and so is a batch that asks to buy a Tier 0 state. For a custom bridge, H3 Max is cleared once and only when the ledger holds the Turbo job of that very picture pair, made, with a FAIL from QA: the gate's FAIL (a fault of the video) or the eye's, recorded with `fal_dispatch.py verdict <job_key> "FAIL (<why>)"`. A cut-out that fails is not a Tier 1 failure; it goes up the matting ladder. The fallback is a job in a batch like any other, with its own quote and Tom's go, and `MAX_SAME_PAIR_RUNS = 1` makes it single-shot. A standard Tier 1 state has no fallback: a new try needs a changed keyframe.
 
 **Tier 0 is approved (Tom, 2026-12-11 21:09, card t-tier0-rule).** His ruling: "The standing rule ('never use painted images for main party characters in battle') bans painterly portraits/illustrations, NOT matte-extracted studio-anchor Nano Banana keyframes on #808080. Tier 0 ($0.00 matte-extracted studio-anchor keyframes + Battle 3 Canvas procedural motion for hit, ddg, ko2, guard_out, and lvl) is APPROVED." So for hit, dodge, ko2, lowering the guard and levelup, and only those, the game may show the person's own keyframe pictures (edits of the studio grey idle anchor, cut out by `tools/studio/local_matte_v2.py`) moved by Canvas. The ban on painted portraits and illustrations in a fight stays, and so does everything else in CLAUDE.md "No painted poses in battle": every other state and every named move is video, no cutout rig, no sprite sheet, and a video that misses is never replaced by a still. Lowering the guard by playing the guard clip backward is video and is free today. The four still-based states (hit, dodge, ko2, levelup) are NOT built yet: card c-tier0std1 builds them, after the v2.0 rollout and the bake-off (Tom: "do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first"), and `tools/video_only_test.py` changes in that card's push. Until then a new Vibe kit leaves those four on the person's existing clips, which the game already falls back to (`b3cOf`).
 
@@ -145,7 +157,7 @@ Every paid fal request goes through `tools/studio/fal_dispatch.py`. It sends not
 
 | Step | Command | What happens |
 |---|---|---|
-| 1 | the session writes ONE batch file for the person | 33 bridges (11 a Vibe), each with its two pictures, endpoint, 0.92 s, 768P, seed 1 and its prompt |
+| 1 | the session writes ONE batch file for the person | 33 bridges (11 a Vibe), each with its state, its two pictures, 0.92 s, 768P, seed 1 and its prompt. The dispatcher fills the tier and the endpoint |
 | 2 | `python3 -I tools/studio/fal_dispatch.py plan <batch.json>` | the ceiling quote and every refusal reason. Nothing is written |
 | 3 | Tom's go for that exact ceiling | nothing is paid without it |
 | 4 | read the fal balance, then `reserve <batch.json> --session <id> --balance <usd>` | the locks and the lease are pushed, or the batch is refused whole |
@@ -156,6 +168,7 @@ Every paid fal request goes through `tools/studio/fal_dispatch.py`. It sends not
 |---|---|
 | One run per picture pair | `MAX_SAME_PAIR_RUNS = 1` for (sha256 of the start picture, sha256 of the end picture, endpoint id). A pair that ran is reused at $0.00, whatever its prompt. A new try needs a changed picture, which is a new pair, a new quote and a new go. No blind re-roll |
 | Hard caps | $0.16 a clip (its bridge plus its own Stage 1 and Stage 2 matte allowance: $0.0736 + $0.002 + $0.081 = $0.1566 at the worst) and $0.45 a custom move (what the ledger already holds for the move plus the batch). A standard kit has the clip cap only |
+| Tier routing | the endpoint of every standard state and of every custom bridge is set by Tom's routing (12-11 22:46). The wrong endpoint, a Tier 0 state in a batch, and H3 Max for a custom bridge whose Turbo clip has not failed QA are refused |
 | Idempotent | `art/ledger/jobs/<job_key>.json` on origin/main is read before every send: COMPLETED is reused, IN_FLIGHT younger than 15 minutes stops the batch, otherwise an IN_FLIGHT lock is pushed first |
 | Balance leases | `art/ledger/leases/<session_id>.json` holds what a session reserved. A batch goes ahead only when live fal balance less the other sessions' active leases is at least the ceiling x 1.10 |
 | Sharded logs | spend only in `art/ledger/spend/<YYYYMMDD_HHMMSS>_<session_id>_<move_or_char>.jsonl`, telemetry in `art/ledger/telemetry/<batch_id>.jsonl` (14 fields a clip). Append-only, one file per session and move |
@@ -270,20 +283,24 @@ Done: Tom Frequent Flier and Star Baker (9 states wired; victory and levelup not
 | Line | One Vibe | 3-Vibe kit |
 |---|---|---|
 | 12 keyframes (Tom's, Nano Banana at about $0.04) | about $0.48 | about $1.44 |
-| 7 Tier 2 bridges, H3 Max, 0.92 s at $0.08 a second ($0.0736 each) | $0.5152 | $1.5456 |
-| 4 Tier 1 bridges, H3 Max Turbo, 0.92 s at $0.04 a second ($0.0368 each) | $0.1472 | $0.4416 |
-| 4 Tier 0 states | $0.00 | $0.00 |
+| 5 Tier 2 bridges, H3 Max, 0.92 s at $0.08 a second ($0.0736 each): idle, ko1, runstart, runab, runba | $0.3680 | $1.1040 |
+| 6 Tier 1 bridges, H3 Max Turbo, 0.92 s at $0.04 a second ($0.0368 each): guard, guardidle, victory, give, cast, tired | $0.2208 | $0.6624 |
+| 5 Tier 0 states (hit, dodge, ko2, guard_out, levelup) | $0.00 | $0.00 |
 | Stage 0 cut-out, all 11 | $0.00 | $0.00 |
 | Stage 1 allowance: the hosted BiRefNet on every clip at $0.002 (11, 33) | $0.0220 | $0.0660 |
 | Stage 2 allowance: Bria v3 on at most 15% of the clips (2 of 11, 5 of 33), each at its worst length 1.62 s ($0.081) | $0.1620 | $0.4050 |
-| **Claude's fal ceiling** | **$0.8464** | **$2.4582** |
-| Balance that must be free (ceiling x 1.10) | $0.9310 | $2.7040 |
+| **Claude's fal ceiling** | **$0.7728** | **$2.2374** |
+| Balance that must be free (ceiling x 1.10) | $0.8501 | $2.4611 |
 
-Until the bake-off passes, Tier 1 runs on H3 Max: bridges $0.8096 a Vibe and $2.4288 a kit, ceiling $0.9936 and $2.8998, balance needed $1.0930 and $3.1898. A kit whose every clip passes Stage 0 costs its bridges only ($1.9872 with Turbo). v1.0 was about $3.56 a Vibe and about $10.70 a kit.
+A kit whose every clip passes Stage 0 costs its bridges only ($1.7664). Before Tom's verdict of 12-11 22:46 the ceiling was $0.8464 a Vibe and $2.4582 a kit (four states on Turbo), and $0.9936 and $2.8998 with none; v1.0 was about $3.56 a Vibe and about $10.70 a kit.
+
+A custom move: each 0.92 s bridge is $0.0368 on its first pass (Turbo). The one H3 Max fallback of a bridge that failed Tier 1 QA is $0.0736 more, quoted on its own. The caps are unchanged: $0.16 a request with its matte allowance, $0.45 a move with what the ledger already holds for it.
 
 Existing clips (stdposes11, Tom's own uploads) stay in the game until a new one passes and Tom says swap.
 
-## The bake-off that gates Tier 1 (quoted 12-11, not run)
+## The bake-off that gated Tier 1 (run 12-11, passed: Tom's YES at 22:46)
+
+**Result.** Six clips, each once, $0.3312 booked (pipev2bake; report `claude/studio/pipev2-bakeoff-run1.md`, clips in `art/raw/clips/pipev2-bakeoff/`). At the gate Turbo passed wherever H3 Max passed: pairs 2 and 3 PASS on both, pair 1 missed only the halo count on both (2.10% and 1.69%). Largest picture-to-picture change, Max against Turbo: 2.70 and 3.98, 2.38 and 2.79, 3.05 and 3.74 (limit 4.0). Tom's eye (12-11 22:46): "Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames)." Tier 1 is Turbo from that message on. What follows is the quote as it was written before the run.
 
 Three pairs, each made once on both endpoints at 0.92 s, 768P, seed 1, prompt expansion off, first and last frame locked: 3 x $0.0736 + 3 x $0.0368 = **$0.3312** (no matte allowance, `"matte_allowance": false`: the raw clips are cut out with the free Stage 0 and judged by the gate and by eye; a clip the gate would send up the ladder is reported, not sent). Balance needed free: $0.3643.
 
@@ -293,7 +310,7 @@ Three pairs, each made once on both endpoints at 0.92 s, 768P, seed 1, prompt ex
 | Rose Prankster, njb idle to A | `art/raw/stage/studio-rose-silly-idle-grey.png` | `art/raw/keyframes/rose-prankster/njb-A.png` |
 | Deedee, idle to guard | `art/raw/stage/studio-deedee-nurse-idle-grey.png` | `art/raw/keyframes/standard/deedee-nurse/grd.png` |
 
-The batch file is `claude/studio/pipev2-bakeoff.json`. Turbo passes when, on all three pairs, its clip passes the gate wherever the H3 Max clip does and Tom's eye sees no loss. One pair worse is a fail: Tier 1 stays on H3 Max.
+The batch file is `claude/studio/pipev2-bakeoff.json`. The rule was: Turbo passes when, on all three pairs, its clip passes the gate wherever the H3 Max clip does and Tom's eye sees no loss. Both halves were met.
 
 ## Replay evidence (2026-12-11, $0.00)
 
@@ -424,7 +441,7 @@ Edit the attached picture of a person on a flat grey background. Keep the person
 Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: chest and shoulders rise gently, then settle. One blink at the midpoint. Shoes stay planted. The clip ends exactly as it began.
 ```
 
-### Video guard: Guard (raise) (Tier 2, first idle, last grd, 40 words)
+### Video guard: Guard (raise) (Tier 1, first idle, last grd, 40 words)
 
 ```
 Locked camera, flat grey background. The person raises both forearms and crosses them in an X in front of the chest, a clear grey gap between hands and face, nose, mouth and both eyes visible. Chin tucks, knees bend slightly.
@@ -488,7 +505,7 @@ Locked camera, flat grey background. Running on the spot, one stride: the back l
 Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the viewer at chest height, opening the empty hand palm up, with a warm smile, then holds still. Shoes stay planted.
 ```
 
-### Video cast: Cast (Tier 2, first idle, last cst, 39 words)
+### Video cast: Cast (Tier 1, first idle, last cst, 39 words)
 
 ```
 Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out, fingers spread, hands below the jawline and forward of the torso, eyes fixed ahead.

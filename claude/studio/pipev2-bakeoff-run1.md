@@ -1,5 +1,7 @@
 # Pipeline 2.0 bake-off, run 1: H3 Max against H3 Max Turbo (pipev2bake, 2026-12-11)
 
+**Tom's verdict (12-11 22:46, card t-pipev2-turbo-verdict): YES.** "Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames)." Tier 1 is Turbo, and wider than this run tested: guard, guardidle, victory, give, cast, tired, and the first pass of a custom move's bridge (tier1turbo1; the routing is in `claude/studio/standard-animations-brief.md`).
+
 Card c-pipev2bake. Tom's APPROVE: 12-11 22:07 ("$0.3312 exact hard ceiling ... zero retries, zero Bria/matting spend"). Batch file: `claude/studio/pipev2-bakeoff.json`. Raw numbers: `claude/studio/pipev2-bakeoff/metrics.json`.
 
 ## What was run

@@ -1561,13 +1561,13 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | studio/phc-keyframes-sheet.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/pipev2-bakeoff-run1.md | Pipeline 2.0 bake-off, run 1: H3 Max against H3 Max Turbo (pipev2bake, 2026-12-11) | 2026-12-11 |
 | studio/pipev2-bakeoff.json | { | 2026-12-11 |
-| studio/pipev2-bakeoff/metrics.json | [ |  |
-| studio/pipev2-bakeoff/sheet_pair1.jpg | ���� JFIF      �� C  |  |
-| studio/pipev2-bakeoff/sheet_pair2.jpg | ���� JFIF      �� C  |  |
-| studio/pipev2-bakeoff/sheet_pair3.jpg | ���� JFIF      �� C  |  |
-| studio/pipev2-bakeoff/zoom_pair12.jpg | ���� JFIF      �� C  |  |
-| studio/pipev2-bakeoff/zoom_pair1_halo.jpg | ���� JFIF      �� C  |  |
-| studio/pipev2-bakeoff/zoom_pair3.jpg | ���� JFIF      �� C  |  |
+| studio/pipev2-bakeoff/metrics.json | [ | 2026-12-11 |
+| studio/pipev2-bakeoff/sheet_pair1.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/pipev2-bakeoff/sheet_pair2.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/pipev2-bakeoff/sheet_pair3.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/pipev2-bakeoff/zoom_pair12.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/pipev2-bakeoff/zoom_pair1_halo.jpg | ���� JFIF      �� C  | 2026-12-11 |
+| studio/pipev2-bakeoff/zoom_pair3.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/pipev2-matte-bench.jpg | ���� JFIF      �� C  | 2026-12-11 |
 | studio/pmu-victory-bridges-plan.md | Pick-Me-Up and Victory bridges: plan and price (2026-12-10). QUOTED, NOT RUN (pickmeup1c) | 2026-12-10 |
 | studio/pmu-victory-bridges.json | { | 2026-12-11 |

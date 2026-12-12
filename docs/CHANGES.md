@@ -1,3 +1,23 @@
+## tier1turbo1 (2026-12-11): Tom's bake-off verdict is locked in: six standard states and every custom bridge's first pass go to the half-price Turbo model, and the dispatcher now routes and refuses by tier. $0.00
+
+Card c-tier1turbo1, Tom's answer on t-pipev2-turbo-verdict (12-11 22:46): "Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames). ... Lock t-pipev2-turbo-verdict = YES". No fal call.
+
+| Tier | Endpoint | Standard states | Custom (named) moves |
+|---|---|---|---|
+| 0 | none, $0.00 | hit, dodge, ko2, guard_out, levelup | |
+| 1 | `minimax/h3-max-turbo/image-to-video`, $0.0368 a bridge | guard, guardidle, victory, give, cast, tired | the first pass of every 0.92 s bridge |
+| 2 | `minimax/h3-max/image-to-video`, $0.0736 a bridge | ko1, runstart, runab, runba, idle | ONE fallback for a bridge whose Tier 1 clip failed QA |
+
+- **Wider than the bake-off's written rule.** The rule covered guardidle, victory, give and tired. Tom's message also moves guard and cast to Turbo and makes Turbo the first pass of a custom move's bridge ("plus default first pass for 0.92s upper-body/prop custom move bridges"), with H3 Max as "single-shot fallback escalation only if a complex custom bridge fails Tier 1 QA".
+- **The dispatcher enforces it** (`tools/studio/fal_dispatch.py`: `TIER1`, `TIER2`, `TIER0_STATES`, `STD_TIER`, `route`, `std_state`). A standard or custom job may leave `endpoint` out and it is filled. Refused: a standard state on the other endpoint, a batch that asks to buy a Tier 0 state, a job that is no standard state, and H3 Max for a custom bridge unless the ledger holds the Turbo job of that very picture pair, made, with a FAIL from QA (`verdict <job_key> "FAIL (<why>)"`, or `fail`). A cut-out that fails is not a Tier 1 failure: it goes up the matting ladder. The fallback is its own job, quote and go, and `MAX_SAME_PAIR_RUNS = 1` makes it one shot. No constant was raised: the caps stay $0.16 and $0.45.
+- **Three calls where his list is silent.** idle is in neither of his lists and stays on Tier 2. runstop is not a clip (stopping is runstart played backward, free); the dispatcher holds it as Tier 2 if one is ever bought. A whole-body custom bridge takes the same path as any custom bridge, Turbo first.
+- **New prices.** One Vibe: 5 Tier 2 bridges $0.3680 + 6 Tier 1 bridges $0.2208 = $0.5888; ceiling with the matte allowance $0.7728 (was $0.8464); balance needed $0.8501. A 3-Vibe kit: bridges $1.7664, ceiling $2.2374 (was $2.4582), balance needed $2.4611.
+- **Files.** `claude/studio/standard-animations-brief.md` (routing table, the locked-routing section, the dispatcher's guarantees, the price table, the bake-off section now says run and passed), `claude/studio/std-prompts/prompts.json` (guard and cast Tier 1; `endpoint_until_bakeoff_passes` removed; `routing_locked`), `wiring-template.json` (tier labels), `claude/studio/pipev2-bakeoff-run1.md` (the verdict), `claude/animation-studio.md` (one sentence on the clips row).
+- **Not done: CLAUDE.md.** Rule 5 of "Animation pipeline 2.0" still says Tier 1 is used "only after the bake-off passes" and does not list the states. The session's safety check (auto mode) refused the edit to that file, so it waits for Tom's OK. Nothing depends on it: rule 5 sends a session to the brief, and the dispatcher refuses a wrong route.
+- **Tests.** `python3 -I tools/studio/fal_dispatch_test.py` 103 of 103 (25 new routing checks: the table, a Vibe and a kit routed and priced, each refusal, the fallback cleared only after a FAIL and only once), `std_prompts_test.py` 26 of 26 (the dispatcher, prompts.json, the brief and the wiring template agree on every tier), `local_matte_test.py` 36 of 36. The real ledger still compiles consistent.
+
+Not run: `tools/smoke.py` (no file the game loads changed).
+
 ## oldlist1 (2026-12-11): the old storybook ability list is gone from wide screens: free Skill turns (Grace's Capstone) now use the radial menu
 
 Card c-oldlist1. Tom (12-11 20:43): "after grace uses her squishy captstone and another party member gets to go automatically, the old ability menu is displayed. why do these assets and code even exist in the repo still? remove them all".

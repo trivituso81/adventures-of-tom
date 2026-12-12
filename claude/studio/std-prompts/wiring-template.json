@@ -1,5 +1,5 @@
 {
- "about": "Standard states of ONE Vibe (pipev2, brief v2.0). Replace <owner> and <vibe>; a 3-Vibe kit is this template stamped three times into B3C_VIBE_STATE (data/b3-clips.js). Tier 0 states have no video of their own.",
+ "about": "Standard states of ONE Vibe (pipev2, brief v2.0; tiers as Tom locked them on 2026-12-11 22:46). Replace <owner> and <vibe>; a 3-Vibe kit is this template stamped three times into B3C_VIBE_STATE (data/b3-clips.js). Tier 0 states have no video of their own.",
  "clip_id": "<owner>_<vibe>_std_<state>",
  "bake": {
   "tool": "tools/clip-bake/bake_clip.py",
@@ -21,7 +21,7 @@
   },
   {
    "state": "guard",
-   "tier": 2,
+   "tier": 1,
    "from": [
     "guard",
     "guardidle"
@@ -120,7 +120,7 @@
   },
   {
    "state": "cast",
-   "tier": 2,
+   "tier": 1,
    "from": [
     "cast"
    ],

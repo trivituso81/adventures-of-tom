@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pipev2 and pipev2fix1 test of tools/studio/fal_dispatch.py and compile_ledger.py, the matting ladder's `escalate` included. No network, no fal, $0.00:
+"""pipev2, pipev2fix1 and tier1turbo1 test of tools/studio/fal_dispatch.py and compile_ledger.py: the matting ladder's `escalate` and Tom's tier routing included. No network, no fal, $0.00:
 a folder and two throwaway git clones stand in for main, and the QA gate's reports are written by the test.
 Run (repo root): python3 -I tools/studio/fal_dispatch_test.py     prints FAILS: [] when all pass"""
 import contextlib, datetime, io, json, os, subprocess, sys, tempfile
@@ -25,7 +25,11 @@ A, B_, C, D = pic('a.png', b'start-a'), pic('b.png', b'end-b'), pic('c.png', b'e
 H3, TURBO = 'minimax/h3-max/image-to-video', 'minimax/h3-max-turbo/image-to-video'
 def batch(bid, jobs, kind='custom', **kw):
     p = os.path.join(T, bid + '.json'); json.dump(dict({'batch_id': bid, 'kind': kind, 'char': 'tom', 'jobs': jobs}, **kw), open(p, 'w')); return FD.load_batch(p)
-def job(code, start, end, ep=H3, move='move_one', s=0.92, prompt='p'): return {'clip_code': code, 'move': move, 'endpoint': ep, 'start': start, 'end': end, 'duration_s': s, 'resolution': '768P', 'seed': 1, 'prompt': prompt}
+def job(code, start, end, ep=TURBO, move='move_one', s=0.92, prompt='p', state=None):
+    j = {'clip_code': code, 'move': move, 'start': start, 'end': end, 'duration_s': s, 'resolution': '768P', 'seed': 1, 'prompt': prompt}
+    if ep: j['endpoint'] = ep
+    if state: j['state'] = state
+    return j
 
 # ---- prices and keys
 check('h3-max 0.92 s at 768P is $0.0736', FD.money(FD.price(H3, '768P') * 0.92) == 0.0736)
@@ -45,43 +49,43 @@ check('bake-off: the balance needed free is the quote x 1.10 ($0.3643)', Sm['lea
 # ---- reserve, sent, complete, reuse
 B1 = batch('b1', [job('c1', A, B_), job('c2', A, C)])
 rows, Sm, ref = FD.plan(S, B1)
-check('custom batch: 2 bridges $0.1472 + Stage 1 on both clips $0.004 + Stage 2 on 1 clip (15% rounded up) at its worst length $0.081 = ceiling $0.2322', Sm['bridges_usd'] == 0.1472 and Sm['stage1_allowance_clips'] == 2 and Sm['stage1_allowance_usd'] == 0.004 and Sm['stage2_allowance_clips'] == 1 and Sm['stage2_allowance_usd'] == 0.081 and Sm['ceiling_usd'] == 0.2322, Sm)
-_, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-A', 0.24)
-check('balance gate: $0.24 does not cover ceiling x 1.10 ($0.2554): refused, nothing locked', code == 2 and 'balance gate' in out and not S.ls('art/ledger/jobs'), out)
+check('custom batch: 2 Tier 1 bridges $0.0736 + Stage 1 on both clips $0.004 + Stage 2 on 1 clip (15% rounded up) at its worst length $0.081 = ceiling $0.1586', Sm['bridges_usd'] == 0.0736 and Sm['stage1_allowance_clips'] == 2 and Sm['stage1_allowance_usd'] == 0.004 and Sm['stage2_allowance_clips'] == 1 and Sm['stage2_allowance_usd'] == 0.081 and Sm['ceiling_usd'] == 0.1586, Sm)
+_, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-A', 0.17)
+check('balance gate: $0.17 does not cover ceiling x 1.10 ($0.1745): refused, nothing locked', code == 2 and 'balance gate' in out and not S.ls('art/ledger/jobs'), out)
 _, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-A', 5.00)
 k1, k2 = B1['jobs'][0]['job_key'], B1['jobs'][1]['job_key']
 J = FD.jload(S, 'art/ledger/jobs/%s.json' % k1)
-check('reserve: both locks IN_FLIGHT and the lease on file', code is None and J['state'] == 'IN_FLIGHT' and J['session_id'] == 'sess-A' and FD.jload(S, 'art/ledger/leases/sess-A.json')['reserved_usd'] == 0.2554, out)
+check('reserve: both locks IN_FLIGHT and the lease on file', code is None and J['state'] == 'IN_FLIGHT' and J['session_id'] == 'sess-A' and FD.jload(S, 'art/ledger/leases/sess-A.json')['reserved_usd'] == 0.1745, out)
 rows, _, ref = FD.plan(S, B1, 'sess-B')
 check('another session inside 15 minutes: BLOCKED, batch refused', all(r['action'] == 'BLOCKED' for r in rows) and len(ref) == 2, ref)
 _, code, out = quiet(FD.cmd_reserve, S, B1, 'sess-B', 5.00)
 check('another session cannot reserve the same pairs', code == 2)
-_, code, out = quiet(FD.cmd_reserve, S, batch('b2', [job('x1', B_, C)]), 'sess-B', 0.40)
-check('leases: $0.40 less the other session\'s $0.2554 lease is too little for a new $0.1723 need', code == 2 and 'other sessions' in out, out)
+_, code, out = quiet(FD.cmd_reserve, S, batch('b2', [job('x1', B_, C)]), 'sess-B', 0.30)
+check('leases: $0.30 less the other session\'s $0.1745 lease is too little for a new $0.1318 need', code == 2 and 'other sessions' in out, out)
 quiet(FD.cmd_sent, S, k1, 'sess-A', 'req-111')
 rows, _, _ = FD.plan(S, B1, 'sess-C', at=FD.now() + datetime.timedelta(minutes=40))
 check('a lock with a fal request id is RECOVERED, never sent again, even after 15 minutes', rows[0]['action'] == 'RECOVER' and rows[0]['request_id'] == 'req-111', rows[0])
 check('a lock older than 15 minutes that never reached fal may be sent by the next session', rows[1]['action'] == 'SEND', rows[1])
 out1 = pic('c1.mp4', b'video-1')
-_, code, out = quiet(FD.cmd_complete, S, k1, 'sess-A', 0.0736, out1, 'req-111', 'https://v/1')
+_, code, out = quiet(FD.cmd_complete, S, k1, 'sess-A', 0.0368, out1, 'req-111', 'https://v/1')
 J = FD.jload(S, 'art/ledger/jobs/%s.json' % k1); shards = S.ls('art/ledger/spend')
 check('complete books the spend in the shard only: nothing tells the session to write claude/studio/fal-spend.json (Tom 2026-12-11)', 'spend.py' not in out and 'booked' in out, out)
 check('complete: COMPLETED with the file hash, one run, one shard named <time>_<session>_<move>.jsonl', J['state'] == 'COMPLETED' and J['runs'] == 1 and J['result']['out_sha256'] == FD.sha_file(out1) and len(shards) == 1 and shards[0].endswith('_sess-A_move_one.jsonl'), shards)
-_, code, _ = quiet(FD.cmd_complete, S, k2, 'sess-B', 0.0736, out1)
+_, code, _ = quiet(FD.cmd_complete, S, k2, 'sess-B', 0.0368, out1)
 check('a session cannot complete a job another session holds', code not in (None, 0))
-quiet(FD.cmd_complete, S, k2, 'sess-A', 0.0736, pic('c2.mp4', b'video-2'))
+quiet(FD.cmd_complete, S, k2, 'sess-A', 0.0368, pic('c2.mp4', b'video-2'))
 check('the second clip of the session and move appends to the SAME shard', len(S.ls('art/ledger/spend')) == 1 and len(S.read(S.ls('art/ledger/spend')[0]).decode().strip().split('\n')) == 2)
-check('spent_on reads the shards: $0.1472 on the move', FD.spent_on(S, 'move_one') == 0.1472)
+check('spent_on reads the shards: $0.0736 on the move', FD.spent_on(S, 'move_one') == 0.0736)
 rows, Sm, ref = FD.plan(S, batch('b3', [job('c1again', A, B_, prompt='other words')]), 'sess-Z')
 check('the same pair again, even with other words: REUSE at $0.00, with the note that a new try needs a changed picture', rows[0]['action'] == 'REUSE' and Sm['ceiling_usd'] == 0 and 'changed picture' in rows[0].get('note', ''), rows[0])
-rows, Sm, ref = FD.plan(S, batch('b4', [job('c1turbo', A, B_, TURBO)]), 'sess-Z')
-check('the same pair on ANOTHER endpoint is a new job (the bake-off)', rows[0]['action'] == 'SEND')
+rows, Sm, ref = FD.plan(S, batch('b4', [job('c1max', A, B_, H3)], kind='bakeoff'), 'sess-Z')
+check('the same pair on ANOTHER endpoint is a new job (the bake-off, which is not routed)', rows[0]['action'] == 'SEND' and not ref, ref)
 quiet(FD.cmd_release, S, 'sess-A')
 check('release clears the lease', S.read('art/ledger/leases/sess-A.json') is None)
 
 # ---- a failed run counts as the pair's run: no blind re-roll
 S2 = FD.DirStore(os.path.join(T, 'main2')); Bf = batch('bf', [job('f1', A, D)]); kf = Bf['jobs'][0]['job_key']
-quiet(FD.cmd_reserve, S2, Bf, 's1', 9); quiet(FD.cmd_sent, S2, kf, 's1', 'req-9'); quiet(FD.cmd_complete, S2, kf, 's1', 0.0736, None, failed_why='arms cross the face')
+quiet(FD.cmd_reserve, S2, Bf, 's1', 9); quiet(FD.cmd_sent, S2, kf, 's1', 'req-9'); quiet(FD.cmd_complete, S2, kf, 's1', 0.0368, None, failed_why='arms cross the face')
 rows, _, ref = FD.plan(S2, Bf, 's2')
 check('MAX_SAME_PAIR_RUNS = 1: a pair whose one run failed is BLOCKED, the refusal says change a picture', FD.MAX_SAME_PAIR_RUNS == 1 and rows[0]['action'] == 'BLOCKED' and 'change a picture' in ref[0], ref)
 rows, _, ref = FD.plan(S2, batch('bd', [job('d1', A, B_), job('d2', A, B_)]), 's2')
@@ -91,9 +95,69 @@ check('two jobs with one pair in one batch are refused', any('same picture pair'
 rows, Sm, ref = FD.plan(S2, batch('bq', [job('long', B_, C, s=1.84)]), 's2')
 check('a bridge that is not asked at 0.92 s is refused (quantum) and is over the $0.16 clip cap', any('quantum' in x for x in ref) and any('clip cap' in x for x in ref), ref)
 rows, Sm, ref = FD.plan(S2, batch('bm', [job('m%d' % i, pic('m%d.png' % i, b'm%d' % i), D, move='big_move') for i in range(6)]), 's2')
-check('six bridges on one custom move ($0.4416 + matte share) are over the $0.45 move cap', any('move cap' in x for x in ref), ref)
-rows, Sm, ref = FD.plan(S2, batch('bs', [job('s%d' % i, pic('s%d.png' % i, b's%d' % i), D, move='std_tom') for i in range(7)], kind='standard'), 's2')
-check('a standard kit has no move cap: 7 Tier 2 bridges $0.5152, allowance 2 clips', not ref and Sm['bridges_usd'] == 0.5152 and Sm['stage2_allowance_clips'] == 2, (ref, Sm))
+check('six Tier 1 bridges on one custom move ($0.2208 + $0.012 + $0.081 matte share = $0.3138) are under the $0.45 move cap', not ref and Sm['ceiling_usd'] == 0.3138, (ref, Sm))
+rows, Sm, ref = FD.plan(S2, batch('bm2', [job('n%d' % i, pic('n%d.png' % i, b'n%d' % i), D, move='huge_move') for i in range(12)]), 's2')
+check('twelve bridges on one custom move ($0.4416 + matte share) are over the $0.45 move cap', any('move cap' in x for x in ref), ref)
+STD11 = ['idle', 'guard', 'guardidle', 'ko1', 'victory', 'runstart', 'runab', 'runba', 'give', 'cast', 'tired']
+def vibe(v, ep=None): return [job('tnb_%s_std_%s' % (v, st), pic('%s_%s_a.png' % (v, st), ('%s-%s-a' % (v, st)).encode()), pic('%s_%s_b.png' % (v, st), ('%s-%s-b' % (v, st)).encode()), ep, move='std_tnb') for st in STD11]
+rows, Sm, ref = FD.plan(S2, batch('bs', vibe('ceramicist'), kind='standard'), 's2')
+check('a standard kit has no move cap: one Vibe is 11 bridges, $0.5888, Stage 2 allowance 2 clips', not ref and len(rows) == 11 and Sm['bridges_usd'] == 0.5888 and Sm['stage2_allowance_clips'] == 2, (ref, Sm))
+
+# ---- Tom's tier routing (tier1turbo1, 2026-12-11 22:46: "Lock t-pipev2-turbo-verdict = YES")
+check('routing: Tier 0 is hit, dodge, ko2, guard_out and levelup; Tier 1 is Turbo at $0.04 a second, Tier 2 is H3 Max at $0.08',
+      FD.TIER0_STATES == ('hit', 'dodge', 'ko2', 'guard_out', 'levelup') and FD.TIER_ENDPOINT == {1: TURBO, 2: H3} and FD.price(TURBO, '768P') == 0.04 and FD.price(H3, '768P') == 0.08)
+check('routing: Tier 1 is the standard guard, guardidle, victory, give, cast, tired; Tier 2 is ko1, runstart, runab, runba, runstop and idle',
+      sorted(k for k, v in FD.STD_TIER.items() if v == 1) == ['cast', 'give', 'guard', 'guardidle', 'tired', 'victory'] and sorted(k for k, v in FD.STD_TIER.items() if v == 2) == ['idle', 'ko1', 'runab', 'runba', 'runstart', 'runstop'])
+S7 = FD.DirStore(os.path.join(T, 'main7')); V1 = batch('tnb1', vibe('ceramicist'), kind='standard'); rows, Sm, ref = FD.plan(S7, V1)
+ep = {r['clip_code'].split('_')[-1]: (r['tier'], r['endpoint'], r['quote_usd']) for r in rows}
+check('routing: a Vibe written with no endpoint is routed by the dispatcher: 6 on Turbo at $0.0368, 5 on H3 Max at $0.0736', not ref and all(ep[s] == (1, TURBO, 0.0368) for s in ('guard', 'guardidle', 'victory', 'give', 'cast', 'tired'))
+      and all(ep[s] == (2, H3, 0.0736) for s in ('idle', 'ko1', 'runstart', 'runab', 'runba')), (ref, ep))
+check('routing: one Vibe is bridges $0.5888 + Stage 1 $0.022 + Stage 2 $0.162 = ceiling $0.7728, balance needed $0.8501', Sm['bridges_usd'] == 0.5888 and Sm['stage1_allowance_usd'] == 0.022 and Sm['stage2_allowance_usd'] == 0.162 and Sm['ceiling_usd'] == 0.7728 and Sm['lease_needed_usd'] == 0.8501, Sm)
+rows, Sm, ref = FD.plan(S7, batch('tnb3', vibe('ceramicist') + vibe('longboarder') + vibe('pizza'), kind='standard'))
+check('routing: a 3-Vibe kit is 33 bridges $1.7664 + Stage 1 $0.066 + Stage 2 on 5 clips $0.405 = ceiling $2.2374, balance needed $2.4611', not ref and len(rows) == 33 and Sm['bridges_usd'] == 1.7664 and Sm['stage1_allowance_usd'] == 0.066
+      and Sm['stage2_allowance_clips'] == 5 and Sm['stage2_allowance_usd'] == 0.405 and Sm['ceiling_usd'] == 2.2374 and Sm['lease_needed_usd'] == 2.4611, Sm)
+rows, Sm, ref = FD.plan(S7, batch('wr1', [job('tnb_pizza_std_guard', A, B_, H3, move='std_tnb')], kind='standard'))
+check('routing: the standard guard asked on H3 Max is REFUSED (it is Tier 1)', any('guard is Tier 1' in x for x in ref), ref)
+rows, Sm, ref = FD.plan(S7, batch('wr2', [job('tnb_pizza_std_ko1', A, B_, TURBO, move='std_tnb')], kind='standard'))
+check('routing: the standard ko1 asked on Turbo is REFUSED (it is Tier 2)', any('ko1 is Tier 2' in x for x in ref), ref)
+t0 = []
+for st in ('hit', 'dodge', 'ddg', 'ko2', 'guard_out', 'levelup', 'lvl'):
+    _, code, _ = quiet(batch, 't0_' + st, [job('tnb_pizza_std_' + st, A, B_, None, move='std_tnb')], kind='standard'); t0.append('Tier 0' in str(code))
+check('routing: a batch that asks to BUY a Tier 0 state (hit, dodge or ddg, ko2, guard_out, levelup or lvl) is refused: no video is bought for it', all(t0), t0)
+_, code, _ = quiet(batch, 'unk', [job('tnb_pizza_std_backflip', A, B_, None, move='std_tnb')], kind='standard')
+check('routing: a standard job that is no standard state is refused', 'not a standard state' in str(code), code)
+check('routing: Tom\'s short codes are read (vic, giv, cst, trd are victory, give, cast, tired) and "state" wins over the clip code',
+      [FD.std_state({'clip_code': 'x_' + c}) for c in ('vic', 'giv', 'cst', 'trd')] == ['victory', 'give', 'cast', 'tired'] and FD.std_state({'clip_code': 'anything', 'state': 'Guard'}) == 'guard' and FD.std_state({'clip_code': 'tnb-pizza-guard_out'}) == 'guard_out')
+CU = batch('cu1', [job('sw1', A, B_, None, move='swirl'), job('sw2', A, C, None, move='swirl')]); rows, Sm, ref = FD.plan(S7, CU)
+check('routing: a custom move\'s bridge with no endpoint goes to Turbo first (Tier 1)', not ref and all(r['tier'] == 1 and r['endpoint'] == TURBO and r['quote_usd'] == 0.0368 for r in rows), (ref, rows))
+FB = batch('cu1fb', [job('sw1-max', A, B_, H3, move='swirl')]); kfb = FB['jobs'][0]['job_key']; kt1 = CU['jobs'][0]['job_key']
+rows, Sm, ref = FD.plan(S7, FB)
+check('routing: H3 Max as the FIRST pass of a custom bridge is REFUSED (no Tier 1 job for this pair)', any('Tier 1 first' in x and 'no Tier 1 job for this pair' in x for x in ref), ref)
+_, code, out = quiet(FD.cmd_reserve, S7, FB, 'cu-A', 9.0)
+check('routing: and it cannot be reserved either: nothing is locked', code == 2 and S7.read('art/ledger/jobs/%s.json' % kfb) is None, out)
+quiet(FD.cmd_reserve, S7, CU, 'cu-A', 9.0); quiet(FD.cmd_sent, S7, kt1, 'cu-A', 'req-sw1'); rows, Sm, ref = FD.plan(S7, FB, 'cu-A')
+check('routing: nor while the Tier 1 clip is still being made', any('its Tier 1 job as IN_FLIGHT' in x for x in ref), ref)
+quiet(FD.cmd_complete, S7, kt1, 'cu-A', 0.0368, pic('sw1.mp4', b'sw1-turbo'), 'req-sw1'); rows, Sm, ref = FD.plan(S7, FB, 'cu-A')
+check('routing: nor when the Tier 1 clip is made and not judged', any('Tier 1 first' in x for x in ref), ref)
+quiet(FD.cmd_verdict, S7, kt1, 'PASS'); rows, Sm, ref = FD.plan(S7, FB, 'cu-A')
+check('routing: nor when the Tier 1 clip PASSED QA', any('with verdict "PASS"' in x for x in ref), ref)
+quiet(FD.cmd_verdict, S7, kt1, 'ESCALATE_BIREFNET_V2 (halo)'); rows, Sm, ref = FD.plan(S7, FB, 'cu-A')
+check('routing: nor when only its cut-out failed (that goes up the matting ladder, not to Tier 2)', any('goes up the matting ladder, not to Tier 2' in x for x in ref), ref)
+quiet(FD.cmd_verdict, S7, kt1, 'FAIL (face_wipe)'); rows, Sm, ref = FD.plan(S7, FB, 'cu-A')
+check('routing: once the Tier 1 clip of this very pair FAILED QA, ONE H3 Max fallback is cleared: SEND, Tier 2, $0.0736', not ref and rows[0]['action'] == 'SEND' and rows[0]['tier'] == 2 and rows[0]['quote_usd'] == 0.0736 and 'fallback, once' in rows[0].get('note', ''), (ref, rows))
+check('routing: the fallback is its own quote for Tom ($0.0736 + $0.002 + $0.081 = $0.1566), and the move cap counts the Tier 1 run already paid', Sm['ceiling_usd'] == 0.1566 and FD.spent_on(S7, 'swirl') == 0.0368, Sm)
+rows, Sm, ref = FD.plan(S7, batch('cu1fb2', [job('sw2-max', A, C, H3, move='swirl')]), 'cu-A')
+check('routing: the fallback is per picture pair: the other bridge of the move, whose Tier 1 clip did not fail, is still REFUSED', any('Tier 1 first' in x for x in ref), ref)
+quiet(FD.cmd_reserve, S7, FB, 'cu-A', 9.0); quiet(FD.cmd_sent, S7, kfb, 'cu-A', 'req-sw1max'); quiet(FD.cmd_complete, S7, kfb, 'cu-A', 0.0736, None, failed_why='the jar still fades in')
+rows, Sm, ref = FD.plan(S7, batch('cu1fb3', [job('sw1-max-again', A, B_, H3, move='swirl')]), 'cu-B')
+check('routing: the fallback is single-shot: after its one run the pair is BLOCKED on H3 Max too (a new try needs a changed picture)', rows[0]['action'] == 'BLOCKED' and any('change a picture' in x for x in ref), ref)
+S8 = FD.DirStore(os.path.join(T, 'main8')); Cf = batch('cf1', [job('f1', B_, D, None, move='flip')]); kc = Cf['jobs'][0]['job_key']
+quiet(FD.cmd_reserve, S8, Cf, 'cf-A', 9.0); quiet(FD.cmd_sent, S8, kc, 'cf-A', 'req-f1'); quiet(FD.cmd_complete, S8, kc, 'cf-A', 0.0368, None, failed_why='the clip came back with the arms through the face')
+rows, Sm, ref = FD.plan(S8, batch('cf1fb', [job('f1-max', B_, D, H3, move='flip')]), 'cf-A')
+check('routing: a Tier 1 run recorded with `fail` (made, paid, rejected) opens the one fallback as well', not ref and rows[0]['action'] == 'SEND', ref)
+_, code, _ = quiet(batch, 'odd', [job('o1', A, D, 'minimax/other/image-to-video', move='swirl')])
+check('routing: a custom bridge on any other endpoint is REFUSED', 'not minimax/other/image-to-video' in str(code), code)
+check('routing: the standard fallback does not exist: a standard Tier 1 state is never cleared for H3 Max (the refusal above), and a bake-off is not routed', BO['jobs'][0].get('tier', 2) == 2 and 'route_refusal' not in BO['jobs'][0])
 
 # ---- WIP cap
 S3 = FD.DirStore(os.path.join(T, 'main3'))
@@ -128,21 +192,21 @@ check('telemetry: art/ledger/telemetry/b1.jsonl holds the 14 fields per clip', s
 open(rowsf, 'w').write(json.dumps({'batch_id': 'b1', 'clip_code': 'c3'}) + '\n'); _, code, _ = quiet(FD.cmd_telemetry, S, 'b1', rowsf)
 check('a telemetry row with a missing field is refused', code not in (None, 0))
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=os.path.join(T, 'none.json'))
-check('compile: $0.1472 over 2 rows, 2 jobs COMPLETED, consistent', o['shards_total_usd'] == 0.1472 and o['spend_rows'] == 2 and o['jobs']['by_state'] == {'COMPLETED': 2} and not o['problems'], o['problems'])
+check('compile: $0.0736 over 2 rows, 2 jobs COMPLETED, consistent', o['shards_total_usd'] == 0.0736 and o['spend_rows'] == 2 and o['jobs']['by_state'] == {'COMPLETED': 2} and not o['problems'], o['problems'])
 check('compile: telemetry 2 clips, first-pass rate 0.5, bridge fault 1', o['telemetry']['clips'] == 2 and o['telemetry']['first_pass_rate'] == 0.5 and o['telemetry']['by_fault_layer'] == {'bridge': 1})
 leg = os.path.join(T, 'legacy.json'); json.dump({'rows': [{'move': 'move_one', 'usd': 1.95, 'what': 'older'}]}, open(leg, 'w'))
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=leg)
-check('compile: older fal-spend.json rows are added, and a move over $2.00 is an ALERT', o['moves']['move_one']['total_usd'] == 2.0972 and o['moves']['move_one']['alert'])
+check('compile: older fal-spend.json rows are added, and a move over $2.00 is an ALERT', o['moves']['move_one']['total_usd'] == 2.0236 and o['moves']['move_one']['alert'])
 json.dump({'rows': [{'move': 'move_one', 'usd': 1.95, 'what': 'older'}, {'move': 'move_one', 'usd': 0.07, 'what': 'c1 job %s' % k1[:12]}]}, open(leg, 'w'))
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=leg)
-check('compile: an older fal-spend.json row that carries a shard\'s job key counts once, at the shard figure', o['moves']['move_one']['total_usd'] == 2.0972 and o['legacy_rows_also_in_shards'] == 1, o['moves']['move_one'])
+check('compile: an older fal-spend.json row that carries a shard\'s job key counts once, at the shard figure', o['moves']['move_one']['total_usd'] == 2.0236 and o['legacy_rows_also_in_shards'] == 1, o['moves']['move_one'])
 p = S.ls('art/ledger/spend')[0]; S.commit({p: S.read(p) + b'{"at": "2026-12-12T00:00:00Z", "session_id": "x", "move": "ghost", "endpoint": "e", "job_key": "nope", "usd": 1}\n'}, 't')
 o = CL.compile_ledger(os.path.join(T, 'main1'), legacy=os.path.join(T, 'none.json'))
 check('compile: a spend row for a job that is not in the ledger is a PROBLEM', any('not in the ledger' in x for x in o['problems']), o['problems'])
 
 # ---- the matting ladder (pipev2fix1): Stage 1 the hosted BiRefNet, Stage 2 Bria v3 only after Stage 1 also failed the gate
 S4 = FD.DirStore(os.path.join(T, 'main4')); P1, P2, P3 = pic('l1.png', b'l1'), pic('l2.png', b'l2'), pic('l3.png', b'l3')
-BL = batch('lad', [job('la', P1, P2, move='std_tom'), job('lb', P1, P3, move='std_tom')], kind='standard'); rows, Sm, ref = FD.plan(S4, BL)
+BL = batch('lad', [job('la', P1, P2, None, move='std_tom', state='idle'), job('lb', P1, P3, None, move='std_tom', state='ko1')], kind='standard'); rows, Sm, ref = FD.plan(S4, BL)
 check('ladder: the ceiling of 2 bridges carries Stage 1 for both clips ($0.004) and Stage 2 for one ($0.081): $0.2322; a clip at its worst is $0.1566, under the $0.16 cap',
       not ref and Sm['ceiling_usd'] == 0.2322 and Sm['stage1_allowance_clips'] == 2 and Sm['stage2_allowance_clips'] == 1 and FD.money(0.0736 + FD.STAGE1_CLIP_USD + FD.stage2_worst(0.92)) == 0.1566, (ref, Sm))
 check('ladder: Stage 1 is fal-ai/birefnet/v2/video at $0.002 a clip, Stage 2 bria/video/background-removal/v3 at $0.05 a second; no Bria RMBG weights anywhere',
@@ -242,7 +306,7 @@ _, c2, o2 = quiet(FD.cmd_reserve, G2, BG, 'git-B', 5.0)
 check('git: session B, on a stale clone, is refused after the fetch: A holds the locks', c2 == 2 and 'locked this pair' in o2, o2)
 # B takes another batch while A completes: both push, neither loses the other's files
 BH = batch('bh', [job('h1', B_, D)]); _, c3, o3 = quiet(FD.cmd_reserve, G2, BH, 'git-B', 5.0)
-quiet(FD.cmd_sent, G1, BG['jobs'][0]['job_key'], 'git-A', 'req-g1'); quiet(FD.cmd_complete, G1, BG['jobs'][0]['job_key'], 'git-A', 0.0736, out1)
+quiet(FD.cmd_sent, G1, BG['jobs'][0]['job_key'], 'git-A', 'req-g1'); quiet(FD.cmd_complete, G1, BG['jobs'][0]['job_key'], 'git-A', 0.0368, out1)
 G2.refresh()
 check('git: both sessions\' files are on main (2 locks of A, 1 of B, 2 leases, A\'s shard)', len(G2.ls('art/ledger/jobs')) == 3 and len(G2.ls('art/ledger/leases')) == 2 and len(G2.ls('art/ledger/spend')) == 1, (G2.ls('art/ledger/jobs'), o3))
 log = sh('git', 'log', '--format=%s', 'origin/main', cwd=G2.root).stdout.split('\n')
