@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:deedee_makes_it_better",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
    "clip": "deedee_dmb_b2b",
@@ -17,7 +17,7 @@
    "contact": {
     "step": "land"
    },
-   "impactMs": 4200,
+   "impactMs": 4250,
    "hitStop": 0
   },
   "effects": [],
@@ -28,10 +28,10 @@
     {
      "id": "b1",
      "clip": "deedee_dmb_b1",
-     "budget": 0.5,
+     "budget": 0.45,
      "at": "home",
      "pad": 0,
-     "speed": 1.334,
+     "speed": 1.4822,
      "first": "hero",
      "marks": {
       "start": {
@@ -43,36 +43,40 @@
     {
      "id": "helda",
      "clip": "deedee_dmb_helda",
-     "budget": 2.2,
+     "budget": 2.55,
      "at": "home",
      "pad": 0,
      "lipsync": {
       "line": "deedee|Registered nut, reporting. Let me see that.",
-      "sec": 2.2,
-      "hold": 2.2,
+      "sec": 2.55,
+      "hold": 2.55,
       "toggle": 0.1,
-      "skip": 0.3,
+      "skip": 0.45,
       "trim": true,
       "windows": [
        [
         0.0,
-        0.15
+        0.2
        ],
        [
-        0.25,
-        0.45
+        0.3,
+        0.55
        ],
        [
-        0.55,
+        0.7,
         1.0
        ],
        [
-        1.3,
-        1.6
+        1.15,
+        1.45
        ],
        [
-        1.75,
-        2.1
+        1.55,
+        1.9
+       ],
+       [
+        2.05,
+        2.5
        ]
       ]
      },
@@ -81,37 +85,37 @@
     {
      "id": "b2a",
      "clip": "deedee_dmb_b2a",
-     "budget": 0.35,
+     "budget": 0.3,
      "at": "home",
      "pad": 0,
-     "speed": 1.4286,
+     "speed": 1.6667,
      "action": "A to M: the near hand lifts to just beneath puckered lips, eyes wide open, nothing over the nose or mouth (bridge dmb2a, pictures 0 to 11)."
     },
     {
      "id": "b2b",
      "clip": "deedee_dmb_b2b",
-     "budget": 0.3,
+     "budget": 0.25,
      "at": "home",
      "pad": 0,
-     "speed": 1.5267,
-     "action": "M to B: the hand lowers to a flat palm up under her chin, fingers forward (bridge dmb2b, pictures 0 to 10); the game draws the bandage from the palm from 3.35 s."
+     "speed": 1.832,
+     "action": "M to B: the hand lowers to a flat palm up under her chin, fingers forward (bridge dmb2b, pictures 0 to 10); the game draws the bandage from the palm from 3.55 s."
     },
     {
      "id": "heldb",
      "clip": "deedee_dmb_heldb",
-     "budget": 1.05,
+     "budget": 0.9,
      "at": "home",
      "pad": 0,
-     "speed": 1.9048,
+     "speed": 2.2222,
      "action": "Held on B: palm up, empty, watching the bandage go."
     },
     {
      "id": "b3",
      "clip": "deedee_dmb_b3",
-     "budget": 0.6,
+     "budget": 0.55,
      "at": "home",
      "pad": 0,
-     "speed": 1.0417,
+     "speed": 1.1364,
      "action": "B to standing (bridge dmb3, pictures 0 to 14)."
     }
    ],
@@ -121,7 +125,7 @@
     "tailSec": 0,
     "spark": false,
     "hits": [
-     4.2
+     4.25
     ]
    },
    "stage": {
@@ -137,7 +141,7 @@
       "kind": "prop",
       "bg": "alpha",
       "size": {
-       "h": 0.2,
+       "h": 0.35,
        "ar": 0.284
       },
       "entry": "stage-deedee-dmb_bandage",
@@ -146,62 +150,91 @@
     },
     "steps": [
      {
-      "at": 0.2,
+      "at": 0.0,
       "do": "say",
       "kind": "registered_nut"
      },
      {
-      "at": 3.35,
+      "at": 3.55,
       "do": "sfx",
       "sfx": "whoosh"
      },
      {
       "id": "toss",
-      "at": 3.35,
+      "at": 3.55,
       "do": "fly",
       "asset": "deedee/dmb_bandage",
       "from": "palm",
       "to": "target",
-      "dx": -8,
-      "dy": -5,
-      "dur": 0.85,
+      "dx": -10,
+      "dy": 4,
+      "fdy": 12,
+      "dur": 0.7,
       "arc": 150,
-      "grow": [
-       0.3,
-       0.75
-      ]
+      "sizes": [
+       [
+        0,
+        0.514
+       ],
+       [
+        0.5,
+        1.0
+       ],
+       [
+        1,
+        0.714
+       ]
+      ],
+      "rot0": -75,
+      "rot1": 35,
+      "wob": 14,
+      "shade": true
      },
      {
       "id": "land",
-      "at": 4.2,
+      "at": 4.25,
       "do": "sfx",
       "sfx": "heal"
      },
      {
-      "at": 4.2,
+      "at": 4.25,
       "do": "pop",
       "asset": "deedee/dmb_bandage",
       "on": "target",
-      "dx": -8,
-      "dy": -5,
-      "scale": 0.75,
-      "hold": 0.6,
-      "fade": 0.2
+      "dx": -10,
+      "dy": 4,
+      "scale": 0.714,
+      "rot": 35,
+      "hold": 0.7,
+      "fade": 0.15,
+      "shade": true
      },
      {
-      "at": 4.2,
+      "at": 4.25,
       "do": "hop",
       "on": "target",
       "px": 8,
       "dur": 0.3
      },
      {
-      "at": 4.2,
+      "at": 4.25,
       "do": "paint",
       "fx": "heal-cleanse",
       "on": "target",
       "h": 1.05,
-      "dur": 0.9
+      "dur": 0.9,
+      "alpha": 0.5
+     },
+     {
+      "at": 4.25,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 1.3,
+      "dur": 0.9,
+      "tint": "#ffc65a",
+      "alpha": 0.45,
+      "back": true
      },
      {
       "at": {
@@ -237,6 +270,12 @@
    "at": "2026-12-12T03:30:00Z",
    "by": "claude",
    "what": "deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T04:10:00Z",
+   "by": "claude",
+   "what": "dmbpolish1 (Tom 12-11 19:45): bandage 0.18 to 0.35 to 0.25 of her height with a tilt, flutter and soft shadow, landing on the target's shoulder over a softer glow held 0.65 s; the existing line starts at 0.0 s and ends before the palm kiss (A held 0.45 to 3.0 s, b2a 3.0 to 3.3 s, b2b to 3.55 s, bandage 3.55 to 4.25 s, b3 4.45 to 5.0 s). deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
   }
  ]
 }
