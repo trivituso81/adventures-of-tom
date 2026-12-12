@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:deedee_makes_it_better",
- "rev": 4,
+ "rev": 5,
  "live": {
   "body": {
    "clip": "deedee_dmb_b2b",
@@ -165,9 +165,8 @@
       "do": "fly",
       "asset": "deedee/dmb_bandage",
       "from": "palm",
-      "to": "target",
-      "dx": -10,
-      "dy": 4,
+      "to": "target_arm",
+      "fdx": -16,
       "fdy": 12,
       "dur": 0.7,
       "arc": 150,
@@ -188,7 +187,9 @@
       "rot0": -75,
       "rot1": 35,
       "wob": 14,
-      "shade": true
+      "shade": true,
+      "top": true,
+      "cap_target": 0.34
      },
      {
       "id": "land",
@@ -200,14 +201,14 @@
       "at": 4.25,
       "do": "pop",
       "asset": "deedee/dmb_bandage",
-      "on": "target",
-      "dx": -10,
-      "dy": 4,
+      "on": "target_arm",
       "scale": 0.714,
       "rot": 35,
       "hold": 0.7,
       "fade": 0.15,
-      "shade": true
+      "shade": true,
+      "top": true,
+      "cap_target": 0.34
      },
      {
       "at": 4.25,
@@ -223,7 +224,7 @@
       "on": "target",
       "h": 1.05,
       "dur": 0.9,
-      "alpha": 0.5
+      "alpha": 0.35
      },
      {
       "at": 4.25,
@@ -233,7 +234,7 @@
       "h": 1.3,
       "dur": 0.9,
       "tint": "#ffc65a",
-      "alpha": 0.45,
+      "alpha": 0.35,
       "back": true
      },
      {
@@ -276,6 +277,12 @@
    "at": "2026-12-12T04:10:00Z",
    "by": "claude",
    "what": "dmbpolish1 (Tom 12-11 19:45): bandage 0.18 to 0.35 to 0.25 of her height with a tilt, flutter and soft shadow, landing on the target's shoulder over a softer glow held 0.65 s; the existing line starts at 0.0 s and ends before the palm kiss (A held 0.45 to 3.0 s, b2a 3.0 to 3.3 s, b2b to 3.55 s, bandage 3.55 to 4.25 s, b3 4.45 to 5.0 s). deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T04:50:00Z",
+   "by": "claude",
+   "what": "dmbpolish2 (Tom 12-11 20:24): the bandage launches 16 px in front of the palm, lands on a `target_arm` anchor taken from the target's live height and is drawn in a last pass over every glow, capped at 0.34 of the target's height; the glow is softer. dmbpolish1 (Tom 12-11 19:45): bandage 0.18 to 0.35 to 0.25 of her height with a tilt, flutter and soft shadow, landing on the target's shoulder over a softer glow held 0.65 s; the existing line starts at 0.0 s and ends before the palm kiss (A held 0.45 to 3.0 s, b2a 3.0 to 3.3 s, b2b to 3.55 s, bandage 3.55 to 4.25 s, b3 4.45 to 5.0 s). deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
   }
  ]
 }

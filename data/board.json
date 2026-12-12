@@ -22687,6 +22687,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as deedeekf1g: Deedee asw, ccm, wbt and tmb keyframes prepped and committed, 13 bridges quoted $0.9568, nothing paid"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "dmbpolish2 (Tom 12-11 20:24, t-dmb-watch2 Something is wrong): $0 polish of Deedee Makes It Better: bandage launches in front of the palm, lands on a height-proportional arm anchor (target_arm), drawn in a last pass over every glow; glow softer. Watch card t-dmb-watch3. Nothing paid."
     }
    ],
    "chat": {
@@ -37999,7 +38003,7 @@
   {
    "id": "t-dmb-watch2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -38013,8 +38017,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by dmbpolish1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed from chat by Tom: Something is wrong (Tom 12-11 20:24): bandage crosses Deedee's forehead on launch; white-green bloom buries the landed bandage at 4.50-4.75 s; Grace-only pixel landing offset; re-run smoke after the tag bump. Fixed in dmbpolish2."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong (Tom 12-11 20:24): bandage crosses Deedee's forehead on launch; white-green bloom buries the landed bandage at 4.50-4.75 s; Grace-only pixel landing offset; re-run smoke after the tag bump.",
+   "note": "Something is wrong (Tom 12-11 20:24): bandage crosses Deedee's forehead on launch; white-green bloom buries the landed bandage at 4.50-4.75 s; Grace-only pixel landing offset; re-run smoke after the tag bump."
   },
   {
    "id": "b-dmbpolish1",
@@ -38466,6 +38477,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-dmb-watch3",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-deedee-1",
+   "title": "Watch Deedee Makes It Better again (dmbpolish2)",
+   "next": "Watch the two real-fight videos and the launch to landing strip returned in chat, then tap All good or Something is wrong. Look at the bandage leaving Deedee's palm in front of her (not over her face), and sitting crisp on Grace's arm through 4.25 to 4.9 s with the glow behind it.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by dmbpolish2."
+    }
+   ]
   }
  ],
  "sessions": [
