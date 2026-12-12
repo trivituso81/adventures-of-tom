@@ -1,3 +1,7 @@
+## deedeekf5 (2026-12-11): Deedee Little Pinch! Syringe Poke matted, baked and wired at 4.0 s, $0.0998 of matte, waiting on Tom's watch
+
+Card c-deedeekf5. Tom's GO (19:03, cap $0.13): Bria v3 video matte of bridge 2 t1 and stills lps-A, lps-B, lps-prop-pinch once each; lps-Aopen takes lps-A's alpha. `tools/clip-bake/lps_bake.py` bakes four clips (deedee_lps_poke, helda, holda, heldb) and `tools/polish/lps_wire.py` wires `data/moves/move-little-pinch-syringe-poke.json` rev 3 on his locked timeline: flash entrance and exit, the burst object deedee/lps_burst at the needle tip. The baked line is 3.6 s so it starts at 0.45 s; lps-B holds 0.1 s (schema floor). Test `tools/movebench/lps_test.py`; recorded at 951 x 648. Record: claude/studio/lps-matte-run1.md. Full smoke run (a game change).
+
 ## board-deedeeclose (2026-12-11): Deedee's three standard animation cards closed after Tom's live QA
 
 Tom 12-11 19:12: All good on Home Cook, Neat Freak and Registered Nut in the Battle Lab. Full smoke on merged main (stdanimdeedeew, 9e6fa31) passed. Board only, $0.00 additional spend.

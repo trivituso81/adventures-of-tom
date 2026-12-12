@@ -5576,6 +5576,22 @@
    "what": "still cutout wct-smallcushion",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T03:05Z",
+   "move": "little_pinch_syringe_poke",
+   "usd": 0.05,
+   "what": "bria v3 matte bridge 2 t1 (0.917 s, transparent)",
+   "endpoint": "bria/video/background-removal/v3",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T03:05Z",
+   "move": "little_pinch_syringe_poke",
+   "usd": 0.05,
+   "what": "still cutouts lps-A, lps-B, lps-prop-pinch",
+   "endpoint": "fal-ai/bria/background/remove",
+   "n": 3
   }
  ]
 }

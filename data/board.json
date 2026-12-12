@@ -37037,14 +37037,14 @@
   {
    "id": "c-deedeekf5",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "title": "Deedee Little Pinch: matte, bake and wire",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "thread": "anim-deedee-1",
    "tag": "deedeekf5",
-   "next": "Waits on Tom: t-lps-matte-go. Then matte bridge 2 t1 and the 4 stills once each, check, bake, wire the move with the flash entrance and exit.",
+   "next": "Shipped: Little Pinch! Syringe Poke baked and wired on Tom's locked bridge 2 and the flash entrance and exit, 4.0 s, recorded at 951 x 648; waits on Tom's watch (t-lps-watch).",
    "prompt": {
     "what": "Mattes bridge 2 t1 and four stills of Little Pinch, bakes and wires the move.",
     "before": [
@@ -37058,8 +37058,18 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf4 (card c-deedeekf4)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Matted once each on Tom's GO ($0.0998, lps-Aopen reuses lps-A's alpha), corner checks passed, baked four clips and the burst, wired the move on his locked timeline (the baked line is 3.6 s, so it starts at 0.45; the held B is 0.1 s, the schema floor), move test, full smoke run, recorded at 951 x 648."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as deedeekf5: Little Pinch! Syringe Poke is baked and wired, 4.0 s, ready for his watch"
     }
-   ]
+   ],
+   "after": "t-lps-watch",
+   "done": "2026-12-11"
   },
   {
    "id": "t-dmb-bridges2ab-qa",
@@ -37350,6 +37360,24 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lps-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Deedee's Little Pinch Syringe Poke",
+   "next": "Open ADMIN > BATTLE GUIDE > Animations, open Little Pinch! Syringe Poke (Deedee, Registered Nut Basic), and press See it in a fight. You should see Deedee run to the monster, a white flash, her stand with the syringe and the line (mouth moving), a lunge at 2.8 s, a starburst and Pinched! at 3.05 s, her step back, a second flash and her run home by 4.0 s. Look at: the feet sliding about 50 px at the lunge, the brief eye closes, the burst size, the long pause in the line before Little pinch!. Tap All good, or Something is wrong and say what you saw.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-deedee-1",
+   "chat": {
+    "url": "none in context",
+    "opening": "created by c-deedeekf5"
+   }
   }
  ],
  "sessions": [
