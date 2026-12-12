@@ -37123,14 +37123,14 @@
    "title": "Rose Lamby Group Hug (lgh): finish and lock",
    "theme": "Battle Animations",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "thread": "anim-rose-2",
    "tag": "lghfinish1",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
-   "next": "Fixing three staging defects named on t-lghwatch (Rose hidden by Backup Lamby, 37 DAMAGE clipped, Deedee cropped), zero spend.",
+   "after": "t-lghwatch2",
+   "next": "Shipped: staging fixes for Rose, camera and damage number.",
    "prompt": {
     "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
     "before": [
@@ -37144,8 +37144,13 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (19:05) Something is wrong on t-lghwatch, three layout defects, zero spend."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as lghfinish1: Lambies on the monster side, camera wide, burst under the turn bar, tests added. $0 spent. Hands to t-lghwatch2."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-play",
@@ -37378,6 +37383,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-lghwatch2",
+   "title": "Lamby Group Hug: check the staging fixes and sign off?",
+   "theme": "Battle Animations",
+   "lane": "tom",
+   "col": "up",
+   "ask": "animations",
+   "thread": "anim-rose-2",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lghlock1"
+   ],
+   "next": "Watch the 951x648 recording in the chat (big fish) or BATTLE LAB > SOLO > Rose, Lamby Group Hug, and tap one answer. Look at: Rose in view and clear of both Lambs the whole 10 s, all four of the family inside the screen from 2.0 to 8.0 s with their hearts and SHIELD badges, and the damage number fully on screen under the turn bar at the slam. c-lghlock1 waits on this card.",
+   "choices": [
+    "All good: finish and lock it (Recommended)",
+    "Something is wrong: my note says what"
+   ],
+   "leads": [
+    "Claude purges anything old that is left and marks the move finished.",
+    "Nothing more is spent; Claude reads your note and plans the smallest free fix."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-lghfinish1 (shipped as lghfinish1) after Tom's Something is wrong on t-lghwatch."
+    }
+   ]
+  },
+  {
+   "id": "c-lghlock1",
+   "title": "Rose Lamby Group Hug: lock after your check",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "wait",
+   "thread": "anim-rose-2",
+   "tag": "lghlock1",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-lghwatch2. All good: purge anything old left and mark the move finished. Something is wrong: free fix from his note.",
+   "prompt": {
+    "what": "Finishes Rose's Lamby Group Hug (lgh) after Tom's sign-off, or fixes it with free changes from his note.",
+    "before": [
+     "Answer t-lghwatch."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md (The Animation Studio, The polish loop), claude/studio/lgh-matte-plan.md, tools/polish/lgh_wire.py and the answer and note on t-lghwatch in data/board.json. Your first push is the commit board: start c-lghfinish1. If Tom said All good: mark the move finished in claude/animation-studio.md section 8 and claude/studio/lgh-bridges.json, run python3 tools/lambyhug_test.py and python3 tools/rose_pace_test.py kingdom_of_ten_thousand_blankets; the spoken second line stays unwritten unless Tom says to add it. If Something is wrong: make only the free wiring change his note names (tools/polish/lgh_wire.py, then python3 -I tools/movebench/bundle.py), re-record with python3 -I tools/polish/record.py kingdom_of_ten_thousand_blankets --sizes 951x648, send the film. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-lghfinish1; waits on t-lghwatch2."
+    }
+   ],
+   "waiting_on": "tom"
   }
  ],
  "sessions": [

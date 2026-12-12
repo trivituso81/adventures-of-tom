@@ -46,8 +46,9 @@ REC = """()=>{ window.__R=window.__R||[]; window.__R.length=0; window.__RT0=null
         const L=B3HG.lambs,boss=B3.F.foes.filter(f=>B3P.foe[f.key]).map(f=>b3FoeBox(f.key).h);
         window.__R.push({t:r(t),pf:window.__PF.slice(),burst:window.__PM,tv:window.__TV,dim:r(b3gDimAt(pt)),spot:r(b3gSpotAt(pt)),cam:cam?r(cam.z):1,flash:!!(B3P.flash&&pt<B3P.flash.t0+B3P.flash.dur),
           at,home,step,pills,view:{l:r(V.l),r:r(V.r),k:r(V.k)},cut:B3HG.cut&&B3HG.cutBox?Object.assign({},B3HG.cutBox,{view:null}):null,
-          lambs:L?{h:r(L.h),ly:r(L.ly),lx:r(L.lx),rx:r(L.rx),pl:r(L.pl),pr:r(L.pr),H:r(Math.max.apply(null,boss.concat([0])))}:null,
-          cmd:window.__LE.battle.state==='command'});
+          lambs:L?{h:r(L.h),ly:r(L.ly),lx:r(L.lx),rx:r(L.rx),wl:r(L.wl),wr:r(L.wr),pl:r(L.pl),pr:r(L.pr),H:r(Math.max.apply(null,boss.concat([0])))}:null,
+          cmd:window.__LE.battle.state==='command',
+          fx:(()=>{ const e=[...document.querySelectorAll('#b3-fx .burst svg')].map(x=>x.getBoundingClientRect()),tb=document.getElementById('b3-turns'); const T=tb?tb.getBoundingClientRect():null; return e.length?{top:r(Math.min.apply(null,e.map(x=>x.top))),l:r(Math.min.apply(null,e.map(x=>x.left))),rt:r(Math.max.apply(null,e.map(x=>x.right))),tb:T?r(T.bottom):0,tl:T?r(T.left):0,tr:T?r(T.right):0,tt:T?r(T.top):0}:null; })()});
         window.__PF=[]; window.__PM=0;
         if(t>.3&&window.__LE.battle.state==='command'&&B3.actor&&B3.actor.key!==window.__src) { window.__next=r(t); window.__nextWall=performance.now()-window.__WALL0; }
       } } catch(e) { window.__err=String(e); } requestAnimationFrame(loop); };
@@ -159,6 +160,18 @@ def run(pg, fid, rot, label):
         v = next((q['view'] for t, p, q in PF if p['key'] == 'rose/lghlamby' and 3.0 <= t <= 4.5), None)
         need(bool(lamby_rest) and v is not None and lamby_rest[0]['x'] >= v['l'] + 79, '%s: the left Lamby stands at least 80 px inside the left edge (x %s, edge %s)' % (label, lamby_rest[0]['x'] if lamby_rest else None, v['l'] if v else None))
         need(all(abs(p['y'] - ly) < 1.5 for t, p, q in PF if 4.69 <= t <= 8.8), '%s: both stand on the ground line from 4.7 s to 8.8 s' % label)
+    # lghfinish1 (Tom, t-lghwatch): Rose is never covered, the family stays in frame, the damage number stays under the turn bar
+    if PF:
+        bad = [(q['t'], p['key'], p['x'], q['at']['rose']) for t, p, q in PF if q['at'].get(rose) is not None and 3.0 <= t <= 9.6 and p['key'] in ('rose/lghlamby', 'rose/backuplunge') and q['lambs']
+               and abs(p['x'] - q['at'][rose]) < (q['lambs']['wr'] if p['key'] == 'rose/backuplunge' else q['lambs']['wl']) / 2 + 24]
+        need(not bad, '%s: neither Lamby ever stands over Rose, 24 px clear of her at every frame from 3.0 to 9.6 s (first %s)' % (label, bad[:1]))
+        right = [(q['t'], p['x'], q['at']['rose']) for t, p, q in PF if p['key'] == 'rose/backuplunge' and q['at'].get(rose) is not None and 3.0 <= t <= 9.6 and p['x'] > q['at'][rose]]
+        need(not right, '%s: Backup Lamby stays on the monster side, left of Rose (first %s)' % (label, right[:1]))
+    if label.endswith('landscape'):
+        out = [(q['t'], o, q['at'][o], q['view']['l'], q['view']['r']) for q in R if 3.6 <= q['t'] <= 9.0 for o in ids if q['at'].get(o) is not None and not (q['view']['l'] + 12 <= q['at'][o] <= q['view']['r'] - 12)]
+        need(not out, '%s: all four of the family stay inside the picture the screen shows from 3.6 to 9.0 s (first %s)' % (label, out[:1]))
+    fx = [q for q in R if q['fx']]
+    need(bool(fx) and all(q['fx']['top'] >= 0 and (q['fx']['top'] >= q['fx']['tb'] + 2 or q['fx']['l'] >= q['fx']['tr'] or q['fx']['rt'] <= q['fx']['tl']) for q in fx), '%s: the damage burst never reaches the turn bar or the top edge (highest %s, bar bottom %s)' % (label, min((q['fx']['top'] for q in fx), default=None), fx[0]['fx']['tb'] if fx else None))
     need(not any(q['burst'] > 1 for q in R), '%s: never more than ONE fleece burst picture in a frame (most %s)' % (label, max(q['burst'] for q in R)))
     need(not any(q['burst'] for q in R if 3.0 <= q['t'] <= 7.95), '%s: no fleece rings at the Lambies\' feet before the smash' % label)
     need(any(q['burst'] == 1 for q in R if 8.07 <= q['t'] <= 9.97), '%s: the one burst shows at the smash' % label)

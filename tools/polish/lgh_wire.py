@@ -4,7 +4,7 @@ onto Tom's keyframe bridges and stills (baked by tools/clip-bake/lgh_bake.py), f
 the hearts and the cut-in bust of lambyhug1 are kept; the old one-clip assembly and the old Lamby lunge picture are replaced); then run `python3 -I tools/movebench/bundle.py`.
   0.0 to 0.5    b1     Bridge 1 (22 pictures, 1.83x): standing to A
   0.5 to 2.2    talk   A / A open mouth swap while the line plays (0.6 to 1.9 s)
-  4.6 / 6.4     the camera comes back to Rose for the hearts and the care beats, then whips to the monsters for the brace and the smash
+  2.0           the camera opens out to the whole field (lghfinish1: all four of the family stay in frame to 8.0 s)
   2.0 to 4.0    the giant Lambies hop in (lghlamby on the left, the Backup Lamby on the right) and stand on the ground line
   2.2 to 2.6    b2     Bridge 2 (2.29x): A to B
   2.6 to 5.3    holdb  B held
@@ -56,10 +56,8 @@ steps = [
  {'at': 2.0, 'do': 'hug', 'beat': 'widen'},
  {'at': 2.0, 'do': 'spot', 'amount': 0.55, 'wide': True, 'in': 0.3},
  {'at': 2.0, 'do': 'hug', 'beat': 'lambs'},
- {'at': 2.6, 'do': 'cam', 'zoom': 1.22, 'on': 'targets', 'in': 0.22, 'free': True},
+ {'at': 2.0, 'do': 'cam', 'zoom': 1, 'in': 0.4},
  {'at': 2.6, 'do': 'sfx', 'sfx': 'whoosh'},
- {'at': 4.6, 'do': 'cam', 'zoom': 1.32, 'on': 'self', 'in': 0.4},
- {'at': 6.4, 'do': 'cam', 'zoom': 1.22, 'on': 'targets', 'in': 0.22, 'free': True},
  {'at': 4.0, 'do': 'hug', 'beat': 'callout', 'text': 'Group Hug!', 'ms': 800},
  {'at': 4.0, 'do': 'heart', 'from': 'self', 'to': 'family', 'dur': 0.8, 'arc': 50},
  {'at': 4.7, 'do': 'heart', 'from': 'self', 'to': 'family', 'dur': 0.8, 'arc': 60, 'color': '#ffd27a'},

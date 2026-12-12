@@ -78,7 +78,8 @@ function b3hgGeo(now) {
   const bl=gy,br=gy;   // both stand on the front ground line (the front-most monster's feet): dry land, never the water behind a back-row monster
   const V=b3hgView(now),h=b3hgClamp(H*.69,42,116),wl=h*b3hgAspect(B3HG_PIC.lamby,.85),wr=h*b3hgAspect(B3HG_PIC.backup,.85);   // .69 = 60 percent of the old 1.15 times the tallest monster (about 70 percent of it)
   let px=576; try { for(const u of B3.F.party) px=Math.min(px,b3PartyHome0(u).cx); } catch(e) {}
-  const lx=b3hgClamp(L-wl*.42,Math.max(wl/2+2,V.l+Math.max(80,wl/2+14)),576-wl/2),rx=b3hgClamp(Rr+wr*.42,wr/2+2,Math.max(wr/2+2,Math.min(V.r-wr/2-10,px-wr*.55)));   // the left one stands at least 80 px inside the left edge of the picture the screen shows
+  let roseX=1e9; try { const a=B3P.at[B3HG.src]; if(a&&typeof a.cx==='number') roseX=a.cx; } catch(e) {}   // lghfinish1: Rose stands out in front; Backup Lamby stands on the monster side, at least 30 px clear of her, so she is never covered
+  const lx=b3hgClamp(L-wl*.42,Math.max(wl/2+2,V.l+Math.max(80,wl/2+14)),576-wl/2),rx=b3hgClamp(Rr+wr*.42,wr/2+2,Math.max(wr/2+2,Math.min(V.r-wr/2-10,px-wr*.55,roseX-30-wr/2)));   // the left one stands at least 80 px inside the left edge of the picture the screen shows
   return {h,wl,wr,lx,rx,ly:Math.min(318,bl+2),ry:Math.min(318,br+2),pl:Math.max(lx+wl*.18,Math.min(lx+wl*.55,L-wl*.2)),pr:Math.min(rx-wr*.18,Math.max(rx-wr*.55,Rr+wr*.2)),cx:(L+Rr)/2,mid:Math.min(bl,br)-H*.5,span:Rr-L,H,keys:ks};
 }
 
@@ -174,10 +175,10 @@ const B3HG_HOP={run:120,arc:30};
 function b3hgDrawLambs(Lb,t) {
   const e=t-Lb.t0; if(e<0) return;
   const side=(which)=>{
-    const L=which==='lamby',x0=L?Lb.lx:Lb.rx,y0=L?Lb.ly:Lb.ry,w=L?Lb.wl:Lb.wr,dir=L?1:-1,pin=L?Lb.pl:Lb.pr,key=L?B3HG_PIC.lamby:B3HG_PIC.backup;
+    const L=which==='lamby',x0=L?Lb.lx:Lb.rx,y0=L?Lb.ly:Lb.ry,w=L?Lb.wl:Lb.wr,dir=L?1:-1,hd=1,pin=L?Lb.pl:Lb.pr,key=L?B3HG_PIC.lamby:B3HG_PIC.backup;
     let x=x0,lift=0,sx=1,sy=1,al=1,shadow=1;
     // the hop in: an arc along the ground from outside the flank, a little squash on landing
-    if(e<.35) { const q=e/.35; x=x0-dir*B3HG_HOP.run*(1-b3hgOut(q)); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=Math.min(1,q*4); shadow=Math.min(1,q*2); }
+    if(e<.35) { const q=e/.35; x=x0-hd*B3HG_HOP.run*(1-b3hgOut(q)); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=Math.min(1,q*4); shadow=Math.min(1,q*2); }
     else if(e<.47) { const q=(e-.35)/.12; sy=1-.1*Math.sin(Math.PI*q); sx=1+.06*Math.sin(Math.PI*q); }
     // the coyote hold (brace to smash): exactly where they stand, nothing moves
     // the smash: sideways onto the monsters (x only), held through the hit stop, then pressing in until they leave
@@ -185,7 +186,7 @@ function b3hgDrawLambs(Lb,t) {
       if(es<.07) { x=x0+(pin-x0)*b3hgIn(q); sx=1.05; }
       else if(es<.07+stop) { x=pin; sx=.9; sy=1.08; }
       else { const p=Math.min(1,(es-.07-stop)/.3); x=pin+(dir*-4)*Math.sin(es*16)*(1-p); sx=.9+.05*b3hgEase(p); sy=1.08-.04*b3hgEase(p); }
-      if(Lb.exit&&t>=Lb.exit.t0) { const q=Math.min(1,(t-Lb.exit.t0)/Lb.exit.dur); x=pin-dir*B3HG_HOP.run*b3hgOut(q); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=1-q; shadow=1-q; sx=1; sy=1; } }
+      if(Lb.exit&&t>=Lb.exit.t0) { const q=Math.min(1,(t-Lb.exit.t0)/Lb.exit.dur); x=pin-hd*B3HG_HOP.run*b3hgOut(q); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=1-q; shadow=1-q; sx=1; sy=1; } }
     if(al<=.01) return;
     gfx.save(); gfx.globalAlpha=Math.max(0,Math.min(1,shadow))*al; ellipse(x,y0-1,w*.34,Math.max(3,Lb.h*.035),B3HG_INK); gfx.restore();
     b3hgPicFeet(key,x,y0-lift,Lb.h,{sx,sy,alpha:al,flip:B3HG_FLIP[which]});

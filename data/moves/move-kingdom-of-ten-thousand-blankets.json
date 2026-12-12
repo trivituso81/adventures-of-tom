@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:kingdom_of_ten_thousand_blankets",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "rose_kingdom",
@@ -238,32 +238,15 @@
        "beat": "lambs"
       },
       {
-       "at": 2.6,
+       "at": 2.0,
        "do": "cam",
-       "zoom": 1.22,
-       "on": "targets",
-       "in": 0.22,
-       "free": true
+       "zoom": 1,
+       "in": 0.4
       },
       {
        "at": 2.6,
        "do": "sfx",
        "sfx": "whoosh"
-      },
-      {
-       "at": 4.6,
-       "do": "cam",
-       "zoom": 1.32,
-       "on": "self",
-       "in": 0.4
-      },
-      {
-       "at": 6.4,
-       "do": "cam",
-       "zoom": 1.22,
-       "on": "targets",
-       "in": 0.22,
-       "free": true
       },
       {
        "at": 4.0,
@@ -441,6 +424,12 @@
   },
   {
    "rev": 6,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "lghmatte2: Lamby Group Hug (10.0 s after the banner) on Tom's keyframe bridges lgh1 to lgh3 (22 pictures each, Bria mattes fitted to 720 x 1280, all six endpoints within 1 px) and the stills lgh-A, lgh-Aopen, lgh-B, lgh-C: ten parts, the standing giant Lamby (rose/lghlamby) and the Backup Lamby crowd from 2.0 s, hearts 4.0 and 4.7, care beats from 5.0, brace 6.33, smash 7.0 and the Sizzle hit at 7.07, the crowd out 8.0 to 9.0, bridge 1 backward 9.4 to 10.0. The banner, the cut-in, the hearts and the hug beats of lambyhug1 are kept. data/lines.js is unchanged."
+  },
+  {
+   "rev": 7,
    "at": "2026-12-11T20:30:00Z",
    "by": "claude",
    "what": "lghmatte2: Lamby Group Hug (10.0 s after the banner) on Tom's keyframe bridges lgh1 to lgh3 (22 pictures each, Bria mattes fitted to 720 x 1280, all six endpoints within 1 px) and the stills lgh-A, lgh-Aopen, lgh-B, lgh-C: ten parts, the standing giant Lamby (rose/lghlamby) and the Backup Lamby crowd from 2.0 s, hearts 4.0 and 4.7, care beats from 5.0, brace 6.33, smash 7.0 and the Sizzle hit at 7.07, the crowd out 8.0 to 9.0, bridge 1 backward 9.4 to 10.0. The banner, the cut-in, the hearts and the hug beats of lambyhug1 are kept. data/lines.js is unchanged."
