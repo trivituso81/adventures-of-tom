@@ -19,9 +19,16 @@
   "seed": 1
  },
  "request_id": "01a268e8-951a-7a71-a3a0-3a96e38dbace",
+ "result": {
+  "completed_at": "2026-12-12T06:21:47Z",
+  "cost_usd": 0.0368,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair3-deedee-turbo.mp4",
+  "out_sha256": "6507359f61d30c8ecae1462e35f581cb32e633251857539d40bb6448dd375345",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/I47tNYUDrcqSHOjMSxc9z_minimax-h3.mp4"
+ },
  "runs": 1,
  "sent_at": "2026-12-12T06:20:25Z",
  "session_id": "bake-20261211-2215",
- "state": "IN_FLIGHT",
+ "state": "COMPLETED",
  "tier": 1
 }
