@@ -40314,13 +40314,13 @@
   {
    "id": "t-tier0-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "wait",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "std-shared",
    "title": "Watch the five Tier 0 states on Deedee",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [
     "c-tier0swap1"
    ],
@@ -40333,8 +40333,90 @@
     {
      "d": "2026-12-11",
      "t": "The link works now: reellink1 shipped."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Tom watched the reel and said what is wrong, in chat (12-12 00:55): the hit, the knock-out's second half and the level up go back to video; the dodge blurs (two heads, four eyes) from its cross-fade; the knock-out freezes between the kneel and the floor; square boxes float over her when she is down. Fix card: c-tier0fix1."
+    }
+   ],
+   "waiting_on": "claude",
+   "note": "Tom (12-12 00:55, in chat, after his watch of the reel): \"Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0. Fix the dodge blur bug in engine/b3-tier0.js: completely delete ALL alpha crossfade blending between idle and ddg (which created double-head/four-eye ghosting at 00:08.75s and 00:09.375s-00:09.50s). Use crisp 1-frame hard cuts into and out of ddg.png paired with snappy ease-out lateral lunge and crisp ease-in return (zero overlapping semi-transparent pose sprites on top of each other). Fix knockout continuity in Battle 3 playback: chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor so knockout reads as one smooth continuous collapse. Also clean up or remove any blocky placeholder square boxes floating over the knocked-out sprite if Tier 0 introduced them. Keep B3C_TIER0 behind ?tier0=1 for one quick re-check on battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1\""
+  },
+  {
+   "id": "c-tier0fix1",
+   "tag": "tier0fix1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "thread": "std-shared",
+   "fix": true,
+   "night": false,
+   "title": "Tier 0 after Tom's watch: dodge hard cuts, knock-out join",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [
+    "t-tier0-watch"
+   ],
+   "reports": [
+    {
+     "d": "2026-12-12",
+     "t": "Tom (12-12 00:55, in chat, after his watch of the reel): \"Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0. Fix the dodge blur bug in engine/b3-tier0.js: completely delete ALL alpha crossfade blending between idle and ddg (which created double-head/four-eye ghosting at 00:08.75s and 00:09.375s-00:09.50s). Use crisp 1-frame hard cuts into and out of ddg.png paired with snappy ease-out lateral lunge and crisp ease-in return (zero overlapping semi-transparent pose sprites on top of each other). Fix knockout continuity in Battle 3 playback: chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor so knockout reads as one smooth continuous collapse. Also clean up or remove any blocky placeholder square boxes floating over the knocked-out sprite if Tier 0 introduced them. Keep B3C_TIER0 behind ?tier0=1 for one quick re-check on battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1\""
+    }
+   ],
+   "next": "In progress: Tier 0 keeps only the dodge (one picture, hard cuts in and out, no cross-fade, no ghosts) and lowering the guard; the hit, the knock-out and the level up play their videos; the knock-out clip skips the held pictures between the kneel and the floor. Behind the review switch. $0.00.",
+   "prompt": {
+    "what": "Fixes what Tom found on his watch of the Tier 0 reel. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the chat Tom sent the findings to)",
+    "effort": "xhigh (engine playback with headless proof)",
+    "text": "Read CLAUDE.md (No painted poses in battle; Animation pipeline 2.0), claude/studio/standard-animations-brief.md (Tier 0), engine/b3-tier0.js, data/b3-clips.js (B3C_TIER0, B3C_KO_JOIN) and card c-tier0fix1 with its reports in data/board.json. Your first push is the commit board: start c-tier0fix1. Spend nothing. Do what the report names and nothing else, run python3 -I tools/tier0_test.py, python3 -I tools/video_only_test.py and python3 tools/smoke.py, look at tools/shots/tier0_strip.png, and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Made from Tom's words in chat (12-12 00:55), in the chat that began \"I approve full repo access for\"."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started in the same chat."
     }
    ]
+  },
+  {
+   "id": "c-route3lock1",
+   "tag": "route3lock1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "tool-studio",
+   "night": false,
+   "title": "Routing after the watch: hit, level up and ko2 are video",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "next": "Write Tom's post-watch routing into the dispatcher, the brief and the prompt files: Tier 0 is lowering the guard, the run stop and the dodge; the hit and the level up are Turbo bridges, the knock-out's second half is an H3 Max bridge. Recompute a Vibe's and a kit's ceiling. $0.00.",
+   "prompt": {
+    "what": "Locks the routing Tom gave after his Tier 0 watch in the dispatcher, the brief and the prompts. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Fable 5.2 (the chat Tom sent the routing to)",
+    "effort": "xhigh (a dispatcher change with its tests)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0), claude/studio/standard-animations-brief.md, tools/studio/fal_dispatch.py (TIER ROUTING) and card c-route3lock1 with its history in data/board.json. Your first push is the commit board: start c-route3lock1. Spend nothing and send nothing to fal. Make the dispatcher, the brief, prompts.json and the wiring template say the routing in the card's history, write the bridge prompts for hit, ko2 and levelup (40 words or fewer, positive geometry, no left or right), recompute the ceilings from the dispatcher, run the four tests in tools/studio/, and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Note from Tom: Tom (12-12 00:55, in chat): \"Lock the final post-watch 3-tier routing everywhere: Tier 0 ($0.00): guard_out (reversed guard), runstop (reversed runstart), ddg (crisp 1-frame cut still + lateral lunge, zero alpha crossfade). Tier 1 Turbo ($0.04/s h3-max-turbo 768P, 0.92s): guard, guardidle, hit, vic, lvl (levelup, skipped for Tom), giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom bridges. Tier 2 H3 Max ($0.08/s h3-max 768P, 0.92s): ko1, ko2, runstart, runab, runba, idle, plus single-shot fallback for a failed custom bridge (separate quote + GO). Recompute and report the exact updated per-Vibe and 3-Vibe kit ceilings from tools/studio/fal_dispatch.py.\""
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Made in the chat that began \"I approve full repo access for\" (Tom's message of 12-12 00:55)."
+    }
+   ],
+   "after": "nothing for Tom: c-tnbkf1"
   },
   {
    "id": "c-tier0swap1",
