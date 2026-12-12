@@ -35073,7 +35073,7 @@
    "id": "c-rosekf24",
    "tag": "rosekf24",
    "lane": "claude",
-   "col": "done",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
@@ -35112,14 +35112,17 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf24: Rose's Mega Whoopee-Cushion Trap remake: five keyframes prepped and committed, five bridges quoted $0.368, nothing paid"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO 18:00 on t-wct-bridges-go ($0.368, five bridges, one pass, no Bria). Also sent wct-Aopen and the small cushion picture. Bridge 1 prompt tightened by Tom. Session started; no session link in context."
     }
-   ],
-   "done": "2026-12-11"
+   ]
   },
   {
    "id": "t-wct-bridges-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-3",
@@ -35146,9 +35149,16 @@
     {
      "d": "2026-12-11",
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: GO (Tom 12-11 18:00)."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "GO: spend up to $0.38 on the five bridges (Recommended)",
+   "note": "Tom 18:00: GO, one pass of five bridges, bridge 1 prompt tightened (hands reach behind waist), no Bria until he passes all five raw clips; added wct-Aopen and wct-prop-smallcushion.",
+   "done": "2026-12-11"
   },
   {
    "lane": "claude",
