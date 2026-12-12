@@ -1,3 +1,7 @@
+## rosekf29 (2026-12-11): Rose's Fort Lamby bridge 2 retried once with flb-B lined up, Bria matte quoted
+
+Tom (18:16): B1 passes, retry B2 once (cap $0.10), Bria held. flb-B.png moved 34 px on flat #808080 so the body lines up with flb-A (box centre 325.5 against 326.5), `tools/polish/flb_prep.py` carries it (`DX`), piccheck PASS on all three. B2 retried once on H3 Max 768p, seed 1, prompt adds continuous smooth motion and eyes open: `art/raw/clips/flb-bridge2-A-B-t2.mp4` ($0.0736, ledger move total $0.21). Result: no sideways slide (box centre 320 to 326), but eyes still close for about 4 to 5 pictures mid-sit, 10 of 21 steps are near-duplicates, and the head leans 53 px forward on the way down. Matte quoted, not run: $0.1269, cap $0.16 (`claude/studio/flb-matte-quote.md`). Notes `claude/studio/flb-bridges-run2.md`. Adds Tom card t-flb-matte-go and Claude card c-rosekf30; retires c-rosekf28. Full game test skipped: docs, art and board only.
+
 ## stdanimdeedeecooke (2026-12-11): Home Cook ko1 end frame rescaled to 0.93 (head was 11 px under idle, Neat Freak kneel is 61 px under), no spend
 
 

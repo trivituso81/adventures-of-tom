@@ -25,6 +25,7 @@ G = 'Gemini_Generated_Image_'
 MAP = {'flb-A': G + '3ketry3ketry3ket.jpeg',
        'flb-Aopen': G + '3a489k3a489k3a48.jpeg',
        'flb-B': G + '3a489k3a489k3a48(2).jpeg'}
+DX = {'flb-A': 0, 'flb-B': -34}   # Tom 12-11 18:16: flb-B moved left 34 px so Rose's body centre lines up with flb-A (hip/skirt centre -35, whole-figure box centre -33)
 LIM = {'flb-A': 6, 'flb-B': 16}   # flb-B: Tom's approval of 12-11 (its lowest row was 16 px below 1097)
 
 def load(p):
@@ -63,9 +64,9 @@ for k in ('flb-A', 'flb-B'):
     dy = FEET - b
     if abs(dy) > LIM[k]:
         print(json.dumps({'STOP': k, 'feet_row': b, 'needed_dy': dy, 'limit': LIM[k]})); sys.exit(2)
-    rep[k] = dict(snapped_px=snapped, before=dict(top=t, feet=b, h=b - t + 1, fx=x), shift=dict(dx=0, dy=dy), limit=LIM[k],
-                  note='feet row only; no x shift (a seated or bent pose has no stable feet x-centre)')
-    s = shift(s, 0, dy); t2, b2, x2 = feet(s); imgs[k] = s
+    rep[k] = dict(snapped_px=snapped, before=dict(top=t, feet=b, h=b - t + 1, fx=x), shift=dict(dx=DX[k], dy=dy), limit=LIM[k],
+                  note='dy to the feet row; dx only where Tom asked (flb-B, 12-11 18:16)')
+    s = shift(s, DX[k], dy); t2, b2, x2 = feet(s); imgs[k] = s
     assert b2 == FEET, (k, b2)
     rep[k].update(after=dict(top=t2, feet=b2, h=b2 - t2 + 1, fx=x2), feet_off_by=b2 - FEET, fx_off_by_info_only=x2 - ix)
 # mouth only onto A

@@ -77,3 +77,7 @@ fal `estimate_cost`, 2 requests, 12-11: $0.0736 each, **$0.1472 for two**, confi
 Risks: B1's last picture shows the plush already at her chest, so it must come from behind her back, not appear; B2 must sit straight down (no hop, no spin) with the plush still hugged and the far hand on the knee.
 
 Waiting on Tom's GO. Not done: no fal request, no Bria, no line baked or generated, no retry, no second seed.
+
+## Update 12-11 18:16 (rosekf29): flb-B moved 34 px
+
+Tom asked for flb-B to be shifted sideways on flat #808080 so Rose lines up with flb-A before the bridge 2 retry. flb-B.png is now the 12-11 prep shifted 34 px toward the picture's left edge (feet row unchanged at 1097; the columns that came in are #808080; box centre 325.5 against flb-A 326.5). `flb_prep.py` carries it as `DX`. piccheck PASS on all three pictures. Details in `flb-bridges-run2.md`.

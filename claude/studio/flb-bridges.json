@@ -7,7 +7,7 @@
  "slot": "skill-4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "RUN 12-11 (rosekf27): both bridges made once each, $0.1472 list, no retry, no Bria. Waits on Tom's QA of the raw clips (t-flb-bridges-qa).",
+ "status": "RUN 2 12-11 (rosekf29): B1 passed by Tom; B2 retried once with flb-B shifted 34 px ($0.0736). Matte quoted $0.1269 (cap $0.16), nothing paid. Waits on Tom (t-flb-matte-go).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -31,7 +31,7 @@
   "log_each_with": "python3 tools/polish/spend.py add sofa_cushion_citadel 0.0736 \"bridge flbN\" --endpoint minimax/h3-max/image-to-video --n 1",
   "ledger_note": "claude/studio/fal-spend.json has no row for sofa_cushion_citadel yet ($0.00 spent on this move)."
  },
- "spent_usd": 0.1472,
+ "spent_usd": 0.2208,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as fil, lbp and bst (Tom's work order of 12-11 names it).",
  "keyframes": {
@@ -167,7 +167,12 @@
     "negations": [],
     "words": 167
    },
-   "plays": "She bends her knees and lowers straight down to sit cross-legged on the ground line with Lamby still hugged and the far hand lowering to her knee (2.4 to 2.9 s). Held flb-B 2.9 to 5.4 s. FREE: the same clip played backward is 5.4 to 5.9 s (she rises back into the standing pose); then flb-A 5.9 to 6.4 s and bridge 1 backward 6.4 to 7.0 s."
+   "plays": "She bends her knees and lowers straight down to sit cross-legged on the ground line with Lamby still hugged and the far hand lowering to her knee (2.4 to 2.9 s). Held flb-B 2.9 to 5.4 s. FREE: the same clip played backward is 5.4 to 5.9 s (she rises back into the standing pose); then flb-A 5.9 to 6.4 s and bridge 1 backward 6.4 to 7.0 s.",
+   "retry_t2": {
+    "first": "flb-A.png",
+    "last": "flb-B.png (shifted 34 px)",
+    "out": "art/raw/clips/flb-bridge2-A-B-t2.mp4"
+   }
   }
  ],
  "after_bridges": {
@@ -185,5 +190,13 @@
    "art/raw/clips/flb-bridge2-A-B-t1.mp4"
   ],
   "notes": "claude/studio/flb-bridges-run1.md"
+ },
+ "run2": {
+  "date": "2026-12-11",
+  "request": "01a2680b-5336-7ed0-873d-eea2b0d762cd",
+  "file": "art/raw/clips/flb-bridge2-A-B-t2.mp4",
+  "change": "flb-B shifted 34 px toward the left edge; prompt adds continuous smooth motion and eyes open the entire time",
+  "notes": "claude/studio/flb-bridges-run2.md",
+  "quote": "claude/studio/flb-matte-quote.md"
  }
 }

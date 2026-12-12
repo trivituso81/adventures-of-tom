@@ -35911,18 +35911,18 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-flb-matte-go",
    "chat": {
     "url": "none in context",
     "opening": "\"Pass B1 as-is. Fail and retry B2 once (up to $0.10 cap; hold Bria matting at $0.00).\""
    },
-   "next": "Shifting flb-B to line up with flb-A, retrying bridge 2 once (cap $0.10), then quoting the Bria matte. No Bria spend.",
+   "next": "B2 retried once ($0.0736, ledger total $0.21), alignment fixed, eyes still close mid-sit and it is still steppy; Bria quoted $0.1269 (cap $0.16), nothing paid. Waits on Tom (t-flb-matte-go).",
    "prompt": {
-    "what": "Retry Rose's Fort Lamby bridge 2 once and quote the Bria matte.",
+    "what": "Retried Rose's Fort Lamby bridge 2 once and quoted the Bria matte.",
     "before": [
-     "Answer is already given on t-flb-bridges-qa."
+     "Answer already given on t-flb-bridges-qa."
     ],
-    "model": "Claude Sonnet 5.5 (steps written in claude/studio/flb-bridges-run1.md)",
+    "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Done in this session: see claude/studio/flb-bridges-run2.md."
    },
@@ -35930,6 +35930,75 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom (18:16) passed B1, failed B2, asked for one retry with flb-B shifted to line up with flb-A (cap $0.10), Bria held at $0.00, then a matte quote."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf29: flb-B shifted 34 px (piccheck PASS), B2 retried once, request 01a2680b-5336-7ed0-873d-eea2b0d762cd, $0.0736. Alignment fixed (box centre 320 to 326 all frames); eyes closed about 4 to 5 pictures mid-clip; ten of 21 steps are near-duplicates. Matte quote $0.1269, cap $0.16, claude/studio/flb-matte-quote.md. Adds t-flb-matte-go and c-rosekf30."
+    }
+   ]
+  },
+  {
+   "id": "t-flb-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-2",
+   "title": "Fort Lamby: GO for the Bria matte ($0.16 cap)",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf30"
+   ],
+   "next": "Claude retried bridge 2 once ($0.0736, under your $0.10 cap) with flb-B moved 34 px so her body lines up with flb-A: the sideways slide is gone (box centre stays within 6 px for the whole clip). Not fixed: her eyes still close for about 4 to 5 pictures in the middle of the sit, and the pictures still double up (10 of 21 steps are near-duplicates). New: her head leans forward about 53 px on the way down and comes back. Clip art/raw/clips/flb-bridge2-A-B-t2.mp4, strip claude/studio/flb-bridge2-t2-strip.jpg, notes claude/studio/flb-bridges-run2.md. Matte quote claude/studio/flb-matte-quote.md: B1 trimmed to 19 pictures $0.0396, B2 retry trimmed to 16 pictures $0.0333, 3 stills $0.054, total $0.1269, cap $0.16. Nothing paid for Bria. Claude's card c-rosekf30 waits on this card.",
+   "choices": [
+    "GO: matte B1, the B2 retry and the 3 stills, then bake and wire, up to $0.16 (Recommended)",
+    "Retry B2 once more: my note says what to change (up to $0.10), matte after",
+    "Something else is off: my note says what"
+   ],
+   "leads": [
+    "Claude mattes once each, checks the edges, bakes and wires the move on your locked timeline, and stops for your watch.",
+    "Claude changes only what your note names, makes one more B2 and shows you the frames before any matte.",
+    "Claude reads your note and changes only that."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf29 (card c-rosekf29)."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf30",
+   "tag": "rosekf30",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose flb: matte, bake and wire Fort Lamby",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-flb-matte-go. Then matte once each (cap $0.16), bake, wire on Tom's locked timeline, stop for his watch.",
+   "chat": {
+    "url": "none in context",
+    "opening": "created by c-rosekf29"
+   },
+   "prompt": {
+    "what": "Mattes Rose's Fort Lamby bridges and stills after Tom's GO, bakes and wires the move, and stops for his watch.",
+    "before": [
+     "Answer the card t-flb-matte-go on the board (open it from the link in the reply). Nothing else."
+    ],
+    "model": "Claude Sonnet 5.5 (steps written in claude/studio/flb-bridges-run1.md)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-flb-matte-go (Tom's answer and note) and card c-rosekf30 in data/board.json, then claude/studio/flb-bridges-run1.md, flb-bridges-run2.md, flb-matte-quote.md and flb-bridges.json. Your first push is the commit board: start c-rosekf30. If Tom's answer is another B2 retry or something else is off, follow his note and stop. Otherwise, with his GO and the cap on the card (up to $0.16), matte once each, no retry: bria/video/background-removal/v3 on the trimmed clips art/raw/clips/flb-bridge1-stand-A-t1.mp4 (first 19 pictures) and flb-bridge2-A-B-t2.mp4 (first 16 pictures), and fal-ai/bria/background/remove on the stills flb-A, flb-Aopen and flb-B in art/raw/keyframes/rose-lamby-lover/. Log each request with python3 tools/polish/spend.py add sofa_cushion_citadel <usd> '<what>' --endpoint <id> --n 1. Check the mattes against the frames (edges, no halo, no missing hand or lamb ear), then bake and wire Rose's Fort Lamby on Tom's locked timeline in claude/studio/flb-bridges.json (line lamby_fort 0.5 s, 2.51 s; hold flb-A and flb-Aopen 0.5 to 3.05; bridge 2 3.1 to 3.6; hold flb-B 3.6 to 5.4; bridge 2 reversed 5.4 to 5.9; hold flb-A 5.9 to 6.4; bridge 1 reversed 6.4 to 7.0; mouth alternates flb-A and flb-Aopen through the whole line and ends closed) in data/moves/move-sofa-cushion-citadel.json with the game-drawn props rose/cushionwall and rose/lambypillow kept, record it, and stop for Tom's watch. Pay for nothing else, no voice, no second seed. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-rosekf29 as the follow-on to Tom's matte GO."
     }
    ]
   },
