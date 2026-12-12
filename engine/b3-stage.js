@@ -422,8 +422,12 @@ const b3gLipLine=sp=>typeof B3LIP!=='undefined'&&sp&&sp.line&&B3LIP[sp.line]||nu
 function b3gPlan(R,head,env) {
   const src=head.src,fm=b3gIsFoe(src),home=fm?null:b3gHome(src),TM=Object.assign({},msTiming(head),R.timing||{}),now=B3P.t;   // the assembly's own timing (approachSec, returnSec, gap) wins over the spec's
   const tgA=env.hits.length&&env.hits[0].swing.tgts[0],onFoe=!!tgA&&tgA[0]==='f',marks={},plays=[],fwd=!fm&&!onFoe&&(TM.approach==='run'||TM.approach==='slide')&&typeof TM.forward==='number'&&TM.forward>0?Math.min(120,TM.forward):0;
-  let t=0,lastTarget=-1,there=false,CL0=null,plantAt=null;
+  let t=0,lastTarget=-1,there=false,CL0=null,plantAt=null,stx=null;
   R.parts.forEach((p,i)=>{ if(p.at==='target') lastTarget=i; });
+  // gracefix1 (Tom 12-11: "she should cartwheel to the enemy not walk to it"): a part's dx or dx0 may be a percent string ("60%"): that share of the way from the mover's home to the spot she stands at for a strike on the monster (reachTall and standoff applied), worked out when the move plays, so a big monster and a row of small ones both get the whole trip
+  const pctPx=(v,CLp)=>{ if(typeof v!=='string'||!/^-?[0-9.]+%$/.test(v)) return typeof v==='number'?v:null; if(fm||!onFoe) return 0;
+    if(stx===null) { const st=b3cStand(src,CLp,tgA); let x=st.x; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) x=Math.max(0,x-Math.min(60,rt.px||0)); if(typeof TM.standoff==='number') x+=TM.standoff; stx=x; }
+    return parseFloat(v)/100*(stx-home.cx); };
   R.parts.forEach((p,i)=>{
     const baked=!!BCLIPS[p.clip];let CLp=baked?(p.lipsync?b3cLip(BCLIPS[p.clip],p.lipsync,b3gLipLine(p.lipsync)):b3cSpeed(p.reverse?b3cRev(b3cCut(BCLIPS[p.clip],p.cut||null)):b3cCut(BCLIPS[p.clip],p.cut||null),p.speed)):b3gStandInFor(p);const dur=CLp.dur/1000,stand=!!CLp.standIn;   // partsflow4: the part's own speed; reservecard1: a part with lipsync is two still pictures that alternate while a line is said (b3cLip)
     if(!CL0) CL0=CLp;
@@ -435,7 +439,7 @@ function b3gPlan(R,head,env) {
       let jx,jy; if(travel&&fwd>0) { jx=home.cx-fwd; jy=home.base; } else if(travel) { const st=b3cStand(src,CLp,tgA); jx=st.x; jy=st.y; const rt=TM.reachTall,fb=B3P.foe[tgA]?b3FoeBox(tgA):null; if(rt&&fb&&fb.h>=rt.minH) jx=Math.max(0,jx-Math.min(60,rt.px||0)); if(typeof TM.standoff==='number') jx+=TM.standoff; }   // bas2fix1: timing.standoff, pixels away from the monsters (plus) or toward them (minus) from where she would stand   // snbpolish1: timing.reachTall {minH, px}: a monster at least minH tall is stood up to px closer, so a fingertip lands on it
       if(travel&&TM.plant===true&&!fwd) { if(plantAt) { jx=plantAt.x; jy=plantAt.y; } else plantAt={x:jx,y:jy}; }   // lpspolish1 (Tom 12-11: the front foot slid about 50 px in the lunge): timing.plant keeps every part at the first part's place, so the feet stay where the run stopped (each picture sits on the part's own standing middle) and a part's own reach no longer moves her
       if(jx===undefined&&!fm) { jx=home.cx; jy=home.base; }   // rosekf10: this stay-in-place branch had been swallowed by the comment above, so a move with timing.approach stay drew its mover at no place (NaN)
-      plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel,dx0:typeof p.dx0==='number'?p.dx0:null,dx1:typeof p.dx==='number'?p.dx:null});   // lpspolish1: parts[].dx (px, minus = toward the monsters) is where the mover has moved to by the part's end, dx0 where it starts (the last part's dx; 0): a smooth step across the part
+      plays.push({at:t,p,CL:CLp,stand,dur,T0,back,pad,jx,jy,travel,dx0:pctPx(p.dx0,CLp),dx1:pctPx(p.dx,CLp)});   // lpspolish1: parts[].dx (px, minus = toward the monsters) is where the mover has moved to by the part's end, dx0 where it starts (the last part's dx; 0): a smooth step across the part
       for(const m in (p.marks||{})) { const ms=b3gMarkMs({body:{marks:p.marks}},CLp,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
       if(travel) there=true;
       t+=T0+dur+pad+back;

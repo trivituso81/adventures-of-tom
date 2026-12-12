@@ -352,7 +352,10 @@ def check_parts(parts,path,C,E,W):
         if 'speed' in p: _rng(p['speed'],0.25,13,q+'.speed',E)
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
         for dk in ('dx','dx0'):
-            if dk in p: _rng(p[dk],-60,60,q+'.'+dk,E)   # lpspolish1: pixels the mover has stepped by the part's end (minus = toward the monsters)
+            if dk in p:
+                if isinstance(p[dk],str):   # gracefix1: a share of the way to the monster, "60%" (engine/b3-stage.js pctPx)
+                    if not re.match(r'^-?[0-9.]+%$',p[dk]) or not(0<=float(p[dk][:-1])<=100): E.append(q+'.'+dk+': a percent from 0% to 100% of the way to the monster, or pixels')
+                else: _rng(p[dk],-60,60,q+'.'+dk,E)   # lpspolish1: pixels the mover has stepped by the part's end (minus = toward the monsters)
         if 'lipsync' in p:
             lp=p['lipsync']
             if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim','force'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')

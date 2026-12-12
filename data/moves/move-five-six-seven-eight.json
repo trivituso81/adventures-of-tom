@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:five_six_seven_eight",
- "rev": 5,
+ "rev": 6,
  "live": {
   "body": {
    "motion": "strike"
@@ -337,22 +337,22 @@
      {
       "at": 0.9,
       "do": "sfx",
-      "sfx": "select"
+      "sfx": "danceClap"
      },
      {
       "at": 1.3,
       "do": "sfx",
-      "sfx": "select"
+      "sfx": "danceClap"
      },
      {
       "at": 1.7,
       "do": "sfx",
-      "sfx": "select"
+      "sfx": "danceClap"
      },
      {
       "at": 1.85,
       "do": "sfx",
-      "sfx": "whoosh"
+      "sfx": "kickWhoosh"
      },
      {
       "at": "holdc.hit",
@@ -400,6 +400,24 @@
       "at": 3.45,
       "do": "sfx",
       "sfx": "step"
+     },
+     {
+      "at": 0.55,
+      "do": "sfx",
+      "sfx": "danceClap",
+      "id": "gf_c0"
+     },
+     {
+      "at": 1.1,
+      "do": "sfx",
+      "sfx": "danceClap",
+      "id": "gf_c1"
+     },
+     {
+      "at": 2.3,
+      "do": "sfx",
+      "sfx": "kickWhoosh",
+      "id": "gf_k2"
      }
     ]
    }
@@ -442,6 +460,12 @@
    "at": "2026-12-11T19:00:00Z",
    "by": "claude",
    "what": "fsekf4 (Tom 12-11 11:20, t-fsewatch Something is wrong): the burst is anchored at her kicked slipper (stand_feet with dx -38, dy -34, h .6); the stand-off is pulled back 20 px on a tall monster (timing.reachTall minH 100, px -20: a negative px stands her farther from it); the kick part has the open-mouth copy kicko so EIGHT opens at 1.95 s. fsekf3 (Tom 12-11 10:40): Five-Six-Seven-Eight! on Tom's four bridges: run in 0.45 s, stand to A, five 0.2 s clap passes (forward, back, forward, back, forward) with the count-word mouth swaps, B held, the kick, C held with the hit at 2.2 s (hit stop, shake, punch-in, painted burst, squash; no prop), landing to standing, settled hold, run home 0.4 s, standing hold to 5.0 s; 11 parts. The line is in data/lines.js and is not recorded."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: claps and kick have their own sounds, more of them (Tom 12-11 QA)"
   }
  ]
 }

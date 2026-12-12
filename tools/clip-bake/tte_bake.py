@@ -22,7 +22,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 KF = os.path.join(ROOT, 'art', 'raw', 'keyframes', 'grace-stage-performer')
 NORM = os.path.join(ROOT, 'art', 'raw', 'clips')
-TAG = 'ttewire1'
+TAG = 'gracefix1'
 load = lambda p: np.array(Image.open(p).convert('RGB'))
 
 
@@ -64,7 +64,7 @@ def put(out, part, frames):
 def bake(out, part, cid, stand, what):
     n = len(glob.glob(f'{out}/{part}/k*.png'))
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'bake_clip.py'), f'{out}/{part}/k%04d.png', cid, 'grace', '--first', '0', '--last', str(n - 1), '--step', '1', '--fps', '24',
-                    '--kind', 'state', '--fig-rows', '99', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f'{TAG}: {what} (tools/clip-bake/tte_bake.py; Tom\'s keyframes, Bria cut-outs)'], check=True, cwd=ROOT)
+                    '--kind', 'state', '--fig-rows', '90', '--key', 'exact', '--stand', stand, '--tag', TAG, '--stamp', f'{TAG}: {what} (tools/clip-bake/tte_bake.py; Tom\'s keyframes, Bria cut-outs)'], check=True, cwd=ROOT)
 
 
 def prop(src, key, px, what):

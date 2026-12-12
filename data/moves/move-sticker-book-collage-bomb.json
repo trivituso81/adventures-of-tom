@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sticker_book_collage_bomb",
- "rev": 5,
+ "rev": 7,
  "live": {
   "timing": {
    "budget": 7.0,
@@ -40,7 +40,7 @@
      "budget": 1.6,
      "at": "home",
      "pad": 0,
-     "speed": 0.3387,
+     "speed": 1.0,
      "action": "The thrust held at full reach from 1.0 s to 2.6 s (the shake clip's last picture), while the game throws the stickers."
     },
     {
@@ -61,7 +61,7 @@
      "lipsync": {
       "line": "grace|Everyone gets googly eyes!",
       "sec": 1.6,
-      "hold": 2.7,
+      "hold": 3.4,
       "toggle": 0.1,
       "skip": 0,
       "trim": true,
@@ -84,7 +84,12 @@
        ]
       ]
      },
-     "action": "scb-C held, the closed book flat on her chest: Everyone gets googly eyes! from 3.2 s for 1.6 s on the scb-C / scb-Copen mouth swap, ending closed."
+     "action": "scb-C held, the closed book flat on her chest: Everyone gets googly eyes! from 3.2 s for 1.6 s on the scb-C / scb-Copen mouth swap, ending closed.",
+     "marks": {
+      "go": {
+       "f": 0.0
+      }
+     }
     },
     {
      "id": "lower",
@@ -258,40 +263,6 @@
      },
      {
       "at": 1.25,
-      "do": "pop",
-      "asset": "grace/scb_googly",
-      "on": "each_target",
-      "dy": 36,
-      "hold": 1.2,
-      "scale": 1.0
-     },
-     {
-      "at": 1.5,
-      "do": "pop",
-      "asset": "grace/scb_star",
-      "on": "each_target",
-      "dx": -36,
-      "dy": 40,
-      "hold": 0.9,
-      "scale": 0.8
-     },
-     {
-      "at": 1.7,
-      "do": "pop",
-      "asset": "grace/scb_googly",
-      "on": "each_target",
-      "dx": 36,
-      "dy": 38,
-      "hold": 0.7,
-      "scale": 0.7
-     },
-     {
-      "at": 1.85,
-      "do": "sfx",
-      "sfx": "bump"
-     },
-     {
-      "at": 1.25,
       "do": "words",
       "text": "STICKERED!",
       "style": "story",
@@ -316,14 +287,279 @@
       "out": 0.3
      },
      {
-      "at": 2.6,
-      "do": "sfx",
-      "sfx": "bump"
-     },
-     {
-      "at": 3.2,
+      "at": "talk.go",
       "do": "say",
       "kind": "sticker_book_collage_bomb"
+     },
+     {
+      "at": 1.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -18,
+      "id": "gf_fly0"
+     },
+     {
+      "at": 1.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": -36,
+      "dy": 36,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop0"
+     },
+     {
+      "at": 1.34,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx0"
+     },
+     {
+      "at": 1.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 10,
+      "id": "gf_fly1"
+     },
+     {
+      "at": 1.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 36,
+      "dy": 40,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop1"
+     },
+     {
+      "at": 1.59,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx1"
+     },
+     {
+      "at": 1.5,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -6,
+      "id": "gf_fly2"
+     },
+     {
+      "at": 1.84,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 0,
+      "dy": 30,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop2"
+     },
+     {
+      "at": 1.84,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx2"
+     },
+     {
+      "at": 1.75,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 16,
+      "id": "gf_fly3"
+     },
+     {
+      "at": 2.09,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": -20,
+      "dy": 44,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop3"
+     },
+     {
+      "at": 2.09,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx3"
+     },
+     {
+      "at": 2.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -12,
+      "id": "gf_fly4"
+     },
+     {
+      "at": 2.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 24,
+      "dy": 34,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop4"
+     },
+     {
+      "at": 2.34,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx4"
+     },
+     {
+      "at": 2.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 6,
+      "id": "gf_fly5"
+     },
+     {
+      "at": 2.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": -36,
+      "dy": 36,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop5"
+     },
+     {
+      "at": 2.59,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx5"
+     },
+     {
+      "at": 2.5,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -18,
+      "id": "gf_fly6"
+     },
+     {
+      "at": 2.84,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 36,
+      "dy": 40,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop6"
+     },
+     {
+      "at": 2.84,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx6"
+     },
+     {
+      "at": 2.75,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 10,
+      "id": "gf_fly7"
+     },
+     {
+      "at": 3.09,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 0,
+      "dy": 30,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop7"
+     },
+     {
+      "at": 3.09,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx7"
+     },
+     {
+      "at": 3.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -6,
+      "id": "gf_fly8"
+     },
+     {
+      "at": 3.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": -20,
+      "dy": 44,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop8"
+     },
+     {
+      "at": 3.34,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx8"
+     },
+     {
+      "at": 3.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 16,
+      "id": "gf_fly9"
+     },
+     {
+      "at": 3.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 24,
+      "dy": 34,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop9"
+     },
+     {
+      "at": 3.59,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx9"
      }
     ]
    }
@@ -369,6 +605,18 @@
    "at": "2026-12-11T17:30:00Z",
    "by": "claude",
    "what": "scbkf4: Tom signed off (12-11 09:22, build scbkf3); locked. The Ivy recording of the line waits for the next voice batch."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the line starts with the thrust, not after it, and stickers keep flying and landing through the whole line (Tom 12-11 QA)"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the line starts with the thrust, not after it, and stickers keep flying and landing through the whole line (Tom 12-11 QA)"
   }
  ]
 }

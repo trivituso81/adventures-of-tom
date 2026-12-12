@@ -1032,6 +1032,30 @@
     "move": "Controller Toss",
     "words": "empty handed shock and shock mouth shot - his eyes look scary, the eye instruction should be much more subtle | 10:20: his eyes should slightly wider , they dont even look normal let along slightly surprised"
    }
+  },
+  {
+   "id": "E80",
+   "line": "L4",
+   "check": "looked",
+   "rule": "The attack and the spoken line run together: the line starts with the move's first action or hit, not after it, and the game-drawn effects (flights, pops, sparks, sounds) keep going through the whole line so most of the move's seconds are attack effects, not a wait while she talks.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 20:52",
+    "move": "Grace moves QA (Sticker-Book Collage Bomb)",
+    "words": "the animation should not have the attack and speaking sequentially but at the same time so that more duration is used for attack effects (this should be true of all moves)"
+   }
+  },
+  {
+   "id": "E81",
+   "line": "L8",
+   "check": "looked",
+   "rule": "A mover who has to reach the monster travels there in the move's own motion (a cartwheel crosses the field cartwheeling, scissors walk up), never a pop in or a walk in a different style.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 20:52",
+    "move": "Grace moves QA (Jazz-Hands Cartwheel, Safety-Scissor Trim)",
+    "words": "jazz cartwheel - she should cartwheel to the enemy not walk to it. safety scissor she should approach the enemy"
+   }
   }
  ]
 }

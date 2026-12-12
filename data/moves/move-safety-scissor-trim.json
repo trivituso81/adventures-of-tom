@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:safety_scissor_trim",
- "rev": 3,
+ "rev": 5,
  "live": {
   "effects": [],
   "assembly": {
@@ -32,7 +32,7 @@
      "budget": 0.4,
      "at": "home",
      "pad": 0,
-     "speed": 2.2925,
+     "speed": 6.0,
      "action": "B to C: the far arm lifts the closed scissors up beside her cheek, blades up and away from her face (bridge sst3, the retry t2, all 22 pictures)."
     },
     {
@@ -79,7 +79,12 @@
        ]
       ]
      },
-     "action": "C held, the scissors beside her cheek: Just a little off the top! from 2.3 s for 1.5 s on the sst-C / sst-Copen mouth swap, ending closed."
+     "action": "C held, the scissors beside her cheek: Just a little off the top! from 2.3 s for 1.5 s on the sst-C / sst-Copen mouth swap, ending closed.",
+     "marks": {
+      "go": {
+       "f": 0.0
+      }
+     }
     },
     {
      "id": "lower",
@@ -228,9 +233,131 @@
       "dur": 0.3
      },
      {
-      "at": 2.3,
+      "at": "talk.go",
       "do": "say",
       "kind": "safety_scissor_trim"
+     },
+     {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 190,
+      "in": 0.5,
+      "id": "gf_in"
+     },
+     {
+      "at": 2.05,
+      "do": "pop",
+      "asset": "grace/sst_snip",
+      "on": "target",
+      "dy": -22,
+      "dx": -16,
+      "id": "gf_pop0"
+     },
+     {
+      "at": 2.05,
+      "do": "sfx",
+      "sfx": "pickup",
+      "id": "gf_sfx0"
+     },
+     {
+      "at": 2.09,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.22,
+      "dur": 0.35,
+      "tint": "#ffd34d",
+      "dx": -32,
+      "dy": -22,
+      "id": "gf_pt0"
+     },
+     {
+      "at": 2.35,
+      "do": "pop",
+      "asset": "grace/sst_snip",
+      "on": "target",
+      "dy": 14,
+      "dx": 18,
+      "id": "gf_pop1"
+     },
+     {
+      "at": 2.35,
+      "do": "sfx",
+      "sfx": "pickup",
+      "id": "gf_sfx1"
+     },
+     {
+      "at": 2.39,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.22,
+      "dur": 0.35,
+      "tint": "#ffd34d",
+      "dx": 36,
+      "dy": 14,
+      "id": "gf_pt1"
+     },
+     {
+      "at": 2.65,
+      "do": "pop",
+      "asset": "grace/sst_snip",
+      "on": "target",
+      "dy": -4,
+      "dx": -2,
+      "id": "gf_pop2"
+     },
+     {
+      "at": 2.65,
+      "do": "sfx",
+      "sfx": "pickup",
+      "id": "gf_sfx2"
+     },
+     {
+      "at": 2.69,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.22,
+      "dur": 0.35,
+      "tint": "#ffd34d",
+      "dx": -4,
+      "dy": -4,
+      "id": "gf_pt2"
+     },
+     {
+      "at": 2.95,
+      "do": "pop",
+      "asset": "grace/sst_snip",
+      "on": "target",
+      "dy": 22,
+      "dx": 12,
+      "id": "gf_pop3"
+     },
+     {
+      "at": 2.95,
+      "do": "sfx",
+      "sfx": "pickup",
+      "id": "gf_sfx3"
+     },
+     {
+      "at": 2.99,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.22,
+      "dur": 0.35,
+      "tint": "#ffd34d",
+      "dx": 24,
+      "dy": 22,
+      "id": "gf_pt3"
+     },
+     {
+      "at": 3.4,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.5,
+      "id": "gf_out"
      }
     ]
    }
@@ -267,6 +394,18 @@
    "at": "2026-12-11T09:00:00Z",
    "by": "claude",
    "what": "sstmatte1: Safety-Scissor Trim on Tom's keyframe bridges sst1 to sst4 (t1, t1, t2 retry, t1) and the stills sst-C, sst-Copen (five parts, 5.0 s: reach 0.0 to 0.5, snip 0.5 to 1.7 with the blades shut at 0.8, 1.2 and 1.6 s, close 1.8 to 2.2, talk 2.2 to 4.0 with Just a little off the top! from 2.3 s for 1.5 s, lower 4.0 to 5.0); the zigzag is drawn across the monster on each snip and the third is the hit. The line has no Ivy take yet (speech synthesis, estimated syllable windows)."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: she steps up to the monster, the line starts at the last snip and four more snips and sparks run through it (Tom 12-11 QA)"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: she steps up to the monster, the line starts at the last snip and four more snips and sparks run through it (Tom 12-11 QA)"
   }
  ]
 }

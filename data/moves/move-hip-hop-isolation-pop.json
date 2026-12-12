@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:hip_hop_isolation_pop",
- "rev": 2,
+ "rev": 3,
  "live": {
   "body": {
    "motion": "strike"
@@ -175,7 +175,7 @@
      {
       "at": 0.6,
       "do": "sfx",
-      "sfx": "ding"
+      "sfx": "hipHit"
      },
      {
       "at": 0.6,
@@ -214,7 +214,7 @@
      {
       "at": 1.4,
       "do": "sfx",
-      "sfx": "ding"
+      "sfx": "hipHit"
      },
      {
       "at": 1.4,
@@ -258,7 +258,7 @@
      {
       "at": 2.2,
       "do": "sfx",
-      "sfx": "ding"
+      "sfx": "hipHit"
      },
      {
       "at": 2.2,
@@ -297,6 +297,18 @@
      {
       "at": 2.2,
       "do": "status"
+     },
+     {
+      "at": 0.1,
+      "do": "sfx",
+      "sfx": "hipBeat",
+      "id": "gf_b1"
+     },
+     {
+      "at": 2.3,
+      "do": "sfx",
+      "sfx": "hipBeat",
+      "id": "gf_b2"
      }
     ]
    }
@@ -321,6 +333,12 @@
    "at": "2026-12-11T19:30:00Z",
    "by": "claude",
    "what": "hipkf3 (Tom 12-11 11:30): Hip-Hop Isolation Pop on Tom's four bridges, on her spot: lead, bridge 1 0.2 to 0.6 s, bridge 2 (try 2) 0.7 to 1.4 s, bridge 3 landing on beat 3 at 2.2 s and C held, bridge 4 3.8 to 5.0 s; three hits at 0.6, 1.4 and 2.2 s (hit stop, ding, squash, punch-in, painted burst), the stomp shakes the ground; Pop! Wave! STOMP! as three lines (not recorded), STOMP! mouth swap; 10 parts, no prop."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: a hip hop hit on each pop and a beat under it; the dance itself needs new video keyframes from Tom (QA 12-11)"
   }
  ]
 }

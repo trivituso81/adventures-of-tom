@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:masterpiece_portrait_makeover",
- "rev": 4,
+ "rev": 6,
  "live": {
   "timing": {
    "lift": true,
@@ -284,7 +284,8 @@
         "sx": 1,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 0.8,
@@ -325,7 +326,8 @@
         "sx": 1,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 3.11,
@@ -375,7 +377,8 @@
         "sx": 1,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 3.64,
@@ -425,7 +428,8 @@
         "sx": 1,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 4.16,
@@ -484,7 +488,8 @@
         "sx": 0.02,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 4.69,
@@ -543,7 +548,8 @@
         "sx": 1,
         "sy": 1
        }
-      ]
+      ],
+      "flip": true
      },
      {
       "at": 5.525,
@@ -629,9 +635,9 @@
      {
       "at": 5.8,
       "do": "punch",
-      "zoom": 1.1,
+      "zoom": 1.28,
       "on": "foes_body",
-      "hold": 0.5,
+      "hold": 0.9,
       "out": 0.6,
       "in": 0.1
      },
@@ -690,6 +696,101 @@
       "do": "spot",
       "amount": 0,
       "in": 0.35
+     },
+     {
+      "at": 5.5,
+      "do": "sprinkles",
+      "n": 110,
+      "dur": 1.7,
+      "id": "gf_spr"
+     },
+     {
+      "at": 5.8,
+      "do": "sprinkles",
+      "n": 50,
+      "dur": 1.6,
+      "embers": true,
+      "cx": 300,
+      "spread": 200,
+      "y0": 240,
+      "rise": 190,
+      "id": "gf_ember"
+     },
+     {
+      "at": 5.8,
+      "do": "impact",
+      "frames": 2,
+      "style": "white",
+      "id": "gf_imp"
+     },
+     {
+      "at": 5.9,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "each_foe",
+      "h": 0.9,
+      "dur": 0.8,
+      "tint": "#ff7ac8",
+      "id": "gf_drench1"
+     },
+     {
+      "at": 6.05,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "each_foe",
+      "h": 0.7,
+      "dur": 0.8,
+      "tint": "#5ee0d6",
+      "dx": -30,
+      "dy": -20,
+      "id": "gf_drench2"
+     },
+     {
+      "at": 6.2,
+      "do": "paint",
+      "fx": "drench-splash",
+      "on": "each_foe",
+      "h": 0.6,
+      "dur": 0.8,
+      "tint": "#ffd34d",
+      "dx": 34,
+      "dy": -34,
+      "id": "gf_drench3"
+     },
+     {
+      "at": 6.0,
+      "do": "paint",
+      "fx": "razzle-arc",
+      "on": "each_foe",
+      "h": 0.9,
+      "dur": 0.6,
+      "id": "gf_arc"
+     },
+     {
+      "at": 6.3,
+      "do": "sfx",
+      "sfx": "whoosh",
+      "id": "gf_w1"
+     },
+     {
+      "at": 6.5,
+      "do": "sfx",
+      "sfx": "fanfare",
+      "id": "gf_fan"
+     },
+     {
+      "at": 6.6,
+      "do": "shake",
+      "dur": 0.5,
+      "id": "gf_shake"
+     },
+     {
+      "at": 6.8,
+      "do": "glow",
+      "on": "each_foe",
+      "color": "#ff8fd0",
+      "dur": 1.2,
+      "id": "gf_glow"
      }
     ]
    }
@@ -724,6 +825,18 @@
    "at": "2026-12-11T11:00:00Z",
    "by": "claude",
    "what": "mpmkf5 (c-mpmkf5, Tom 12-11 11:09): the easel stands closer so the brush meets the canvas, four bold dabs that stay and pile up, a lean into each stroke, a 0.25 s canvas turn to the portrait, no glow box. mpmkf4: Masterpiece Portrait Makeover on Tom's keyframes and the three passed bridges (reach 0.0 to 0.6, hold A with the line from 0.8 s, four dabs on the mid2 / B stills 2.9 to 5.0 s with no video, close 5.0 to 5.5, Ta-da at 5.5 s held to 8.6 s, lower 8.6 to 10.0; the easel stands 0.3 to 9.0 s and swaps to the portrait at 5.4 s; the glitter blast hits at 5.8 s)."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the easel is flipped to face Grace and the finish is bigger: white flash, three paint splashes and an arc on every monster, confetti and rising gold (Tom 12-11 QA)"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the easel is flipped to face Grace and the finish is bigger: white flash, three paint splashes and an arc on every monster, confetti and rising gold (Tom 12-11 QA)"
   }
  ]
 }

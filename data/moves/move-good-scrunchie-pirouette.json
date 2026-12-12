@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:good_scrunchie_pirouette",
- "rev": 3,
+ "rev": 4,
  "live": {
   "timing": {
    "noHit": true,
@@ -135,7 +135,7 @@
      {
       "at": 2.9,
       "do": "sfx",
-      "sfx": "ding"
+      "sfx": "scrunchieShimmer"
      },
      {
       "id": "poise",
@@ -214,6 +214,12 @@
    "at": "2026-12-11T21:00:00Z",
    "by": "claude",
    "what": "gspkf4: Good-Scrunchie Pirouette on Tom's keyframe bridges gsp1 to gsp3 (t1) and the stills gsp-A / gsp-Aopen / gsp-B / gsp-Bopen (five parts, 7.0 s: intro 0.0 to 0.6, A held with the line from 0.7, the full 33-picture spin 1.75 to 2.9, B held with Never fails from 3.4, lower 5.6 to 7.0); the golden Poise shimmer 2.9 to 5.4, the turn icon jumps forward at 5.4 s. The two lines are read by the computer voice, no recording."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: a shimmer sound on the scrunchie instead of a ding (Tom 12-11 QA)"
   }
  ]
 }
