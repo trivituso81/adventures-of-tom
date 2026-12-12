@@ -34424,6 +34424,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card. Tom's two zips (Performer and Artist poses, 12 Gemini images each) with their written steps; c-stdanim2 (Tom's own clips) left untouched; Grace Squishy (c-stdanim4) untouched."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5a: Tom's Performer zip unpacked (12 Gemini images, filenames ignored), each looked at by eye and renamed to its code, resized 1530x2720 to 720x1280 on flat #808080 (the raw grey sat near 119, so the level was measured and the background set to exactly #808080), aligned to studio-grace-performer-idle-grey.png (feet row 1095, feet x-centre 369.5): every frame moved by whole pixels only, nothing rescaled (figure heights within 1.5 percent of the anchor): standing frames 8 to 12 px down and 7 to 65 px across to the anchor feet row and x-centre, koa 8 px down, kob was floating 124 px above the ground and was dropped onto the baseline, runa and runb left airborne as drawn (35 and 11 px above the ground line) with the same 16 px x shift for both. 15 H3 Max 768P clip inputs written in claude/studio/std-graceperformer-clips.json (25.8 s, no left or right word in any prompt, numeric lengths). $0.00 spent, no fal.ai or Bria call."
     }
    ]
   },
@@ -34454,6 +34458,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card. Tom's two zips (Performer and Artist poses, 12 Gemini images each) with their written steps; c-stdanim2 (Tom's own clips) left untouched; Grace Squishy (c-stdanim4) untouched."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "stdanim5a (same push as c-stdanim5): Tom's Artist zip unpacked (12 Gemini images, filenames ignored), each looked at by eye and renamed to its code, resized 1530x2720 to 720x1280 on flat #808080 (the raw grey sat near 119, so the level was measured and the background set to exactly #808080), aligned to studio-grace-artist-idle-grey.png (feet row 1095, feet x-centre 369.5): every frame moved by whole pixels only, nothing rescaled (figure heights within 1.5 percent of the anchor): standing frames 4 to 9 px up and 6 to 69 px across to the anchor feet row and x-centre, koa 11 px up and kob 9 px up onto the baseline, runa and runb left as drawn (7 and 2 px above the ground line), no shift needed. Open for Tom's eye: runb's front leg reaches forward as a heel strike, not the 90 degree knee the brief names. 15 H3 Max 768P clip inputs written in claude/studio/std-graceartist-clips.json (25.8 s, no left or right word in any prompt, numeric lengths). $0.00 spent, no fal.ai or Bria call."
     }
    ]
   },
