@@ -35177,13 +35177,13 @@
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "t-wct-bridges-qa2",
+   "after": "t-wct-matte-go",
    "blocks": [],
    "chat": {
     "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
-   "next": "All five bridges made ($0.368): 2, 3, 4 passed, 1 and 5 delivered as t2 (shipped as rosekf25, wct part). Waits on Tom: t-wct-bridges-qa2. No Bria.",
+   "next": "All five bridges PASSED. Bria matte quoted $0.2292, not run. Waits on Tom: t-wct-matte-go.",
    "prompt": {
     "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -36499,16 +36499,16 @@
    "id": "c-wctmatte1",
    "tag": "wctmatte1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
    "title": "Rose wct: price the Bria matte for five bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "nothing for Tom: end",
+   "after": "t-wct-matte-go",
    "blocks": [],
-   "next": "Waits on Tom: t-wct-bridges-qa2. Then price the Bria matte for the five wct bridges and stop for his GO.",
+   "next": "All five bridges passed; Bria matte quoted $0.2292 (v3, $0.05 per second), not run. Waits on Tom: t-wct-matte-go.",
    "prompt": {
     "what": "Price the Bria matte for Rose's five wct bridges and stop for Tom's GO.",
     "before": [
@@ -36517,12 +36517,18 @@
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Read CLAUDE.md, claude/studio/wct-bridges.json and the bst and fil bridge files for the matte, bake and wiring precedents. If t-wct-bridges-qa2 is answered pass, quote the Bria matte (bria/video/background-removal/v3, background_color Transparent) for the five bridges and the stills, write the quote into wct-bridges.json, add a Tom GO card, and stop. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "wctmatte1: Tom passed all five bridges. Matte quote $0.2292 written, four wiring locks confirmed, nothing spent."
+    }
+   ]
   },
   {
    "id": "t-wct-bridges-qa2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-3",
@@ -36545,8 +36551,16 @@
     {
      "d": "2026-12-11",
      "t": "Created by the wct session."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answered in chat: pass both (Tom 12-11 18:41)"
     }
-   ]
+   ],
+   "fyi": true,
+   "answer": "Pass both; quote the Bria matte for all five bridges (Recommended)",
+   "note": "Tom 18:41: all five raw bridges pass; price the Bria matte and wait for GO.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-dmb-bridges-qa",
@@ -36645,6 +36659,59 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-wct-matte-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-3",
+   "title": "wct: spend $0.2292 on the Bria matte for five bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-wctmatte2"
+   ],
+   "next": "All five wct raw bridges are passed. Bria matte (bria/video/background-removal/v3, $0.05 per second of video, 5 clips x 0.917 s = 4.583 s) costs $0.2292 in all ($0.0458 each), cap $0.24. The earlier $0.65 estimate used the retired v1 rate. The held stills are not in this quote. After the matte a session bakes and wires the move (small cushion slide, line Everybody sit down!, rings dropped, pink erase rule for bridge 2) and stops for your watch. Nothing is spent until you answer. This unblocks c-wctmatte2.",
+   "choices": [
+    "GO: spend up to $0.24 on the five mattes (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session mattes the five clips once each, then bakes, wires and records the move; no retry.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by wctmatte1."
+    }
+   ]
+  },
+  {
+   "id": "c-wctmatte2",
+   "tag": "wctmatte2",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-3",
+   "title": "Rose wct: matte, bake and wire the Whoopee-Cushion Trap",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "after": "nothing for Tom: end",
+   "blocks": [],
+   "next": "Waits on Tom: t-wct-matte-go. Then matte the five bridges once each and bake and wire the move.",
+   "prompt": {
+    "what": "Matte Rose's five wct bridges once each, then bake and wire the Mega Whoopee-Cushion Trap.",
+    "before": [
+     "Answer GO on the Tom card t-wct-matte-go."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: precedents bst, fil, lbp, ssr)",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/polish-loop notes in claude/studio/polish-loop.md, claude/studio/wct-bridges.json (matte_quote, wiring_locks) and the bst and ssr bake notes. If t-wct-matte-go is answered GO, run bria/video/background-removal/v3 (background_color Transparent) once on each of the five bridge clips in art/raw/clips/, log each with tools/polish/spend.py, look at the mattes, then bake and wire with the four locks (small cushion slide wct-prop-smallcushion.png 1.9 to 2.6 s; line whoopee_sit on wct-A and wct-Aopen, wct-Dopen staged, Excuse YOU unwired; drop the 2.4 s rings step; pink-rubber erase rule for bridge 2 at 1.9 s in tools/clip-bake/bake_clip.py), record it per the polish loop, add Tom's watch card. No retry. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [

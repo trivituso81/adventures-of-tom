@@ -9,7 +9,7 @@
  "banner_s": 1.5,
  "length_note": "10.0 s after the kept 1.5 s banner (Tom 12-11); the old build runs 6.8 s",
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "12-11 18:35 all five bridges made: 2, 3, 4 PASSED (t1); 1 and 5 delivered as t2 (filter-safe prompts), raw, waits on t-wct-bridges-qa2. Spent $0.368 exact (ledger rounds to $0.35). No Bria.",
+ "status": "12-11 18:45 all five bridges PASSED. Bria matte QUOTED $0.2292 (cap $0.24), NOT RUN, waits on t-wct-matte-go.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -192,7 +192,8 @@
     }
    ],
    "try": 2,
-   "status": "t2 delivered 12-11 18:35, waits on Tom QA t-wct-bridges-qa2"
+   "status": "PASSED, raw, waits on matte GO t-wct-matte-go",
+   "locked": "PASSED Tom visual QA 12-11 18:41 (t2 kept, no further retries)"
   },
   {
    "name": "wct2-A-B",
@@ -218,7 +219,8 @@
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
    "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
-   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
+   "locked": "PASSED Tom visual QA 12-11 18:41 (t1 kept, no further retries)",
+   "status": "PASSED, raw, waits on matte GO t-wct-matte-go"
   },
   {
    "name": "wct3-B-C",
@@ -244,7 +246,8 @@
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
    "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
-   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
+   "locked": "PASSED Tom visual QA 12-11 18:41 (t1 kept, no further retries)",
+   "status": "PASSED, raw, waits on matte GO t-wct-matte-go"
   },
   {
    "name": "wct4-C-D",
@@ -270,7 +273,8 @@
    },
    "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); played once",
    "result": "delivered t1, 22 frames 768x1344 24fps 0.917 s",
-   "locked": "PASSED Tom visual QA 12-11 18:15 (t1 kept, zero retries)"
+   "locked": "PASSED Tom visual QA 12-11 18:41 (t1 kept, no further retries)",
+   "status": "PASSED, raw, waits on matte GO t-wct-matte-go"
   },
   {
    "name": "wct5-D-stand",
@@ -304,7 +308,8 @@
     }
    ],
    "try": 2,
-   "status": "t2 delivered 12-11 18:35, waits on Tom QA t-wct-bridges-qa2"
+   "status": "PASSED, raw, waits on matte GO t-wct-matte-go",
+   "locked": "PASSED Tom visual QA 12-11 18:41 (t2 kept, no further retries)"
   }
  ],
  "wiring_locks": {
@@ -332,5 +337,48 @@
     "B5: wct-D has hands on hips, the prompt says \"from her sides\"."
    ]
   }
- }
+ },
+ "matte_quote": {
+  "endpoint": "bria/video/background-removal/v3",
+  "price_basis": "tools/polish/spend.py PRICES: $0.05 per second of delivered video, matting default (Tom 2026-12-11 10:27); background_color Transparent",
+  "clips": {
+   "wct1-stand-A": {
+    "file": "art/raw/clips/wct1-stand-A-t2.mp4",
+    "frames": 22,
+    "seconds": 0.9167,
+    "usd": 0.0458
+   },
+   "wct2-A-B": {
+    "file": "art/raw/clips/wct2-A-B-t1.mp4",
+    "frames": 22,
+    "seconds": 0.9167,
+    "usd": 0.0458
+   },
+   "wct3-B-C": {
+    "file": "art/raw/clips/wct3-B-C-t1.mp4",
+    "frames": 22,
+    "seconds": 0.9167,
+    "usd": 0.0458
+   },
+   "wct4-C-D": {
+    "file": "art/raw/clips/wct4-C-D-t1.mp4",
+    "frames": 22,
+    "seconds": 0.9167,
+    "usd": 0.0458
+   },
+   "wct5-D-stand": {
+    "file": "art/raw/clips/wct5-D-stand-t2.mp4",
+    "frames": 22,
+    "seconds": 0.9167,
+    "usd": 0.0458
+   }
+  },
+  "total_seconds": 4.5833,
+  "total_usd": 0.2292,
+  "cap_usd": 0.24,
+  "note": "The old $0.65 estimate used the retired v1 rate of $0.14 per second. Held stills (wct-A, Aopen, B, C, D, Dopen, small cushion) are not in this quote.",
+  "ledger": "python3 tools/polish/spend.py add mega_whoopee_cushion_trap <usd> \"matte <name>\" --endpoint bria/video/background-removal/v3 --n 1, one row per clip",
+  "run_rules": "one pass each, no retry, stop after the matte and look before baking"
+ },
+ "wiring_locks_confirmed": "12-11 18:41: all four locks below (wiring_locks) are still on the plan, nothing wired, bake_clip.py untouched"
 }
