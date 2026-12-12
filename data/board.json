@@ -34905,29 +34905,6 @@
    "fyi": true
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11"
-  },
-  {
    "id": "c-stdanim-gracewire",
    "tag": "stdanim5w",
    "lane": "claude",
@@ -34950,6 +34927,29 @@
     "text": "Read CLAUDE.md, claude/animation-studio.md (sections 4 and 13) and cards c-stdanim5, c-stdanim6 and c-stdanim-gracewire in data/board.json. Hard guardrails: $0.00 spent, no fal calls. The 30 Bria v3 cut-outs are art/raw/clips/std-graceperf-CODE-t1-matte.webm and std-graceart-CODE-t1-matte.webm (codes idle guard guardidle hit dodge ko1 ko2 victory levelup runstart runab runba give cast tired; 768x1344, 24 fps, WebM VP9 with alpha) next to their raw mp4s. Do this per vibe, using tools/clip-bake/std_rose_bake.py and std_tom_bake.py as the recipe and how stdanim2c and stdanim3 wired Rose and Tom: decode each WebM with ffmpeg -c:v libvpx-vp9, repair only enclosed see-through holes inside solid body parts (report pixels changed, keep the untouched matte), write lossless #FF00FF frames, bake with bake_clip.py --key exact and one --stand feet line from the guard clip, ko2 lowered to the floor line, run pictures grounded, then wire the clips as the Battle 3 standard states of each Vibe and run the pinhole test and the move tests. Look at the real frames at every state boundary in portrait and landscape. Write a new tools/clip-bake/std_grace_bake.py rather than editing Rose's. Then add one Tom look card (ask animations) that names BATTLE LAB > SOLO > Grace > the Vibe. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "after": "nothing for Tom: end"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
