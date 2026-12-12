@@ -37167,6 +37167,29 @@
      "t": "Added by the stdanimdeedeew session (cards c-stdanim-deedee-cook, -neat, -nurse)."
     }
    ]
+  },
+  {
+   "id": "b-stdanimdeedeew",
+   "tag": "stdanimdeedeew",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Battle System",
+   "title": "Deedee's Home Cook, Neat Freak and School Nurse standard battle states baked and wired",
+   "next": "Done: Deedee's Home Cook, Neat Freak and School Nurse standard battle states baked and wired",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as stdanimdeedeew. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -41061,8 +41084,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "7ed290bc16afc3859fa9602827b6ffee07c642db",
- "synced_at": "2026-12-12T03:02:31+00:00",
+ "synced": "9e6fa311b7066645f3fd2ceccced3b486c096a19",
+ "synced_at": "2026-12-12T03:06:41+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
