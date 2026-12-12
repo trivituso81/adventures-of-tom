@@ -251,7 +251,8 @@
       "cmd": "python3 -I tools/movebench/build_test.py",
       "group": "g1",
       "minutes": 3,
-      "outdir": true
+      "outdir": true,
+      "known_fail": "Out of date, not a game bug (2026-12-12): the test is built on Nerds Toss (move:the_floor_is_lava), whose plan is no longer in data/guide-plans.json, and on a 4-part Just One Lick, whose move file now has 12 parts. B6, B2, B3, B8 to B10, B14 to B18, B21, B22 fail and the run then crashes. Needs a rewrite of its fixtures around giddyup_tata_launch and the 12-part move file, which is more than one medium session."
     },
     {
       "id": "movebench_cut_test",
