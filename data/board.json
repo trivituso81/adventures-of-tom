@@ -34950,6 +34950,106 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-lgh1",
+   "tag": "lghprep1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose lgh: prep Lamby Group Hug keyframes, quote bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-lgh-bridges-go",
+   "next": "Keyframes prepped on the Cozy anchor, piccheck PASS, three bridges quoted at $0.2208, nothing run. Waits on Tom's GO (t-lgh-bridges-go).",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom attached the lgh zip (7 raw Gemini images) and the work order to prep five keyframes, audit the old lambyhug1 build and quote three H3 Max bridges, then wait for his GO. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "lghprep1: five keyframes mapped by eye (the zip held 7; B is the zip's 6th image), prepped, piccheck PASS on all five; lgh-Copen is not a clean twin of lgh-C so only its mouth was taken; no separate giant Lamby cutout exists; Rose's lamby_hug is a duplicate key whose baked winner is 3.63 s against a 1.3 s window. Quote $0.2208, nothing spent."
+    }
+   ],
+   "prompt": {
+    "what": "Prepped Rose's Lamby Group Hug keyframes and quoted its three paid bridges.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lgh-bridges.json)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-lgh1 in data/board.json, claude/studio/lgh-bridges.json and claude/studio/lgh-keyframes-prep.md. Your first push is the commit board: start c-lgh1. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes for lgh (Rose's Lamby Group Hug, move id: kingdom_of_ten_thousand_blankets, Lamby Lover Capstone, 10.0 s after 1.5 s banner, remade 12-11) are attached as-is in raw Gemini filenames.\""
+   }
+  },
+  {
+   "id": "t-lgh-bridges-go",
+   "lane": "tom",
+   "col": "wait",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-2",
+   "title": "Lamby Group Hug: spend $0.2208 on three bridges?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lgh2"
+   ],
+   "next": "Your five lgh keyframes are prepped on the Cozy anchor and pass the checks (claude/studio/lgh-keyframes-prep.md). Three paid bridges (standing to A, A to B, B to C) on fal H3 Max 768P cost $0.2208 (worst case about $0.39); the clips played backward are free. Nothing is spent until you answer. Two things to know first: there is no separate giant Lamby cutout in the repo (the old build used two lunging Lambys), and Rose's existing line lamby_hug is baked at 3.63 s but the window is 1.3 s. Tap one answer. This unblocks c-lgh2.",
+   "choices": [
+    "GO: spend up to $0.23 on the three bridges (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "A session runs each bridge once, shows you the frames, and stops for your visual QA before any Bria quote.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "fyi": true,
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by lghprep1 (card c-lgh1)."
+    }
+   ],
+   "waiting_on": "tom"
+  },
+  {
+   "id": "c-lgh2",
+   "tag": "lghrun1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose lgh: run the three bridges once, show the raw clips",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on Tom's GO (t-lgh-bridges-go). Then runs the three bridges once each and stops for his visual QA.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by lghprep1 (card c-lgh1)."
+    }
+   ],
+   "prompt": {
+    "what": "Runs Rose's three paid Lamby Group Hug bridges once each after Tom's GO, shows the frames, and stops for his visual QA.",
+    "before": [
+     "Tap GO on the card t-lgh-bridges-go (or say GO in the chat) with the spend cap you accept."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lgh-bridges.json, checks catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-lgh2 in data/board.json, claude/studio/lgh-bridges.json and claude/studio/lgh-keyframes-prep.md. Your first push is the commit board: start c-lgh2. Run the three paid bridges once each only if Tom has said GO (his words are on the card t-lgh-bridges-go); otherwise stop and write ended without shipping. Log each with tools/polish/spend.py, look at the real frames, no retry, no second seed, no Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
