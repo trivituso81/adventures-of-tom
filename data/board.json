@@ -35030,8 +35030,7 @@
    "id": "c-lgh2",
    "tag": "lghrun1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35049,6 +35048,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: Tom said GO on t-lgh-bridges-go (17:55) with three free prep fixes first. No chat link in context, url left blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started: the conversation claimed this card."
     }
    ],
    "prompt": {
@@ -39161,8 +39164,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "d94f3aa18d9ff0fe910c1fb3c208fbf179812e76",
- "synced_at": "2026-12-12T01:58:22+00:00",
+ "synced": "d34751dd3b7e13c7537267e8937909b6d83ed13e",
+ "synced_at": "2026-12-12T01:59:47+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
