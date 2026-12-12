@@ -38333,7 +38333,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits on Tom's GO (t-rn4-bridges-go). Then run the 13 bridges once each, log spend per move, return the raw clips. No Bria, no retry.",
+   "next": "Ran all 13 bridges once each ($0.9568: asw, ccm, wbt $0.2208 each, tmb $0.2944), no billing error, no retry, no Bria. Clips in art/raw/clips/<bridge>-t1.mp4, record claude/studio/rn4-bridges-run1.md. Claude QA: 10 pass, 2 pass with a check (asw2 pad near chin height, ccm2 cups cross her face before erase), 1 check (wbt2 lifts to head height with hands at chin and cheek for 2 pictures, no dip). Waits on Tom QA t-rn4-bridges-qa.",
    "prompt": {
     "what": "Runs the 13 H3 Max bridges of Deedee's asw, ccm, wbt and tmb once each and stops for Tom's look at the raw clips.",
     "before": [
@@ -38351,8 +38351,13 @@
     {
      "d": "2026-12-11",
      "t": "Tom GO in chat (20:20): running the 13 bridges once each, cap $1.05, no Bria. Locked: scale and shift, tmb B1 to the tmb-A picture, ccm-B as is, two-layer folded blanket, wbt line \"Bundle up! Warm beats cold.\" 1.6 s."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Ran 13 bridges once each, $0.9568 (13 x $0.0736), all completed, feet locked in every picture. wbt2 flagged: raises the stack to head height, hands pass chin and cheek for 2 pictures. Nothing else spent."
     }
-   ]
+   ],
+   "after": "t-rn4-bridges-qa"
   },
   {
    "id": "t-svc-voice-gen",
@@ -38376,6 +38381,57 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-rn4-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-deedee-1",
+   "title": "Look at 13 raw bridges: Deedee asw, ccm, wbt, tmb",
+   "next": "The 13 raw H3 Max clips are in the chat of c-deedeekf6 and in art/raw/clips (asw1 to asw3, ccm1 to ccm3, wbt1 to wbt3, tmb1 to tmb4, each <bridge>-t1.mp4). Claude flags: wbt2 raises the blankets to head height with her hands at chin and cheek for 2 pictures; asw2 passes the pad near chin height; ccm2 cups cross her face (erased when baked). All good starts the Bria mattes (about $0.60, c-deedeekf7). Something is wrong: name the bridge and what is wrong. This unblocks c-deedeekf7.",
+   "blocks": [
+    "c-deedeekf7"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-deedeekf6 (deedeekf6)."
+    }
+   ]
+  },
+  {
+   "id": "c-deedeekf7",
+   "tag": "deedeekf7",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-deedee-1",
+   "title": "Deedee asw, ccm, wbt, tmb: Bria mattes, bake and wire",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits on Tom QA (t-rn4-bridges-qa). Then Bria v3 on the passed clips (about $0.046 each), bake, wire into Battle 3, tests, push.",
+   "prompt": {
+    "what": "Mattes the passed Registered Nut bridge clips with Bria v3, bakes and wires asw, ccm, wbt and tmb into Battle 3 and pushes.",
+    "before": [
+     "Answer All good or Something is wrong on the Tom card t-rn4-bridges-qa."
+    ],
+    "model": "Claude Opus 5.5 (row C: Battle 3 staging and wiring of four moves with props and a Capstone)",
+    "effort": "high (four moves wired at once, one of them a full-screen Capstone)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, claude/studio/rn4-bridges-run1.md, the four bridges files and keyframes-prep notes (asw, ccm, wbt, tmb), claude/studio/lps-matte-run1.md (the pattern) and cards c-deedeekf7 and t-rn4-bridges-qa in data/board.json. Your first push is the commit board: start c-deedeekf7. Matte only the clips Tom passed with bria/video/background-removal/v3 (one run each, log each with spend.py), bake, write the four move files from the timings in each bridges file and the zip specs (wbt line \"Bundle up! Warm beats cold.\" 1.6 s), wire them into Battle 3, run the move and smoke tests, record at 951 x 648 and push. No per-move watch cards: the moves are done when live in BATTLE LAB > SOLO > REEL. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf6 (card c-deedeekf6); waits on t-rn4-bridges-qa."
+    }
+   ]
   }
  ],
  "sessions": [

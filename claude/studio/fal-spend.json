@@ -5680,6 +5680,110 @@
    "what": "Bria still cut-outs dmb-A, dmb-Aopen, dmb-B, dmb-prop-bandage (4 x 0.018)",
    "endpoint": "fal-ai/bria/background/remove",
    "n": 4
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.07,
+   "what": "bridge asw1-idle-A t1 (fal 01a2687d-91d6-7a60-9bca-d0cc4cb4d249)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.07,
+   "what": "bridge asw2-A-B t1 (fal 01a2687d-919c-7ef1-a25e-71cce9ae8b5f)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "alcohol_swab_wipe",
+   "usd": 0.07,
+   "what": "bridge asw3-B-B2 t1 (fal 01a2687d-91da-7f53-ae2b-8229af5348b7)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "cherry_cup_liquid_medicine",
+   "usd": 0.07,
+   "what": "bridge ccm1-idle-A t1 (fal 01a2687d-91d2-7361-af47-edf12ca124b3)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "cherry_cup_liquid_medicine",
+   "usd": 0.07,
+   "what": "bridge ccm2-A-B t1 (fal 01a2687d-91dc-7430-8492-852c1a6436cd)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "cherry_cup_liquid_medicine",
+   "usd": 0.07,
+   "what": "bridge ccm3-B-idle t1 (fal 01a2687d-91d5-7710-ba26-39e90fa87694)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "bring_a_jacket_ward",
+   "usd": 0.07,
+   "what": "bridge wbt1-idle-A t1 (fal 01a2687d-91d8-78d0-ae61-a09b3d7e6f9a)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "bring_a_jacket_ward",
+   "usd": 0.07,
+   "what": "bridge wbt2-A-B t1 (fal 01a2687d-91dc-7440-9915-2cfc01b36bdf)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "bring_a_jacket_ward",
+   "usd": 0.07,
+   "what": "bridge wbt3-B-idle t1 (fal 01a2687d-9568-7800-a54b-c0db54c2d3e5)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.07,
+   "what": "bridge tmb1-idle-A t1 (fal 01a2687d-955d-72a0-830a-622fc48c004f)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.07,
+   "what": "bridge tmb2-A-B t1 (fal 01a2687d-955b-7e23-93bc-efbe483ce417)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.07,
+   "what": "bridge tmb3-B-C t1 (fal 01a2687d-9584-71e3-b33a-e716f4a7e025)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T04:23Z",
+   "move": "to_the_moon_and_back",
+   "usd": 0.07,
+   "what": "bridge tmb4-C-idle t1 (fal 01a2687d-95d8-73d3-9fdf-f2c6226c2ae0)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

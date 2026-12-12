@@ -7,7 +7,7 @@
  "slot": "s2",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "Drafted 2026-12-11 (c-deedeekf1). Quoted, nothing run, $0.00 spent. Waits on Tom's GO in chat.",
+ "status": "Run once 2026-12-11 (deedeekf6, Tom GO 20:20): 3 raw clips, $0.2208, no retry, no Bria. Waits on Tom QA t-rn4-bridges-qa.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -64,7 +64,15 @@
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true
-   }
+   },
+   "request_id": "01a2687d-91d6-7a60-9bca-d0cc4cb4d249",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/XlisjDrKgP6wZjJjslb69_minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS",
+    "seen": "Feet locked. Near hand goes to the coat pocket and comes up pinching the white pad by picture 10; far hand settles on the hip; ends on asw-A. Eyes shut pictures 4 to 8."
+   },
+   "strip": "claude/studio/asw1-idle-A-t1-strip.jpg"
   },
   {
    "name": "asw2-A-B",
@@ -88,7 +96,15 @@
     "prompt_expansion_mode": "disabled",
     "seed": 1,
     "enable_safety_checker": true
-   }
+   },
+   "request_id": "01a2687d-919c-7ef1-a25e-71cce9ae8b5f",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/V6guDrOzhghFCjArTUpy__minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS, check",
+    "seen": "Pad passes across the chest pictures 6 to 10 and ends in the far hand, arm out, near hand on hip, on asw-B. At picture 10 the pad is close to chin height. Eyes shut pictures 6 to 10. No visible forward lean (the keyframes have none either)."
+   },
+   "strip": "claude/studio/asw2-A-B-t1-strip.jpg"
   },
   {
    "name": "asw3-B-B2",
@@ -113,7 +129,15 @@
     "seed": 1,
     "enable_safety_checker": true
    },
-   "speed_note": "each pass 0.267 s (three passes forward, back, forward in the 0.8 s window): 0.92 / 0.267"
+   "speed_note": "each pass 0.267 s (three passes forward, back, forward in the 0.8 s window): 0.92 / 0.267",
+   "request_id": "01a2687d-91da-7f53-ae2b-8229af5348b7",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/szlZBmhhXJjU3kQURm__e_minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS",
+    "seen": "Extended arm lowers about a hand width from picture 10; torso and hip hand steady. Eyes shut pictures 6 to 8."
+   },
+   "strip": "claude/studio/asw3-B-B2-t1-strip.jpg"
   }
  ]
 }
