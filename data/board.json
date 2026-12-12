@@ -36499,7 +36499,7 @@
    "id": "c-wctmatte1",
    "tag": "wctmatte1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-3",
@@ -36522,8 +36522,13 @@
     {
      "d": "2026-12-11",
      "t": "wctmatte1: Tom passed all five bridges. Matte quote $0.2292 written, four wiring locks confirmed, nothing spent."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as wctmatte1: Rose's Whoopee-Cushion Trap: all five bridges passed, Bria matte quoted $0.2292, nothing paid"
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-wct-bridges-qa2",
@@ -40606,8 +40611,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "4d2a55ca155bae59d5496800ec59152411cc29b0",
- "synced_at": "2026-12-12T02:42:07+00:00",
+ "synced": "34cccf2dd854d7fe2f873eee834f5aaf5ec12580",
+ "synced_at": "2026-12-12T02:43:06+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
