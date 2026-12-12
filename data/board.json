@@ -37538,7 +37538,9 @@
    "next": "Zero-spend polish of Little Pinch (5 fixes), then a re-recorded watch.",
    "prompt": {
     "what": "Five zero-spend wiring fixes for Little Pinch.",
-    "before": [],
+    "before": [
+     "Tom answered Something is wrong on t-lps-watch in chat; the session recorded it."
+    ],
     "model": "Claude Sonnet 5.5",
     "effort": "medium",
     "text": "Read card c-lpspolish1 in data/board.json and claude/studio/lps-matte-run1.md. Fix the five items in its reports, zero spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
