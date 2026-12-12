@@ -36118,6 +36118,29 @@
      "t": "Added after the raw run passed."
     }
    ]
+  },
+  {
+   "id": "b-stdanimrprawa",
+   "tag": "stdanimrprawa",
+   "lane": "claude",
+   "col": "done",
+   "done": "2026-12-11",
+   "theme": "Battle Animations",
+   "title": "Rose Prankster 15 raw H3 Max clips made and checked, 15 PASS, $2.064, no Bria",
+   "next": "Done: Rose Prankster 15 raw H3 Max clips made and checked, 15 PASS, $2.064, no Bria",
+   "chat": {
+    "url": "",
+    "opening": "unknown"
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as stdanimrprawa. Added by board-sync because the build had no card."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11"
   }
  ],
  "sessions": [
@@ -40012,8 +40035,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "ac1efd64c7511c9e68ee63df749d67be15cb893f",
- "synced_at": "2026-12-12T02:21:02+00:00",
+ "synced": "d631bfc3203182132a28440d831d7ab4762a2f6a",
+ "synced_at": "2026-12-12T02:22:31+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
