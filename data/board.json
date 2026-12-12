@@ -38903,7 +38903,7 @@
    "blocks": [
     "c-pipev2bake"
    ],
-   "next": "Reply APPROVE in the chat that starts \"I approve full repo access for\" (or tap an answer here). It pays for six 0.92 second test clips on fal: three picture pairs, each made once on H3 Max ($0.0736) and once on H3 Max Turbo ($0.0368), $0.3312 in all. The pairs are Tom Star Baker standing to the jar pose, Rose Prankster standing to the buzzer pose, and Deedee Registered Nut standing to guard. Nothing else is paid: the cut-outs are the free local ones. The result decides whether four standard states may use the half-price Turbo model. This unblocks c-pipev2bake.",
+   "next": "Reply APPROVE in the chat that starts \"I approve full repo access for\" (or tap an answer here). It pays for six 0.92 second test clips on fal: three picture pairs, each made once on H3 Max ($0.0736) and once on H3 Max Turbo ($0.0368), $0.3312 in all. The pairs are Tom Star Baker standing to the jar pose, Rose Prankster standing to the buzzer pose, and Deedee Registered Nut standing to guard. Nothing else is paid: the cut-outs are the free local ones, and the quote carries no matte step. Checked again on 12-11 at 9:47 pm after the corrective pass (pipev2fix1): fal balance $32.61, needed free $0.3643, no other reservation. The result decides whether four standard states may use the half-price Turbo model. This unblocks c-pipev2bake.",
    "choices": [
     "APPROVE: spend $0.3312 on the six test clips (Recommended)",
     "Change it: my note says what to change first"
@@ -38916,6 +38916,10 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2 (card c-pipev2). Quote from fal estimate_cost, confidence exact; the dispatcher's plan says the same."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Held by Tom (12-11 21:09) for the corrective pass pipev2fix1, which shipped at $0.00. Quote unchanged: $0.3312, balance needed $0.3643; fal balance read again at 2026-12-12 05:47 UTC: $32.61; fal estimate_cost still 3 x $0.0736 + 3 x $0.0368."
     }
    ]
   },
@@ -38940,19 +38944,23 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and the batch file; the gate measures the result)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md (sections 2, 3 and 5 of Path B and the bake-off section), claude/studio/pipev2-bakeoff.json and card c-pipev2bake in data/board.json. Your first push is the commit board: start c-pipev2bake. Only if t-pipev2-bakeoff-go is answered APPROVE: read the fal balance (run the costs-sync Action by hand with dry_run true and read its summary), run python3 -I tools/studio/fal_dispatch.py plan claude/studio/pipev2-bakeoff.json, then reserve with a session id of your own and that balance. Upload the three start and three end pictures named in the batch file, send each of the six SEND rows once with the fal connector using the input in the batch file (duration 0.92, 768P, seed 1, prompt expansion disabled, first and last frame), and record each with sent and complete (cost 0.0736 for H3 Max, 0.0368 for Turbo) and the spend.py line that complete prints. No retry, no second seed, no Bria. Save the clips to the out paths in the batch file. For each clip run python3 -I tools/studio/local_matte_v2.py matte with --keyed and python3 -I tools/studio/preexec_gate_v2.py check with its start and end pictures, look at seven or more real frames of each, and write claude/studio/pipev2-bakeoff-run1.md with the measures and what the frames show, pair by pair. Push the telemetry rows with the dispatcher and release the lease. Turbo passes only if, on all three pairs, its clip passes the gate wherever the H3 Max clip does and the frames show no loss. Put a contact sheet of the six clips on a Tom watch card with your verdict; Tier 1 changes in the brief only after Tom agrees. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (Animation pipeline 2.0: its rules are mandatory), claude/handoff-rules.md, claude/studio/standard-animations-brief.md (sections 2, 3 and 5 of Path B, the bake-off section and the halo finding under The ladder, replayed at $0.00), claude/studio/pipev2-bakeoff.json and card c-pipev2bake in data/board.json. Your first push is the commit board: start c-pipev2bake. Only if t-pipev2-bakeoff-go is answered APPROVE: read the fal balance (run the costs-sync Action by hand with dry_run true and read its summary), run python3 -I tools/studio/fal_dispatch.py plan claude/studio/pipev2-bakeoff.json, then reserve with a session id of your own and that balance. Upload the three start and three end pictures named in the batch file, send each of the six SEND rows once with the fal connector using the input in the batch file (duration 0.92, 768P, seed 1, prompt expansion disabled, first and last frame), and record each with sent and complete (cost 0.0736 for H3 Max, 0.0368 for Turbo). The spend is booked in the ledger shard by complete and nowhere else. No retry, no second seed, and no matte step on fal: this quote carries no matte allowance, so a clip the gate would send up the ladder (exit 3) is reported, not sent. Save the clips to the out paths in the batch file. For each clip run python3 -I tools/studio/preexec_gate_v2.py ladder with its start and end pictures, a --workdir and --out (the Stage 0 cut-out and the gate; use --code guard for the Deedee pair and the clip code for the others), look at seven or more real frames of each, and write claude/studio/pipev2-bakeoff-run1.md with the measures and what the frames show, pair by pair, including the three halo readings the gate reports (dark swatch, light swatch, both). Push the telemetry rows with the dispatcher and release the lease. Turbo passes only if, on all three pairs, its clip passes the gate wherever the H3 Max clip does and the frames show no loss. Put a contact sheet of the six clips on a Tom watch card with your verdict; Tier 1 changes in the brief only after Tom agrees. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by pipev2 (card c-pipev2). Waits for Tom's APPROVE on t-pipev2-bakeoff-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Prompt updated by pipev2fix1: the gate's ladder command (Stage 0 only here, no matte allowance), spend in the ledger shard only, the three halo readings in the write-up. The quote and the six jobs are unchanged."
     }
    ]
   },
   {
    "id": "t-tier0-rule",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "std-shared",
@@ -38977,36 +38985,58 @@
     {
      "d": "2026-12-11",
      "t": "Added by pipev2 (card c-pipev2): Tom's 12-11 prompt names Tier 0 Stills+Canvas; CLAUDE.md, No painted poses in battle (11-20), forbids it. The brief records the routing and builds nothing."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 21:09): \"The standing rule ('never use painted images for main party characters in battle') bans painterly portraits/illustrations, NOT matte-extracted studio-anchor Nano Banana keyframes on #808080. Tier 0 ($0.00 matte-extracted studio-anchor keyframes + Battle 3 Canvas procedural motion for hit, ddg, ko2, guard_out, and lvl) is APPROVED. Keep the standing ban on painted portraits/illustrations intact, mark t-tier0-rule RESOLVED on the board, and mark c-tier0std1 UNBLOCKED (do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first).\" Recorded by pipev2fix1 (card c-pipev2fix1): quoted in CLAUDE.md under No painted poses in battle and in the brief."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "APPROVED (Tom's own ruling in chat, 12-11 21:09): Tier 0 for hit, ddg, ko2, guard_out and lvl; the ban on painted portraits and illustrations stays",
+   "note": "The standing rule (\"never use painted images for main party characters in battle\") bans painterly portraits/illustrations, NOT matte-extracted studio-anchor Nano Banana keyframes on #808080. Tier 0 ($0.00 matte-extracted studio-anchor keyframes + Battle 3 Canvas procedural motion for hit, ddg, ko2, guard_out, and lvl) is APPROVED. Keep the standing ban on painted portraits/illustrations intact, mark t-tier0-rule RESOLVED on the board, and mark c-tier0std1 UNBLOCKED (do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first)."
   },
   {
    "id": "c-tier0std1",
    "tag": "tier0std1",
    "lane": "claude",
-   "col": "wait",
-   "waiting_on": "tom",
+   "col": "up",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
-   "title": "Build the four still-based standard states",
+   "title": "Build the Tier 0 standard states (after the bake-off)",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Waits for Tom's answer on t-tier0-rule. Then build hit, dodge, knock-out part 2 and level up as still pictures moved by the game, as the brief's routing table says, for one Vibe or for every kit by his answer.",
+   "next": "Unblocked by Tom's ruling of 12-11 (Tier 0 approved). NOT started, on his word: \"do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first\". Start it only after the bake-off card c-pipev2bake has shipped and Tom has judged it. Then build hit, dodge, knock-out part 2, lowering the guard and level up for every kit from the person's keyframe pictures moved by the game, as the brief's routing table says. $0.00.",
    "prompt": {
-    "what": "Builds the four Tier 0 standard states (hit, dodge, knock-out part 2, level up) from keyframe pictures in the battle engine, by Tom's answer on t-tier0-rule. Spends nothing.",
+    "what": "Builds the Tier 0 standard states (hit, dodge, knock-out part 2, lowering the guard, level up) from keyframe pictures in the battle engine, as Tom approved on 12-11. Spends nothing.",
     "before": [
-     "Answer the Tom card t-tier0-rule."
+     "The bake-off card c-pipev2bake has shipped and Tom has judged it."
     ],
     "model": "Claude Sonnet 5.5 (row C: the engine steps are not written yet)",
     "effort": "high (a new battle state path worked out in one session, with a rule and a test to change)",
-    "text": "Read CLAUDE.md (No painted poses in battle), claude/studio/standard-animations-brief.md (the routing table, the Tier 0 paragraph and claude/studio/std-prompts/wiring-template.json), docs/BATTLE3.md and card c-tier0std1 with the answer on t-tier0-rule in data/board.json. Your first push is the commit board: start c-tier0std1. If the answer is No, move hit, dodge, ko2 and levelup to Tier 2 in the brief, prompts.json and tools/studio/std_prompts_test.py, write their bridge prompts by the brief's rules, and stop. Otherwise build the four states in engine/b3-clips.js and engine/b3-play.js from the person's keyframe pictures exactly as the routing table says (hit: 0.12 s in, 0.35 s hold, 0.45 s back; dodge: the ddg picture with the existing slide; ko2: a 0.25 s drop and cross-fade from the last picture of ko1 to the kob picture; levelup: the victory clip, then the lvl picture held through the jingle), baked from the keyframes with the free tools in tools/studio, for one Vibe on a Trial answer or as the template for every kit on a Yes answer. Quote Tom's answer in CLAUDE.md under No painted poses in battle and change tools/video_only_test.py in the same push so it allows only these four states. Run python3 tools/smoke.py and the tests of what you touched, look at the frames in a real fight at 951 x 648, and hand Tom one reel on one watch card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (No painted poses in battle with Tom's ruling of 2026-12-11, and Animation pipeline 2.0), claude/studio/standard-animations-brief.md (the routing table, the Tier 0 paragraph and claude/studio/std-prompts/wiring-template.json), docs/BATTLE3.md and card c-tier0std1 in data/board.json. First check that card c-pipev2bake is Done and that Tom has judged the bake-off; if not, stop and say so (Tom 12-11: do not build this card before the v2.0 rollout and the bake-off are finished). Your first push is the commit board: start c-tier0std1. Spend nothing. Build the Tier 0 states in engine/b3-clips.js and engine/b3-play.js from the person's own keyframe pictures (edits of the studio grey idle anchor, cut out with tools/studio/local_matte_v2.py) exactly as the routing table and the wiring template say: hit (0.12 s in, 0.35 s hold, 0.45 s back), dodge (the ddg picture with the existing slide), ko2 (a 0.25 s drop and cross-fade from the last picture of ko1 to the kob picture), lowering the guard (the guard clip played backward at 1.25x) and levelup (the victory clip, then the lvl picture held through the jingle), as the template for every kit. Only these five states: every other state and every named move stays video, and no painted or illustrated portrait is drawn in a fight. Change tools/video_only_test.py in the same push so it allows exactly these states, and change the line Not built yet under No painted poses in battle in CLAUDE.md to say it is built. Run python3 tools/smoke.py and the tests of what you touched, look at the frames in a real fight at 951 x 648, and hand Tom one reel on one watch card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by pipev2 (card c-pipev2). Waits for Tom's answer on t-tier0-rule."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Unblocked: \"Still pictures for hit, dodge, knock-out 2 and level up?\" is done."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Answer from \"Still pictures for hit, dodge, knock-out 2 and level up?\": APPROVED (Tom's own ruling in chat, 12-11 21:09): Tier 0 for hit, ddg, ko2, guard_out and lvl; the ban on painted portraits and illustrations stays"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note from Tom (12-11 21:09): \"The standing rule ('never use painted images for main party characters in battle') bans painterly portraits/illustrations, NOT matte-extracted studio-anchor Nano Banana keyframes on #808080. Tier 0 ($0.00 matte-extracted studio-anchor keyframes + Battle 3 Canvas procedural motion for hit, ddg, ko2, guard_out, and lvl) is APPROVED. Keep the standing ban on painted portraits/illustrations intact, mark t-tier0-rule RESOLVED on the board, and mark c-tier0std1 UNBLOCKED (do not build c-tier0std1 yet; finish the v2.0 rollout and bake-off first).\""
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Not started (pipev2fix1): Tom said to finish the v2.0 rollout and the bake-off first. The prompt was rewritten to his ruling: every kit, five states, no No branch."
     }
    ]
   },
@@ -39148,7 +39178,7 @@
    "night": false,
    "thread": "tool-studio",
    "title": "Pipeline 2.0: three-stage matte ladder and rules",
-   "next": "A corrective pass at no cost before the bake-off: wire the cut-out ladder (free local Stage 0, then hosted BiRefNet at about $0.002 a clip, then Bria v3 only if that also fails) into the three tools with mocked tests, write the 2.0 rules into CLAUDE.md, record Tom's Tier 0 ruling on the board, and read the fal balance again. Nothing is paid.",
+   "next": "Shipped as pipev2fix1, $0.00, nothing sent to fal. The cut-out is a three-stage ladder in the three tools (free local Stage 0, then the hosted BiRefNet at about $0.002 a clip, then Bria v3 only if that fails too), proven with mocked sends; the 2.0 rules are mandatory in CLAUDE.md; Tom's Tier 0 ruling is recorded (t-tier0-rule Done, c-tier0std1 in Up next and not built). The bake-off is unchanged at $0.3312 and waits for Tom's APPROVE (t-pipev2-bakeoff-go); fal balance read at 9:47 pm on 12-11: $32.61. One finding waits for Tom (t-halofix-go): the halo check reads the soft edge of dark clothing over the light swatch as grey.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -39164,6 +39194,26 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Built at $0.00: local_matte_v2.py is Stage 0 and runs again on a Stage 1 mask (interior grey stays locked, despill again); preexec_gate_v2.py gives ESCALATE_BIREFNET_V2 then ESCALATE_BRIA_V3 and has a ladder runner with a send hook; fal_dispatch.py has escalate --stage 1|2 with the same lock, lease and shard, and refuses Bria v3 unless a completed Stage 1 job of the clip failed the gate. Tests: matte 36, gate 54, dispatcher 78, prompts 20."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom's three proofs pass offline with mocked sends: (a) a clean clip passes Stage 0 at $0.00 with nothing sent; (b) a Stage 0 halo failure goes to fal-ai/birefnet/v2/video first and passes there for $0.002; (c) Bria v3 is asked only after the Stage 1 cut-out also failed, in that order, one request each."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "CLAUDE.md updated on Tom's authorization (12-11 21:09): new section Animation pipeline 2.0 with the mandatory rules; Tom's Tier 0 ruling under No painted poses in battle; spend of a dispatcher request in the shards only. publish.yml ignores art/ledger."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Kept: area jump 12.0% for hit, dodge, ko1, ko2, runstart, runab, runba and 4.0% for the rest; no limit changed. fal balance read with the costs-sync Action in dry-run mode at 2026-12-12 05:47 UTC: $32.61. fal estimate_cost: 3 x $0.0736 + 3 x $0.0368 = $0.3312. The dispatcher's plan against main: 6 to send, ceiling $0.3312, balance needed $0.3643, no other lease, no work-in-progress block."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Not proven: no hosted BiRefNet request was sent, so its real cost and mask are unknown ($0.002 a clip is the planning figure; fal bills it by compute second and gives no estimate). Found and NOT changed (Tom said to keep the gate's calibration): the halo check takes the larger of its two swatch readings, and on stored clips that is the light swatch alone (Deedee Registered Nut guard t2: 2.46% decides, 0.10% grey on both); stored accepted Bria mattes read 2.66% to 7.53% the same way. Card t-halofix-go asks Tom; c-halofix1 holds the change."
     }
    ],
    "prompt": {
@@ -39174,7 +39224,8 @@
     "model": "Claude Fable 5.2 (row E, condition 3: Tom's prompt names Fable)",
     "effort": "xhigh (rules that touch each other across three tools, the brief and CLAUDE.md; Tom's prompt names xhigh)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md and card c-pipev2fix1 in data/board.json. Your first push is the commit board: start c-pipev2fix1. Spend nothing on fal. (1) Lock a three-stage cut-out ladder across tools/studio/local_matte_v2.py, tools/studio/preexec_gate_v2.py and tools/studio/fal_dispatch.py: Stage 0 free (frame hash dedup, four-corner flood fill within Delta-E 8 with interior grey locked, despill over alpha 0.08 to 0.95); Stage 1 the hosted fal-ai/birefnet/v2/video at about $0.002 a clip, sent through the dispatcher with the same locks, lease and spend shards, whenever Stage 0 fails the gate's matte checks or neural refinement is asked for, then the interior-grey protection, despill and the gate again; Stage 2 Bria v3 at $0.05 a second only when Stage 1 also fails. Never Bria RMBG 3.0 weights. Add offline mocked tests that prove a clean Stage 0 passes at $0.00, a Stage 0 halo failure goes to the hosted BiRefNet first, and Bria v3 fires only after Stage 1 also fails. (2) Tom authorised it: write the 2.0 rules into CLAUDE.md as mandatory (every fal video and matting call of a session through tools/studio/fal_dispatch.py, the local cut-out and the QA gate on every clip, the brief, the ladder, the work-in-progress cap), and make the publish workflow ignore art/ledger. (3) Record Tom's ruling on t-tier0-rule (Tier 0 approved; the ban on painted portraits and illustrations stays), close it and unblock c-tier0std1 without building it. (4) Keep the 12% area jump for the seven fast codes and 4.0% for the rest, and read the fal balance again against the $0.3643 the bake-off needs. Run the tests, ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-pipev2-bakeoff-go"
   },
   {
    "id": "c-gracefix1",
@@ -39348,6 +39399,65 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-halofix-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Halo check: count only grey that shows on both swatches?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-halofix1"
+   ],
+   "next": "Decide whether the QA gate's halo check may be corrected. Fact: it composites each cut-out over a dark and a light background and fails a clip when more than 1.5% of its outer edge reads as backdrop grey on EITHER one. On stored clips nearly all of that reading comes from the light background alone, where the soft edge of dark clothing turns mid-grey by itself: Deedee Registered Nut guard reads 2.46% that way and 0.10% when a pixel must be grey on both. The Bria mattes you accepted read 2.66% to 7.53% the same way, so a clip that climbs the whole ladder would likely fail at Bria too. A real grey ring (a matte made 2 px too wide) reads 38.7% to 70.6% on either count, so it is still caught. I did not change it because you said to keep the gate's calibration. The 1.5% limit and every other number stay either way. Say Yes or No in chat, or tap. This unblocks c-halofix1.",
+   "choices": [
+    "Yes: count a pixel only when it is grey on both swatches (Recommended)",
+    "No: keep the check as it is"
+   ],
+   "leads": [
+    "A session changes that one count at $0.00, replays the stored clips and shows the old and new reading of each before it ships. Do this before the first paid batch that carries a matte allowance.",
+    "Nothing changes. A clip like Deedee Registered Nut goes up the ladder and will likely end as a matte FAIL for you to look at."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2fix1 (card c-pipev2fix1). Evidence table: claude/studio/standard-animations-brief.md, The ladder, replayed at $0.00. The gate already reports the three readings on every clip; what decides is unchanged."
+    }
+   ]
+  },
+  {
+   "id": "c-halofix1",
+   "tag": "halofix1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "QA gate: halo counted on both swatches",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-halofix-go. On Yes: make the halo share that decides the share of edge pixels that read as backdrop grey on both swatches, keep the 1.5% limit, replay the stored clips and show the old and new reading of each. $0.00.",
+   "prompt": {
+    "what": "Corrects how the QA gate counts halo pixels, by Tom's answer on t-halofix-go, with a replay of the stored clips as proof. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-halofix-go, or say Yes or No in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the change and its checks are written here; the tests catch mistakes)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md (Animation pipeline 2.0), claude/studio/standard-animations-brief.md (section 3 and the halo finding under The ladder, replayed at $0.00), tools/studio/preexec_gate_v2.py (halo_swatches, halo_dual, run_checks) and card c-halofix1 with the answer on t-halofix-go in data/board.json. Your first push is the commit board: start c-halofix1. Spend nothing and send nothing to fal. If the answer is No, write one history line on this card, close it, push the board and stop. If the answer is Yes: make the halo share that decides (max_pct of d_halo) the both figure of halo_swatches, the share of outer 3 px pixels that read as backdrop grey over BOTH swatches; keep the 1.5% limit and every other number in LIMITS; keep reporting the dark, light and either readings. Before you push, replay it: run the gate on every stored clip under art/raw/clips that has a stored matte (at least the 24 in the brief's replay table) and write a table of the old reading, the new reading and the verdict of each. Confirm that the drawn faults still fail (the 2 px grey fringe and the fringe clip in tools/studio/preexec_gate_test.py) and that a matte made 2 px too wide on three stored clips still reads over 1.5%. Look at the Stage 0 cut-out of Deedee Registered Nut guard t2 and of Tom Flannel guard t1 over the dark swatch at full size; if either shows a grey rim to your eye, do not ship: show Tom the frame on a card instead. Update the tests, check d in the brief and the replay table, and docs/CHANGES.md with the table. Run the four tests in tools/studio (set PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers for the gate test). Ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2fix1 (card c-pipev2fix1). Waits for Tom's answer on t-halofix-go."
+    }
+   ]
   }
  ],
  "sessions": [
