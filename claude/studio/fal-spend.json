@@ -4609,6 +4609,22 @@
    "what": "bridge lgh3 (seed 1, 768P, 0.92 s)",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 1
+  },
+  {
+   "at": "2026-12-12T02:07Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.07,
+   "what": "bridge flb1 (standing to flb-A)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T02:07Z",
+   "move": "sofa_cushion_citadel",
+   "usd": 0.07,
+   "what": "bridge flb2 (flb-A to flb-B)",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

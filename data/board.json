@@ -35491,12 +35491,81 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "after": "nothing for Tom: end",
+   "after": "t-flb-bridges-qa",
    "chat": {
     "url": "",
     "opening": "\"GO approved on t-flb-bridges-go ($0.1472 cap for the 2 H3 Max 768p bridges; hold Bria matting until raw bridge QA passes).\""
    },
-   "next": "Running the two flb bridges once each on fal, then looking at the frames. No Bria, no retry.",
+   "next": "Both flb bridges made once each, $0.1472 list ($0.14 in the ledger, under your cap), raw clips and strips in the repo; no Bria, no retry. Waits on Tom's QA (t-flb-bridges-qa).",
+   "prompt": {
+    "what": "Runs Rose's two Fort Lamby bridges once each on fal and shows the raw clips.",
+    "before": [
+     "Tom's GO on t-flb-bridges-go (given)."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: steps written in claude/studio/fil-bridges-run1.md)",
+    "effort": "medium (the steps are known)",
+    "text": "Done in this session: see claude/studio/flb-bridges-run1.md."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started: Tom (18:06) answered GO on t-flb-bridges-go with a $0.15 cap, locked the wiring timeline and held Bria matting until the raw bridges pass his QA. Run both bridges once each, no retry, no second seed, look at the frames. No session link in context, so chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "rosekf27: ran B1 (01a26801-71c4-7f50-a28e-d555bd986160) and B2 (01a26801-71c4-7641-93db-48fcf462bc3e) once each, 22 frames at 24 fps each, 0.1472 spent, claude/studio/flb-bridges-run1.md. Timeline in flb-bridges.json updated to Tom's locked times. Adds t-flb-bridges-qa and c-rosekf28."
+    }
+   ]
+  },
+  {
+   "id": "t-flb-bridges-qa",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-2",
+   "title": "Fort Lamby: look at 2 raw bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-rosekf28"
+   ],
+   "next": "Claude made the two Fort Lamby bridges once each ($0.1472 list, $0.14 in the ledger, under your cap) and sent both clips in chat (art/raw/clips/flb-bridge1-stand-A-t1.mp4 and flb-bridge2-A-B-t1.mp4; frames in claude/studio/flb-bridge1-t1-strip.jpg and flb-bridge2-t1-strip.jpg). Both 768x1344, 22 pictures. B1: hands behind her back, Lamby comes out from behind to her chest, far hand out palm up; eyes closed for about 12 of 22 pictures. B2: straight drop to sitting cross-legged, Lamby stays hugged, far hand ends on her knee, the head turns toward the viewer gradually (the head turn you wanted to check); every picture is doubled from frame 2 to 16, so it is steppy there, and eyes are closed mid-clip. Nothing more is spent. A retry of one bridge is $0.0736; the Bria matte for the two clips plus 3 stills is about $0.146, quoted again before anything is paid. Claude's card c-rosekf28 waits on this card.",
+   "choices": [
+    "Bridges OK as they are: quote the matte (Recommended)",
+    "Retry one bridge once: my note says which and what to change (up to $0.10)",
+    "Something else is off: my note says which bridge"
+   ],
+   "leads": [
+    "Claude quotes the Bria v3 matte first, then stops for your GO before matting, baking or wiring.",
+    "Claude changes only what your note names and retries that bridge once, then shows you the frames.",
+    "Claude reads your note and changes that bridge only."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by rosekf27 (card c-rosekf27)."
+    }
+   ]
+  },
+  {
+   "id": "c-rosekf28",
+   "tag": "rosekf28",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-2",
+   "title": "Rose flb: quote the Bria matte for the two bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Waits on t-flb-bridges-qa. Then quote the Bria v3 matte for both bridges and the 3 stills, spend nothing, add Tom's GO card.",
+   "chat": {
+    "url": "none in context",
+    "opening": "created by c-rosekf27"
+   },
    "prompt": {
     "what": "Quote the Bria matte for Rose's two Fort Lamby bridges and stop for Tom's GO.",
     "before": [
@@ -35504,12 +35573,12 @@
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/fil-matte-quote.md and the fil, lbp and bst precedents)",
     "effort": "medium (the steps are known)",
-    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/flb-keyframes-prep.md, claude/studio/flb-bridges.json, claude/studio/flb-bridges-run1.md, the card t-flb-bridges-qa (Tom's answer and note) and card c-rosekf27 in data/board.json, then claude/studio/fil-matte-quote.md as the model. Your first push is the commit board: start c-rosekf27's follow-on card named in Tom's answer. Quote only: measure where each raw clip stops moving, decide each trim, price the Bria mattes (bria/video/background-removal/v3 at $0.05 a second, fal-ai/bria/background/remove at $0.018 a picture, for flb-A, flb-Aopen and flb-B, no prop stills) and write claude/studio/flb-matte-quote.md, then add the Tom GO card and stop. Spend nothing, no retry, no second seed. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/animation-studio.md, claude/studio/polish-loop.md, card t-flb-bridges-qa (Tom's answer and note) and card c-rosekf28 in data/board.json, then claude/studio/flb-bridges-run1.md, flb-bridges.json and flb-keyframes-prep.md, and claude/studio/fil-matte-quote.md as the precedent for the layout of a quote. Your first push is the commit board: start c-rosekf28. If Tom's answer is a retry or something else is off, follow his note and stop; otherwise quote only, spending nothing: the Bria v3 video matte (bria/video/background-removal/v3, $0.05 a second) for art/raw/clips/flb-bridge1-stand-A-t1.mp4 and flb-bridge2-A-B-t1.mp4, and fal-ai/bria/background/remove for the stills flb-A, flb-Aopen and flb-B in art/raw/keyframes/rose-lamby-lover/ (no prop stills, 0 new props). Use mcp Fal_ai estimate_cost for each price, measure where each clip stops moving (B1 is still from about frame 15, B2 from about frame 18) and decide any trim from the frames, and put a cap on the quote. Write claude/studio/flb-matte-quote.md, add Tom's GO card (t-flb-matte-go, ask decide, the first choice is the GO and ends (Recommended)) and the next Claude card (matte once each, bake, wire Rose's Fort Lamby on Tom's locked timeline in claude/studio/flb-bridges.json, record) with its full prompt, then ship. Pay nothing, run no matte, no retry, no second seed, no voice: the line lamby_fort stays as baked. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-12-11",
-     "t": "Started: Tom (18:06) answered GO on t-flb-bridges-go with a $0.15 cap, locked the wiring timeline and held Bria matting until the raw bridges pass his QA. Run both bridges once each, no retry, no second seed, look at the frames. No session link in context, so chat url is blank."
+     "t": "Created by c-rosekf27 as the follow-on to Tom's bridge QA."
     }
    ]
   },

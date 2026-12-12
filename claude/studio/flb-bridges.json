@@ -7,7 +7,7 @@
  "slot": "skill-4",
  "length_s": 7.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "QUOTED 12-11 (rosekf26), nothing paid. Waits on Tom's GO (t-flb-bridges-go). Replaces the rose_lamby_fort build made from Tom's own clip when it ships.",
+ "status": "RUN 12-11 (rosekf27): both bridges made once each, $0.1472 list, no retry, no Bria. Waits on Tom's QA of the raw clips (t-flb-bridges-qa).",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -31,7 +31,7 @@
   "log_each_with": "python3 tools/polish/spend.py add sofa_cushion_citadel 0.0736 \"bridge flbN\" --endpoint minimax/h3-max/image-to-video --n 1",
   "ledger_note": "claude/studio/fal-spend.json has no row for sofa_cushion_citadel yet ($0.00 spent on this move)."
  },
- "spent_usd": 0.0,
+ "spent_usd": 0.1472,
  "anchor": "art/raw/stage/studio-rose-cozy-idle-grey.png",
  "anchor_note": "Cozy idle (pink bunny hoodie, ruffled skirt, bow headband), feet row 1097, top 334, the same anchor as fil, lbp and bst (Tom's work order of 12-11 names it).",
  "keyframes": {
@@ -44,13 +44,12 @@
    {
     "line": "Let's build a pillow fort, Lambys!",
     "key": "lamby_fort",
-    "start_s": 0.6,
-    "len_s": 1.4,
-    "status": "Rose's existing line, kept word for word (data/lines.js, baked clip in data/voice/rose.js). No voice generated or baked by this card.",
-    "flag": "The baked clip is 2.51 s long, not 1.4 s: started at 0.6 s it ends at about 3.1 s, past the 2.0 s mouth window and into bridge 2 (2.4 to 2.9 s). Decision for wiring, not for the bridges."
+    "start_s": 0.5,
+    "len_s": 2.51,
+    "status": "Rose's existing line, kept word for word. Tom (18:06) widened the mouth window to the whole 2.51 s line. No voice generated or baked."
    }
   ],
-  "mouth": "alternate flb-A and flb-Aopen while the line plays (0.6 to 2.0 s), ending closed"
+  "mouth": "alternate flb-A and flb-Aopen while the line plays (0.5 to 3.01 s), ending closed"
  },
  "timeline": [
   {
@@ -58,25 +57,26 @@
     0.0,
     0.5
    ],
-   "what": "bridge 1: standing to flb-A (paid)"
+   "what": "bridge 1: standing to flb-A (paid, x1.84)"
   },
   {
    "s": [
     0.5,
-    2.4
+    3.05
    ],
-   "what": "hold flb-A, flb-Aopen swapped in for the line (0.6 to 2.0)"
+   "what": "hold flb-A, flb-Aopen swapped in for the whole line (line starts 0.5, 2.51 s, ends 3.01), mouth ends closed"
   },
   {
    "s": [
-    2.4,
-    2.9
+    3.1,
+    3.6
    ],
-   "what": "bridge 2: flb-A to flb-B (paid)"
+   "what": "bridge 2: flb-A to flb-B (paid, x1.84)",
+   "note": "Tom's locked times leave 0.05 s between 3.05 and 3.1; flb-A holds to 3.1"
   },
   {
    "s": [
-    2.9,
+    3.6,
     5.4
    ],
    "what": "hold flb-B"
@@ -171,7 +171,19 @@
   }
  ],
  "after_bridges": {
-  "wait_for": "Tom's go; then Tom's visual QA of the 2 raw clips",
-  "not_done": "no Bria, no line baked or generated, no retry, no second seed without Tom"
+  "wait_for": "Tom's visual QA of the 2 raw clips (t-flb-bridges-qa), then a Bria matte quote and his GO",
+  "not_done": "no Bria, no line baked or generated, no retry, no second seed"
+ },
+ "run1": {
+  "date": "2026-12-11",
+  "requests": {
+   "B1": "01a26801-71c4-7f50-a28e-d555bd986160",
+   "B2": "01a26801-71c4-7641-93db-48fcf462bc3e"
+  },
+  "files": [
+   "art/raw/clips/flb-bridge1-stand-A-t1.mp4",
+   "art/raw/clips/flb-bridge2-A-B-t1.mp4"
+  ],
+  "notes": "claude/studio/flb-bridges-run1.md"
  }
 }
