@@ -21,12 +21,14 @@ import {
   BEAT_BULLETS_MAX,
   BEAT_BULLET_WORDS,
   RECRUITABLE,
+  ZONES,
 } from './constants.js';
 import { approxTokens } from './util.js';
 import { worldFacts, comedyProfile, canonProfile, storySafe, globalComedyNotes, pairNotes, stripHouseNumber } from './vault.js';
 import { ROUTING_RULE, CADENCE_RULE, lensOverrides, buildLensText } from './lens.js';
 import { buildDirectionText, directionActive, DIRECTION_PRESETS, CHARACTER_FILTER_RULE } from './direction.js';
 import { ledgerOf, budgetOf, roomLabel, speakersOf, beatBullets, beatJoins, isProtectedLine, hasEx } from './pipeline.js';
+import { stripCooled } from './context.js';
 
 const GAME = 'the family comedy JRPG "The Adventures of Tom"';
 const EMOTIONS = ALL_MOOD_POSE_OPTIONS.filter((x) => x !== 'none');
@@ -132,6 +134,74 @@ export const BEATS_SCHEMA = {
   required: ['beats'],
 };
 
+// Stage 1 from a Stage 0 spine (ssarch1): one card per slot, 1 to 1, in slot order. The slot's zone, Map Room, budget and
+// joins are copied onto the card in code; the model writes only the header and the bullets.
+export const SPINE_BEATS_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    beats: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: { slotNumber: { type: 'INTEGER' }, header: { type: 'STRING' }, bullets: { type: 'ARRAY', items: { type: 'STRING' } } },
+        required: ['slotNumber', 'header', 'bullets'],
+      },
+    },
+  },
+  required: ['beats'],
+};
+
+export function formatSlot(slot) {
+  const zone = ZONES.find((z) => z.n === Number(slot.zone));
+  return [
+    `SLOT ${slot.slotNumber} | Zone ${slot.zone}${zone ? `: ${zone.label}` : ''} | MAP ROOM: ${slot.mapId || '(not set)'} | BUDGET: ${BUDGETS[slot.targetBudget]?.label || '2 to 4'} lines`,
+    `   ROLE: ${slot.beatRole || '(none)'}`,
+    `   PLOT TURN: ${slot.plotTurnSummary || '(none)'}`,
+    `   PARTY JOIN: ${(slot.joins || []).join(', ') || 'None'}`,
+  ].join('\n');
+}
+
+export function buildSpineBreakPrompt({ chapter, prior, facts, architect }) {
+  const spine = architect.spine;
+  return [
+    `[STAGE 1: STORY BREAK FROM THE PACING SPINE] You are the story editor in the writers' room of ${GAME}. The director approved a ${spine.length}-conversation pacing spine for this chapter. Turn EACH slot into exactly ONE beat card, 1 to 1, in slot order.`,
+    'RULES:',
+    `- Return exactly ${spine.length} cards, one per slot, with slotNumber 1 to ${spine.length}. Never merge, split, skip or add a slot.`,
+    `- INDEX-CARD FORMAT, every card: a header of 3 to ${BEAT_HEADER_WORDS} words (a short title, no full stop) and 1 or ${BEAT_BULLETS_MAX} terse bullets of at most ${BEAT_BULLET_WORDS} words each, saying what happens and what changes. NEVER a paragraph.`,
+    '- The card says what THIS slot\'s PLOT TURN and ROLE accomplish, in plain story terms. Never read ahead into a later slot.',
+    '- ZERO dialogue, ZERO jokes, ZERO camera or action directions. No quotation marks.',
+    '- The slot\'s Map Room, budget and Party Join are already decided and are copied onto the card by code. Do not restate or change them.',
+    '- The HARD WORLD-STATE FACTS and the CANON LOCKS are locks. Never write a beat that breaks one.',
+    '',
+    `CHAPTER: ${chapter.label}${chapter.title && chapter.title !== chapter.label ? `: ${chapter.title}` : ''}`,
+    '',
+    block('EXPANDED PREMISE (Stage 0)', architect.expandedPremise || architect.starter),
+    '',
+    block('CANON LOCKS (Stage 0)', formatCanonLocks(architect.canonLocks)),
+    '',
+    block('PRIOR CHAPTER ENDING STATE', formatPrior(prior)),
+    '',
+    block('5-ZONE PACING SPINE (one card per slot)', spine.map(formatSlot).join('\n')),
+    '',
+    block('HARD WORLD-STATE FACTS', facts),
+    '',
+    'Return strict JSON only: {"beats":[{"slotNumber":1,"header":"...","bullets":["..."]}]}.',
+  ].join('\n');
+}
+
+export function formatCanonLocks(locks) {
+  if (!locks) return '(none)';
+  const list = (v) => (Array.isArray(v) && v.length ? v.join('; ') : '(none)');
+  return [
+    `REGION: ${locks.region || '(not stated)'}`,
+    `CANDIDATE MAPS: ${list(locks.candidateMaps)}`,
+    `EXPECTED PARTY AND JOINS: ${list(locks.expectedPartyAndJoins)}`,
+    `BLOCK OBJECT: ${locks.blockObject || '(not stated)'}`,
+    `BOSS AND COIN: ${locks.bossAndCoin || '(not stated)'}`,
+    `KNOWLEDGE CEILING: ${locks.knowledgeCeiling || '(not stated)'}`,
+  ].join('\n');
+}
+
 export function buildBreakPrompt({ chapter, prior, facts }) {
   return [
     `[STAGE 1: STORY BREAK] You are the story editor in the writers' room of ${GAME}. Break ONE chapter into beat cards. This is the plot sequence only.`,
@@ -169,6 +239,8 @@ export function formatBeat(beat, n = null) {
     `${n ? `${n}. ` : ''}${String(beat.header || '').trim() || '(no header)'}`,
     ...beatBullets(beat).map((x) => `   - ${x}`),
     `   PARTY JOIN: ${joins.join(', ') || 'None'}`,
+    ...(beat.mapId ? [`   MAP ROOM (fixed by Stage 0): ${beat.mapId}`] : []),
+    ...(beat.targetBudget && BUDGETS[beat.targetBudget] ? [`   LINE BUDGET (fixed by Stage 0): ${beat.targetBudget}`] : []),
   ].join('\n');
 }
 
@@ -219,6 +291,7 @@ const ROW_RULES = [
   '- BEAT ISOLATION RULE: who, newFacts and every other field of a row come ONLY from THIS beat card, the state carried in, and a natural spoken wayfinding cue (only when wayfinding changes the map). Never read ahead into the next beat card to pre-announce off-screen characters or later events in this row. A character the beat card does not mention is not in "who" and not in newFacts unless they are already in the party carried in. Never list a fact that would make a solo speaker name off-screen people out loud to empty air.',
   '- MAP FROM THE CARD: when the card\'s opening clause names its room with an id in parentheses (for example "Outside the Long Island Taxi Co. office (taxi)", or "In Deedee and Boppy\'s kitchen (grands, door RIVITUSO)"), that id is the mapId, copied exactly. A parenthesised id later in the card (a place the party walks toward) is a destination: it goes in wayfinding, not mapId.',
   '- NO TROPE INFERENCE: who reasons and newFacts state only what the card says. Never turn an action into an unstated feeling or complaint ("stretches after a 6-hour Delta One flight" is NOT "he is tired"), and keep Concrete Anchors (Delta One, twelve-cup pan) word for word instead of generic nouns. Respect SPEAKER ATTITUDE POLARITY and the HARD WORLD-STATE FACTS: never write a fact or a reason that contradicts them.',
+  '- A card that shows MAP ROOM or LINE BUDGET "fixed by Stage 0" keeps that mapId and that budget exactly.',
   '- The HARD WORLD-STATE FACTS are locks.',
   "REAL-WORLD PLAUSIBILITY: Outside the game's explicit supernatural mystery, all human behavior, workplaces, institutions, and character anecdotes must obey everyday real-world common sense and physical reality. Never invent cartoon slapstick props, absurd coincidences, or forced thematic segues just to connect a character's anecdote to an object in the room. If canon does not specify the exact prop of a background story, keep the beat's premise plain and believable rather than inventing bizarre micro-details.",
 ];
@@ -358,7 +431,9 @@ function writerRules({ scene, bannedWords, exceptions = [] }) {
 }
 
 // Build the exact text sent for one scene. `prevTail` is the last two spoken lines of the scene before it.
-export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [], exceptions = [], direction = null }) {
+// `cooldown` (ssarch1): the trait groups cooled for this scene (cooldownFor in context.js); their sentences and table cells
+// are cut from the matching speaker's profile slice.
+export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail = [], dials, bannedWords = [], exceptions = [], direction = null, cooldown = null }) {
   const speakers = speakersOf(scene);
   const rules = writerRules({ scene, bannedWords, exceptions });
   const head = [
@@ -394,7 +469,13 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const pairs = pairNotes(vaultDocs, speakers, 900);
   const room = Math.max(0, budgetChars - used - pairs.length - 120);
   const per = speakers.length ? Math.floor(room / speakers.length) : 0;
-  const full = speakers.map((name) => ({ name, comedy: storySafe(comedyProfile(vaultDocs, name, 2400)), canon: storySafe(canonProfile(vaultDocs, name, 900, speakers)) }));
+  let cooledOut = 0;
+  const cool = (text, name) => {
+    const r = stripCooled(text, name, cooldown);
+    cooledOut += r.removed;
+    return r.text;
+  };
+  const full = speakers.map((name) => ({ name, comedy: cool(storySafe(comedyProfile(vaultDocs, name, 2400)), name), canon: cool(storySafe(canonProfile(vaultDocs, name, 900, speakers)), name) }));
   let trimmed = false;
   const profiles = full
     .map((p) => {
@@ -426,7 +507,7 @@ export function buildScenePayload({ vaultDocs, chapter, scene, state, prevTail =
   const dirInfo = directionActive(direction)
     ? { pills: (direction.pills || []).map((id) => DIRECTION_PRESETS.find((p) => p.id === id)?.label).filter(Boolean), note: String(direction.note || '').trim(), filterRule: CHARACTER_FILTER_RULE }
     : null;
-  return { prompt, rules: rules.join('\n'), tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo, routing: { rule: ROUTING_RULE, cadence: CADENCE_RULE }, lenses: lensOverrides(scene.lines, isProtectedLine) };
+  return { prompt, rules: rules.join('\n'), tokens, sections, rulesTokens: approxTokens(head), speakers, trimmed, overTarget: tokens > PAYLOAD_TOKEN_TARGET, direction: dirInfo, routing: { rule: ROUTING_RULE, cadence: CADENCE_RULE }, lenses: lensOverrides(scene.lines, isProtectedLine), cooldown: { groups: (cooldown?.groups || []).map((g) => ({ speaker: g.speaker, label: g.label, tokens: g.tokens })), removed: cooledOut } };
 }
 
 export const PATCH_SCHEMA = {

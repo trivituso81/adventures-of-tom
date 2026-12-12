@@ -13,6 +13,11 @@ import {
 } from './constants.js';
 import { escapeRegExp } from './util.js';
 import { stage4Rules } from './stage4lint.js';
+import { isBlockedCode } from './ux.js';
+import { cooldownFor, cooledHits } from './context.js';
+
+const lowerName = (n) => String(n || '').trim().toLowerCase().replace(/^(aunt|uncle|cousin)\s+/, '');
+const protectedLine = (l) => Boolean(l?.locked) || Boolean(l?.exceptions?.ACTION_LINE);
 
 // "camera" is banned only before Chapter 10 (stage4pipe1). `chapterNumber` is the open chapter's number; none means banned.
 const bannedFor = (words, chapterNumber) =>
@@ -83,7 +88,7 @@ export function lintLine(line, activeBannedWords, opts = {}) {
     }
   }
 
-  if (text.includes('—')) {
+  if (text.includes('\u2014')) {
     warnings.push({
       code: 'EM_DASH',
       severity: 'error',
@@ -158,7 +163,12 @@ export function lintLine(line, activeBannedWords, opts = {}) {
   return warnings;
 }
 
-// Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message, ex }].
+// Deterministic linter for a whole generated scene. Returns [{ lineIndex (0-based), speaker, code, message, ex, soft }].
+// ssarch1: `soft` is false ONLY for the BLOCKED codes (BLOCKED_CODES: banned and deprecated words, em dashes, an unknown
+// speaker, TNB "!" or ALL-CAPS, an empty dialogue line, over 115 characters, Nara speaking); every other code is a WARNING.
+// opts.speakers: the names in WHO & WHY (an unknown speaker is BLOCKED; no list means the check is skipped).
+// opts.cooldown: the trait groups cooled for this scene ([{ speaker, tokens }]); an [OPEN] line that repeats one gets a
+// soft TRAIT_COOLDOWN flag.
 // `ex` is set on a creative guardrail the user may override (Allow Exception): 'ACTION_LINE' on a narrator or action line
 // (approved on the line), 'LINE_BUDGET' and 'EXTRA_TURNING' on the line caps (approved on the scene). Engine and canon
 // locks (over 115 characters, em dashes, Nara speaking, TNB "!" or ALL-CAPS) never carry one.
@@ -176,7 +186,7 @@ export function lintScene(lines, activeBannedWords, opts = {}) {
     const type = line.type || 'dialogue';
     const speakerLower = (line.speaker || '').trim().toLowerCase();
 
-    if (text.includes('—') || (line.speaker || '').includes('—')) {
+    if (text.includes('\u2014') || (line.speaker || '').includes('\u2014')) {
       push(idx, line, 'EM_DASH', 'Contains an em dash. Use a comma or a period instead.');
     }
 
@@ -273,10 +283,27 @@ export function lintScene(lines, activeBannedWords, opts = {}) {
   }
 
   // stage4pipe1: the expanded rules (fourth-wall terms, direct address, AI cadence crutches, repeated openers, staccato lines,
-  // common-noun 's, Tom and Deedee locks). Hard locks block 5A; style flags (soft) are listed but never block.
+  // common-noun 's, Tom and Deedee locks).
   for (const e of stage4Rules(lines)) errors.push({ ...e, ex: null });
 
-  return errors;
+  // ssarch1: an empty dialogue line, a speaker who is not in WHO & WHY, and a cooled-down trait repeated on an open line.
+  const allowed = (opts.speakers || []).map(lowerName).filter(Boolean);
+  lines.forEach((line, idx) => {
+    if ((line.type || 'dialogue') !== 'dialogue') return;
+    const who = String(line.speaker || '').trim();
+    if (!String(line.text || '').trim()) errors.push({ lineIndex: idx, speaker: who, code: 'EMPTY_LINE', message: 'Empty dialogue line. Write the line or delete it.', ex: null, soft: false });
+    if (allowed.length && who && who.toLowerCase() !== 'narrator' && !allowed.includes(lowerName(who))) {
+      errors.push({ lineIndex: idx, speaker: who, code: 'UNKNOWN_SPEAKER', message: `${who} is not in WHO & WHY. Give the line to someone in the room, or add ${who} to the row in Stage 2.`, ex: null, soft: false });
+    }
+    if (opts.cooldown && opts.cooldown.length && !protectedLine(line)) {
+      for (const h of cooledHits(line.text, opts.cooldown)) {
+        errors.push({ lineIndex: idx, speaker: who, code: 'TRAIT_COOLDOWN', message: `"${h.token}" (${h.speaker}'s ${h.label}) was already used earlier in this chapter and this scene's plan does not call for it. Say something this room is actually about.`, ex: null, soft: true });
+      }
+    }
+  });
+
+  // The contract: only a BLOCKED code is hard.
+  return errors.map((e) => ({ ...e, soft: !isBlockedCode(e.code) }));
 }
 
 // Step 3 of the Stage 4 pipeline: every error and flag of one scene as the plain list the Critic receives.
@@ -310,7 +337,9 @@ function mechanicalAll(chapter, activeBannedWords) {
     if (!lines.length) continue;
     const count = spokenCount(scene);
     const isLong = count >= BUDGETS.turning.min && count <= LINE_CAP_CEILING;
-    const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen, chapterNumber: chapter?.number });
+    const speakers = (scene?.ledger?.who || []).map((w) => (typeof w === 'string' ? w : w?.name)).filter(Boolean);
+    const cooldown = cooldownFor(chapter, scene.id).groups;
+    const errors = lintScene(lines, activeBannedWords, { budgetMax: sceneBudgetMax(scene), extraLong: isLong && longSeen, chapterNumber: chapter?.number, speakers, cooldown });
     if (isLong) longSeen = true;
     for (const e of errors) {
       const line = lines[e.lineIndex];
@@ -334,7 +363,7 @@ function mechanicalAll(chapter, activeBannedWords) {
   return out;
 }
 
-// Stage 5A blocks only on hard errors: engine, canon and character locks. Style flags never block.
+// Stage 5A blocks only on BLOCKED errors (ssarch1 contract). Every WARNING never blocks.
 export function mechanicalCheck(chapter, activeBannedWords) {
   return mechanicalAll(chapter, activeBannedWords).filter((e) => !e.soft);
 }

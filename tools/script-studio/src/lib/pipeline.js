@@ -8,8 +8,9 @@
 // (`ledgerSig`, `summarySig`, `draftSig`, `audit.sig`). When the upstream input changes, the signature no longer
 // matches and that scene (and only that scene) shows Out of Sync downstream. Nothing is ever deleted by an upstream edit.
 
-import { BUDGETS, STAGES, isTransitText, BEAT_HEADER_WORDS, BEAT_BULLETS_MAX, BEAT_BULLET_WORDS } from './constants.js';
+import { BUDGETS, STAGES, isTransitText, BEAT_HEADER_WORDS, BEAT_BULLETS_MAX, BEAT_BULLET_WORDS, DEFAULT_LENGTH_TIER, LENGTH_TIERS, SLOT_BUDGETS } from './constants.js';
 import { uid } from './util.js';
+import { blocked, warning } from './ux.js';
 
 export const PIPELINE_VERSION = 1;
 
@@ -70,9 +71,24 @@ export function emptyPrior() {
   return { location: '', hook: '', known: '', party: '', edited: false, from: '' };
 }
 
+// Stage 0 Chapter Architect (ssarch1). `starter` is the director's 1 to 2 sentence idea; `canonLocks` and `spine` are what
+// Step 0A and Step 0B returned (both editable); `acknowledged` lists the canon divergences the director accepted.
+export function emptyArchitect() {
+  return { starter: '', lengthTier: DEFAULT_LENGTH_TIER, mustHitNotes: '', canonLocks: null, expandedPremise: '', spine: [], acknowledged: [], at: '' };
+}
+
+export function architectOf(chapter) {
+  const a = { ...emptyArchitect(), ...(chapter?.pipeline?.architect || {}) };
+  if (!LENGTH_TIERS[a.lengthTier]) a.lengthTier = DEFAULT_LENGTH_TIER;
+  a.spine = Array.isArray(a.spine) ? a.spine : [];
+  a.acknowledged = Array.isArray(a.acknowledged) ? a.acknowledged : [];
+  return a;
+}
+
 export function emptyPipeline() {
   return {
     v: PIPELINE_VERSION,
+    architect: emptyArchitect(),
     prior: emptyPrior(),
     // Chapter Ending Cutscene / Outgoing State: silent, engine-played facts after the last scene (no dialogue scene exists for them).
     endingCutscene: '',
@@ -171,15 +187,26 @@ export function beatText(beat) {
   return [norm(beat?.header), beatBullets(beat).join(' ')].filter(Boolean).join(': ');
 }
 
+// The Stage 0 fields a card may carry when it came from the 5-Zone Pacing Spine (ssarch1): its zone, Map Room, target line
+// budget, slot number and slot id. A card made by hand or by an older save has none of them, and nothing is added for it.
+const SPINE_FIELDS = ['zone', 'mapId', 'targetBudget', 'slotNumber', 'slotId'];
+
 export function makeBeat(init = {}, id = null) {
   const src = typeof init === 'string' ? { bullets: init ? [init] : [], header: headerFrom(init) } : init || {};
-  return {
+  const out = {
     id: id || src.id || uid('beat'),
     header: String(src.header || ''),
     bullets: Array.isArray(src.bullets) ? src.bullets.map((x) => String(x || '')) : [],
     joins: normJoins(src.joins),
     exceptions: { ...(src.exceptions || {}) },
   };
+  for (const f of SPINE_FIELDS) {
+    if (src[f] === undefined || src[f] === null || src[f] === '') continue;
+    if (f === 'targetBudget' && !SLOT_BUDGETS.includes(src[f])) continue;
+    out[f] = f === 'zone' || f === 'slotNumber' ? Number(src[f]) || undefined : String(src[f]);
+    if (out[f] === undefined) delete out[f];
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -281,6 +308,7 @@ export function ensurePipeline(chapter) {
     pipeline = {
       ...emptyPipeline(),
       ...chapter.pipeline,
+      architect: architectOf(chapter),
       prior: { ...emptyPrior(), ...(chapter.pipeline.prior || {}) },
       approved: { break: false, outline: false, functional: false, ...(chapter.pipeline.approved || {}) },
     };
@@ -329,6 +357,8 @@ export function ensurePipeline(chapter) {
       };
     });
   }
+  // Stage 0's starter is pre-filled from the chapter's existing Arc Goal while it is empty.
+  if (!norm(pipeline.architect.starter) && norm(chapter?.purpose)) pipeline.architect = { ...pipeline.architect, starter: String(chapter.purpose).trim() };
   let next = { ...chapter, pipeline, scenes };
   if (!hasPipe && scenes.length) next = stampAll(next);
   return next;
@@ -459,8 +489,14 @@ export function effectivePrior(chapters, chapter) {
 // Signatures and the Out of Sync rule
 // ---------------------------------------------------------------------------
 
+// A card's Map Room and target budget (Stage 0 spine fields) count only when the card has them, so every card saved before
+// ssarch1 keeps the signature it had.
 export function ledgerInputSig(beat) {
-  return beat ? sig({ h: norm(beat.header), b: beatBullets(beat), j: beatJoins(beat).map((x) => x.toLowerCase()) }) : '';
+  if (!beat) return '';
+  const o = { h: norm(beat.header), b: beatBullets(beat), j: beatJoins(beat).map((x) => x.toLowerCase()) };
+  if (norm(beat.mapId)) o.m = norm(beat.mapId);
+  if (norm(beat.targetBudget)) o.t = norm(beat.targetBudget);
+  return sig(o);
 }
 
 function ledgerCore(scene) {
@@ -551,6 +587,7 @@ export function stageStatus(chapter, mechanicalErrors = 0) {
   const missingRows = beatsWithoutRow(chapter).length;
   const out = {};
 
+  out.architect = architectOf(chapter).spine.length ? 'ready' : 'progress';
   out.break = p.approved.break ? 'approved' : 'progress';
 
   const outlineStale = rep.some((r) => r.ledger === 'stale' || r.ledger === 'orphan') || (scenes.length > 0 && missingRows > 0);
@@ -579,24 +616,42 @@ export function stageStatus(chapter, mechanicalErrors = 0) {
   return out;
 }
 
-// May a stage call the model? Downstream stages cannot generate until every upstream stage is approved, locked and in step.
-const UPSTREAM = { break: [], outline: ['break'], functional: ['break', 'outline'], draft: ['break', 'outline', 'functional'], polish: ['break', 'outline', 'functional'] };
+// May a stage call the model? (ssarch1 contract.) A run is BLOCKED only when it genuinely cannot run: its own required
+// input is empty (an empty Stage 0 starter, 0 beats for Stage 2, 0 scenes for Stage 3, 0 summaries for Stage 4), or the
+// stage is approved and locked (it would overwrite a locked stage). An unapproved or Out of Sync stage above never blocks
+// a downstream run while its data exists: it is an amber advisory in `warnings`.
+const UPSTREAM = { architect: [], break: [], outline: ['break'], functional: ['break', 'outline'], draft: ['break', 'outline', 'functional'], polish: ['break', 'outline', 'functional'] };
+
+const stageLabel = (id) => {
+  const st = STAGES.find((s) => s.id === id);
+  return st ? `Stage ${st.n} (${st.label})` : id;
+};
+
+function missingInput(chapter, stageId) {
+  const p = chapter?.pipeline || emptyPipeline();
+  const scenes = chapter?.scenes || [];
+  if (stageId === 'architect' && !norm(architectOf(chapter).starter)) return blocked('The Stage 0 starter is empty', 'Type one or two sentences about what this chapter is about and what it needs to achieve, then press Generate again');
+  if (stageId === 'outline' && !(p.beats || []).length) return blocked(`${stageLabel('break')} has 0 beat cards`, 'Generate or add beat cards in Stage 1 first');
+  if (stageId === 'functional' && !scenes.length) return blocked(`${stageLabel('outline')} has 0 scene rows`, 'Generate the outline in Stage 2 first');
+  if (stageId === 'draft' && !scenes.some((s) => norm(s.summary))) return blocked(`${stageLabel('functional')} has 0 summaries`, 'Generate the summaries in Stage 3 first');
+  if (stageId === 'polish' && !scenes.some((s) => (s.lines || []).length)) return blocked(`${stageLabel('draft')} has 0 drafted scenes`, 'Draft a scene in Stage 4 first');
+  return '';
+}
 
 export function generateGate(chapter, stageId) {
   const p = chapter?.pipeline || emptyPipeline();
   const status = stageStatus(chapter);
+  const warnings = [];
   for (const id of UPSTREAM[stageId] || []) {
-    const st = STAGES.find((s) => s.id === id);
-    if (!p.approved[id]) return { ok: false, reason: `Stage ${st.n} (${st.label}) is not approved. Approve and lock it first.` };
-    if (status[id] === 'outofsync') {
-      return { ok: false, reason: `Stage ${st.n} (${st.label}) is Out of Sync. Unlock it, bring the amber items up to date, then approve it again.` };
-    }
+    if (!p.approved[id]) warnings.push(warning(`${stageLabel(id)} is not approved yet. This run reads its current data`));
+    else if (status[id] === 'outofsync') warnings.push(warning(`${stageLabel(id)} is Out of Sync. This run reads its current data; bring the amber items up to date when you can`));
   }
   if (['break', 'outline', 'functional'].includes(stageId) && p.approved[stageId]) {
-    const st = STAGES.find((s) => s.id === stageId);
-    return { ok: false, reason: `Stage ${st.n} (${st.label}) is approved and locked. Unlock it to change it.` };
+    return { ok: false, reason: blocked(`${stageLabel(stageId)} is approved and locked`, 'Press Unlock to Edit to change it'), warnings };
   }
-  return { ok: true, reason: '' };
+  const missing = missingInput(chapter, stageId);
+  if (missing) return { ok: false, reason: missing, warnings };
+  return { ok: true, reason: '', warnings };
 }
 
 // ---------------------------------------------------------------------------
@@ -632,11 +687,11 @@ export function validateBreak(chapter) {
   const beats = chapter?.pipeline?.beats || [];
   const errors = [];
   const warnings = [];
-  if (!beats.length) errors.push('There are no beat cards yet.');
+  // ssarch1: a card problem is an advisory. Only an empty board cannot be approved.
+  if (!beats.length) errors.push(blocked('There are no beat cards yet', 'Generate or add beat cards first'));
   beats.forEach((b, i) => {
     for (const w of beatWarnings(b)) {
-      if (w.level === 'error') errors.push(`Beat ${i + 1}: ${w.message}`);
-      else if (w.level === 'allow') errors.push(`Beat ${i + 1}: ${w.message} Press Allow Exception on the card, or keep one join.`);
+      if (w.level === 'allow') warnings.push(`Beat ${i + 1}: ${w.message} Press Approve Exception on the card, or keep one join.`);
       else warnings.push(`Beat ${i + 1}: ${w.message}`);
     }
   });
@@ -646,22 +701,25 @@ export function validateBreak(chapter) {
 
 // Per-row problems, keyed by scene id ([{ msg, ex }]; `ex` names the exception that would allow it), plus chapter-wide ones.
 // `maps` is the playable map list ([{ id, name }]).
+// ssarch1: `errors` are BLOCKED (a Map Room that is not a playable map id, or no rows at all); every other problem is an
+// advisory in `warnings`. byScene entries carry `level` ('blocked' or 'warn').
 export function validateOutline(chapter, maps) {
   const errors = [];
+  const warnings = [];
   const byScene = {};
-  const add = (sc, msg, ex = null) => {
-    (byScene[sc.id] = byScene[sc.id] || []).push({ msg, ex });
-    errors.push(`${sc.sceneId}: ${msg}${ex ? ' Press Allow Exception, or change it.' : ''}`);
+  const add = (sc, msg, ex = null, level = 'warn') => {
+    (byScene[sc.id] = byScene[sc.id] || []).push({ msg, ex, level });
+    (level === 'blocked' ? errors : warnings).push(`${sc.sceneId}: ${msg}${ex ? ' Press Approve Exception, or change it.' : ''}`);
   };
   const scenes = chapter?.scenes || [];
   const beatById = new Map((chapter?.pipeline?.beats || []).map((b) => [b.id, b]));
   const mapIds = new Set((maps || []).map((m) => m.id));
   const missing = beatsWithoutRow(chapter);
-  if (!scenes.length) errors.push('There are no scene rows yet.');
-  if (missing.length) errors.push(`${missing.length} beat card${missing.length === 1 ? ' has' : 's have'} no scene row (one beat is one row).`);
+  if (!scenes.length) errors.push(blocked('There are no scene rows yet', 'Press Generate Outline first'));
+  if (missing.length) warnings.push(`${missing.length} beat card${missing.length === 1 ? ' has' : 's have'} no scene row (one beat is one row).`);
   const seenBeats = new Set();
   for (const sc of scenes) {
-    if (sc.beatId && seenBeats.has(sc.beatId)) errors.push(`${sc.sceneId}: shares a beat card with another row (one beat is one row).`);
+    if (sc.beatId && seenBeats.has(sc.beatId)) warnings.push(`${sc.sceneId}: shares a beat card with another row (one beat is one row).`);
     seenBeats.add(sc.beatId);
   }
   const rep = syncReport(chapter);
@@ -672,7 +730,7 @@ export function validateOutline(chapter, maps) {
     if (rep[i].ledger === 'stale') add(sc, 'Out of Sync with its beat card. Regenerate the row, or review it and mark it up to date.');
     if (!norm(sc.title)) add(sc, 'Scene title is empty.');
     if (!norm(sc.mapId)) add(sc, 'Map Room is empty.');
-    else if (mapIds.size && !mapIds.has(norm(sc.mapId))) add(sc, `Map Room "${sc.mapId}" is not a playable map ID.`);
+    else if (mapIds.size && !mapIds.has(norm(sc.mapId))) add(sc, blocked(`Map Room "${sc.mapId}" is not in the Playable Maps table`, 'Pick a playable room in the Map Room picker'), null, 'blocked');
     if (!l.who.length) add(sc, 'Who & Why is empty.');
     l.who.forEach((w) => {
       if (!w.why) add(sc, `${w.name} has no reason for being there.`);
@@ -687,19 +745,21 @@ export function validateOutline(chapter, maps) {
       if (turning > 1 && !hasEx(sc, 'EXTRA_TURNING')) add(sc, 'More than one Chapter Turning Point. Only one scene per chapter runs 7 to 8 lines.', { scope: 'scene', code: 'EXTRA_TURNING', sceneKey: sc.id });
     }
   });
-  return { errors, byScene };
+  return { errors, warnings, byScene };
 }
 
+// ssarch1: a missing, stale or quoting summary is an advisory. Only a chapter with no scenes cannot be approved.
 export function validateFunctional(chapter) {
   const errors = [];
+  const warnings = [];
   const rep = syncReport(chapter);
   (chapter?.scenes || []).forEach((sc, i) => {
-    if (rep[i].summary === 'empty') errors.push(`${sc.sceneId}: no functional summary yet.`);
-    else if (rep[i].summary === 'stale') errors.push(`${sc.sceneId}: summary is Out of Sync with its scene row.`);
-    else if (/["“”]/.test(sc.summary)) errors.push(`${sc.sceneId}: the summary quotes dialogue. Say what the conversation accomplishes instead.`);
+    if (rep[i].summary === 'empty') warnings.push(`${sc.sceneId}: no functional summary yet.`);
+    else if (rep[i].summary === 'stale') warnings.push(`${sc.sceneId}: summary is Out of Sync with its scene row.`);
+    else if (/["“”]/.test(sc.summary)) warnings.push(`${sc.sceneId}: the summary quotes dialogue. Say what the conversation accomplishes instead.`);
   });
-  if (!(chapter?.scenes || []).length) errors.push('There are no scenes yet.');
-  return { errors };
+  if (!(chapter?.scenes || []).length) errors.push(blocked('There are no scenes yet', 'Generate the outline in Stage 2 first'));
+  return { errors, warnings };
 }
 
 // ---------------------------------------------------------------------------
@@ -753,34 +813,62 @@ export function resetPriorToAuto(chapter) {
 }
 
 // A card's Party Join is the one source of a row's Join: every change of a card's joins is written onto its row at once.
-function syncJoins(chapter) {
+// ssarch1: the join is matched strictly by beatId, never by the position of a card or a row. The card's Map Room and target
+// budget (Stage 0 spine fields) are written onto its row too, but only for the cards named in `pushIds` (the cards that just
+// changed), so a hand edit of a row in Stage 2 is never overwritten by an unrelated card edit.
+export function syncBeatFields(chapter, pushIds = null) {
   const byId = new Map(chapter.pipeline.beats.map((b) => [b.id, b]));
+  const push = pushIds ? new Set(pushIds) : new Set();
   let changed = false;
   const scenes = chapter.scenes.map((sc) => {
-    const beat = byId.get(sc.beatId);
+    const beat = sc.beatId ? byId.get(sc.beatId) : null;
     if (!beat) return sc;
+    let out = sc;
     const want = beatJoins(beat);
     const have = ledgerOf(sc).joins;
-    if (want.join('|') === have.join('|') && sc.ledger && sc.ledger.join === undefined) return sc;
-    changed = true;
-    const ledger = { ...emptyLedger(), ...(sc.ledger || {}), joins: want };
-    delete ledger.join;
-    return { ...sc, ledger };
+    if (want.join('|') !== have.join('|') || !sc.ledger || sc.ledger.join !== undefined) {
+      const ledger = { ...emptyLedger(), ...(sc.ledger || {}), joins: want };
+      delete ledger.join;
+      out = { ...out, ledger };
+    }
+    if (push.has(beat.id)) {
+      if (norm(beat.mapId) && norm(out.mapId) !== norm(beat.mapId)) out = { ...out, mapId: norm(beat.mapId), location: '' };
+      if (beat.targetBudget && BUDGETS[beat.targetBudget] && ledgerOf(out).budget !== beat.targetBudget && ledgerOf(out).budget !== 'turning') {
+        out = { ...out, ledger: { ...emptyLedger(), ...(out.ledger || {}), budget: beat.targetBudget } };
+      }
+    }
+    if (out !== sc) changed = true;
+    return out;
   });
   return changed ? { ...chapter, scenes } : chapter;
 }
 
-// Replace the whole beat list (Generate Beats). A card keeps its place's id, so a row that already exists stays linked to
-// the card at its position and simply shows Out of Sync. Rows with drafted lines are never dropped.
+const syncJoins = (chapter) => syncBeatFields(chapter);
+
+// Replace the whole beat list (Generate Beats). ssarch1: a new card keeps an old card's id ONLY when it is the same card
+// (the same Stage 0 slot id, or the same header), never because it sits at the same position: a card at position 4 that
+// now says something else must not hand its joins to the row that belonged to the old card 4. A row whose card is gone is
+// dropped when it has no lines; a row with drafted lines stays as an orphan until the user restores the beat or deletes it.
 export function setBeats(chapter, list) {
   const old = chapter.pipeline.beats;
+  const used = new Set();
+  const claim = (b) => {
+    if (!b || used.has(b.id)) return null;
+    used.add(b.id);
+    return b.id;
+  };
   const beats = list
     .map((x) => makeBeat(x, 'tmp'))
     .filter((b) => norm(b.header) || beatBullets(b).length)
-    .map((b, i) => ({ ...b, id: old[i]?.id || uid('beat') }));
+    .map((b) => {
+      const bySlot = b.slotId ? old.find((o) => o.slotId === b.slotId && !used.has(o.id)) : null;
+      const head = norm(b.header).toLowerCase();
+      const byHeader = head ? old.find((o) => !used.has(o.id) && norm(o.header).toLowerCase() === head) : null;
+      return { ...b, id: claim(bySlot) || claim(byHeader) || uid('beat') };
+    });
   const keep = new Set(beats.map((b) => b.id));
   const scenes = chapter.scenes.filter((sc) => keep.has(sc.beatId) || (sc.lines || []).length > 0);
-  return syncJoins({ ...withPipeline(chapter, { beats }), scenes });
+  return orderScenes(syncBeatFields({ ...withPipeline(chapter, { beats }), scenes }, beats.map((b) => b.id)));
 }
 
 export function addBeat(chapter, afterId = null, init = {}) {
@@ -802,9 +890,15 @@ export function updateBeat(chapter, beatId, patch) {
       nb.joins = normJoins(p.joins);
       if (nb.joins.length < 2) nb = setEx(nb, 'MULTI_JOIN', false);
     }
+    for (const f of ['mapId', 'targetBudget', 'zone']) {
+      if (!(f in p)) continue;
+      if (p[f] === '' || p[f] === null || p[f] === undefined) delete nb[f];
+      else nb[f] = f === 'zone' ? Number(p[f]) : String(p[f]);
+    }
     return nb;
   });
-  return syncJoins(withPipeline(chapter, { beats }));
+  const pushed = 'mapId' in p || 'targetBudget' in p ? [beatId] : null;
+  return syncBeatFields(withPipeline(chapter, { beats }), pushed);
 }
 
 const ABBREV = /\b(Mr|Mrs|Ms|Dr|St|vs|Jr|Sr)$/;
@@ -944,6 +1038,9 @@ export function applyRow(chapter, beatId, row, maps) {
   const beat = chapter.pipeline.beats.find((b) => b.id === beatId);
   if (!beat) return chapter;
   const r = cleanRow(row);
+  // ssarch1: a card from the Stage 0 spine carries its Map Room and target budget; they win over the model's row.
+  if (norm(beat.mapId)) r.mapId = norm(beat.mapId);
+  if (beat.targetBudget && BUDGETS[beat.targetBudget] && r.budget !== 'turning') r.budget = beat.targetBudget;
   const mapName = (maps || []).find((m) => m.id === r.mapId)?.name || '';
   let next = chapter;
   let sc = next.scenes.find((s) => s.beatId === beatId);
@@ -1079,6 +1176,21 @@ export function setSceneLock(chapter, sceneKey, locked) {
   return mapScenes(chapter, sceneKey, (s) => ({ ...s, draftLocked: Boolean(locked) }));
 }
 
+// Lock Scene (ssarch1): Out of Sync is a WARNING, so locking always works. It keeps every line and stamps the draft as in
+// step with the current Stage 2 and 3 inputs. A row or summary that is itself stale stays amber upstream.
+export function lockSceneNow(chapter, sceneKey) {
+  return setSceneLock(markDraftSynced(chapter, sceneKey), sceneKey, true);
+}
+
+// Wipe Chapter Drafts (ssarch1): clears lines, draftSig, draftLocked, audit and run4 of every scene in the chapter. Stages 0
+// to 3 (spine, beats, rows, summaries) are untouched. Each scene's lines go to its Earlier versions list first.
+export function wipeChapterDrafts(chapter) {
+  return {
+    ...chapter,
+    scenes: chapter.scenes.map((s) => ({ ...s, history: snapshot(s, 'Before Wipe Chapter Drafts'), lines: [], draftSig: '', draftLocked: false, audit: null, run4: null, punchUp: null })),
+  };
+}
+
 // Patches from a rewrite: [{ lineNumber (1-based), speaker, mood, text }]. A locked line is never changed; an empty text deletes the line.
 export function applyLinePatches(chapter, sceneKey, patches, label = 'Before Rewrite') {
   return mapScenes(chapter, sceneKey, (s) => {
@@ -1126,4 +1238,152 @@ export function previousTail(chapter, sceneKey) {
   if (i <= 0) return [];
   const prev = chapter.scenes[i - 1];
   return (prev.lines || []).filter((l) => (l.type || 'dialogue') === 'dialogue').slice(-2);
+}
+
+// ---------------------------------------------------------------------------
+// Stage 0: Chapter Architect (ssarch1)
+// ---------------------------------------------------------------------------
+
+export function setArchitect(chapter, patch) {
+  return withPipeline(chapter, { architect: { ...architectOf(chapter), ...patch } });
+}
+
+// One spine slot as the rest of the app reads it.
+export function normSlot(slot, i = 0) {
+  const joins = normJoins(slot?.joins);
+  const budget = SLOT_BUDGETS.includes(slot?.targetBudget) ? slot.targetBudget : 'standard';
+  return {
+    slotId: String(slot?.slotId || uid('slot')),
+    slotNumber: i + 1,
+    zone: Math.max(1, Math.min(5, Number(slot?.zone) || 1)),
+    mapId: norm(slot?.mapId).replace(/[`"']/g, ''),
+    beatRole: norm(slot?.beatRole),
+    targetBudget: budget,
+    joins,
+    joinOverride: Boolean(slot?.joinOverride),
+    plotTurnSummary: norm(slot?.plotTurnSummary),
+  };
+}
+
+// How many conversations each zone should hold for a chapter of N conversations (largest remainder of the zone shares).
+export function zoneAllocation(n, zones) {
+  const raw = zones.map((z) => z.share * n);
+  const out = raw.map(Math.floor);
+  let left = n - out.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let k = 0; left > 0; k = (k + 1) % order.length, left--) out[order[k][1]]++;
+  return out;
+}
+
+// The spine's advisory and blocked notes, all worked out in code. `maps` is the playable map list.
+//   blocked: a slot whose Map Room is not a playable map id (it stops the hand-off into Stage 1).
+//   warnings: a count outside the tier, more major scenes than the tier allows, more than one join without an override,
+//             zone counts away from the allocation.
+export function spineCheck(architect, maps, zones) {
+  const a = architect || emptyArchitect();
+  const tier = LENGTH_TIERS[a.lengthTier] || LENGTH_TIERS[DEFAULT_LENGTH_TIER];
+  const spine = a.spine || [];
+  const ids = new Set((maps || []).map((m) => m.id));
+  const blockedBySlot = {};
+  const warnings = [];
+  spine.forEach((s, i) => {
+    if (!norm(s.mapId)) blockedBySlot[i] = blocked(`Slot ${i + 1} has no Map Room`, 'Pick a playable room for it');
+    else if (ids.size && !ids.has(norm(s.mapId))) blockedBySlot[i] = blocked(`Slot ${i + 1} Map Room "${s.mapId}" is not in the Playable Maps table`, 'Pick a playable room for it');
+    if (normJoins(s.joins).length > 1 && !s.joinOverride) warnings.push(warning(`Slot ${i + 1} has ${normJoins(s.joins).length} party joins. One join per conversation; press Approve Exception on the slot to keep them`));
+  });
+  if (spine.length && (spine.length < tier.min || spine.length > tier.max)) warnings.push(warning(`The spine has ${spine.length} conversations; the ${tier.label} tier is ${tier.min} to ${tier.max}`));
+  const majors = spine.filter((s) => s.targetBudget === 'major').length;
+  if (majors > tier.majorMax) warnings.push(warning(`${majors} major (5 to 6 line) scenes; the ${tier.label} tier allows ${tier.majorMax}`));
+  if (spine.length && zones) {
+    const want = zoneAllocation(spine.length, zones);
+    const have = zones.map((z) => spine.filter((s) => Number(s.zone) === z.n).length);
+    const off = zones.filter((z, k) => have[k] !== want[k]).map((z, k) => `Zone ${z.n} has ${have[zones.indexOf(z)]}, aim ${want[zones.indexOf(z)]}`);
+    if (off.length) warnings.push(warning(`Zone pacing is uneven (${off.join('; ')})`));
+  }
+  return { blockedBySlot, warnings, blocked: Object.values(blockedBySlot) };
+}
+
+// ---------------------------------------------------------------------------
+// ssarch1 seed fix: the Chapter 1 and Chapter 2 ledger fields that an index-based join sync shifted onto the wrong rows.
+// Matched by sceneId, applied once per chapter (pipeline.fixes.ssarch1), and non-destructive: every signature that was in
+// step before the fix is stamped again after it, so nothing turns Out of Sync because of it.
+// ---------------------------------------------------------------------------
+
+const SEED_FIX = {
+  ch1: {
+    ch1Goal: { joins: ['Grace', 'Rose'], wayfinding: 'Walk with Grace and Rose to Rivituso Row (row)', dropTwentyYears: true },
+    ch1Ellie: { joins: [] },
+    ch1_s14: { joins: ['Deedee'] },
+    ch1Mudling: { joins: [] },
+    ch1Spot: { joins: [] },
+    ch1Pond: { joins: [] },
+    ch1_s15: { joins: [] },
+    ch1End: { endOnLamby: true },
+  },
+  ch2: {
+    ch2_s4: { joins: ['TNB'] },
+    ch2_s7: { joins: ['Nara'] },
+    ch2_s6: { joins: ['Olivia'] },
+  },
+};
+
+export function dropTwentyYears(text) {
+  return String(text || '')
+    .replace(/,?\s*(?:and\s+)?(?:has\s+)?told the story for twenty years/gi, '')
+    .replace(/\btwenty-year,?\s*/gi, '')
+    .replace(/\btwenty years(?: ago)?,?\s*(?:and\s+)?/gi, '')
+    .replace(/\s+([,.])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export function fixSeedData(chapter) {
+  const table = SEED_FIX[chapter?.id];
+  if (!table || chapter?.pipeline?.fixes?.ssarch1) return chapter;
+  if (!(chapter.scenes || []).some((s) => table[s.sceneId])) return chapter;
+  const before = syncReport(chapter);
+  let beats = [...chapter.pipeline.beats];
+  const scenes = chapter.scenes.map((sc) => {
+    const fix = table[sc.sceneId];
+    if (!fix) return sc;
+    let out = { ...sc, ledger: { ...emptyLedger(), ...(sc.ledger || {}) } };
+    if (fix.joins) {
+      out.ledger.joins = [...fix.joins];
+      delete out.ledger.join;
+      beats = beats.map((b) => (b.id === sc.beatId ? (fix.joins.length < 2 ? setEx({ ...b, joins: [...fix.joins] }, 'MULTI_JOIN', false) : { ...b, joins: [...fix.joins] }) : b));
+    }
+    if (fix.wayfinding) out.ledger.wayfinding = fix.wayfinding;
+    if (fix.dropTwentyYears) {
+      out.ledger.singleBeat = dropTwentyYears(out.ledger.singleBeat);
+      out.ledger.newFacts = splitLines(out.ledger.newFacts).map(dropTwentyYears).filter(Boolean);
+      out.summary = dropTwentyYears(out.summary);
+    }
+    if (fix.endOnLamby && !out.draftLocked) {
+      const lines = out.lines || [];
+      let last = -1;
+      lines.forEach((l, i) => {
+        if (/\blamby\b/i.test(l.text || '')) last = i;
+      });
+      const tail = last >= 0 ? lines.slice(last + 1) : [];
+      if (tail.length && !tail.some((l) => l.locked)) out = { ...out, history: snapshot(out, 'Before ssarch1 dedupe (farewell moved to Out of Muffins)'), lines: lines.slice(0, last + 1) };
+    }
+    return out;
+  });
+  let next = { ...chapter, pipeline: { ...chapter.pipeline, beats, fixes: { ...(chapter.pipeline.fixes || {}), ssarch1: new Date().toISOString() } }, scenes };
+  // Stamp again what was in step before.
+  const beatById = new Map(next.pipeline.beats.map((b) => [b.id, b]));
+  next = { ...next, scenes: next.scenes.map((sc, i) => (before[i]?.ledger === 'ok' ? { ...sc, ledgerSig: ledgerInputSig(beatById.get(sc.beatId)) } : sc)) };
+  const states = chainStates(next, priorOf(next));
+  next = {
+    ...next,
+    scenes: next.scenes.map((sc, i) => {
+      const b = before[i] || {};
+      let out = sc;
+      if (b.summary === 'ok') out = { ...out, summarySig: summaryInputSig(out, states[i].in) };
+      if (b.draft === 'locked' || b.draft === 'drafted') out = { ...out, draftSig: draftInputSig(out, states[i].in) };
+      if ((b.audit === 'pass' || b.audit === 'fail') && out.audit) out = { ...out, audit: { ...out.audit, sig: auditInputSig(out, states[i].in) } };
+      return out;
+    }),
+  };
+  return next;
 }

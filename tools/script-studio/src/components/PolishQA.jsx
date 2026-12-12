@@ -107,20 +107,28 @@ function ApprovedList({ ctx }) {
   );
 }
 
-// Style flags of the expanded linter (fourth-wall terms, babe and nickname overuse, AI cadence crutches, repeated openers,
-// staccato lines). They are advice: they never block approval, and Auto-Polish already acted on them when it ran.
+// Every WARNING (Not Blocked) item of the linter (ssarch1): style flags, line budget, narrator and action lines, trait
+// cooldown and the rest. They never block approval; a creative guardrail carries Approve Exception.
 function StyleFlags({ ctx }) {
   const flags = ctx.styleFlags || [];
   if (!flags.length) return null;
+  const allow = (e) => ctx.apply((ch) => (e.exScope === 'line' ? allowLineException(ch, e.sceneKey, e.lineId, e.ex, true) : allowSceneException(ch, e.sceneKey, e.ex, true)));
   return (
-    <section className="max-w-3xl mx-auto bg-amber-950/20 border border-amber-500/30 rounded-xl p-4 space-y-2" data-testid="style-flags">
+    <section className="max-w-3xl mx-auto bg-amber-950/20 border border-amber-500/30 rounded-xl p-4 space-y-2" data-testid="style-flags" data-state="warning">
       <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-        Style flags (<span data-testid="style-flag-count">{flags.length}</span>) <span className="font-normal normal-case text-amber-200/70">advice only, these never block approval</span>
+        WARNING (Not Blocked): <span data-testid="style-flag-count">{flags.length}</span> <span className="font-normal normal-case text-amber-200/70">advisory items, none of them blocks approval</span>
       </h3>
       <ul className="space-y-1">
         {flags.map((f, i) => (
-          <li key={i} className="text-[11px] text-amber-100" data-testid="style-flag" data-code={f.code}>
-            <span className="font-mono text-amber-300">{f.sceneId} L{f.lineIndex + 1}</span> ({f.speaker || 'n/a'}): {f.message}
+          <li key={i} className="flex flex-wrap items-start gap-1.5 text-[11px] text-amber-100" data-testid="style-flag" data-code={f.code}>
+            <span className="flex-1 min-w-[12rem]">
+              <span className="font-mono text-amber-300">{f.sceneId} L{f.lineIndex + 1}</span> ({f.speaker || 'n/a'}) {f.code}: {f.message}
+            </span>
+            {f.ex && (
+              <button type="button" onClick={() => allow(f)} className="shrink-0 px-2 py-0.5 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100" data-testid="allow-exception">
+                Approve Exception
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -137,7 +145,7 @@ function Mechanical({ ctx }) {
           <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-400" />
           <p className="text-base font-bold text-emerald-200">All Clear</p>
           <p className="text-xs text-emerald-200/70">
-            Every drafted line passes the mechanical rules: {MAX_LINE_CHARS} characters or fewer, no em dashes, no narrator or action boxes, no speaker twice in a row, TNB and Nara rules, and the scene line caps.
+            Zero BLOCKED items: no banned or deprecated words, no em dashes, no unknown speaker, no TNB "!" or ALL-CAPS, no empty line, {MAX_LINE_CHARS} characters or fewer, and Nara never speaks. Advisory warnings, if any, are listed below.
           </p>
         </div>
         <StyleFlags ctx={ctx} />
@@ -160,7 +168,7 @@ function Mechanical({ ctx }) {
   return (
     <div className="max-w-3xl mx-auto space-y-4" data-testid="mech-list">
       <p className="text-xs text-slate-400">
-        <strong className="text-rose-300" data-testid="mech-count">{mech.length}</strong> to clear in {groups.length} scene{groups.length === 1 ? '' : 's'}. Fix each line here; the list updates as you type. Red is an engine or canon lock. Yellow is a creative guardrail you may allow.
+        <strong className="text-rose-300" data-testid="mech-count">BLOCKED: {mech.length}</strong> to clear in {groups.length} scene{groups.length === 1 ? '' : 's'}. Fix each line here; the list updates as you type. Every red item breaks an engine or privacy rule. Advisory warnings are listed below and never block.
       </p>
       {groups.map((g) => {
         const scene = chapter.scenes.find((s) => s.id === g.sceneKey);
@@ -193,10 +201,10 @@ function Mechanical({ ctx }) {
                   <ul className="space-y-0.5">
                     {errs.map((e, i) => (
                       <li key={i} className={`flex flex-wrap items-start gap-1.5 text-[11px] ${e.ex ? 'text-amber-300' : 'text-rose-300'}`} data-testid="mech-error" data-code={e.code} data-overridable={Boolean(e.ex)}>
-                        <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> <span className="flex-1 min-w-[12rem]">{e.message}</span>
+                        <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> <span className="flex-1 min-w-[12rem]">BLOCKED: {e.message}</span>
                         {e.ex && (
                           <button type="button" onClick={() => allow(e)} className="shrink-0 px-2 py-0.5 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100" data-testid="allow-exception">
-                            Allow Exception
+                            Approve Exception
                           </button>
                         )}
                       </li>

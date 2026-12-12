@@ -1,11 +1,12 @@
 // Stage 4: Script Draft (Focused Scene Room). Warm, natural spoken dialogue only. One scene on screen at a time.
 // The Writer never gets the whole Vault: each call carries one scene's micro-context (see buildScenePayload).
 import React, { useState, useMemo, useEffect } from 'react';
-import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, Search, ChevronRight, Check, FastForward } from 'lucide-react';
-import { Btn, Drawer, GateBanner, EmptyState, AutoText, INPUT, ExceptionNote, ExceptionPill } from './ui.jsx';
+import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, Search, ChevronRight, Check, FastForward, Eraser } from 'lucide-react';
+import { Btn, Drawer, GateBanner, EmptyState, AutoText, INPUT, ExceptionNote, ExceptionPill, WarningBanner, BlockedBadge, WarningPill, warningText } from './ui.jsx';
 import { VALID_MOODS, VALID_POSES, MAX_LINE_CHARS, PAYLOAD_TOKEN_TARGET, EXCEPTIONS } from '../lib/constants.js';
 import { uid } from '../lib/util.js';
-import { lintLine, spokenCount } from '../lib/lint.js';
+import { lintScene, spokenCount } from '../lib/lint.js';
+import { cooldownFor } from '../lib/context.js';
 import {
   roomLabel,
   budgetOf,
@@ -17,12 +18,14 @@ import {
   markDraftSynced,
   keepCurrentLines,
   setSceneLock,
+  lockSceneNow,
+  wipeChapterDrafts,
   hasEx,
   isProtectedLine,
   allowSceneException,
   allowLineException,
 } from '../lib/pipeline.js';
-import { ABOUT_LINE_COUNT } from '../lib/critic.js';
+import { ABOUT_LINE_COUNT } from '../lib/gates.js';
 import { runDraft, runRewrite, scenePayload } from '../lib/runners.js';
 import { LENS_CUSTOM_MAX, lensGroups, lensSelectValue, presetLens, customLens } from '../lib/lens.js';
 import { parseLensBank } from '../lib/context.js';
@@ -39,24 +42,53 @@ const DOT = {
   stale: ['Out of Sync', 'bg-amber-400'],
 };
 
-// One sentence about what Auto-Polish did, for the toast after a run.
+// One sentence about what the refinement loop did, for the toast after a run.
 function polishNote(run) {
-  if (!run || !run.polish.on) return ' Auto-Polish is off.';
-  const p = run.polish;
-  if (p.error) return ` Auto-Polish skipped: ${p.error}`;
-  if (p.rejected) return ` Auto-Polish was not applied (${p.rejected}).`;
-  const n = run.telemetry.modified;
-  return ` Auto-Polish (${p.model}) changed ${n} line${n === 1 ? '' : 's'}.`;
+  if (!run || !run.polish?.on) return ' The refinement loop is off (Checkpoint A only).';
+  const its = run.iterations || [];
+  if (run.exit === 'passed') return ` Passed all three checkpoints in ${its.length} iteration${its.length === 1 ? '' : 's'}.`;
+  const warns = (run.showrunnerNotes || []).length;
+  return ` Kept iteration ${run.chosen} of ${its.length}${warns ? ` with ${warns} warning${warns === 1 ? '' : 's'} (not blocked)` : ''}.`;
 }
 
 const CHAIN = [
-  ['beat', 'Beat'],
-  ['prevRead', 'Previous speaker'],
-  ['knowledgeState', 'Knows'],
-  ['sceneGoalStep', 'Goal step'],
-  ['relationshipFraming', 'Relationship'],
-  ['concreteDetails', 'Concrete details'],
+  ['lineJob', 'Line job'],
+  ['knowledgeAndClarity', 'Knowledge and clarity'],
 ];
+
+// The chapter-level Refinement Telemetry strip: loops per scene and the defect codes the loop met (ssarch1).
+function RefinementTelemetry({ scenes }) {
+  const runs = scenes.map((s) => s.run4).filter((r) => r && Array.isArray(r.iterations) && r.iterations.length);
+  if (!runs.length) return null;
+  const loops = runs.reduce((n, r) => n + r.iterations.length, 0);
+  const passed = runs.filter((r) => r.exit === 'passed').length;
+  const codes = new Map();
+  for (const r of runs) {
+    for (const it of r.iterations) {
+      for (const e of [...(it.a?.hard || []), ...(it.a?.soft || []), ...(it.b?.defects || []), ...(it.c?.defects || [])]) codes.set(e.code, (codes.get(e.code) || 0) + 1);
+    }
+  }
+  const top = [...codes.entries()].sort((a, b) => b[1] - a[1]);
+  const cost = runs.reduce((t, r) => (r.telemetry?.cost === null || r.telemetry?.cost === undefined ? t : t + r.telemetry.cost), 0);
+  return (
+    <div className="rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-2.5 text-[11px] text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-1" data-testid="refinement-telemetry">
+      <span className="font-semibold text-slate-100">Refinement Telemetry</span>
+      <span>
+        {runs.length} scene{runs.length === 1 ? '' : 's'} refined · average <strong data-testid="avg-loops">{(loops / runs.length).toFixed(1)}</strong> loops per scene · {passed} passed all checkpoints, {runs.length - passed} kept with warnings
+      </span>
+      <span>Estimated cost {money(cost)}</span>
+      {top.length > 0 && (
+        <span className="flex flex-wrap gap-1" data-testid="defect-codes">
+          {top.slice(0, 10).map(([c, n]) => (
+            <span key={c} className="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-[10px]">
+              {c} {n}
+            </span>
+          ))}
+        </span>
+      )}
+    </div>
+  );
+}
 
 // Copies text to the clipboard. Falls back to a hidden text box where the Clipboard API is blocked (older Safari, http).
 async function copyText(text) {
@@ -123,14 +155,10 @@ function PayloadActions({ scene, run, fallbackRequest, toast }) {
   );
 }
 
-// An amber banner when the Critic found the locked Stage 2 or 3 plan fighting State Carried In or a relationship.
-function ConflictBanner({ text, testId }) {
+// An amber WARNING when Checkpoint C found the locked Stage 2 or 3 plan fighting State Carried In or a relationship.
+function ConflictBanner({ text, testId, onDismiss }) {
   if (!text) return null;
-  return (
-    <div className="rounded-lg border border-amber-400/60 bg-amber-900/40 px-3 py-2 text-xs text-amber-100" data-testid={testId}>
-      <strong>Summary conflict:</strong> {text} <span className="text-amber-200/80">Adjust the Stage 2 row or the Stage 3 summary, then draft again.</span>
-    </div>
-  );
+  return <WarningBanner text={`Summary conflict: ${text} Adjust the Stage 2 row or the Stage 3 summary, then draft again`} testId={testId} actions={onDismiss ? [{ label: 'Dismiss', onClick: onDismiss, testId: 'dismiss-conflict' }] : []} />;
 }
 
 // What the last run did: the Writer's per-line chain, the linter, the Critic's notes and the run telemetry.
@@ -155,8 +183,8 @@ function RunInfo({ run }) {
             </tr>
           </thead>
           <tbody>
-            {t.calls.map((c) => (
-              <tr key={c.role} data-testid="telemetry-call">
+            {t.calls.map((c, ci) => (
+              <tr key={`${c.role}-${ci}`} data-testid="telemetry-call">
                 <td>{c.role}</td>
                 <td className="font-mono">{c.model}</td>
                 <td className="text-right font-mono" data-testid="tel-input">{tok(c.usage.input + c.usage.cacheWrite)}</td>
@@ -169,61 +197,101 @@ function RunInfo({ run }) {
         </table>
         <div data-testid="tel-summary">
           Estimated run cost <strong data-testid="tel-cost">{money(t.cost)}</strong>
-          {t.unpriced.length ? ` (not priced: ${t.unpriced.join(', ')})` : ''} · Linter flags <strong data-testid="tel-flags">{t.flagCount}</strong> (<span data-testid="tel-flags-after">{t.flagsAfter ?? t.flagCount}</span> after polish) · Critic changed <strong data-testid="tel-modified">{t.modified}</strong> of {t.spoken} lines
+          {t.unpriced.length ? ` (not priced: ${t.unpriced.join(', ')})` : ''} · Checkpoint A items <strong data-testid="tel-flags">{t.flagCount}</strong> (<span data-testid="tel-flags-after">{t.flagsAfter ?? t.flagCount}</span> on the kept iteration) · the loop changed <strong data-testid="tel-modified">{t.modified}</strong> of {t.spoken} lines
           {t.saved ? ` · caching saved about ${money(t.saved)}` : ''}
         </div>
       </div>
 
       <ConflictBanner text={run.summaryConflict} testId="run-summary-conflict" />
 
-      {run.budgetWarning && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="run-budget-warning">
-          <strong>Budget warning:</strong> {run.budgetWarning}
-        </div>
-      )}
+      {run.budgetWarning && <WarningBanner text={`Budget: ${run.budgetWarning}`} testId="run-budget-warning" />}
 
-      <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 px-3 py-2 text-xs text-violet-100 space-y-1" data-testid="run-polish">
-        <div className="font-semibold">Showrunner Critic (Auto-Polish)</div>
-        {!run.polish.on && <div className="text-[11px] text-violet-200/80">Off. The Writer's draft stands as written.</div>}
-        {run.polish.error && <div className="text-[11px] text-amber-200" data-testid="run-polish-error">Skipped: {run.polish.error}. The draft was kept.</div>}
-        {run.polish.rejected && <div className="text-[11px] text-amber-200">Not applied: {run.polish.rejected}. The draft was kept.</div>}
-        {(run.blocked || []).length > 0 ? (
-          <div className="text-[11px] text-amber-200" data-testid="run-blocked">
-            Post-Critic guard kept the Writer line: {run.blocked.map((b) => `L${b.lineNumber} (${b.code})`).join(', ')}.
-          </div>
+      <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 px-3 py-2 text-xs text-violet-100 space-y-1.5" data-testid="run-polish">
+        <div className="font-semibold">Refinement loop {run.polish?.on ? `(${(run.iterations || []).length} iteration${(run.iterations || []).length === 1 ? '' : 's'}, ${run.exit === 'passed' ? 'passed' : `kept iteration ${run.chosen}`})` : '(off: Checkpoint A only)'}</div>
+        {(run.iterations || []).length > 0 ? (
+          <table className="w-full text-[11px]" data-testid="run-iterations">
+            <thead>
+              <tr className="text-violet-300/80 text-left">
+                <th>#</th>
+                <th>A blocked</th>
+                <th>A warnings</th>
+                <th>B</th>
+                <th>C</th>
+                <th className="text-right">Rank</th>
+              </tr>
+            </thead>
+            <tbody>
+              {run.iterations.map((it) => (
+                <tr key={it.n} className={it.n === run.chosen ? 'text-white font-semibold' : ''} data-testid="run-iteration">
+                  <td>{it.n}{it.n === run.chosen ? ' kept' : ''}</td>
+                  <td>{it.a?.hard?.length || 0}</td>
+                  <td>{it.a?.soft?.length || 0}</td>
+                  <td>{it.b?.skipped ? 'skipped' : it.b?.error ? 'error' : it.b?.passed ? 'pass' : `${(it.b?.defects || []).length} defects`}</td>
+                  <td>{it.c?.skipped ? 'skipped' : it.c?.error ? 'error' : `${it.c?.passed ? 'pass' : `${(it.c?.defects || []).length} defects`}, ${it.c?.score ?? 0}/10`}</td>
+                  <td className="text-right font-mono">{it.rank}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         ) : (
-          run.polish.reverted.length > 0 && <div className="text-[11px] text-amber-200">Put back to the draft (the polish broke a hard rule): {run.polish.reverted.map((n) => `L${n}`).join(', ')}.</div>
+          <div className="text-[11px] text-violet-200/80">This run was saved before the refinement loop.</div>
         )}
-        {run.polish.ran && (
-          run.showrunnerNotes.length ? (
-            <ul className="list-disc pl-4 text-[11px] space-y-0.5" data-testid="run-notes">
-              {run.showrunnerNotes.map((n, i) => (
-                <li key={i}>{n}</li>
+        {(run.iterations || []).map((it) =>
+          [...(it.b?.defects || []).map((d) => ['B', d]), ...(it.c?.defects || []).map((d) => ['C', d])].length ? (
+            <div key={`d${it.n}`} className="text-[11px] text-violet-200/90" data-testid="run-defects">
+              <span className="font-semibold">Iteration {it.n}:</span>{' '}
+              {[...(it.b?.defects || []).map((d) => `B L${d.lineNumber} ${d.code}`), ...(it.c?.defects || []).map((d) => `C L${d.lineNumber} ${d.code}`)].join(' · ')}
+            </div>
+          ) : null
+        )}
+        {(run.attemptLedger || []).length > 0 && (
+          <details className="text-[11px] text-violet-200/90" data-testid="run-ledger">
+            <summary className="cursor-pointer">Attempt ledger ({run.attemptLedger.length} rejected phrasings)</summary>
+            <ul className="list-disc pl-4 space-y-0.5 mt-1">
+              {run.attemptLedger.map((a, i) => (
+                <li key={i}>
+                  Iteration {a.iteration} L{a.lineNumber} {a.speaker} [{(a.codes || []).join(', ')}]: {a.text}
+                </li>
               ))}
             </ul>
-          ) : (
-            <div className="text-[11px] text-violet-200/80" data-testid="run-notes-none">The Critic changed nothing.</div>
-          )
+          </details>
         )}
       </div>
 
+      {(run.showrunnerNotes || []).length > 0 && (
+        <ul className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] text-amber-100 space-y-0.5" data-testid="run-notes">
+          {run.showrunnerNotes.map((n, i) => (
+            <li key={i}>{warningText(n)}</li>
+          ))}
+        </ul>
+      )}
+
       <div className="rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2 text-xs space-y-1" data-testid="run-flags">
-        <div className="font-semibold text-slate-200">Linter (Step 3), before polish</div>
-        {run.flags.length ? (
+        <div className="font-semibold text-slate-200">Checkpoint A on the kept iteration</div>
+        {(run.flagsAfter || []).length ? (
           <ul className="text-[11px] space-y-0.5">
-            {run.flags.map((f, i) => (
+            {run.flagsAfter.map((f, i) => (
               <li key={i} className={f.severity === 'error' ? 'text-rose-300' : 'text-amber-200'} data-testid="run-flag">
-                L{f.lineNumber} {f.severity === 'error' ? 'ERROR' : 'flag'} {f.code}: {f.message}
+                L{f.lineNumber} {f.severity === 'error' ? 'BLOCKED' : 'WARNING (Not Blocked)'} {f.code}: {f.message}
               </li>
             ))}
           </ul>
         ) : (
-          <div className="text-[11px] text-emerald-300" data-testid="run-flags-none">No errors, no flags.</div>
+          <div className="text-[11px] text-emerald-300" data-testid="run-flags-none">No BLOCKED items, no warnings.</div>
         )}
       </div>
 
+      {run.scenePlan && (
+        <div className="rounded-lg border border-slate-700 bg-slate-950/50 px-3 py-2 text-[11px] text-slate-300 space-y-0.5" data-testid="run-scene-plan">
+          <div className="font-semibold text-slate-200 text-xs">Writer scene plan</div>
+          <div><span className="text-slate-500">Conversational spine:</span> {run.scenePlan.conversationalSpine || '(empty)'}</div>
+          <div><span className="text-slate-500">Comedic turn:</span> {run.scenePlan.comedicTurn || '(empty)'}</div>
+          <div><span className="text-slate-500">Fact pacing:</span> {run.scenePlan.factPacing || '(empty)'}</div>
+        </div>
+      )}
+
       <div className="space-y-2" data-testid="run-chain">
-        <div className="text-xs font-semibold text-slate-200">Writer reasoning chain, per line (genericLine, then referenceQuote, then the raw draft)</div>
+        <div className="text-xs font-semibold text-slate-200">Writer chain, per line (line job, knowledge and clarity, referenceQuote, then the raw draft)</div>
         {run.chain.map((c) => (
           <div key={c.lineNumber} className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2 text-xs" data-testid="chain-line">
             <div className="text-slate-200">
@@ -235,9 +303,6 @@ function RunInfo({ run }) {
                   <span className="text-slate-500">{label}:</span> {c[k] || '(empty)'}
                 </div>
               ))}
-              <div data-testid="chain-generic">
-                <span className="text-slate-500">genericLine:</span> {c.genericLine || '(empty)'}
-              </div>
               <div data-testid="chain-quote">
                 <span className="text-slate-500">&rarr; referenceQuote:</span> {c.referenceQuote || '(empty)'}
               </div>
@@ -246,7 +311,7 @@ function RunInfo({ run }) {
               </div>
               {c.final !== c.raw && (
                 <div data-testid="chain-final">
-                  <span className="text-slate-500">&rarr; after polish:</span> {c.final}
+                  <span className="text-slate-500">&rarr; kept iteration:</span> {c.final}
                 </div>
               )}
             </div>
@@ -306,6 +371,10 @@ export default function ScriptDraft({ ctx }) {
   const locked = Boolean(scene.draftLocked);
   const upstreamOk = rep.ledger === 'ok' && rep.summary === 'ok';
   const anyLineLocked = scene.lines.some((l) => isProtectedLine(l));
+  // ssarch1: the linter on this scene as the loop sees it (WHO & WHY and the chapter trait cooldown included). Red is
+  // BLOCKED, amber is a WARNING; a guardrail with Approve Exception is shown as its own note.
+  const sceneLint = lintScene(scene.lines, bannedWords, { budgetMax: budget.max, chapterNumber: chapter.number, budgetApproved: hasEx(scene, 'LINE_BUDGET'), speakers: speakersOf(scene), cooldown: cooldownFor(chapter, scene.id).groups });
+  const lintAt = (idx) => sceneLint.filter((e) => e.lineIndex === idx && !['LINE_BUDGET', 'LINE_CAP_HARD', 'SECOND_LONG_SCENE'].includes(e.code));
 
   const editScene = (fn) => ctx.apply((ch) => ({ ...ch, scenes: ch.scenes.map((s) => (s.id === scene.id ? fn(s) : s)) }));
   const updateLine = (lineId, patch) => editScene((s) => ({ ...s, lines: s.lines.map((l) => (l.id === lineId ? { ...l, ...patch } : l)) }));
@@ -356,23 +425,38 @@ export default function ScriptDraft({ ctx }) {
     ctx.run(`Stage 4: rewriting the unlocked lines of ${scene.sceneId}...`, async () => {
       const st = ctx.getState();
       const r = await runRewrite({ api: ctx.api, vaultDocs: st.vaultDocs, chapter: ctx.getChapter(), sceneKey: scene.id, dials: ctx.dials, bannedWords, direction: dirOf(scene.id) });
-      ctx.apply((ch) => {
-        const next = markDraftSynced(applyLinePatches(ch, scene.id, r.patches), scene.id);
-        return r.run ? setRunInfo(next, scene.id, r.run) : next;
-      });
-      ctx.toast(`Rewrote ${r.patches.length} unlocked line${r.patches.length === 1 ? '' : 's'}. Locked lines were not touched.${r.run ? polishNote(r.run) : ''}`);
+      // The loop returns the whole scene; every [LOCKED] line in it is the scene's own line object, untouched.
+      ctx.apply((ch) => setRunInfo(applyDraft(ch, scene.id, r.lines, 'Before Rewrite'), scene.id, r.run));
+      ctx.toast(`Rewrote ${r.changed} unlocked line${r.changed === 1 ? '' : 's'}. Locked lines were not touched.${polishNote(r.run)}`);
     });
 
+  // Lock Scene never waits on a WARNING: an Out of Sync scene is locked with every line kept and stamped in step.
   const toggleLock = () => {
-    if (!locked && rep.draft === 'stale') {
-      // Lock Scene on an Out of Sync scene keeps every line and stamps it as in step with the current Stage 2 and 3 state.
-      if (!upstreamOk) return ctx.setError(`${scene.sceneId} is Out of Sync because its row or summary is stale. Bring them up to date in Stages 2 and 3 first.`);
-      ctx.apply((ch) => setSceneLock(keepCurrentLines(ch, scene.id), scene.id, true));
-      return ctx.toast(`${scene.sceneId} locked and marked in sync. No line was changed.`);
+    if (!locked) {
+      ctx.apply((ch) => lockSceneNow(ch, scene.id));
+      return ctx.toast(
+        rep.draft === 'stale'
+          ? upstreamOk
+            ? `${scene.sceneId} locked and marked in sync. No line was changed.`
+            : `${scene.sceneId} locked. WARNING (Not Blocked): its row or summary is still Out of Sync in Stage 2 or 3.`
+          : `${scene.sceneId} locked. It is ready for Polish & QA.`
+      );
     }
-    ctx.apply((ch) => setSceneLock(ch, scene.id, !locked));
-    return ctx.toast(locked ? `${scene.sceneId} unlocked.` : `${scene.sceneId} locked. It is ready for Polish & QA.`);
+    ctx.apply((ch) => setSceneLock(ch, scene.id, false));
+    return ctx.toast(`${scene.sceneId} unlocked.`);
   };
+
+  const drafted = scenes.filter((s) => (s.lines || []).length || s.draftLocked || s.run4).length;
+  const wipe = () =>
+    ctx.confirm({
+      title: 'Wipe Chapter Drafts?',
+      message: `This clears the lines, locks, audits and run data of all ${scenes.length} scenes in ${chapter.label} (${drafted} have a draft). Stages 0 to 3 (spine, beats, rows, summaries) are kept, and each scene's old lines stay under Earlier versions.`,
+      confirmLabel: 'Wipe Chapter Drafts',
+      onConfirm: () => {
+        ctx.apply((ch) => wipeChapterDrafts(ch));
+        ctx.toast(`Wiped the drafts of ${chapter.label}. Stages 0 to 3 were not touched.`);
+      },
+    });
 
   const restore = (snapId) => {
     const snap = (scene.history || []).find((h) => h.id === snapId);
@@ -384,15 +468,13 @@ export default function ScriptDraft({ ctx }) {
   return (
     <div className="space-y-4" data-testid="stage-draft">
       <GateBanner gate={gate} />
+      <RefinementTelemetry scenes={scenes} />
       {keepable > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2" data-testid="draft-chapter-outofsync">
-          <span>
-            Out of Sync: {sync.filter((r) => r.draft === 'stale').length} drafted scene{sync.filter((r) => r.draft === 'stale').length === 1 ? '' : 's'} changed upstream after the lines were written. The lines are kept.
-          </span>
-          <Btn kind="warn" icon={Check} onClick={() => { ctx.apply((ch) => keepCurrentLines(ch)); ctx.toast(`Marked ${keepable} scene${keepable === 1 ? '' : 's'} in sync. No line was changed.`); }} data-testid="keep-all-lines">
-            Keep Current Lines (Mark Synced)
-          </Btn>
-        </div>
+        <WarningBanner
+          text={`Out of Sync: ${sync.filter((r) => r.draft === 'stale').length} drafted scene${sync.filter((r) => r.draft === 'stale').length === 1 ? '' : 's'} changed upstream after the lines were written. The lines are kept`}
+          testId="draft-chapter-outofsync"
+          actions={[{ label: 'Keep Current Lines (Mark Synced)', testId: 'keep-all-lines', onClick: () => { ctx.apply((ch) => keepCurrentLines(ch)); ctx.toast(`Marked ${keepable} scene${keepable === 1 ? '' : 's'} in sync. No line was changed.`); } }]}
+        />
       )}
       <div className="grid grid-cols-1 md:grid-cols-[12.5rem_1fr] gap-4">
         {/* Slim left rail */}
@@ -453,11 +535,27 @@ export default function ScriptDraft({ ctx }) {
               {scene.summary || 'No functional summary yet (Stage 3).'}
             </p>
           </header>
-          <ConflictBanner text={hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4?.summaryConflict || '') ? '' : scene.run4?.summaryConflict} testId="summary-conflict" />
-          {scene.run4?.budgetWarning && !(hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4.budgetWarning)) && (
-            <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200" data-testid="budget-warning">
-              <strong>Showrunner says:</strong> {scene.run4.budgetWarning}
-            </div>
+          <ConflictBanner
+            text={scene.run4?.conflictDismissed || (hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4?.summaryConflict || '')) ? '' : scene.run4?.summaryConflict}
+            testId="summary-conflict"
+            onDismiss={() => editScene((s) => ({ ...s, run4: { ...s.run4, conflictDismissed: true } }))}
+          />
+          {scene.run4?.budgetWarning && !scene.run4?.budgetDismissed && !(hasEx(scene, 'LINE_BUDGET') && ABOUT_LINE_COUNT.test(scene.run4.budgetWarning)) && (
+            <WarningBanner
+              text={`budgetWarning: ${scene.run4.budgetWarning}`}
+              testId="budget-warning"
+              actions={[
+                { label: 'Approve Exception', testId: 'budget-approve', onClick: () => ctx.apply((ch) => allowSceneException(ch, scene.id, 'LINE_BUDGET', true)) },
+                { label: 'Dismiss', testId: 'budget-dismiss', onClick: () => editScene((s) => ({ ...s, run4: { ...s.run4, budgetDismissed: true } })) },
+              ]}
+            />
+          )}
+          {scene.run4 && scene.run4.exit && scene.run4.exit !== 'passed' && (scene.run4.showrunnerNotes || []).length > 0 && !scene.run4.notesDismissed && (
+            <WarningBanner
+              text={`The refinement loop kept iteration ${scene.run4.chosen} of ${(scene.run4.iterations || []).length} with ${scene.run4.showrunnerNotes.length} open item${scene.run4.showrunnerNotes.length === 1 ? '' : 's'}. See Inspect Payload. Lock Scene and editing stay open`}
+              testId="loop-warning"
+              actions={[{ label: 'Dismiss', testId: 'loop-dismiss', onClick: () => editScene((s) => ({ ...s, run4: { ...s.run4, notesDismissed: true } })) }]}
+            />
           )}
 
           {count > budget.max && !hasEx(scene, 'LINE_BUDGET') && (
@@ -474,17 +572,14 @@ export default function ScriptDraft({ ctx }) {
           )}
 
           {rep.draft === 'stale' && (
-            <div className="rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2" data-testid="draft-outofsync">
-              <span>
-                Out of Sync: this scene's beat, row or summary changed after these lines were written. The lines are kept.
-                {!upstreamOk && ' Bring its row and summary up to date in Stages 2 and 3 first.'}
-              </span>
-              {upstreamOk && (
-                <Btn kind="warn" icon={Check} onClick={() => ctx.apply((ch) => keepCurrentLines(ch, scene.id))} data-testid="mark-draft-synced">
-                  Keep Current Lines (Mark Synced)
-                </Btn>
-              )}
-            </div>
+            <WarningBanner
+              text={`Out of Sync: this scene's beat, row or summary changed after these lines were written. The lines are kept.${upstreamOk ? '' : ' Its row or summary is itself stale in Stage 2 or 3; Lock Scene still works'}`}
+              testId="draft-outofsync"
+              actions={[
+                ...(upstreamOk ? [{ label: 'Keep Current Lines (Mark Synced)', testId: 'mark-draft-synced', onClick: () => ctx.apply((ch) => keepCurrentLines(ch, scene.id)) }] : []),
+                ...(!locked ? [{ label: 'Lock Scene', testId: 'lock-from-warning', onClick: toggleLock }] : []),
+              ]}
+            />
           )}
 
           {/* Dialogue stack */}
@@ -497,9 +592,10 @@ export default function ScriptDraft({ ctx }) {
               {scene.lines.map((line, idx) => {
                 const isDialogue = (line.type || 'dialogue') === 'dialogue';
                 const len = (line.text || '').length;
-                const all = lintLine(line, bannedWords).filter((w) => w.severity === 'error');
-                const warnings = all.filter((w) => !w.ex);
-                const guard = all.find((w) => w.ex);
+                const all = lintAt(idx);
+                const blockedHere = all.filter((w) => !w.soft);
+                const warnings = all.filter((w) => w.soft && !w.ex);
+                const guard = all.find((w) => w.ex === 'ACTION_LINE');
                 const guardOk = guard && hasEx(line, guard.ex);
                 const hot = ctx.highlight && ctx.highlight.sceneId === scene.id && ctx.highlight.idx === idx;
                 const frozen = locked || line.locked;
@@ -630,12 +726,13 @@ export default function ScriptDraft({ ctx }) {
                         <ExceptionPill label={EXCEPTIONS[guard.ex]} onUndo={() => ctx.apply((ch) => allowLineException(ch, scene.id, line.id, guard.ex, false))} />
                       </div>
                     )}
-                    {warnings.length > 0 && (
+                    {(blockedHere.length > 0 || warnings.length > 0) && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
+                        {blockedHere.map((w, wi) => (
+                          <BlockedBadge key={`b${wi}`} text={`${w.code}: ${w.message}`} testId="line-blocked" />
+                        ))}
                         {warnings.map((w, wi) => (
-                          <span key={wi} className="px-2 py-0.5 rounded text-[11px] font-medium border bg-rose-500/15 text-rose-300 border-rose-500/30">
-                            {w.message}
-                          </span>
+                          <WarningPill key={`w${wi}`} text={`${w.code}: ${w.message}`} testId="line-warning" />
                         ))}
                       </div>
                     )}
@@ -650,7 +747,7 @@ export default function ScriptDraft({ ctx }) {
               <button type="button" onClick={() => addLine(scene.lines.length - 1)} className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-indigo-300" data-testid="add-line">
                 <Plus className="w-3 h-3" /> Add a line by hand
               </button>
-              <button type="button" onClick={() => addLine(scene.lines.length - 1, 'action')} className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-amber-300" data-testid="add-action-line" title="Action and narrator lines are a guardrail: the line asks for Allow Exception">
+              <button type="button" onClick={() => addLine(scene.lines.length - 1, 'action')} className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-amber-300" data-testid="add-action-line" title="Action and narrator lines are a guardrail: the line asks for Approve Exception">
                 <Plus className="w-3 h-3" /> Add an action line by hand
               </button>
             </div>
@@ -741,12 +838,15 @@ export default function ScriptDraft({ ctx }) {
                 disabled={busy || !gate.ok || locked || anyLineLocked}
                 onClick={draftScene}
                 data-testid="draft-scene"
-                title={gate.reason || (locked ? 'Unlock the scene first' : anyLineLocked ? 'Some lines are locked or are approved exceptions: use Rewrite Unlocked Lines' : '')}
+                title={gate.reason || (locked ? 'BLOCKED: The scene is locked. Press Unlock Scene first.' : anyLineLocked ? 'BLOCKED: Draft Scene would replace locked lines. Use Rewrite Unlocked Lines.' : '')}
               >
                 Draft Scene
               </Btn>
               <Btn icon={RefreshCw} disabled={busy || !gate.ok || locked || scene.lines.length === 0} onClick={rewrite} data-testid="rewrite-unlocked" title={gate.reason}>
                 Rewrite Unlocked Lines
+              </Btn>
+              <Btn kind="danger" icon={Eraser} disabled={busy || drafted === 0} onClick={wipe} data-testid="wipe-chapter-drafts" title="Clear every scene's lines, locks, audits and run data in this chapter. Stages 0 to 3 are kept.">
+                Wipe Chapter Drafts
               </Btn>
               {(scene.history || []).length > 0 && !locked && (
                 <select
@@ -794,6 +894,9 @@ export default function ScriptDraft({ ctx }) {
               <div className="font-semibold">Step 1: Micro-Context Assembly (local code, 0 tokens)</div>
               <div data-testid="payload-relationship">Relationship entries: {payload.ok.context.relationship.entries.length ? payload.ok.context.relationship.entries.map((e) => e.key).join('; ') : 'none for this cast'} ({payload.ok.context.relationship.entries.length} of {payload.ok.context.relationship.total})</div>
               <div data-testid="payload-archetypes">Archetype quotes: {payload.ok.context.lens.archetypes.length ? payload.ok.context.lens.archetypes.map((a) => a.label).join(', ') : 'none'}</div>
+              <div data-testid="payload-cooldown">
+                Trait cooldown: {payload.ok.cooldown?.groups?.length ? `${payload.ok.cooldown.groups.map((g) => `${g.speaker} ${g.label}`).join('; ')} (${payload.ok.cooldown.removed} profile sentence${payload.ok.cooldown.removed === 1 ? '' : 's'} cut for this scene)` : 'none cooled for this scene'}
+              </div>
               {payload.ok.context.missing.map((m) => (
                 <div key={m} className="text-amber-200" data-testid="payload-missing">{m}</div>
               ))}

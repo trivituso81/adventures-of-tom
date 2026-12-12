@@ -25,7 +25,7 @@ export function diagnosticSummary({ scene, run }) {
   if (run?.at) out.push(`Run: ${run.mode === 'rewrite' ? 'Rewrite Unlocked Lines' : 'Draft Scene'}, ${run.at}`);
   out.push('');
 
-  out.push('FINAL POLISHED LINES');
+  out.push('FINAL LINES (kept iteration)');
   const lines = finalLinesOf(scene, run);
   if (lines.length) lines.forEach((l, i) => out.push(`  L${i + 1} ${l.speaker}${l.mood && l.mood !== 'none' ? ` (${l.mood})` : ''}: ${clean(l.text)}`));
   else out.push('  (no lines)');
@@ -44,46 +44,66 @@ export function diagnosticSummary({ scene, run }) {
   }
   out.push(`  Total tokens: input ${tok((tot.input || 0) + (tot.cacheWrite || 0))}, cached ${tok(tot.cacheRead)}, output ${tok(tot.output)}`);
   out.push(`  Estimated cost ${money(t.cost)}${t.unpriced && t.unpriced.length ? ` (not priced: ${t.unpriced.join(', ')})` : ''}, cache savings ${money(t.saved)}`);
-  out.push(`  Linter flags: ${t.flagCount ?? 0} before polish, ${t.flagsAfter ?? t.flagCount ?? 0} after polish`);
-  out.push(`  Lines changed by the Critic: ${t.modified ?? 0} of ${t.spoken ?? lines.length}`);
+  out.push(`  Checkpoint A items: ${t.flagCount ?? 0} on the Writer draft, ${t.flagsAfter ?? t.flagCount ?? 0} on the kept iteration`);
+  out.push(`  Lines changed by the refinement loop: ${t.modified ?? 0} of ${t.spoken ?? lines.length}`);
   out.push('');
 
   if (run.summaryConflict) {
-    out.push(`SUMMARY CONFLICT: ${clean(run.summaryConflict)}`);
+    out.push(`WARNING (Not Blocked): SUMMARY CONFLICT: ${clean(run.summaryConflict)}`);
     out.push('');
   }
   if (run.budgetWarning) {
-    out.push(`BUDGET WARNING: ${clean(run.budgetWarning)}`);
+    out.push(`WARNING (Not Blocked): BUDGET: ${clean(run.budgetWarning)}`);
     out.push('');
   }
 
-  const p = run.polish || {};
-  out.push('SHOWRUNNER CRITIC NOTES');
-  if (!p.on) out.push('  Auto-Polish was off.');
-  else if (p.error) out.push(`  Skipped: ${clean(p.error)}`);
-  else if (p.rejected) out.push(`  Not applied: ${clean(p.rejected)}`);
-  else if (!(run.showrunnerNotes || []).length) out.push('  The Critic changed nothing.');
+  out.push('REFINEMENT LOOP');
+  const its = run.iterations || [];
+  if (!its.length) out.push('  (this run was saved before the refinement loop)');
+  for (const it of its) {
+    const b = it.b?.skipped ? 'B skipped' : it.b?.error ? `B error (${clean(it.b.error)})` : `B ${it.b?.passed ? 'pass' : `${(it.b?.defects || []).length} defects`}`;
+    const c = it.c?.skipped ? 'C skipped' : it.c?.error ? `C error (${clean(it.c.error)})` : `C ${it.c?.passed ? 'pass' : `${(it.c?.defects || []).length} defects`}, score ${it.c?.score ?? 0}/10`;
+    out.push(`  Iteration ${it.n}${it.n === run.chosen ? ' (KEPT)' : ''}: A ${it.a?.hard?.length || 0} blocked, ${it.a?.soft?.length || 0} warnings; ${b}; ${c}; rank ${it.rank}`);
+    for (const d of it.b?.defects || []) out.push(`    B L${d.lineNumber} ${d.code}: ${clean(d.reason)}`);
+    for (const d of it.c?.defects || []) out.push(`    C L${d.lineNumber} ${d.code}: ${clean(d.reason)}`);
+  }
+  if (its.length) out.push(`  Exit: ${run.exit === 'passed' ? 'all three checkpoints passed' : `loop cap reached, kept iteration ${run.chosen}`}`);
+  out.push('');
+
+  out.push('WARNINGS (NOT BLOCKED)');
+  if (!(run.showrunnerNotes || []).length) out.push('  (none)');
   (run.showrunnerNotes || []).forEach((n) => out.push(`  - ${clean(n)}`));
   out.push('');
 
-  out.push('STEP 3 LINTER FLAGS (Writer draft)');
+  out.push('CHECKPOINT A (Writer draft)');
   out.push(...flagLines(run.flags));
   out.push('');
-  out.push('POST-CRITIC LINTER FLAGS (final lines)');
+  out.push('CHECKPOINT A (kept iteration)');
   out.push(...flagLines(Array.isArray(run.flagsAfter) ? run.flagsAfter : []));
-  if ((run.blocked || []).length) {
-    out.push('  Blocked Critic regressions (Writer line kept):');
-    run.blocked.forEach((b) => out.push(`    L${b.lineNumber} ${b.code}: ${clean(b.message)}`));
-  }
   out.push('');
 
-  out.push('WRITER REASONING CHAIN, PER LINE (genericLine -> referenceQuote -> raw draft)');
+  if (run.attemptLedger && run.attemptLedger.length) {
+    out.push('ATTEMPT LEDGER (rejected phrasings)');
+    run.attemptLedger.forEach((a) => out.push(`  Iteration ${a.iteration} L${a.lineNumber} ${a.speaker} [${(a.codes || []).join(', ')}]: ${clean(a.text)}`));
+    out.push('');
+  }
+
+  if (run.scenePlan) {
+    out.push('WRITER SCENE PLAN');
+    out.push(`  Conversational spine: ${clean(run.scenePlan.conversationalSpine) || '(empty)'}`);
+    out.push(`  Comedic turn: ${clean(run.scenePlan.comedicTurn) || '(empty)'}`);
+    out.push(`  Fact pacing: ${clean(run.scenePlan.factPacing) || '(empty)'}`);
+    out.push('');
+  }
+
+  out.push('WRITER CHAIN, PER LINE (lineJob -> knowledgeAndClarity -> referenceQuote -> raw draft)');
   for (const c of run.chain || []) {
     out.push(`  L${c.lineNumber} ${c.speaker}`);
-    out.push(`    genericLine: ${clean(c.genericLine) || '(empty)'}`);
+    out.push(`    lineJob: ${clean(c.lineJob) || '(empty)'}`);
+    out.push(`    -> knowledgeAndClarity: ${clean(c.knowledgeAndClarity) || '(empty)'}`);
     out.push(`    -> referenceQuote: ${clean(c.referenceQuote) || '(empty)'}`);
     out.push(`    -> raw draft: ${clean(c.raw) || '(empty)'}`);
-    if (clean(c.final) !== clean(c.raw)) out.push(`    -> after polish: ${clean(c.final) || '(deleted)'}`);
+    if (clean(c.final) !== clean(c.raw)) out.push(`    -> kept iteration: ${clean(c.final) || '(deleted)'}`);
   }
   return out.join('\n');
 }
@@ -103,11 +123,14 @@ export function fullPayloadText({ scene, run, fallbackRequest = '' }) {
     '===== CALL #1 WRITER: RESPONSE =====',
     asText(raw.writerResponse),
     '',
-    '===== CALL #2 CRITIC: REQUEST =====',
-    asText(raw.criticRequest),
+    '===== CHECKPOINT B: REQUEST (iteration 1) =====',
+    asText(raw.gateBRequest || raw.criticRequest),
     '',
-    '===== CALL #2 CRITIC: RESPONSE =====',
-    asText(raw.criticResponse),
+    '===== CHECKPOINT C: REQUEST (iteration 1) =====',
+    asText(raw.gateCRequest),
+    '',
+    '===== REPAIR PASS: REQUEST (last repair) =====',
+    asText(raw.repairRequest),
     '',
     '===== DIAGNOSTIC SUMMARY =====',
     diagnosticSummary({ scene, run }),

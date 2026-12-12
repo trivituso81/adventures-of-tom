@@ -110,3 +110,101 @@ export function microContext({ vaultDocs, speakers, lenses = [] }) {
   const lens = lensSlice({ bank, speakers, vaultDocs, lenses });
   return { relationship, lens, missing };
 }
+
+// ---------------------------------------------------------------------------
+// Chapter trait cooldown (ssarch1). Code only: the token lists live here and never in a prompt or a profile.
+// A non-plot signature hobby or lore detail of a speaker is said once per chapter. When a group was already spoken in an
+// earlier scene of the chapter AND none of its tokens appears in the active scene's FUNCTIONAL SUMMARY or NEW FACTS THIS
+// SCENE ESTABLISHES, the sentences and table cells holding those tokens are cut from that speaker's SPEAKER PROFILES slice
+// for this scene, and the linter puts a soft TRAIT_COOLDOWN flag on an [OPEN] line that says one anyway.
+// ---------------------------------------------------------------------------
+
+export const TRAIT_GROUPS = {
+  Tom: [
+    { id: 'tom-flight', label: 'flight perks', tokens: ['seat 1A', 'Delta One', 'SkyMiles', '2,475'] },
+    { id: 'tom-bread', label: 'sourdough starter', tokens: ['Bready Mercury', 'sourdough'] },
+    { id: 'tom-skin', label: 'skincare', tokens: ['skincare'] },
+    { id: 'tom-ff', label: 'Final Fantasy', tokens: ['Final Fantasy', 'eleven times'] },
+  ],
+  Deedee: [{ id: 'deedee-nursing', label: 'nursing years', tokens: ['forty years', 'night shift'] }],
+  TNB: [
+    { id: 'tnb-horror', label: 'horror movies', tokens: ['horror'] },
+    { id: 'tnb-pottery', label: 'pottery', tokens: ['pottery', 'kiln'] },
+    { id: 'tnb-soda', label: 'grape soda', tokens: ['grape soda'] },
+    { id: 'tnb-expo', label: 'the Expo Line', tokens: ['Expo Line'] },
+  ],
+  'Aunt Ellie': [{ id: 'ellie-paris', label: 'Paris', tokens: ['Paris'] }],
+};
+
+const tokenRe = (t) => new RegExp(`(?:^|[^A-Za-z0-9])${escapeRegExp(t)}(?=$|[^A-Za-z0-9])`, 'i');
+const hasToken = (text, t) => tokenRe(t).test(String(text || ''));
+const speakerKey = (name) => {
+  const n = String(name || '').trim().toLowerCase().replace(/^(aunt|uncle)\s+/, '');
+  return Object.keys(TRAIT_GROUPS).find((k) => k.toLowerCase().replace(/^(aunt|uncle)\s+/, '') === n) || null;
+};
+
+// The groups cooled for one scene: [{ speaker, id, label, tokens }] plus `bySpeaker` (speaker key -> [group]).
+export function cooldownFor(chapter, sceneKey) {
+  const scenes = chapter?.scenes || [];
+  const at = scenes.findIndex((s) => s.id === sceneKey);
+  if (at <= 0) return { groups: [], bySpeaker: {} };
+  const earlier = scenes
+    .slice(0, at)
+    .flatMap((s) => (s.lines || []).filter((l) => (l.type || 'dialogue') === 'dialogue').map((l) => String(l.text || '')))
+    .join('\n');
+  const scene = scenes[at];
+  const facts = Array.isArray(scene?.ledger?.newFacts) ? scene.ledger.newFacts.join('\n') : String(scene?.ledger?.newFacts || '');
+  const plan = `${scene?.summary || ''}\n${facts}`;
+  const groups = [];
+  const bySpeaker = {};
+  for (const [speaker, list] of Object.entries(TRAIT_GROUPS)) {
+    for (const g of list) {
+      const used = g.tokens.some((t) => hasToken(earlier, t));
+      const called = g.tokens.some((t) => hasToken(plan, t));
+      if (!used || called) continue;
+      const entry = { speaker, id: g.id, label: g.label, tokens: [...g.tokens] };
+      groups.push(entry);
+      (bySpeaker[speaker] = bySpeaker[speaker] || []).push(entry);
+    }
+  }
+  return { groups, bySpeaker };
+}
+
+// The cooled tokens a line says: [{ speaker, label, token }].
+export function cooledHits(text, groups) {
+  const out = [];
+  for (const g of groups || []) {
+    const t = g.tokens.find((x) => hasToken(text, x));
+    if (t) out.push({ speaker: g.speaker, label: g.label, token: t });
+  }
+  return out;
+}
+
+// One speaker's profile slice with every sentence or table cell that holds a cooled token removed.
+export function stripCooled(text, speaker, cooldown) {
+  const key = speakerKey(speaker);
+  const groups = key ? (cooldown?.bySpeaker || {})[key] || [] : [];
+  const tokens = groups.flatMap((g) => g.tokens);
+  if (!tokens.length || !String(text || '').trim()) return { text: String(text || ''), removed: 0 };
+  let removed = 0;
+  const keep = (part) => {
+    if (tokens.some((t) => hasToken(part, t))) {
+      removed++;
+      return false;
+    }
+    return true;
+  };
+  const sentences = (chunk) => chunk.split(/(?<=[.!?])\s+/).filter(keep).join(' ');
+  const out = String(text)
+    .split('\n')
+    .map((ln) => {
+      if (/^\s*\|/.test(ln)) {
+        const cells = ln.split('|');
+        return cells.map((c, i) => (i === 0 || i === cells.length - 1 ? c : ` ${sentences(c.trim())} `)).join('|');
+      }
+      return sentences(ln);
+    })
+    .filter((ln, i, arr) => ln.trim() || (arr[i - 1] || '').trim())
+    .join('\n');
+  return { text: out, removed };
+}

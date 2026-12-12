@@ -43,7 +43,11 @@ import {
   DEFAULT_DIALS,
   DEFAULT_EFFORTS,
   EFFORT_LEVELS,
+  DEFAULT_REFINEMENT_LOOPS,
+  REFINEMENT_LOOPS_MIN,
+  REFINEMENT_LOOPS_MAX,
 } from './lib/constants.js';
+import { asBlocked } from './lib/ux.js';
 import { uid, approxTokens, copyTextSafe, downloadFile } from './lib/util.js';
 import { fetchHostedDocs, mergeHostedDefaults, resetCoreToHosted, extractPlayableMaps } from './lib/vault.js';
 import { getActiveModelId } from './lib/gemini.js';
@@ -66,13 +70,14 @@ import StepOutline from './components/StepOutline.jsx';
 import FunctionalPass from './components/FunctionalPass.jsx';
 import ScriptDraft from './components/ScriptDraft.jsx';
 import PolishQA from './components/PolishQA.jsx';
+import ChapterArchitect from './components/ChapterArchitect.jsx';
 
 import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText, readToken, writeToken } from './lib/cloudsync.js';
 import { normalizeChaptersOnLoad } from './lib/storage.js';
 import StageWorkspace, { CopyBtn } from './components/StageRead.jsx';
 import { toText, chapterScript } from './lib/readtext.js';
 
-const STAGE_VIEW = { break: StoryBreak, outline: StepOutline, functional: FunctionalPass, draft: ScriptDraft, polish: PolishQA };
+const STAGE_VIEW = { architect: ChapterArchitect, break: StoryBreak, outline: StepOutline, functional: FunctionalPass, draft: ScriptDraft, polish: PolishQA };
 
 export default function App() {
   // One source of truth. `stateRef` always holds the newest state, so a long run (Draft Next 3) reads what the
@@ -86,7 +91,7 @@ export default function App() {
   }, []);
 
   const [view, setView] = useState('pipeline'); // pipeline | vault | read | io | audits
-  const [stage, setStage] = useState('break'); // break | outline | functional | draft | polish
+  const [stage, setStage] = useState('architect'); // architect | break | outline | functional | draft | polish
   const [selectedDocId, setSelectedDocId] = useState('canon-and-characters.md');
   const [docViewMode, setDocViewMode] = useState('preview'); // preview | edit
   const [showNewDocInput, setShowNewDocInput] = useState(false);
@@ -342,6 +347,7 @@ export default function App() {
   const auditModelId = getActiveModelId(state.settings.auditModelPreset, state.settings.auditCustomModel);
   const dials = state.settings.dials || DEFAULT_DIALS;
   const polishModelId = getActiveModelId(state.settings.polishModelPreset, state.settings.polishCustomModel);
+  const gateCModelId = getActiveModelId(state.settings.gateCModelPreset, state.settings.gateCCustomModel);
   const api = {
     apiKey: state.settings.apiKey,
     anthropicKey: state.settings.anthropicKey,
@@ -354,6 +360,10 @@ export default function App() {
     writerEffort: state.settings.writerEffort || DEFAULT_EFFORTS.writerEffort,
     plannerEffort: state.settings.plannerEffort || DEFAULT_EFFORTS.plannerEffort,
     polishEffort: state.settings.polishEffort || DEFAULT_EFFORTS.polishEffort,
+    // ssarch1: Checkpoint C of the refinement loop and the loop cap.
+    gateCModelId,
+    gateCEffort: state.settings.gateCEffort || DEFAULT_EFFORTS.gateCEffort,
+    maxRefinementLoops: state.settings.maxRefinementLoops || DEFAULT_REFINEMENT_LOOPS,
   };
   const keyGaps = missingKeys(api);
 
@@ -422,6 +432,7 @@ export default function App() {
     apply: (fn) => updateChapter(activeChapter.id, fn),
     updateChapterFields: (patch) => updateChapter(activeChapter.id, patch),
     run,
+    setStage: (id) => goStage(id),
     setStatus: setLoadingStatus,
     toast: (m) => showToast(m),
     setError: setErrorBanner,
@@ -1018,11 +1029,11 @@ export default function App() {
       )}
 
       {errorBanner && (
-        <div data-testid="error-banner" className="bg-rose-950/95 border-b border-rose-500/40 px-4 py-2.5">
+        <div data-testid="error-banner" data-state="blocked" className="bg-rose-950/95 border-b border-rose-500/40 px-4 py-2.5">
           <div className="max-w-7xl mx-auto flex items-start justify-between gap-3 text-xs sm:text-sm text-rose-200">
             <div className="flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-              <span className="break-words">{errorBanner}</span>
+              <span className="break-words">{asBlocked(errorBanner)}</span>
             </div>
             <button onClick={() => setErrorBanner('')} className="text-rose-300 hover:text-white">
               <X className="w-4 h-4" />
@@ -2031,49 +2042,74 @@ export default function App() {
                     className="mt-0.5 accent-indigo-500"
                   />
                   <span>
-                    <strong className="font-semibold">Auto-Polish Pass</strong> (on by default). After every Draft Scene or Rewrite, a second, separate model call
-                    (the clean-room Showrunner Critic) reads the draft cold, fixes what the linter and six checks find, and never touches a locked line.
+                    <strong className="font-semibold">Stage 4 Refinement Loop</strong> (on by default). After every Draft Scene or Rewrite, each iteration runs three
+                    checkpoints: A, the code linter; B, a room-reality auditor; C, a voice and comedy judge (passes at 8 of 10). A failed iteration gets one repair
+                    pass on open lines only. Locked lines are never touched.
                   </span>
                 </label>
                 {state.settings.polishOn !== false && (
                   <>
-                    <select
-                      value={state.settings.polishModelPreset}
-                      data-testid="polish-model"
-                      onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishModelPreset: e.target.value } }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
-                    >
-                      {MODEL_GROUPS.map((g) => (
-                        <optgroup key={g.label} label={g.label}>
-                          {g.models.map((m) => (
-                            <option key={m.id} value={m.id}>
-                              {m.label}
-                            </option>
+                    {[
+                      ['polishModelPreset', 'polishCustomModel', 'Checkpoint B model (Room-Reality Auditor)', 'polish-model'],
+                      ['gateCModelPreset', 'gateCCustomModel', 'Checkpoint C model (Voice and Comedy Judge)', 'gatec-model'],
+                    ].map(([field, custom, label, tid]) => (
+                      <div key={field} className="space-y-1">
+                        <span className="text-[11px] text-slate-400">{label}</span>
+                        <select
+                          value={state.settings[field]}
+                          data-testid={tid}
+                          onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [field]: e.target.value } }))}
+                          className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                        >
+                          {MODEL_GROUPS.map((g) => (
+                            <optgroup key={g.label} label={g.label}>
+                              {g.models.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                  {m.label}
+                                </option>
+                              ))}
+                            </optgroup>
                           ))}
-                        </optgroup>
-                      ))}
-                      <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
-                    </select>
-                    {state.settings.polishModelPreset === 'custom' && (
-                      <input
-                        type="text"
-                        value={state.settings.polishCustomModel || ''}
-                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishCustomModel: e.target.value } }))}
-                        placeholder="Exact Critic model ID (Gemini, claude-..., gpt-... or o3...)"
-                        className="w-full bg-slate-950 border border-emerald-500/50 rounded-lg px-3 py-2 text-xs font-mono text-emerald-200 focus:outline-none"
-                      />
-                    )}
+                          <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
+                        </select>
+                        {state.settings[field] === 'custom' && (
+                          <input
+                            type="text"
+                            value={state.settings[custom] || ''}
+                            onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [custom]: e.target.value } }))}
+                            placeholder="Exact model ID (Gemini, claude-..., gpt-... or o3...)"
+                            className="w-full bg-slate-950 border border-emerald-500/50 rounded-lg px-3 py-2 text-xs font-mono text-emerald-200 focus:outline-none"
+                          />
+                        )}
+                      </div>
+                    ))}
+                    <label className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
+                      <span>Most iterations per scene ({REFINEMENT_LOOPS_MIN} to {REFINEMENT_LOOPS_MAX})</span>
+                      <select
+                        value={state.settings.maxRefinementLoops || DEFAULT_REFINEMENT_LOOPS}
+                        data-testid="max-loops"
+                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, maxRefinementLoops: Number(e.target.value) } }))}
+                        className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                      >
+                        {Array.from({ length: REFINEMENT_LOOPS_MAX - REFINEMENT_LOOPS_MIN + 1 }, (_, i) => REFINEMENT_LOOPS_MIN + i).map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
                   </>
                 )}
               </div>
 
               <div className="space-y-2" data-testid="effort-settings">
                 <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Reasoning effort (Claude models only)</label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    ['writerEffort', 'Writer', 'effort-writer'],
+                    ['writerEffort', 'Writer and Repair', 'effort-writer'],
                     ['plannerEffort', 'Planner', 'effort-planner'],
-                    ['polishEffort', 'Critic', 'effort-polish'],
+                    ['polishEffort', 'Checkpoint B', 'effort-polish'],
+                    ['gateCEffort', 'Checkpoint C', 'effort-gatec'],
                   ].map(([field, label, tid]) => (
                     <label key={field} className="text-[11px] text-slate-400 space-y-1 block">
                       {label}
@@ -2092,7 +2128,7 @@ export default function App() {
                     </label>
                   ))}
                 </div>
-                <p className="text-[11px] text-slate-500">Lower effort is cheaper and faster. Defaults: Writer medium, Planner low, Critic low.</p>
+                <p className="text-[11px] text-slate-500">Defaults: Writer and Repair high, Planner medium, Checkpoint B medium, Checkpoint C high. Stage 0 always runs Claude Opus 5.5 at high.</p>
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-1">

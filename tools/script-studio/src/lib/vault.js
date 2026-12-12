@@ -80,7 +80,7 @@ export function requireMandatoryDocs(vaultDocs) {
   }
   if (problems.length) {
     throw new Error(
-      `Stopped. Mandatory Reference Library source not ready: ${problems.join('; ')}. Open Reference Library, press Sync Hosted Defaults (or upload the file), and keep Inject checked.`
+      `BLOCKED: Mandatory Reference Library source not ready: ${problems.join('; ')}. Open Reference Library, press Sync Hosted Defaults (or upload the file), and keep Inject checked.`
     );
   }
 }
@@ -289,7 +289,7 @@ export function requirePlayableMaps(vaultDocs) {
   const maps = extractPlayableMaps(vaultDocs);
   if (!maps.length) {
     throw new Error(
-      `Stopped. The playable map list is missing: ${MAP_SPEC_DOC} has no "Playable maps" table. Open Reference Library and press Sync Hosted Defaults.`
+      `BLOCKED: The playable map list is missing: ${MAP_SPEC_DOC} has no "Playable maps" table. Open Reference Library and press Sync Hosted Defaults.`
     );
   }
   return maps;

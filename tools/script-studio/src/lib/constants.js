@@ -48,13 +48,48 @@ export const ANTHROPIC_PRESETS = [
   { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (Fast / Budget)' },
 ];
 
-// stage4pipe1 defaults: the Writer is Claude Opus 5.5 at medium effort, the Planner and the Critic are Claude Sonnet 5.5 at low effort.
-// Effort is sent only on Anthropic calls (output_config.effort); Gemini and OpenAI models ignore it.
+// ssarch1 defaults: the Writer and the Repair pass are Claude Opus 5.5 at high effort, the Planner is Claude Sonnet 5.5 at
+// medium, Checkpoint B (the Human Conversation and Room-Reality Auditor) is Claude Sonnet 5.5 at medium, and Checkpoint C
+// (the Voice, Archetype and Comedy Bar Judge) is Claude Opus 5.5 at high. Effort is sent only on Anthropic calls
+// (output_config.effort); Gemini and OpenAI models ignore it.
 export const DEFAULT_WRITER_MODEL = 'claude-opus-5-5';
 export const DEFAULT_PLANNER_MODEL = 'claude-sonnet-5-5';
 export const DEFAULT_POLISH_MODEL = 'claude-sonnet-5-5';
+export const DEFAULT_GATE_C_MODEL = 'claude-opus-5-5';
 export const EFFORT_LEVELS = ['low', 'medium', 'high'];
-export const DEFAULT_EFFORTS = { writerEffort: 'medium', plannerEffort: 'low', polishEffort: 'low' };
+export const DEFAULT_EFFORTS = { writerEffort: 'high', plannerEffort: 'medium', polishEffort: 'medium', gateCEffort: 'high' };
+// The efforts saved before ssarch1. A save that still holds one of these moves to the new default once (see hydrateState).
+export const OLD_EFFORTS = { writerEffort: 'medium', plannerEffort: 'low', polishEffort: 'low' };
+
+// Stage 4 bounded refinement loop (ssarch1). Checkpoint C passes only with zero defects and a score of 8 or more.
+export const DEFAULT_REFINEMENT_LOOPS = 4;
+export const REFINEMENT_LOOPS_MIN = 1;
+export const REFINEMENT_LOOPS_MAX = 5;
+export const COMEDY_BAR = 8;
+
+// Stage 0 Chapter Architect (ssarch1): always Claude Opus 5.5 at high effort.
+export const ARCHITECT_MODEL = 'claude-opus-5-5';
+export const ARCHITECT_EFFORT = 'high';
+
+// The three chapter lengths of Stage 0. `majorMax` is the most 5 to 6 line scenes the chapter may hold; every other
+// conversation is short (1 to 2 lines) or standard (2 to 4 lines).
+export const LENGTH_TIERS = {
+  compact: { id: 'compact', label: 'Compact', min: 6, max: 8, majorMax: 2 },
+  standard: { id: 'standard', label: 'Standard', min: 10, max: 12, majorMax: 3 },
+  major: { id: 'major', label: 'Major', min: 14, max: 16, majorMax: 4 },
+};
+export const DEFAULT_LENGTH_TIER = 'standard';
+// The budgets a Stage 0 slot may take (no turning point at this level).
+export const SLOT_BUDGETS = ['short', 'standard', 'major'];
+
+// The five pacing zones of a chapter, with each zone's share of the conversations.
+export const ZONES = [
+  { n: 1, label: 'Normal Life & Hook', share: 0.175, aim: 'Arrival, a grounded family or partner dynamic, the emotional theme seeded, zero crisis dump.' },
+  { n: 2, label: 'Inciting Disruption & Rally', share: 0.175, aim: 'An everyday problem or anomaly interrupts the routine, the key companion joins, a clear spoken reason to head out.' },
+  { n: 3, label: 'Route Escalation & First Clash', share: 0.2, aim: 'Transition to the active adventure map, the first creature encounter and reaction, pushing deeper.' },
+  { n: 4, label: 'Clue Landmark & Climax', share: 0.25, aim: 'The grey patch, orange cube and burnt flashbulb discovery, the boss confrontation, the post-fight resolution and the coin.' },
+  { n: 5, label: 'Aftermath & Outgoing Hook', share: 0.2, aim: 'Return and debrief, a character-comedy button, and the outgoing hook or Chapter Ending Cutscene state for the next chapter.' },
+];
 
 export const OPENAI_PRESETS = [
   { id: 'gpt-4o', label: 'GPT-4o' },
@@ -145,8 +180,9 @@ export const BUDGETS = {
   turning: { min: 7, max: 8, label: '7 to 8' },
 };
 
-// The five stages, in order. Stages 1 to 3 are approved as a whole; Stage 4 is approved scene by scene (Lock Scene).
+// The stages, in order (Stage 0 Chapter Architect comes first since ssarch1). Stages 1 to 3 are approved as a whole; Stage 4 is approved scene by scene (Lock Scene).
 export const STAGES = [
+  { id: 'architect', n: 0, label: 'Chapter Architect' },
   { id: 'break', n: 1, label: 'Story Break' },
   { id: 'outline', n: 2, label: 'Step Outline' },
   { id: 'functional', n: 3, label: 'Functional Pass' },
@@ -188,3 +224,10 @@ export const UNCONTRACTED_FORMS = [
 ];
 
 export const TNB_CAPS_OK = ['TNB', 'LA'];
+
+// The system-wide UX contract (ssarch1). A red BLOCKED state is used only when an operation genuinely cannot run or would
+// break an engine or privacy rule; everything else is an amber WARNING (Not Blocked).
+export const BLOCKED_PREFIX = 'BLOCKED:';
+export const WARNING_PREFIX = 'WARNING (Not Blocked):';
+// The Stage 4 linter codes that are hard (BLOCKED). Every other linter code is a soft WARNING flag.
+export const BLOCKED_CODES = ['BANNED_TERM', 'EM_DASH', 'UNKNOWN_SPEAKER', 'TNB_BANG', 'TNB_CAPS', 'EMPTY_LINE', 'LONG', 'NARA_SPEAKS'];

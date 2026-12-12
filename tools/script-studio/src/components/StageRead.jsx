@@ -1,11 +1,11 @@
-// Edit | Read toggle and one-click Copy for Stages 1 to 5. Read mode is a plain document (no form boxes, no card chrome) that can be
+// Edit | Read toggle and one-click Copy for Stages 0 to 5. Read mode is a plain document (no form boxes, no card chrome) that can be
 // selected by mouse or touch and copied with the buttons. The words come from lib/readtext.js, so the screen and the clipboard match.
 import React, { useState } from 'react';
 import { Copy, Check, Lock } from 'lucide-react';
 import { copyTextSafe } from '../lib/util.js';
 import { linesSig } from '../lib/pipeline.js';
 import { DIRECTIONS, emptyDirection } from '../lib/direction.js';
-import { toText, stage1Doc, stage2Doc, stage3Doc, stage5Doc, sceneScript, chapterScript, sceneContextDoc, STAGE5_TITLES } from '../lib/readtext.js';
+import { toText, stage0Doc, stage1Doc, stage2Doc, stage3Doc, stage5Doc, sceneScript, chapterScript, sceneContextDoc, STAGE5_TITLES } from '../lib/readtext.js';
 
 const SEG = 'inline-flex bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs';
 const segBtn = (on) => `px-3 py-1 rounded-md font-medium transition ${on ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-100'}`;
@@ -82,7 +82,8 @@ export default function StageWorkspace({ stage, ctx, mode, setMode, children }) 
   let blocks = [];
   let bar = null;
   if (read) {
-    if (stage === 'break') blocks = stage1Doc(chapters, chapter);
+    if (stage === 'architect') blocks = stage0Doc(chapter);
+    else if (stage === 'break') blocks = stage1Doc(chapters, chapter);
     else if (stage === 'outline') blocks = stage2Doc(chapter);
     else if (stage === 'functional') blocks = stage3Doc(chapter);
     else if (stage === 'polish') blocks = stage5Doc(chapter, sub, ctx.mech || [], linesSig);

@@ -1,8 +1,8 @@
 // Read view documents and their copy text for Stages 1 to 5 and Read Mode.
 // Every document is a list of blocks. The Read screen draws the blocks and the Copy buttons print the same blocks as plain
 // text, so what is read is exactly what is pasted. Pure functions only (no React), so Node tests can run them.
-import { effectivePrior, beatBullets, beatJoins, beatText, ledgerOf, budgetOf, roomLabel, chainStates } from './pipeline.js';
-import { EXCEPTIONS } from './constants.js';
+import { effectivePrior, beatBullets, beatJoins, beatText, ledgerOf, budgetOf, roomLabel, chainStates, architectOf } from './pipeline.js';
+import { EXCEPTIONS, LENGTH_TIERS, ZONES, BUDGETS } from './constants.js';
 import { parseLens } from './lens.js';
 import { DIRECTION_PRESETS } from './direction.js';
 
@@ -30,6 +30,43 @@ export const dialogueText = (b) =>
   `${(b.speaker || 'SPEAKER').toUpperCase()}${b.mood ? ` (${b.mood})` : ''}: ${b.text}${b.lens ? ` [Lens: ${b.lens}]` : ''}`;
 
 const withGaps = (parts) => parts.flatMap((p, i) => (i ? [{ k: 'gap' }, ...p] : p));
+
+// ---------------------------------------------------------------------------
+// Stage 0: Chapter Architect (ssarch1)
+// ---------------------------------------------------------------------------
+export function stage0Doc(chapter) {
+  const a = architectOf(chapter);
+  const tier = LENGTH_TIERS[a.lengthTier];
+  const b = [{ k: 'title', text: `${chapter.label}: ${chapter.title} (Chapter Architect)` }];
+  b.push({ k: 'label', text: 'Starter' }, { k: 'p', text: flat(a.starter) || '(empty)' });
+  b.push({ k: 'meta', text: `Length tier: ${tier.label}, ${tier.min} to ${tier.max} conversations, at most ${tier.majorMax} major scenes` });
+  if (flat(a.mustHitNotes)) b.push({ k: 'label', text: 'Must-hit notes' }, { k: 'p', text: flat(a.mustHitNotes) });
+  if (flat(a.expandedPremise)) b.push({ k: 'label', text: 'Expanded premise' }, { k: 'p', text: flat(a.expandedPremise) });
+  if (a.canonLocks) {
+    const l = a.canonLocks;
+    b.push({ k: 'h', bold: true, text: 'Canon Locks' });
+    b.push({ k: 'b', text: `Region: ${l.region || '(not stated)'}` });
+    b.push({ k: 'b', text: `Candidate maps: ${(l.candidateMaps || []).join(', ') || '(none)'}` });
+    b.push({ k: 'b', text: `Expected party and joins: ${(l.expectedPartyAndJoins || []).join('; ') || '(none)'}` });
+    b.push({ k: 'b', text: `Block object: ${l.blockObject || '(not stated)'}` });
+    b.push({ k: 'b', text: `Boss and coin: ${l.bossAndCoin || '(not stated)'}` });
+    b.push({ k: 'b', text: `Knowledge ceiling: ${l.knowledgeCeiling || '(not stated)'}` });
+    for (const d of l.canonDivergences || []) b.push({ k: 'note', text: `${a.acknowledged.includes(d) ? 'Acknowledged' : 'WARNING (Not Blocked)'}: ${d}` });
+  }
+  if (!a.spine.length) {
+    b.push({ k: 'note', text: 'No pacing spine yet.' });
+    return b;
+  }
+  for (const z of ZONES) {
+    const slots = a.spine.filter((s) => Number(s.zone) === z.n);
+    if (!slots.length) continue;
+    b.push({ k: 'h', bold: true, text: `Zone ${z.n}: ${z.label}` });
+    for (const s of slots) {
+      b.push({ k: 'b', text: `${s.slotNumber}. ${s.beatRole || '(no role)'} | ${s.mapId || '(no map)'} | ${BUDGETS[s.targetBudget]?.label || ''} lines${s.joins.length ? ` | joins: ${s.joins.join(', ')}` : ''}. ${s.plotTurnSummary}` });
+    }
+  }
+  return b;
+}
 
 // ---------------------------------------------------------------------------
 // Stage 1: Story Break

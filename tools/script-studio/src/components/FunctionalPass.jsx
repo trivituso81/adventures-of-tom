@@ -38,9 +38,9 @@ export default function FunctionalPass({ ctx }) {
   };
 
   const approve = () => {
-    if (check.errors.length) return ctx.setError(`Cannot approve Stage 3 yet. ${check.errors.slice(0, 4).join(' ')}${check.errors.length > 4 ? ` (and ${check.errors.length - 4} more)` : ''}`);
+    if (check.errors.length) return ctx.setError(check.errors[0]);
     ctx.apply((ch) => approveStage(ch, 'functional'));
-    return ctx.toast('Functional Pass approved and locked.');
+    return ctx.toast(check.warnings.length ? `Functional Pass approved and locked with ${check.warnings.length} warning${check.warnings.length === 1 ? '' : 's'} (not blocked).` : 'Functional Pass approved and locked.');
   };
 
   return (

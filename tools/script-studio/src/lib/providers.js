@@ -30,13 +30,13 @@ export function keyFor(api, provider) {
 
 function requireKey(api, provider) {
   if (!keyFor(api, provider)) {
-    throw new Error(`Missing ${PROVIDERS[provider].keyName}. Click API Settings in the top right to add your key.`);
+    throw new Error(`BLOCKED: Missing ${PROVIDERS[provider].keyName} for an AI run. Click API Settings in the top right and add the key.`);
   }
 }
 
 function requireModel(modelId, provider) {
   if (!modelId || !String(modelId).trim()) {
-    throw new Error(`Missing Model ID. Open API Settings and select or enter a ${PROVIDERS[provider].label} model ID.`);
+    throw new Error(`BLOCKED: Missing Model ID. Open API Settings and select or enter a ${PROVIDERS[provider].label} model ID.`);
   }
 }
 
@@ -290,7 +290,8 @@ export function activeTargets(api) {
     ['Writer', api.genModelId],
     ['Planner and Audit', api.auditModelId],
   ];
-  if (api.polishOn && api.polishModelId) roles.push(['Auto-Polish', api.polishModelId]);
+  if (api.polishOn && api.polishModelId) roles.push(['Checkpoint B', api.polishModelId]);
+  if (api.polishOn && api.gateCModelId) roles.push(['Checkpoint C', api.gateCModelId]);
   const targets = [];
   for (const [role, modelId] of roles) {
     const provider = providerOf(modelId);

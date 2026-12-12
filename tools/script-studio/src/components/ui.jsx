@@ -1,5 +1,6 @@
 import React from 'react';
-import { FileText, CheckCircle2, AlertTriangle, AlertCircle } from 'lucide-react';
+import { FileText, CheckCircle2, AlertTriangle, AlertCircle, XOctagon } from 'lucide-react';
+import { blocked as blockedText, warning as warningText, asBlocked } from '../lib/ux.js';
 
 export function SimpleMarkdownPreview({ content }) {
   if (!content || !content.trim()) {
@@ -86,7 +87,9 @@ export function StatusBadge({ status }) {
 // ---------------------------------------------------------------------------
 
 const PILL = {
-  locked: ['Locked', 'bg-slate-800 text-slate-400 border-slate-700'],
+  // ssarch1: an unapproved stage above never blocks a run, so this state reads "Waiting", not "Locked".
+  locked: ['Waiting', 'bg-slate-800 text-slate-400 border-slate-700'],
+  ready: ['Spine Ready', 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'],
   progress: ['In Progress', 'bg-sky-500/15 text-sky-300 border-sky-500/40'],
   approved: ['Approved', 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'],
   outofsync: ['Out of Sync', 'bg-amber-500/15 text-amber-300 border-amber-500/40'],
@@ -194,15 +197,85 @@ export function AutoText({ value, onChange, className = '', minRows = 1, ...prop
   return <textarea ref={ref} rows={minRows} value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} resize-none leading-relaxed ${className}`} {...props} />;
 }
 
-// Shown at the top of a stage whose model calls are closed, with the reason in plain words.
-export function GateBanner({ gate, approved }) {
-  if (gate.ok) return null;
+// ---------------------------------------------------------------------------
+// The BLOCKED vs WARNING (Not Blocked) contract (ssarch1). Red BLOCKED only when an operation genuinely cannot run; amber
+// WARNING for every advisory. The text always starts with its prefix, so the state reads at a glance.
+// ---------------------------------------------------------------------------
+
+export function BlockedBanner({ text, className = '', testId = 'blocked-banner' }) {
+  if (!text) return null;
   return (
-    <div className={`rounded-xl border px-4 py-2.5 text-xs ${approved ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200' : 'bg-slate-900 border-slate-700 text-slate-300'}`} data-testid="gate-banner">
-      {gate.reason}
+    <div className={`flex items-start gap-2 rounded-xl border border-rose-500/50 bg-rose-950/40 px-4 py-2.5 text-xs text-rose-100 ${className}`} data-testid={testId} data-state="blocked">
+      <XOctagon className="w-4 h-4 shrink-0 text-rose-400" />
+      <span className="break-words">{asBlocked(text)}</span>
     </div>
   );
 }
+
+// actions: [{ label, onClick, testId }] (Approve Exception, Acknowledge Override, Dismiss, Keep Current Lines).
+export function WarningBanner({ text, actions = [], className = '', testId = 'warning-banner', children }) {
+  if (!text && !children) return null;
+  return (
+    <div className={`flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-2.5 text-xs text-amber-100 ${className}`} data-testid={testId} data-state="warning">
+      <AlertTriangle className="w-4 h-4 shrink-0 text-amber-300" />
+      <span className="flex-1 min-w-[12rem] break-words">{text ? warningText(text) : null}{children}</span>
+      {actions.map((a) => (
+        <button
+          key={a.label}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            a.onClick();
+          }}
+          disabled={a.disabled}
+          className="shrink-0 px-2.5 py-1 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100 disabled:opacity-40"
+          data-testid={a.testId || 'warning-action'}
+        >
+          {a.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// A small amber pill for an advisory that sits beside a button or a header.
+export function WarningPill({ text, title = '', testId = 'warning-pill' }) {
+  return (
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-[10px] font-semibold text-amber-200" title={title || text} data-testid={testId} data-state="warning">
+      <AlertTriangle className="w-3 h-3" /> {text}
+    </span>
+  );
+}
+
+// A small red badge for a BLOCKED item (a line, a slot, a row).
+export function BlockedBadge({ text, testId = 'blocked-badge' }) {
+  return (
+    <span className="inline-flex items-start gap-1 px-2 py-0.5 rounded text-[11px] font-medium border bg-rose-500/15 text-rose-200 border-rose-500/40" data-testid={testId} data-state="blocked">
+      <XOctagon className="w-3 h-3 mt-0.5 shrink-0" /> {asBlocked(text)}
+    </span>
+  );
+}
+
+// Shown at the top of a stage: a red BLOCKED banner when its run cannot go, and an amber advisory for every unapproved or Out
+// of Sync stage above (those never block).
+export function GateBanner({ gate, approved }) {
+  const warnings = gate?.warnings || [];
+  if (gate.ok && !warnings.length) return null;
+  return (
+    <div className="space-y-2" data-testid="gate-banner">
+      {!gate.ok && <BlockedBanner text={gate.reason} testId="gate-blocked" />}
+      {warnings.length > 0 && (
+        <div className="flex flex-wrap gap-1.5" data-testid="gate-warnings">
+          {warnings.map((w) => (
+            <WarningPill key={w} text={w} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export { blockedText, warningText };
 
 export function EmptyState({ title, children }) {
   return (
@@ -214,14 +287,14 @@ export function EmptyState({ title, children }) {
 }
 
 // ---------------------------------------------------------------------------
-// Allow Exception: a creative guardrail shows as a yellow warning with one button. Once allowed it becomes a quiet pill
-// with Undo. (Engine and canon locks are red errors and never get this button.)
+// Approve Exception: a creative guardrail shows as an amber WARNING (Not Blocked) with one button. Once approved it becomes
+// a quiet pill with Undo. (BLOCKED engine and privacy locks are red and never get this button.)
 // ---------------------------------------------------------------------------
 export function ExceptionNote({ message, onAllow, disabled = false, className = '' }) {
   return (
-    <div className={`flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-200 ${className}`} data-testid="exception-note">
+    <div className={`flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-200 ${className}`} data-testid="exception-note" data-state="warning">
       <AlertTriangle className="w-3 h-3 shrink-0" />
-      <span className="flex-1 min-w-[10rem]">{message}</span>
+      <span className="flex-1 min-w-[10rem]">{warningText(message)}</span>
       <button
         type="button"
         disabled={disabled}
@@ -232,7 +305,7 @@ export function ExceptionNote({ message, onAllow, disabled = false, className = 
         className="shrink-0 px-2 py-0.5 rounded-md border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 font-semibold text-amber-100 disabled:opacity-40"
         data-testid="allow-exception"
       >
-        Allow Exception
+        Approve Exception
       </button>
     </div>
   );
