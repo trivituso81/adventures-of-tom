@@ -36862,7 +36862,7 @@
   {
    "id": "t-lps-b1t2-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
@@ -36887,18 +36887,24 @@
     {
      "d": "2026-12-11",
      "t": "Added by deedeekf3 (card c-deedeekf3)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom answered in the chat (12-11 18:55): bridge 1 dropped after two misses (0.1 s flash instead); bridge 2 t1 is the only bridge. Run by deedeekf4."
     }
-   ]
+   ],
+   "answer": "Something else is off: my note says what",
+   "note": "Tom in chat 12-11 18:55: Bridge 1 t2 FAIL (eyes shut through about 0.42 s, both hands tuck behind her back, far hand comes out empty at about 0.42 s, syringe pops in at about 0.50 s). No third try, no matte of bridge 1. Drop bridge 1; use the 0.1 s white flash entrance and exit (brief, same as Grace smb). Bridge 2 t1 is the only bridge, played forward and reversed. Free steps now: update lps-bridges.json, quote the matte for bridge 2 t1 plus the stills, make the GO card, stop for his GO.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-deedeekf4",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Battle Animations",
    "title": "Deedee Little Pinch: act on Tom's bridge 1 t2 QA",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "waiting_on": "tom",
    "thread": "anim-deedee-1",
    "tag": "deedeekf4",
    "next": "Waits on Tom: t-lps-b1t2-qa. Then quote the matte, or retry bridge 1 once, as his answer says.",
