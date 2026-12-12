@@ -8,8 +8,8 @@ Schedule (move seconds):
   1.50 to 1.90 b5      C to D (up on her toes, claws beside her face)
   1.90 to 3.20 holdd   D and Dopen: the mouth swap on BOOOOO! 2.0 to 3.0 s; the hit and the monster's jump at 2.0 s; the lettering beside the monster 2.0 to 3.2 s
   3.20 to 3.60 b6      D to E (flat feet, hands over her mouth)
-  3.60 to 4.50 holde   E held with a small vertical giggle jiggle; Backup Lamby sits beside her until 4.9 s
-  4.50 to 5.00 b7      E to standing      4.90 to 5.65 Backup Lamby flies up over Tom's head and down behind Rose (under the people)
+  3.60 to 4.50 holde   E held with a small vertical giggle jiggle; Backup Lamby sits beside her until 4.5 s
+  4.50 to 5.00 b7      E to standing      4.50 to 6.00 Backup Lamby flies up over the gap between Tom and Deedee (to 5.25), drops behind Rose (to 5.75) and tucks out (to 6.0), under the people
   5.00 to 5.65 a brisk hop-slide home on the standing picture (no run video: it is the pink-hoodie outfit)      5.65 to 7.00 stand2 standing"""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -31,7 +31,7 @@ parts = [part('b4r', 'rose_bas_b4', 0.5, 542, reverse=True, first='hero', action
 puff = Lt['stage']['objects']['cathy/puff']; lamb = A['stage']['objects']['rose/backuplamby']
 steps = [
   {'at': 0, 'do': 'ghost', 'a': 0.45, 'in': 0.05, 'dur': 1.5, 'hard': True},
-  {'at': 0, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'foes_floor', 'dx': 22, 'sit': True, 'hold': 4.9, 'fade': 0.1},
+  {'at': 0, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'foes_floor', 'dx': 22, 'sit': True, 'hold': 4.5, 'fade': 0.1},
   {'at': 1.5, 'do': 'pop', 'asset': 'cathy/puff', 'on': 'stand_feet', 'hold': 0.6, 'fade': 0.3, 'scale': 0.8},
   {'at': 1.5, 'do': 'sfx', 'sfx': 'pickup'},
   {'at': 2.0, 'do': 'say', 'kind': 'bait_boo'},
@@ -41,8 +41,9 @@ steps = [
   {'at': 2.0, 'do': 'punch', 'on': 'target', 'zoom': 1.12, 'in': 0.05, 'hold': 0.1, 'out': 0.2},
   {'at': 2.0, 'do': 'foe', 'react': 'knock', 'px': 18, 'for_hit': 1},
   {'at': 2.0, 'do': 'words', 'text': 'BOOOOO!', 'style': 'story', 'where': 'foes_front', 'dx': 0, 'dy': -26, 'size': 2, 'color': '#fff1cb', 'hold': 1.2},
-  {'at': 4.9, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self', 'dx': -4, 'dy': -200, 'dur': 0.5, 'arc': 40, 'spin': 0.15, 'under': True},
-  {'at': 5.4, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'self', 'fdx': -4, 'fdy': -200, 'to': 'self', 'dy': -30, 'dur': 0.25, 'arc': 0, 'under': True},
+  {'at': 4.5, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'foes_floor', 'to': 'self', 'dx': 18, 'dy': -200, 'dur': 0.75, 'arc': 40, 'spin': 0.15, 'under': True},
+  {'at': 5.25, 'do': 'fly', 'asset': 'rose/backuplamby', 'from': 'self', 'fdx': 18, 'fdy': -200, 'to': 'self', 'dx': 18, 'dy': -30, 'dur': 0.5, 'arc': 0, 'under': True},
+  {'at': 5.75, 'do': 'pop', 'asset': 'rose/backuplamby', 'on': 'self', 'dx': 18, 'dy': -30, 'hold': 0.25, 'fade': 0.2, 'under': True},
 ]
 for k in range(6):   # the giggle: eight small hops of her own picture while she is hunched behind her hands, 3.6 to 4.8 s
     steps.append({'at': round(3.7 + 0.15 * k, 2), 'do': 'hop', 'on': 'self', 'px': 4, 'dur': 0.12})

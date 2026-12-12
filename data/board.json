@@ -37697,13 +37697,73 @@
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the retimed return",
-   "next": "Open the clip sent in chat (Rose-bas-turn2-real-fight.mp4, 951 x 648) or play Rose's Backup-Lamby Bait & Switch to her next turn. Look for: the lamb sits beside her through the giggle, then flies up over Tom's head and drops behind Rose as she lands home. Tap All good, or Something is wrong and say what.",
+   "next": "Superseded by t-bas2-play4 (lamb flight stretched in bas2fix3).",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Created by c-bas2fix2."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 19:37): Something is wrong: the lamb's flight read as a 3-frame blink; see c-bas2fix3."
+    }
+   ],
+   "note": "Tom (12-11 19:37): Something is wrong: the lamb's flight read as a 3-frame blink; see c-bas2fix3."
+  },
+  {
+   "id": "c-bas2fix3",
+   "tag": "bas2fix3",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "fix": true,
+   "title": "Rose bas turn 2: stretch the lamb's return flight",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-bas2-play4",
+   "done": "2026-12-11",
+   "prompt": {
+    "what": "Stretch Backup Lamby's return flight in Bait & Switch turn 2",
+    "before": [
+     "Read docs/CHANGES.md bas2fix2 and bas2fix3."
+    ],
+    "model": "Sonnet 5.5",
+    "effort": "medium",
+    "text": "See the card history: tools/polish/bas2_wire.py, no spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "next": "Shipped bas2fix3: lamb launches 4.5 s, arcs over the gap between Tom and Deedee to 5.25, drops behind Rose to 5.75, tucks out by 6.0. Tom watches t-bas2-play4.",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 19:37): Something is wrong on t-bas2-play3 (bas2fix2). Zero spend. Only the lamb: launch at 4.5, leg 1 to 5.25 over the Tom/Deedee gap, leg 2 down behind Rose to 5.75, tuck-out to 6.0, standing hold 6.0 to 7.0; everything else locked."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "bas2fix3: lamb retimed as asked (only the lamb steps changed; Rose parts, ghost, puff, words, punch unchanged). Zero spend."
+    }
+   ]
+  },
+  {
+   "id": "t-bas2-play4",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "thread": "anim-rose-1",
+   "fyi": true,
+   "title": "Rose bas turn 2: watch the stretched lamb flight",
+   "next": "Open the clip sent in chat (Rose-bas-turn2-real-fight.mp4, 951 x 648) or play Rose's Backup-Lamby Bait & Switch to her next turn. Look for: the lamb launching as the giggle ends, arcing over the gap between Tom and Deedee, dropping behind Rose and tucking out by the time she stands still. Tap All good, or Something is wrong and say what.",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by c-bas2fix3."
     }
    ]
   },
