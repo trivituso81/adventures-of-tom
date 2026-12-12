@@ -39139,7 +39139,7 @@
    "id": "c-reellink1",
    "tag": "reellink1",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
@@ -39147,7 +39147,7 @@
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
-   "next": "Make battle-lab.html read a reel name from its address, so the one link the fal dispatcher prints when the work-in-progress cap is reached opens every Vibe of a standard kit, or every move of a batch, as one reel. Today only one Vibe's reel opens from a link. Not needed until the first 2.0 kit is wired.",
+   "next": "In progress: battle-lab.html reads ?reel= and plays a whole standard kit or a batch of moves as one reel; the per-Vibe link keeps working. $0.00.",
    "prompt": {
     "what": "Adds one address to the Battle Lab that plays a whole standard kit or a whole batch of moves as one reel. No spend.",
     "before": [
@@ -39165,6 +39165,10 @@
     {
      "d": "2026-12-11",
      "t": "Tom (12-11 22:46, in chat): \"Build c-reellink1 ($0.00 Battle Lab ?reel= routing) ... so fal_dispatch.py batch review links load the exact reel cleanly while keeping existing per-Vibe links working.\" Runs in the same chat, after c-tier0std1."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's message of 12-11 22:46)."
     }
    ]
   },
