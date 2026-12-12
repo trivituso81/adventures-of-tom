@@ -10458,12 +10458,12 @@
    "id": "c-nt-movebench-build-test",
    "tag": "ntfix-movebench-build-test",
    "lane": "claude",
-   "col": "prog",
+   "col": "up",
    "fix": true,
    "fix_of": "night:movebench_build_test",
    "theme": "Tools",
    "title": "Fix the night test movebench_build_test",
-   "next": "The night test run found that movebench_build_test newly fails (2026-12-05). Tap START: it finds the commit that broke it and fixes it.",
+   "next": "Rewrite tools/movebench/build_test.py around a move that still has a draft plan (giddyup_tata_launch) and Just One Lick as 12 parts, then remove known_fail from tools/night/tests.json.",
    "created": "2026-12-05",
    "changed": "2026-12-12",
    "chat": {
@@ -10506,6 +10506,10 @@
     {
      "d": "2026-12-12",
      "t": "Started by START on Claude Sonnet 5.5, effort medium."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "ended without shipping the fix: reproduced; test is out of date (Floor Is Lava plan removed from data/guide-plans.json, Just One Lick rebuilt from 4 to 12 parts), about 20 checks need a rewrite. Marked known_fail in tools/night/tests.json with the reason. A rewrite card is still needed."
     }
    ],
    "prompt": {

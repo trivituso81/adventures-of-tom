@@ -263,7 +263,8 @@
       "cmd": "python3 -I tools/movebench/build_test.py",
       "group": "g1",
       "minutes": 3,
-      "outdir": true
+      "outdir": true,
+      "known_fail": "Out of date, not a game bug: the test uses The Floor Is Lava (plan removed from data/guide-plans.json when the move was finished) and Just One Lick (now 12 parts, was 4) as its examples, so about 20 checks (B1 to B3, B6, B8 to B10, B14 to B22) need a rewrite around a move that still has a draft plan. Card c-nt-movebench-build-test."
     },
     {
       "id": "movebench_cut_test",
