@@ -35165,13 +35165,13 @@
    "title": "Rose wct: Whoopee-Cushion Trap keyframes and five bridges",
    "created": "2026-12-11",
    "changed": "2026-12-11",
-   "after": "t-wct-retry-go",
+   "after": "t-wct-bridges-qa2",
    "blocks": [],
    "chat": {
     "url": "wct GO, 2026-12-11",
     "opening": "\"i approve repo access for:\" (wct keyframes zip and the free-prep order for the Mega Whoopee-Cushion Trap remake)"
    },
-   "next": "Bridges 2, 3, 4 PASSED and locked. Bridges 1 and 5 retry quoted $0.1472 (filter-safe prompts), not run. Waits on Tom: t-wct-retry-go. No Bria.",
+   "next": "All five bridges made ($0.368): 2, 3, 4 passed, 1 and 5 delivered as t2 (shipped as rosekf25, wct part). Waits on Tom: t-wct-bridges-qa2. No Bria.",
    "prompt": {
     "what": "Run Rose's Mega Whoopee-Cushion Trap (wct) five H3 Max bridges once each and stop for Tom's look at the raw clips.",
     "before": [
@@ -35225,6 +35225,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as rosekf24d: Rose's Whoopee-Cushion Trap: retry of bridges 1 and 5 quoted $0.1472, nothing paid"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom GO 18:29: bridges 1 and 5 run once each with his full-opener prompts, both delivered, $0.1472, no retry, no Bria. Waits on t-wct-bridges-qa2."
     }
    ]
   },
@@ -35295,7 +35299,7 @@
     "url": "",
     "opening": "\"Both OK. t-ssr-bridges-qa PASSED on both bridges ... Bria v3 matting spend is approved.\""
    },
-   "next": "Waits on Tom: t-wct-retry-go. Then run bridges 1 and 5 once each and stop for his look.",
+   "next": "Shipped. Matted, baked and wired; waits on Tom: t-ssr-play.",
    "history": [
     {
      "d": "2026-12-11",
@@ -35312,6 +35316,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as rosekf25: Rose's Whoopee-Cushion Trap: bridges 1 and 5 made once each, $0.1472, raw clips ready for Tom's look"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Note: the wct session also created a card named c-rosekf25 and shipped a build tagged rosekf25; the wct work moved to c-wctmatte1 so this card stays the ssr card."
     }
    ],
    "done": "2026-12-11"
@@ -36300,7 +36308,7 @@
   {
    "id": "t-wct-retry-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-rose-3",
@@ -36329,7 +36337,10 @@
      "t": "Made fyi by the board: the work this card blocked is finished, so it no longer holds anything up."
     }
    ],
-   "fyi": true
+   "fyi": true,
+   "answer": "GO: spend up to $0.15 on the two retries (Recommended)",
+   "note": "Tom 18:29: GO up to $0.1472; he replaced both prompts with a full character opener.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-gracelook",
@@ -36472,6 +36483,59 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-12T02:34:02+00:00"
+  },
+  {
+   "id": "c-wctmatte1",
+   "tag": "wctmatte1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-3",
+   "title": "Rose wct: price the Bria matte for five bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "after": "nothing for Tom: end",
+   "blocks": [],
+   "next": "Waits on Tom: t-wct-bridges-qa2. Then price the Bria matte for the five wct bridges and stop for his GO.",
+   "prompt": {
+    "what": "Price the Bria matte for Rose's five wct bridges and stop for Tom's GO.",
+    "before": [
+     "Answer pass on the Tom card t-wct-bridges-qa2."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read CLAUDE.md, claude/studio/wct-bridges.json and the bst and fil bridge files for the matte, bake and wiring precedents. If t-wct-bridges-qa2 is answered pass, quote the Bria matte (bria/video/background-removal/v3, background_color Transparent) for the five bridges and the stills, write the quote into wct-bridges.json, add a Tom GO card, and stop. Spend nothing. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
+  },
+  {
+   "id": "t-wct-bridges-qa2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-rose-3",
+   "title": "wct bridges 1 and 5 made (t2). Watch, choose",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-wctmatte1"
+   ],
+   "next": "Watch wct1-stand-A-t2.mp4 and wct5-D-stand-t2.mp4 (sent in chat). Bridge 1: hands go behind her back, the pink cushion comes around and she ends in a crouch holding it at knee height (one frame has her eyes closed mid-motion). Bridge 5: hands lift off her hips and clasp in front of her waist, ending standing. Nothing matted. Choose one answer. This unblocks c-wctmatte1.",
+   "choices": [
+    "Pass both; quote the Bria matte for all five bridges (Recommended)",
+    "Something is wrong with 1 or 5: my note says what"
+   ],
+   "leads": [
+    "A session prices the Bria matte for the five bridges and waits for your GO.",
+    "Claude reads your note and quotes a fix before any spend."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Created by the wct session."
+    }
+   ]
   }
  ],
  "sessions": [
