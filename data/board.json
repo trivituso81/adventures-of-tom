@@ -40394,52 +40394,6 @@
    ]
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-12",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-12",
-   "changed": "2026-12-12"
-  },
-  {
-   "id": "svc-voice-gen",
-   "service": "voice-gen",
-   "lane": "elevenlabs",
-   "col": "prog",
-   "theme": "Tools",
-   "title": "voice-gen is running",
-   "next": "voice-gen is running",
-   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48951955913",
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-12",
-     "t": "voice-gen started."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-12",
-   "changed": "2026-12-12"
-  },
-  {
    "id": "c-ssarch1",
    "tag": "ssarch1",
    "lane": "claude",
@@ -40475,6 +40429,29 @@
     "text": "Read CLAUDE.md and the card c-ssarch1 in data/board.json. Your first push is the commit board: start c-ssarch1. In tools/script-studio: add Stage 0 Chapter Architect (chapter.pipeline.architect), the BLOCKED vs WARNING (Not Blocked) banner contract, beatId keyed join sync with the Chapter 1 and 2 seed migration, Wipe Chapter Drafts, the trait cooldown table in src/lib/context.js, the scenePlan writer schema and the bounded refinement loop in src/lib/stage4.js and runners.js. Rebuild with npm run build, ship as ssarch1, merge main into studio. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "thread": "tool-script"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
+   "created": "2026-12-12",
+   "changed": "2026-12-12"
   }
  ],
  "sessions": [
