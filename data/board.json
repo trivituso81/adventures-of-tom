@@ -25538,7 +25538,8 @@
      "t": "Rose Prankster standard set shipped as stdanim3f (see c-stdanim-rose-prankster). Tom own set still waits on t-stdanim-keys."
     }
    ],
-   "after": "t-stdanim-rosecozy-watch"
+   "after": "t-stdanim-rosecozy-watch",
+   "quiet": true
   },
   {
    "id": "t-lwh-qa2",
@@ -33980,7 +33981,7 @@
    "title": "Grace Squishy standard animations: prep, quote 15 clips",
    "next": "Tom: open the 15 raw clips (art/raw/clips/std-gracesq-*-t1.mp4) and say which pass visual QA. Nothing is paid until he says GO for Bria v3 ($0.05/s). Failed clips are re-tried only after the Three-fails rule.",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [],
    "prompt": {
     "what": "Grace Squishy's standard battle set: 12 keyframes checked and prepped free, 15 H3 Max clips quoted, one GO card; spends nothing until Tom taps GO.",
@@ -34009,8 +34010,24 @@
      "line": "stdanim4c: Stage A run. 15 raw H3 Max 768P clips made (one pass each, zero retries). Actual fal spend $2.064 (25.8 s at $0.08/s), logged in claude/studio/fal-spend.json; the ledger alerted at $2 for grace-squishy. Files: art/raw/clips/std-gracesq-<code>-t1.mp4. Clips run up to about 0.7 s longer than asked. Bria v3 matting still held at $0.00 until Tom approves the raw clips.",
      "t": "",
      "d": "2026-12-11"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
-   ]
+   ],
+   "rescue": {
+    "at": "2026-12-12T08:07:04+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukGwC7RPCjhHAPyCsBN",
+    "prev": ""
+   },
+   "started_at": "2026-12-12T08:07:04+00:00",
+   "chat": {
+    "url": "https://claude.ai/code/cse_01RXeukGwC7RPCjhHAPyCsBN",
+    "opening": "rescue"
+   }
   },
   {
    "id": "t-stdanim-grace-go",
@@ -39135,13 +39152,13 @@
    "id": "c-reellink1",
    "tag": "reellink1",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
    "title": "Battle Lab: open a whole kit's reel from one link",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [],
    "next": "Shipped as reellink1: battle-lab.html?reel=std_<person> plays every Vibe's standard states and moves as one reel, ?reel=batch_<id>&moves=... plays a batch of moves, and index.html?go=reel&i=<vibe> still opens one Vibe. The dispatcher prints the one link. Tom's watch card t-tier0-watch opens with it.",
    "prompt": {
@@ -39169,9 +39186,14 @@
     {
      "d": "2026-12-11",
      "t": "Shipped as reellink1: 13 of 13 in tools/polish/reel_test.py, smoke passes. The first card that uses the link is t-tier0-watch."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as reellink1: one link now plays a whole review reel in the Battle Lab: a standard kit (every Vibe's standard states, then its moves) or a batch of moves. The dispatcher prints that one link. $0.00"
     }
    ],
-   "after": "t-tier0-watch"
+   "after": "t-tier0-watch",
+   "done": "2026-12-12"
   },
   {
    "id": "c-rosesize2",
@@ -39592,10 +39614,10 @@
    "title": "Battle pacing: talk over action, live holds, tiered effects",
    "next": "Building in five parts (animpace1a to animpace1e), $0.00: (a) Tom's new motion minimums in the docs and a pacing test that measures all 57 assembled moves and never lets one get worse; (b) one shared painted effects kit with a preset per tier, and the old code-drawn bursts, blobs, blinks and flashes replaced; (c) held poses get small life (lean, settle, squash, slow camera drift) and fast parts get afterimages; (d) the spoken line starts over the action instead of a frozen pose, piloted on Hold On, It's Paused! first; (e) all 57 measured again and one reel for Tom. No new pictures, clips or sounds. Fix 4 (paid character bridges for the 8 Capstones and 24 other moves) stays on hold.",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [],
    "chat": {
-    "url": "",
+    "url": "https://claude.ai/code/cse_01RXeukGVbzU9Kd1Mbb3pnpC",
     "opening": "\"I approve repo access for\" (with the work order: Card c-animpace1 (new): Battle pacing, talk over action, live holds, tiered painted VFX, pacing gate)"
    },
    "prompt": {
@@ -39619,9 +39641,21 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as animpace1a: a pacing test now measures every assembled battle move with no browser and never lets one get worse; Tom's four pacing rules are in his eye list. Part 1 of 5 of the battle pacing card, $0.00"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Rescue started (Quiet: the conversation may have stopped). One automatic session decides: finish it, back to Tom, start next, or retire."
     }
    ],
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "rescue": {
+    "at": "2026-12-12T08:07:04+00:00",
+    "n": 1,
+    "why": "Quiet: the conversation may have stopped",
+    "url": "https://claude.ai/code/cse_01RXeukGVbzU9Kd1Mbb3pnpC",
+    "prev": ""
+   },
+   "started_at": "2026-12-12T08:07:04+00:00"
   },
   {
    "id": "t-pipev2-turbo-verdict",
@@ -44271,8 +44305,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "63aa356c45f58cf8df47435292973a566e3ec49c",
- "synced_at": "2026-12-12T07:51:16+00:00",
+ "synced": "b47edc8e347565a38767c88a5223fd3647b86e86",
+ "synced_at": "2026-12-12T08:07:07+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
