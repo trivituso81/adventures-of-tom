@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/studio/preexec_gate_v2.py (pipev2, card c-pipev2, Tom 2026-12-11): the automated QA gate every Animation Studio clip passes BEFORE Tom (the executive) sees it.
+"""tools/studio/preexec_gate_v2.py (pipev2, card c-pipev2; the three-stage ladder pipev2fix1, card c-pipev2fix1; Tom 2026-12-11): the automated QA gate every Animation Studio clip passes BEFORE Tom (the executive) sees it.
 Six deterministic checks, no vision model, no network, $0.00. Same input, same answer.
 
   a) ENDPOINT LOCK   the clip's first frame against the start picture and its last frame against the end picture: foreground RMSE 9.0 or less (0..255, over
@@ -14,23 +14,38 @@ Six deterministic checks, no vision model, no network, $0.00. Same input, same a
   f) BATTLE 3 SMOKE  (after the bake, before the push) the game is loaded headless: 0 console errors and 0 missing files, each baked clip's length on
                      screen within 0.15 s of the planned length, and a clip with a talking mouth really swaps to its *open picture and ends closed.
 
-Routing (claude/studio/standard-animations-brief.md v2.0): the Stage 1 cut-out is free (tools/studio/local_matte_v2.py). A clip goes to the paid Stage 2
-(bria/video/background-removal/v3, $0.05 a second) ONLY when Stage 1 fails one of the four matte checks: silhouette erosion above 3.5%, enclosed webbing
-above 0.15 alpha, boundary chatter above 2.2% or a flicker island under 64 px, or halo above 1.5%. A failure of a, b, the debris half of c, or e is a fault
-of the VIDEO (fault_layer bridge): no cut-out can fix it and it is never re-rolled blind (tools/studio/fal_dispatch.py allows one run per picture pair).
+THE MATTING LADDER (claude/studio/standard-animations-brief.md v2.0; CLAUDE.md "Animation pipeline 2.0"). The gate decides every step; it sends nothing.
+  Stage 0  stage0_local        tools/studio/local_matte_v2.py, $0.00. Every clip starts here.
+  Stage 1  stage1_birefnet_v2  the hosted fal-ai/birefnet/v2/video (MIT BiRefNet), about $0.002 a clip, cleared by `fal_dispatch.py escalate --stage 1`.
+                               ONLY when the Stage 0 cut-out fails a MATTE check (silhouette erosion above 3.5%, enclosed webbing above 0.15 alpha,
+                               boundary chatter above 2.2% or a flicker island under 64 px, halo above 1.5%, an island only the cut-out detached), or when
+                               neural edge refinement is asked for by name (--request-neural). The mask goes back through local_matte_v2.py
+                               (--refine frames:<mask>): Stage 0's interior-grey protection and despill run again, then this gate runs again.
+  Stage 2  stage2_bria_v3      bria/video/background-removal/v3, $0.05 a second, cleared by `fal_dispatch.py escalate --stage 2`. ONLY when the Stage 1
+                               cut-out ALSO fails a matte check. There is no Stage 3: a Stage 2 cut-out that fails is a FAIL for Tom.
+A failure of a, b, the debris half of c, or e is a fault of the VIDEO (fault_layer bridge): no cut-out can fix it, it is never sent up the ladder, and it is
+never re-rolled blind (tools/studio/fal_dispatch.py allows one run per picture pair). Verdicts: PASS, ESCALATE_BIREFNET_V2 (go to Stage 1),
+ESCALATE_BRIA_V3 (go to Stage 2), FAIL.
 
 Usage (repo root):
-  python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code guard [--matte <local_matte_v2 outdir | matte.webm>]
-        [--tier 2] [--batch <id>] [--cost 0.0736] [--face-box x0,y0,x1,y1] [--prop-zone x0,y0,x1,y1 ...] [--out report.json] [--telemetry-dir art/ledger/telemetry]
+  python3 -I tools/studio/preexec_gate_v2.py check <clip.mp4> --start <start.png> --end <end.png> --code guard [--matte <local_matte_v2 outdir | bria matte.webm>]
+        [--request-neural] [--tier 2] [--batch <id>] [--cost 0.0736] [--face-box x0,y0,x1,y1] [--prop-zone x0,y0,x1,y1 ...] [--out report.json]
+        [--telemetry-dir <dir>]                 one cut-out, judged. With no --matte it makes the Stage 0 cut-out itself.
+  python3 -I tools/studio/preexec_gate_v2.py ladder <clip.mp4> --start <start.png> --end <end.png> --code guard [--mask <the Stage 1 mask video or folder>]
+        [--bria <the Stage 2 matte.webm>] [--request-neural] [--workdir <dir>] [same options as check]
+                                                the whole ladder on one clip, as far as the results on hand allow: Stage 0, then Stage 1 only if Stage 0
+                                                said so and --mask is given, then Stage 2 only if Stage 1 said so and --bria is given. It stops at the first
+                                                paid step it has no result for and prints the dispatcher command that clears it. Nothing is sent from here.
   python3 -I tools/studio/preexec_gate_v2.py smoke <manifest.json>     {"clips":[{"id":"rose_prank_std_guard","expect_s":1.6,"lipsync":{...}|null}]}
-Exit code: 0 PASS, 3 ESCALATE (Stage 2 quote printed, nothing is sent), 1 FAIL.
+Exit code: 0 PASS, 3 ESCALATE_BIREFNET_V2 (the Stage 1 quote is printed), 4 ESCALATE_BRIA_V3 (the Stage 2 quote is printed), 1 FAIL.
 Test: python3 -I tools/studio/preexec_gate_test.py"""
-import argparse, functools, glob, http.server, json, os, socketserver, subprocess, sys, tempfile, threading, time
+import argparse, functools, glob, hashlib, http.server, json, os, socketserver, subprocess, sys, tempfile, threading, time
 import numpy as np
 import cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import local_matte_v2 as LM
+import fal_dispatch as FD      # the one table of endpoints and prices; nothing of it sends
 
 LIMITS = {'endpoint_rmse': 9.0, 'foot_drift_px': 4, 'mass_lo': 0.82, 'mass_hi': 1.18, 'mass_jump': 0.04, 'island_lo': 20, 'island_hi': 400, 'webbing_alpha': 0.15,
           'halo_pct': 1.5, 'erosion_pct': 3.5, 'chatter_pct': 2.2, 'flicker_px': 64, 'face_ncc': 0.30, 'face_frames': 2, 'smoke_s': 0.15}
@@ -38,8 +53,13 @@ LIMITS = {'endpoint_rmse': 9.0, 'foot_drift_px': 4, 'mass_lo': 0.82, 'mass_hi': 
 # below jump 4.9% to 10.1% in their accepted takes, because an arm or leg leaving the body adds outline area in one frame with no change of mass. They get 12%;
 # every other code keeps 4.0%. Change a number here only on a replay, and say so in docs/CHANGES.md.
 MASS_JUMP_FAST = {'hit': 0.12, 'dodge': 0.12, 'ddg': 0.12, 'ko1': 0.12, 'ko2': 0.12, 'runstart': 0.12, 'runab': 0.12, 'runba': 0.12}
-SWATCHES = {'dark #0a0a12': (0x12, 0x0a, 0x0a), 'light #f5f0e6': (0xe6, 0xf0, 0xf5)}   # BGR
-BRIA_V3 = ('bria/video/background-removal/v3', 0.05)
+SWATCHES = {'dark #0a0a12': (0x12, 0x0a, 0x0a), 'light #f5f0e6': (0xe6, 0xf0, 0xf5)}   # BGR; dark first (halo_swatches reads them in this order)
+# The matting ladder. The names are what telemetry's matte_stage_used holds and what fal_dispatch.py's `escalate` reads from a report.
+STAGE0, STAGE1, STAGE2 = 'stage0_local', 'stage1_birefnet_v2', 'stage2_bria_v3'
+STAGE_OF = {'stage0': STAGE0, 'local': STAGE0, 'stage1': STAGE1, 'stage2': STAGE2, 'bria_v3': STAGE2, STAGE0: STAGE0, STAGE1: STAGE1, STAGE2: STAGE2}   # frames.json of local_matte_v2.py says stage0 or stage1; 'local' and 'bria_v3' are pipev2's first names
+BIREFNET_V2 = (FD.STAGE1, FD.STAGE1_CLIP_USD)       # Stage 1: per clip
+BRIA_V3 = (FD.STAGE2, FD.price(FD.STAGE2))         # Stage 2: per second delivered
+MATTE_CODES = ('silhouette_erosion', 'webbing', 'chatter', 'halo', 'matte_island')   # the failures a better cut-out can fix; anything else is the video's
 
 
 # ---------- inputs ----------
@@ -54,25 +74,26 @@ def fit_key(path, w, h):
 
 
 def read_matte(src, frames):
-    """Returns (RGBA per clip frame, stage name)."""
+    """Returns (RGBA per clip frame, stage name, the matte's report). None: the Stage 0 cut-out is made here. A folder: a local_matte_v2.py outdir (Stage 0,
+    or Stage 1 when it was made with a mask). A .webm: a finished Stage 2 matte."""
     if src is None:
-        d = tempfile.mkdtemp(prefix='gate_'); rep, rgbas, use, _, _ = LM.matte_frames(frames, True, d, quiet=True); return [rgbas[j] for j in use], 'local', rep
+        d = tempfile.mkdtemp(prefix='gate_'); rep, rgbas, use, _, _ = LM.matte_frames(frames, True, d, refine='none', quiet=True); return [rgbas[j] for j in use], STAGE0, rep
     if os.path.isdir(src):
         rep = json.load(open(os.path.join(src, 'frames.json'))); pics = {}
         for j in set(rep['map']): pics[j] = cv2.imread(os.path.join(src, 'a%04d.png' % j), cv2.IMREAD_UNCHANGED)
         if len(rep['map']) != len(frames): sys.exit('the matte has %d frames, the clip %d' % (len(rep['map']), len(frames)))
-        return [pics[j] for j in rep['map']], rep.get('stage', 'local'), rep
+        return [pics[j] for j in rep['map']], STAGE_OF.get(rep.get('stage', 'stage0'), STAGE0), rep
     d = tempfile.mkdtemp(prefix='gatem_'); subprocess.run(['ffmpeg', '-v', 'error', '-c:v', 'libvpx-vp9', '-i', src, '-pix_fmt', 'rgba', os.path.join(d, 'm%05d.png')], check=True)
     fs = sorted(glob.glob(os.path.join(d, 'm*.png')))
     if len(fs) != len(frames): sys.exit('the matte has %d frames, the clip %d' % (len(fs), len(frames)))
     out = []
     for f in fs:
         m = cv2.imread(f, cv2.IMREAD_UNCHANGED); out.append(m); os.remove(f)
-    os.rmdir(d); return out, 'bria_v3', {'stage': 'bria_v3'}
+    os.rmdir(d); return out, STAGE2, {'stage': STAGE2}
 
 
 def silhouette(a):
-    """The flood silhouette of a frame or picture on the backdrop (figure True), by the Stage 1 rule."""
+    """The flood silhouette of a frame or picture on the backdrop (figure True), by the Stage 0 rule."""
     try: return ~LM.flood(a)[0]
     except ValueError: return np.ones(a.shape[:2], bool)
 
@@ -96,13 +117,15 @@ def endpoint(frame, key):
 
 
 # ---------- d) halo on two swatches ----------
-def halo_dual(rgba):
-    """Worst share (%) over the two swatches of outer-3-px pixels that read as neutral backdrop grey after compositing, and are at least 10 Delta-E nearer to
-    backdrop grey than to the figure colour further in (so grey clothes and grey hair are not a halo)."""
-    al = rgba[..., 3].astype(np.float32) / 255.0; op = al > 0.5
-    if not op.any(): return 0.0
+def halo_swatches(rgba):
+    """Share (%) of the outer 3 px that reads as neutral backdrop grey after compositing, and is at least 10 Delta-E nearer to backdrop grey than to the
+    figure colour further in (so grey clothes and grey hair are not a halo): over the dark swatch, over the light swatch, over EITHER (the larger of the
+    two: the figure the gate decides by) and over BOTH at once. `both` is information only (pipev2fix1): a solid ring of backdrop grey reads the same on
+    both swatches, while a semi-transparent edge pixel of dark clothing turns mid-grey over the light swatch alone."""
+    al = rgba[..., 3].astype(np.float32) / 255.0; op = al > 0.5; out = {'dark': 0.0, 'light': 0.0, 'either': 0.0, 'both': 0.0}
+    if not op.any(): return out
     d = cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 5); ring = op & (d <= 3.0); core = (op & (d > 5.0)).astype(np.uint8)
-    grey = LM.to_lab(np.uint8([[(128, 128, 128)]]))[0, 0]; worst = 0.0
+    grey = LM.to_lab(np.uint8([[(128, 128, 128)]]))[0, 0]; hs = []
     lab_f = LM.to_lab(rgba[..., :3])
     if core.any():
         _, idx = cv2.distanceTransformWithLabels(1 - core, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); ys, xs = np.nonzero(core)
@@ -113,8 +136,14 @@ def halo_dual(rgba):
         de_g = np.sqrt(((lab - grey) ** 2).sum(-1)); chroma = np.sqrt((lab[..., 1] - grey[1]) ** 2 + (lab[..., 2] - grey[2]) ** 2)
         h = ring & (chroma < 6.0) & (np.abs(lab[..., 0] - grey[0]) < 12.0)
         if inner is not None: h &= (np.sqrt(((lab - inner) ** 2).sum(-1)) - de_g) >= 10.0
-        worst = max(worst, 100.0 * float(h.sum()) / float(max(1, ring.sum())))
-    return worst
+        hs.append(h)
+    n = float(max(1, ring.sum())); sh = lambda m: 100.0 * float(m.sum()) / n
+    out.update(dark=sh(hs[0]), light=sh(hs[1]), both=sh(hs[0] & hs[1])); out['either'] = max(out['dark'], out['light']); return out
+
+
+def halo_dual(rgba):
+    """The halo figure the gate decides by: the worst share over the two swatches (see halo_swatches)."""
+    return halo_swatches(rgba)['either']
 
 
 # ---------- e) face corridor ----------
@@ -253,7 +282,9 @@ def run_checks(frames, rgbas, start, end, stage, prop_zones=(), face_box=None, c
     if any(not x['floats_in_raw'] for x in islands): fails.append(('matte_island', 'matte'))   # a piece only the cut-out detached
     if web_max >= LIMITS['webbing_alpha']: fails.append(('webbing', 'matte'))
     # d
-    halo = [halo_dual(r) for r in rgbas]; R['d_halo'] = {'pass': max(halo) <= LIMITS['halo_pct'], 'max_pct': round(max(halo), 3), 'mean_pct': round(float(np.mean(halo)), 3), 'worst_frame': int(np.argmax(halo)) + 1}
+    hsw = [halo_swatches(r) for r in rgbas]; halo = [x['either'] for x in hsw]
+    R['d_halo'] = {'pass': max(halo) <= LIMITS['halo_pct'], 'max_pct': round(max(halo), 3), 'mean_pct': round(float(np.mean(halo)), 3), 'worst_frame': int(np.argmax(halo)) + 1,
+                   'dark_swatch_max_pct': round(max(x['dark'] for x in hsw), 3), 'light_swatch_max_pct': round(max(x['light'] for x in hsw), 3), 'both_swatches_max_pct': round(max(x['both'] for x in hsw), 3)}   # the last three are information only: max_pct decides
     if max(halo) > LIMITS['halo_pct']: fails.append(('halo', 'matte'))
     # e
     fb = face_box or auto_face_box(start, silhouette(start))
@@ -261,7 +292,7 @@ def run_checks(frames, rgbas, start, end, stage, prop_zones=(), face_box=None, c
     else:
         fc = face_corridor(frames, figs, fb); fc['pass'] = fc['covered_run_frames'] < LIMITS['face_frames']; R['e_face_corridor'] = fc
         if not fc['pass']: fails.append(('face_wipe', 'bridge'))
-    # the matte-only measures that decide Stage 2
+    # the matte-only measures that send a clip up the ladder
     er = max(eros) if eros else 0.0; chat = 0.0
     for i in range(1, n):
         xm = M[i] ^ M[i - 1]; xs = figs[i] ^ figs[i - 1]; un = float((M[i] | M[i - 1]).sum())
@@ -275,34 +306,122 @@ def run_checks(frames, rgbas, start, end, stage, prop_zones=(), face_box=None, c
     return R, fails
 
 
-def verdict_of(fails, stage):
-    """(verdict, fault_layer, failure_code). A matte-only failure of the free Stage 1 is an ESCALATE to Stage 2, never a re-roll of the video."""
-    if not fails: return 'PASS', '', ''
+def verdict_of(fails, stage, want_neural=False):
+    """(verdict, fault_layer, failure_code). The matting ladder: a matte-only failure of Stage 0 goes to Stage 1 (the hosted BiRefNet), never straight to
+    Bria; a matte-only failure of Stage 1 goes to Stage 2 (Bria v3); Stage 2 has nothing above it. A fault of the video is a FAIL at any stage and is never
+    sent up. want_neural: neural edge refinement was asked for by name, so a Stage 0 cut-out that passes still goes to Stage 1."""
+    stage = STAGE_OF.get(stage, stage)
+    if not fails: return ('ESCALATE_BIREFNET_V2', '', 'neural_requested') if (want_neural and stage == STAGE0) else ('PASS', '', '')
     layers = {l for _, l in fails}; codes = '+'.join(c for c, _ in fails)
     if 'bridge' in layers: return 'FAIL', 'bridge', codes
-    if stage == 'local': return 'ESCALATE_BRIA_V3', 'matte', codes
+    if stage == STAGE0: return 'ESCALATE_BIREFNET_V2', 'matte', codes
+    if stage == STAGE1: return 'ESCALATE_BRIA_V3', 'matte', codes
     return 'FAIL', 'matte', codes
 
 
-def check(clip, start, end, code, matte=None, tier=2, batch='', cost=0.0, face_box=None, prop_zones=(), out=None, telemetry_dir=None, quiet=False):
-    frames, fps, lossy = LM.read_frames(clip); h, w = frames[0].shape[:2]; fps = fps or 24.0
-    rgbas, stage, mrep = read_matte(matte, frames); ks, ke = fit_key(start, w, h), fit_key(end, w, h)
-    R, fails = run_checks(frames, rgbas, ks, ke, stage, prop_zones, face_box, code); v, layer, fcode = verdict_of(fails, stage); dur = round(len(frames) / fps, 3)
+def sha_file(p):
+    """sha256 of a clip file, or of the names and bytes of a folder of frames: what fal_dispatch.py keys a matte step on."""
+    h = hashlib.sha256()
+    for f in ([p] if os.path.isfile(p) else sorted(glob.glob(os.path.join(p, '*')))):
+        if not os.path.isfile(p): h.update(os.path.basename(f).encode())
+        with open(f, 'rb') as fh:
+            for blk in iter(lambda: fh.read(1 << 20), b''): h.update(blk)
+    return h.hexdigest()
+
+
+def next_step(verdict, dur, clip='<clip>', batch='<batch>', code='<code>', report='<report.json>'):
+    """The quote of the paid step a verdict asks for, and the one command that clears it. Nothing is sent from here."""
+    if verdict == 'ESCALATE_BIREFNET_V2':
+        return {'stage': 1, 'endpoint': BIREFNET_V2[0], 'usd': BIREFNET_V2[1], 'basis': 'one clip at about $%.3f (fal bills this endpoint by compute second, $0.000575 each)' % BIREFNET_V2[1], 'sent': False,
+                'clear_with': 'python3 -I tools/studio/fal_dispatch.py escalate --stage 1 --clip %s --session <id> --batch %s --clip-code %s --move <move> --gate-report %s' % (clip, batch, code, report)}
+    if verdict == 'ESCALATE_BRIA_V3':
+        return {'stage': 2, 'endpoint': BRIA_V3[0], 'usd': round(dur * BRIA_V3[1], 4), 'basis': '%.3f s delivered x $%.2f a second' % (dur, BRIA_V3[1]), 'sent': False,
+                'clear_with': 'python3 -I tools/studio/fal_dispatch.py escalate --stage 2 --clip %s --session <id> --batch %s --clip-code %s --move <move> --gate-report %s' % (clip, batch, code, report)}
+    return None
+
+
+def judge(frames, fps, rgbas, stage, mrep, start, end, code, clip='', tier=2, batch='', cost=0.0, face_box=None, prop_zones=(), want_neural=False):
+    """One cut-out of one clip, judged: the report (no file is written)."""
+    h, w = frames[0].shape[:2]; ks, ke = fit_key(start, w, h), fit_key(end, w, h)
+    R, fails = run_checks(frames, rgbas, ks, ke, stage, prop_zones, face_box, code); v, layer, fcode = verdict_of(fails, stage, want_neural); dur = round(len(frames) / fps, 3)
     row = {'batch_id': batch, 'clip_code': code, 'tier': tier, 'duration_s': dur, 'cost_usd': round(float(cost), 4), 'max_joint_delta_px': R['measures']['max_joint_delta_px'], 'midline_crossover': R['measures']['midline_crossover'],
            'min_hand_face_px': R['measures']['min_hand_face_px'], 'endpoint_rmse': R['measures']['endpoint_rmse'], 'matte_stage_used': stage, 'verdict': v, 'fault_layer': layer, 'failure_code': fcode, 'resolution': '%dx%d' % (w, h)}
-    rep = {'clip': os.path.basename(clip), 'frames': len(frames), 'fps': fps, 'checks': R, 'verdict': v, 'fault_layer': layer, 'failure_code': fcode, 'telemetry': row, 'limits': LIMITS,
-           'matte_refine': mrep.get('refine'), 'matted_unique': mrep.get('unique')}
-    if v == 'ESCALATE_BRIA_V3': rep['stage2_quote'] = {'endpoint': BRIA_V3[0], 'usd': round(dur * BRIA_V3[1], 4), 'basis': '%.3f s delivered x $%.2f a second' % (dur, BRIA_V3[1]), 'sent': False}
-    if out: json.dump(rep, open(out, 'w'), indent=1)
-    if telemetry_dir and batch:
+    rep = {'clip': os.path.basename(clip), 'clip_sha256': sha_file(clip) if (clip and os.path.exists(clip)) else None, 'frames': len(frames), 'fps': fps, 'checks': R, 'verdict': v, 'fault_layer': layer, 'failure_code': fcode, 'telemetry': row,
+           'limits': LIMITS, 'matte_refine': mrep.get('refine'), 'matted_unique': mrep.get('unique')}
+    nx = next_step(v, dur, clip or '<clip>', batch or '<batch>', code)
+    if nx: rep['stage%d_quote' % nx['stage']] = nx
+    return rep
+
+
+def finish(rep, out=None, telemetry_dir=None, quiet=False):
+    """Writes the report and the ONE telemetry row of the clip, and prints the result."""
+    R, row, v = rep['checks'], rep['telemetry'], rep['verdict']
+    if out:
+        json.dump(rep, open(out, 'w'), indent=1)
+        for k in ('stage1_quote', 'stage2_quote'):
+            if k in rep: rep[k]['clear_with'] = rep[k]['clear_with'].replace('<report.json>', out)
+        json.dump(rep, open(out, 'w'), indent=1)
+    if telemetry_dir and row['batch_id']:
         os.makedirs(telemetry_dir, exist_ok=True)
-        with open(os.path.join(telemetry_dir, batch + '.jsonl'), 'a') as f: f.write(json.dumps(row, sort_keys=True) + '\n')
+        with open(os.path.join(telemetry_dir, row['batch_id'] + '.jsonl'), 'a') as f: f.write(json.dumps(row, sort_keys=True) + '\n')
     if not quiet:
+        for st in rep.get('ladder', []): print('ladder %-19s %s%s  $%.4f' % (st['stage'], st['verdict'], (' (' + st['failure_code'] + ')') if st['failure_code'] else '', st['cost_usd']))
         for k in ('a_endpoint_lock', 'b_mass', 'c_debris_webbing', 'd_halo', 'e_face_corridor', 'matte'):
             c = dict(R[k]); p = c.pop('pass'); print(('ok   ' if p else 'FAIL ') + k + ' ' + json.dumps(c))
-        print('gate: %s%s %s' % (v, (' (' + layer + ': ' + fcode + ')') if fcode else '', json.dumps(row)))
-        if 'stage2_quote' in rep: print('Stage 2 quote (not sent): %s $%.4f, %s' % (BRIA_V3[0], rep['stage2_quote']['usd'], rep['stage2_quote']['basis']))
+        print('gate: %s%s %s' % (v, (' (' + rep['fault_layer'] + ': ' + rep['failure_code'] + ')') if rep['failure_code'] else '', json.dumps(row)))
+        for k, name in (('stage1_quote', 'Stage 1'), ('stage2_quote', 'Stage 2')):
+            if k in rep: print('%s quote (NOT sent): %s $%.4f, %s\n  clear it with: %s' % (name, rep[k]['endpoint'], rep[k]['usd'], rep[k]['basis'], rep[k]['clear_with']))
+        if rep.get('ladder_note'): print('note: ' + rep['ladder_note'])
     return rep
+
+
+def check(clip, start, end, code, matte=None, tier=2, batch='', cost=0.0, face_box=None, prop_zones=(), out=None, telemetry_dir=None, quiet=False, want_neural=False):
+    """One cut-out, judged. matte None: the Stage 0 cut-out is made here."""
+    frames, fps, lossy = LM.read_frames(clip); fps = fps or 24.0
+    rgbas, stage, mrep = read_matte(matte, frames)
+    return finish(judge(frames, fps, rgbas, stage, mrep, start, end, code, clip, tier, batch, cost, face_box, prop_zones, want_neural), out, telemetry_dir, quiet)
+
+
+def ladder(clip, start, end, code, send=None, want_neural=False, workdir=None, tier=2, batch='', cost=0.0, face_box=None, prop_zones=(), out=None, telemetry_dir=None, quiet=False):
+    """The three-stage matting ladder on one clip, in order, no stage skipped. Returns the report of the cut-out the clip ends on, with `ladder` (one row
+    per stage tried), `matte_cost_usd`, `matte_dir` or `matte_file`, and one telemetry row whose cost is the bridge plus the matte steps.
+
+    `send(job)` is the ONLY way a paid stage happens. job = {'stage': 1 | 2, 'endpoint', 'quote_usd', 'clip', 'why', 'input', 'gate_report': the file with
+    this gate's report of the stage below, which `fal_dispatch.py escalate --gate-report` asks for}; it returns
+    {'path': <stage 1: the mask video or folder; stage 2: the matte .webm>, 'cost_usd': <what it cost>} or None when the step was not made (no go, a
+    refusal of the dispatcher, no result yet). In a session `send` is `fal_dispatch.py escalate`, the one fal request and `complete`; in the tests it is a
+    mock; with send None the ladder stops at the first paid step and reports it. Stage 2 is asked of `send` only after the Stage 1 cut-out failed here."""
+    frames, fps, lossy = LM.read_frames(clip); fps = fps or 24.0; work = workdir or tempfile.mkdtemp(prefix='ladder_'); steps = []; spent = 0.0
+    kw = dict(start=start, end=end, code=code, clip=clip, tier=tier, batch=batch, face_box=face_box, prop_zones=prop_zones)
+    def step(rep, c): steps.append({'stage': rep['telemetry']['matte_stage_used'], 'verdict': rep['verdict'], 'fault_layer': rep['fault_layer'], 'failure_code': rep['failure_code'], 'cost_usd': round(float(c), 4)})
+    def done(rep, **extra):
+        rep['ladder'] = steps; rep['matte_cost_usd'] = round(spent, 4); rep['telemetry']['cost_usd'] = round(float(cost) + spent, 4); rep.update(extra); return finish(rep, out, telemetry_dir, quiet)
+    def ask(stage, below):
+        if send is None: return None
+        os.makedirs(work, exist_ok=True); gr = os.path.join(work, 'gate-stage%d.json' % (stage - 1)); json.dump(below, open(gr, 'w'), indent=1); dur = below['telemetry']['duration_s']
+        return send({'stage': stage, 'endpoint': FD.MATTE[stage], 'quote_usd': BIREFNET_V2[1] if stage == 1 else round(dur * BRIA_V3[1], 4), 'clip': clip, 'why': below['failure_code'], 'input': dict(FD.STAGE_INPUT[stage]), 'gate_report': gr})
+    # Stage 0: free, always
+    d0 = os.path.join(work, 'stage0'); m0, rg, use, _, _ = LM.matte_frames(frames, lossy, d0, fps, refine='none', quiet=True, name=os.path.basename(clip))
+    r0 = judge(frames, fps, [rg[j] for j in use], STAGE0, m0, cost=cost, want_neural=want_neural, **kw); step(r0, 0.0)
+    if r0['verdict'] != 'ESCALATE_BIREFNET_V2': return done(r0, matte_dir=d0)                      # PASS at $0.00, or a fault of the video
+    # Stage 1: the hosted BiRefNet mask, then Stage 0's protections and the gate again
+    got = ask(1, r0)
+    if not got: return done(r0, matte_dir=d0)                                                      # not sent: the report carries the Stage 1 quote
+    spent += float(got.get('cost_usd', BIREFNET_V2[1])); d1 = os.path.join(work, 'stage1')
+    m1, rg, use, _, _ = LM.matte_frames(frames, lossy, d1, fps, refine='frames:' + got['path'], quiet=True, name=os.path.basename(clip))
+    r1 = judge(frames, fps, [rg[j] for j in use], STAGE1, m1, cost=cost, **kw); step(r1, got.get('cost_usd', BIREFNET_V2[1]))
+    if r1['verdict'] == 'PASS': return done(r1, matte_dir=d1)
+    if r0['failure_code'] == 'neural_requested' and r1['fault_layer'] == 'matte':
+        # Stage 0 had passed and the mask was only asked for: Bria v3 is for a clip BOTH stages failed, so the passing Stage 0 cut-out stands.
+        r0['verdict'], r0['fault_layer'], r0['failure_code'] = 'PASS', '', ''; r0['telemetry'].update(verdict='PASS', fault_layer='', failure_code=''); r0.pop('stage1_quote', None)
+        return done(r0, matte_dir=d0, ladder_note='the requested Stage 1 cut-out failed the gate (%s); the Stage 0 cut-out, which passed, is kept. Bria v3 is only for a clip both stages failed.' % r1['failure_code'])
+    if r1['verdict'] != 'ESCALATE_BRIA_V3': return done(r1, matte_dir=d1)
+    # Stage 2: Bria v3, only now
+    got2 = ask(2, r1)
+    if not got2: return done(r1, matte_dir=d1)                                                     # not sent: the report carries the Stage 2 quote
+    c2 = float(got2.get('cost_usd', round(r1['telemetry']['duration_s'] * BRIA_V3[1], 4))); spent += c2
+    rgbas, stage, m2 = read_matte(got2['path'], frames); r2 = judge(frames, fps, rgbas, STAGE2, m2, cost=cost, **kw); step(r2, c2)
+    return done(r2, matte_file=got2['path'])
 
 
 # ---------- f) headless Battle 3 smoke ----------
@@ -367,11 +486,21 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('clip'); c.add_argument('--start', required=True); c.add_argument('--end', required=True); c.add_argument('--code', required=True); c.add_argument('--matte', default=None)
     c.add_argument('--tier', type=int, default=2); c.add_argument('--batch', default=''); c.add_argument('--cost', type=float, default=0.0); c.add_argument('--face-box', default=None)
-    c.add_argument('--prop-zone', action='append'); c.add_argument('--out', default=None); c.add_argument('--telemetry-dir', default=None)
+    c.add_argument('--prop-zone', action='append'); c.add_argument('--out', default=None); c.add_argument('--telemetry-dir', default=None); c.add_argument('--request-neural', action='store_true')
+    l = sub.add_parser('ladder'); l.add_argument('clip'); l.add_argument('--start', required=True); l.add_argument('--end', required=True); l.add_argument('--code', required=True); l.add_argument('--mask', default=None); l.add_argument('--bria', default=None)
+    l.add_argument('--request-neural', action='store_true'); l.add_argument('--workdir', default=None); l.add_argument('--tier', type=int, default=2); l.add_argument('--batch', default=''); l.add_argument('--cost', type=float, default=0.0)
+    l.add_argument('--stage1-cost', type=float, default=None); l.add_argument('--stage2-cost', type=float, default=None); l.add_argument('--face-box', default=None); l.add_argument('--prop-zone', action='append'); l.add_argument('--out', default=None); l.add_argument('--telemetry-dir', default=None)
     s = sub.add_parser('smoke'); s.add_argument('manifest')
-    A = ap.parse_args()
+    A = ap.parse_args(); EXIT = {'PASS': 0, 'ESCALATE_BIREFNET_V2': 3, 'ESCALATE_BRIA_V3': 4}
     if A.cmd == 'check':
-        rep = check(A.clip, A.start, A.end, A.code, A.matte, A.tier, A.batch, A.cost, boxes([A.face_box])[0] if A.face_box else None, boxes(A.prop_zone), A.out, A.telemetry_dir)
-        sys.exit({'PASS': 0, 'ESCALATE_BRIA_V3': 3}.get(rep['verdict'], 1))
+        rep = check(A.clip, A.start, A.end, A.code, A.matte, A.tier, A.batch, A.cost, boxes([A.face_box])[0] if A.face_box else None, boxes(A.prop_zone), A.out, A.telemetry_dir, want_neural=A.request_neural)
+        sys.exit(EXIT.get(rep['verdict'], 1))
+    elif A.cmd == 'ladder':
+        if A.bria and not A.mask: sys.exit('--bria without --mask: Stage 2 (Bria v3) comes only after the Stage 1 (hosted BiRefNet) cut-out of this clip also failed the gate')
+        def on_hand(job):   # the results the session already has, each made through fal_dispatch.py escalate; a missing one stops the ladder there
+            p, c = (A.mask, A.stage1_cost) if job['stage'] == 1 else (A.bria, A.stage2_cost)
+            return {'path': p, 'cost_usd': job['quote_usd'] if c is None else c} if p else None
+        rep = ladder(A.clip, A.start, A.end, A.code, on_hand, A.request_neural, A.workdir, A.tier, A.batch, A.cost, boxes([A.face_box])[0] if A.face_box else None, boxes(A.prop_zone), A.out, A.telemetry_dir)
+        sys.exit(EXIT.get(rep['verdict'], 1))
     else:
         sys.exit(0 if smoke(json.load(open(A.manifest)))['pass'] else 1)
