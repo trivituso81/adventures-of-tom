@@ -36919,13 +36919,13 @@
   {
    "id": "t-bas2-play",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the leap-out",
-   "next": "Superseded by t-bas2-play2 (fixes shipped in bas2fix1).",
+   "next": "Closed: superseded, Turn 2 signed off on t-bas2-play5.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -36938,7 +36938,8 @@
      "t": "Something is wrong (Tom 12-11 18:56): fix card c-bas2fix1."
     }
    ],
-   "note": "Tom (12-11 18:56): Something is wrong: five Turn 2 wiring bugs, see c-bas2fix1."
+   "note": "Tom (12-11 18:56): Something is wrong: five Turn 2 wiring bugs, see c-bas2fix1.",
+   "done": "2026-12-11"
   },
   {
    "id": "t-lps-b1t2-qa",
@@ -37311,13 +37312,13 @@
   {
    "id": "t-bas2-play2",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the fixed leap-out",
-   "next": "Superseded by t-bas2-play3 (back half retimed in bas2fix2).",
+   "next": "Closed: superseded, Turn 2 signed off on t-bas2-play5.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -37330,7 +37331,8 @@
      "t": "Tom (12-11 19:14): Something is wrong: lamb crossed Tom and vanished into him while Rose was mid-field; see c-bas2fix2."
     }
    ],
-   "note": "Tom (12-11 19:14): Something is wrong: lamb crossed Tom and vanished into him while Rose was mid-field; see c-bas2fix2."
+   "note": "Tom (12-11 19:14): Something is wrong: lamb crossed Tom and vanished into him while Rose was mid-field; see c-bas2fix2.",
+   "done": "2026-12-11"
   },
   {
    "id": "b-board-deedeeclose",
@@ -37706,13 +37708,13 @@
   {
    "id": "t-bas2-play3",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the retimed return",
-   "next": "Superseded by t-bas2-play4 (lamb flight stretched in bas2fix3).",
+   "next": "Closed: superseded, Turn 2 signed off on t-bas2-play5.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -37725,7 +37727,8 @@
      "t": "Tom (12-11 19:37): Something is wrong: the lamb's flight read as a 3-frame blink; see c-bas2fix3."
     }
    ],
-   "note": "Tom (12-11 19:37): Something is wrong: the lamb's flight read as a 3-frame blink; see c-bas2fix3."
+   "note": "Tom (12-11 19:37): Something is wrong: the lamb's flight read as a 3-frame blink; see c-bas2fix3.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-bas2fix3",
@@ -37770,13 +37773,13 @@
   {
    "id": "t-bas2-play4",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
    "fyi": true,
    "title": "Rose bas turn 2: watch the stretched lamb flight",
-   "next": "Superseded by t-bas2-play5 (lamb arc numbers in bas2fix4).",
+   "next": "Closed: superseded, Turn 2 signed off on t-bas2-play5.",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "history": [
@@ -37789,7 +37792,8 @@
      "t": "Tom (12-11 19:51): Something is wrong: the lamb skimmed the top of the screen and landed beside Deedee; see c-bas2fix4."
     }
    ],
-   "note": "Tom (12-11 19:51): Something is wrong: the lamb skimmed the top of the screen and landed beside Deedee; see c-bas2fix4."
+   "note": "Tom (12-11 19:51): Something is wrong: the lamb skimmed the top of the screen and landed beside Deedee; see c-bas2fix4.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-note-lps-watch2",
@@ -37932,7 +37936,7 @@
   {
    "id": "t-bas2-play5",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-rose-1",
@@ -37945,8 +37949,15 @@
     {
      "d": "2026-12-11",
      "t": "Created by c-bas2fix4."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 19:59): PASS. Turn 2 of Backup-Lamby Bait & Switch is locked on main at bas2fix4 (f026e75); bas ledger $1.35, $0.00 on bas2fix4. No further edits or spend."
     }
-   ]
+   ],
+   "answer": "All good",
+   "done": "2026-12-11",
+   "note": "Tom (12-11 19:59): PASS. Turn 2 of Backup-Lamby Bait & Switch is locked on main at bas2fix4 (f026e75); bas ledger $1.35, $0.00 on bas2fix4. No further edits or spend."
   },
   {
    "id": "t-dmb-watch2",
