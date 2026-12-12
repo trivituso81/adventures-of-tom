@@ -38934,7 +38934,7 @@
    "id": "c-pipev2bake",
    "tag": "pipev2bake",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -38992,9 +38992,14 @@
     {
      "d": "2026-12-11",
      "t": "Frames looked at (three contact sheets, three zooms): both models show the same motion on every pair. Tom's jar fades in see-through at the hip; Rose's eyes are shut through the middle and Turbo smears the buzzer for one more picture; Deedee's forearms pass in front of her mouth and nose on pictures 10 and 11 in both models, which the gate's face check did not flag. Findings for Tom on t-gatefind-go."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as pipev2bake: the Turbo A/B bake-off ran: six 0.92 s clips, once each through the dispatcher, booked $0.3312, no matte spend"
     }
    ],
-   "after": "t-pipev2-turbo-verdict"
+   "after": "t-pipev2-turbo-verdict",
+   "done": "2026-12-11"
   },
   {
    "id": "t-tier0-rule",
@@ -43594,8 +43599,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "e7ff10aa7274f79ec2b1db84fad84047de4f0dc8",
- "synced_at": "2026-12-12T06:29:36+00:00",
+ "synced": "1b657c40c2ccaf9b1287edaf8d3a09b27f5e30f4",
+ "synced_at": "2026-12-12T06:30:45+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
