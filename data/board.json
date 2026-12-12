@@ -38277,7 +38277,7 @@
    "night": false,
    "thread": "tool-studio",
    "title": "Animation pipeline 2.0: free matte, QA gate, spend locks",
-   "next": "Build four free tools (a local cut-out with a benchmark against one Bria matte, a six-check QA gate, a fal dispatcher with locks and a sharded ledger) and upgrade the standard animations brief to 2.0 with three price tiers. Nothing is paid. Ends with one quote for a 3-pair Turbo A/B bake-off that waits for Tom's APPROVE.",
+   "next": "Shipped as pipev2, $0.00: four tools in tools/studio (local cut-out, QA gate, fal dispatcher, ledger compiler) with their tests, and the standard animations brief at 2.0 (three price tiers, every bridge asked at 0.92 s, 11 bridge prompts of 40 words or fewer, free Stage 1 cut-out, one ceiling quote). The local cut-out passed the benchmark against Bria's matte on Rose Prankster's guard clip and five more. Next: the Turbo A/B bake-off, quoted at $0.3312, waits for Tom's APPROVE (t-pipev2-bakeoff-go). Open points for Tom: CLAUDE.md was not changed (the edit was refused by the session's permission check), and Tier 0 still pictures wait on his word (t-tier0-rule).",
    "created": "2026-12-11",
    "changed": "2026-12-11",
    "blocks": [],
@@ -38293,6 +38293,22 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Built at $0.00: tools/studio/local_matte_v2.py, preexec_gate_v2.py, fal_dispatch.py, compile_ledger.py with four tests (122 checks), and claude/studio/standard-animations-brief.md v2.0. The tools are in tools/studio because tools/partsflow_purge_test.py forbids a scripts folder."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Benchmark: Stage 1 against the stored Bria matte of std-roseprankster-guard-t1 PASS (outline 0.985, halo 0.21% against Bria 0.41%); five more clips PASS. Gate replay on 24 stored clips: 18 PASS, 2 escalate (Deedee Registered Nut halo), 4 fail on mass (2 takes rejected by eye earlier, 2 accepted clips just over the limits)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Found: a local BiRefNet ONNX does not fit the 8 GB session container (over 6 GB on one frame), so Stage 1 runs without a neural mask there. The fal connector does not report a dollar balance. tools/polish/spend_test.py is red on main from before this build (row 679 of claude/studio/fal-spend.json has no time)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Not done: CLAUDE.md and .github/workflows/publish.yml are unchanged (the edit was refused by the session's permission check). Bake-off quoted with fal estimate_cost: 3 x $0.0736 + 3 x $0.0368 = $0.3312, nothing sent."
     }
    ],
    "prompt": {
@@ -38303,7 +38319,8 @@
     "model": "Claude Fable 5.2 (row E, condition 3: Tom's prompt names Fable)",
     "effort": "xhigh (many rules that touch each other across four tools and the brief; Tom's prompt names xhigh)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md and card c-pipev2 in data/board.json. Your first push is the commit board: start c-pipev2. Build on main, spending nothing on fal: (1) a local hybrid matte tool (frame dedup by content hash, flood fill from the four corners within Delta-E 8 of the border grey, BiRefNet refinement only for enclosed pockets and the 6 px edge band, un-premultiply despill over alpha 0.08 to 0.95) and benchmark it against one existing Bria matte; (2) a QA gate with six deterministic checks (endpoint lock, mass conservation, debris and webbing, dual-swatch halo, face corridor, headless Battle 3 smoke) that sends a clip to Bria v3 only on a named failure; (3) a fal dispatcher with one run per picture pair and endpoint, caps of $0.16 a clip and $0.45 a custom move, job files and balance leases under art/ledger/, sharded spend and telemetry logs, a compiler for them, and a work-in-progress cap; (4) the standard animations brief upgraded to 2.0 with three price tiers, keeping the opposite-stride runb wording in the brief, std-prompts and prompts.json. The repo test tools/partsflow_purge_test.py forbids a scripts/ folder, so the tools go in tools/studio/. Run their tests, ship with tools/ship.py, then read the fal balance and quote the 3-pair 0.92 s 768P bake-off of minimax/h3-max against minimax/h3-max-turbo; stop for Tom's APPROVE. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "after": "t-pipev2-bakeoff-go"
   },
   {
    "id": "t-rn4-bridges-go",
@@ -38867,6 +38884,155 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-pipev2-bakeoff-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "tool-studio",
+   "title": "Bake-off: spend $0.3312 on six test clips?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-pipev2bake"
+   ],
+   "next": "Reply APPROVE in the chat that starts \"I approve full repo access for\" (or tap an answer here). It pays for six 0.92 second test clips on fal: three picture pairs, each made once on H3 Max ($0.0736) and once on H3 Max Turbo ($0.0368), $0.3312 in all. The pairs are Tom Star Baker standing to the jar pose, Rose Prankster standing to the buzzer pose, and Deedee Registered Nut standing to guard. Nothing else is paid: the cut-outs are the free local ones. The result decides whether four standard states may use the half-price Turbo model. This unblocks c-pipev2bake.",
+   "choices": [
+    "APPROVE: spend $0.3312 on the six test clips (Recommended)",
+    "Change it: my note says what to change first"
+   ],
+   "leads": [
+    "Claude reserves the six jobs, makes each once, cuts them out locally, runs the QA gate and shows you the two models side by side.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2 (card c-pipev2). Quote from fal estimate_cost, confidence exact; the dispatcher's plan says the same."
+    }
+   ]
+  },
+  {
+   "id": "c-pipev2bake",
+   "tag": "pipev2bake",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Run the Turbo A/B bake-off and judge it",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's APPROVE on t-pipev2-bakeoff-go. Then make the six test clips once each through the dispatcher ($0.3312), cut them out locally, run the QA gate on each, and show Tom the two models side by side with a verdict.",
+   "prompt": {
+    "what": "Runs the six bake-off clips once each after Tom's APPROVE, checks them with the free tools and reports which model wins. Spends $0.3312 at most.",
+    "before": [
+     "Answer APPROVE on the Tom card t-pipev2-bakeoff-go, or in chat."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written in the brief and the batch file; the gate measures the result)",
+    "effort": "medium (the steps are known)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/standard-animations-brief.md (sections 2, 3 and 5 of Path B and the bake-off section), claude/studio/pipev2-bakeoff.json and card c-pipev2bake in data/board.json. Your first push is the commit board: start c-pipev2bake. Only if t-pipev2-bakeoff-go is answered APPROVE: read the fal balance (run the costs-sync Action by hand with dry_run true and read its summary), run python3 -I tools/studio/fal_dispatch.py plan claude/studio/pipev2-bakeoff.json, then reserve with a session id of your own and that balance. Upload the three start and three end pictures named in the batch file, send each of the six SEND rows once with the fal connector using the input in the batch file (duration 0.92, 768P, seed 1, prompt expansion disabled, first and last frame), and record each with sent and complete (cost 0.0736 for H3 Max, 0.0368 for Turbo) and the spend.py line that complete prints. No retry, no second seed, no Bria. Save the clips to the out paths in the batch file. For each clip run python3 -I tools/studio/local_matte_v2.py matte with --keyed and python3 -I tools/studio/preexec_gate_v2.py check with its start and end pictures, look at seven or more real frames of each, and write claude/studio/pipev2-bakeoff-run1.md with the measures and what the frames show, pair by pair. Push the telemetry rows with the dispatcher and release the lease. Turbo passes only if, on all three pairs, its clip passes the gate wherever the H3 Max clip does and the frames show no loss. Put a contact sheet of the six clips on a Tom watch card with your verdict; Tier 1 changes in the brief only after Tom agrees. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2 (card c-pipev2). Waits for Tom's APPROVE on t-pipev2-bakeoff-go."
+    }
+   ]
+  },
+  {
+   "id": "t-tier0-rule",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "std-shared",
+   "title": "Still pictures for hit, dodge, knock-out 2 and level up?",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-tier0std1"
+   ],
+   "next": "Decide whether four standard states may be still pictures moved by the game instead of videos. Your 2.0 prompt says so (Tier 0, $0.00: hit, dodge, knock-out part 2 and level up). Your rule of 11-20 in CLAUDE.md says no still frame is ever moved by code in a battle. Both cannot hold, so nothing is built until you pick. Videos for the four would cost $0.29 a Vibe more. Tap one answer, or say it in chat. This unblocks c-tier0std1.",
+   "choices": [
+    "Trial: build the four as stills for one Vibe and show me the reel (Recommended)",
+    "Yes for every kit: the 11-20 rule is lifted for these four states",
+    "No: keep the four as videos"
+   ],
+   "leads": [
+    "A session builds them for one Vibe at $0.00 next to its video states; you watch one reel and decide for the rest.",
+    "A session builds them for every new kit and changes the rule in CLAUDE.md and its test in the same push.",
+    "The brief moves the four to Tier 2; a Vibe is 15 bridges, about $1.10, and the rule stays as it is."
+   ],
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2 (card c-pipev2): Tom's 12-11 prompt names Tier 0 Stills+Canvas; CLAUDE.md, No painted poses in battle (11-20), forbids it. The brief records the routing and builds nothing."
+    }
+   ]
+  },
+  {
+   "id": "c-tier0std1",
+   "tag": "tier0std1",
+   "lane": "claude",
+   "col": "wait",
+   "waiting_on": "tom",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "std-shared",
+   "title": "Build the four still-based standard states",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Waits for Tom's answer on t-tier0-rule. Then build hit, dodge, knock-out part 2 and level up as still pictures moved by the game, as the brief's routing table says, for one Vibe or for every kit by his answer.",
+   "prompt": {
+    "what": "Builds the four Tier 0 standard states (hit, dodge, knock-out part 2, level up) from keyframe pictures in the battle engine, by Tom's answer on t-tier0-rule. Spends nothing.",
+    "before": [
+     "Answer the Tom card t-tier0-rule."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: the engine steps are not written yet)",
+    "effort": "high (a new battle state path worked out in one session, with a rule and a test to change)",
+    "text": "Read CLAUDE.md (No painted poses in battle), claude/studio/standard-animations-brief.md (the routing table, the Tier 0 paragraph and claude/studio/std-prompts/wiring-template.json), docs/BATTLE3.md and card c-tier0std1 with the answer on t-tier0-rule in data/board.json. Your first push is the commit board: start c-tier0std1. If the answer is No, move hit, dodge, ko2 and levelup to Tier 2 in the brief, prompts.json and tools/studio/std_prompts_test.py, write their bridge prompts by the brief's rules, and stop. Otherwise build the four states in engine/b3-clips.js and engine/b3-play.js from the person's keyframe pictures exactly as the routing table says (hit: 0.12 s in, 0.35 s hold, 0.45 s back; dodge: the ddg picture with the existing slide; ko2: a 0.25 s drop and cross-fade from the last picture of ko1 to the kob picture; levelup: the victory clip, then the lvl picture held through the jingle), baked from the keyframes with the free tools in tools/studio, for one Vibe on a Trial answer or as the template for every kit on a Yes answer. Quote Tom's answer in CLAUDE.md under No painted poses in battle and change tools/video_only_test.py in the same push so it allows only these four states. Run python3 tools/smoke.py and the tests of what you touched, look at the frames in a real fight at 951 x 648, and hand Tom one reel on one watch card. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2 (card c-pipev2). Waits for Tom's answer on t-tier0-rule."
+    }
+   ]
+  },
+  {
+   "id": "c-reellink1",
+   "tag": "reellink1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Tools",
+   "night": false,
+   "thread": "tool-studio",
+   "title": "Battle Lab: open a whole kit's reel from one link",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Make battle-lab.html read a reel name from its address, so the one link the fal dispatcher prints when the work-in-progress cap is reached opens every Vibe of a standard kit, or every move of a batch, as one reel. Today only one Vibe's reel opens from a link. Not needed until the first 2.0 kit is wired.",
+   "prompt": {
+    "what": "Adds one address to the Battle Lab that plays a whole standard kit or a whole batch of moves as one reel. No spend.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row C: a small feature whose steps are not written)",
+    "effort": "medium (the piece is small)",
+    "text": "Read CLAUDE.md, engine/b3-lab.js (b3LabSolo and the reel), engine/splash.js (splashGoTool, the go=reel case), battle-lab.html, tools/studio/fal_dispatch.py (reel_link and the wip files under art/ledger/wip) and card c-reellink1 in data/board.json. Your first push is the commit board: start c-reellink1. Make battle-lab.html hand a reel parameter to the game: reel=std_ followed by a person's id plays the Solo reel of each of that person's Vibes in turn, and reel=batch_ followed by a batch id plays the moves listed for that batch in art/ledger/wip, one after the other, then leaves the fight to the player. Keep index.html?go=reel working. Add the case to tools/polish/reel_test.py, run python3 tools/smoke.py, look at the reel at 951 x 648, and change the dispatcher's printed text so it no longer lists the per-Vibe links. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by pipev2 (card c-pipev2): the dispatcher prints battle-lab.html?reel=..., which the Battle Lab does not read yet."
+    }
+   ]
   }
  ],
  "sessions": [
