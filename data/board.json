@@ -37350,7 +37350,7 @@
   {
    "id": "t-lps-watch",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "fyi": true,
@@ -37363,7 +37363,16 @@
    "chat": {
     "url": "none in context",
     "opening": "created by c-deedeekf5"
-   }
+   },
+   "answer": "Something is wrong",
+   "note": "Tom in chat 12-11 19:22: Something is wrong: outfit swaps (default rust-red top and beige trousers in idle, run, return; lab coat only in the lps clips), she stands too close to the monster, the foot slides about 50 px in the lunge, the burst is too small, the white flashes wash the whole screen.",
+   "done": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom in chat 12-11 19:22: Something is wrong (5 issues); fix card c-lpspolish1"
+    }
+   ]
   },
   {
    "id": "t-lghwatch2",
@@ -37510,6 +37519,50 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-lpspolish1",
+   "tag": "lpspolish1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "thread": "anim-deedee-1",
+   "fix": true,
+   "night": false,
+   "title": "Deedee lps polish: outfit, distance, foot, burst, flash",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "t-lps-watch2",
+   "reports": "Tom 12-11 19:22: outfit continuity (School Nurse clips for idle, run, return), run-in stop 35 to 45 px further back, compensate the 50 px lunge foot slide, burst 1.7x, local flash on Deedee only. Zero spend; keep the matte, the 0.45 s line start and the 0.1 s lps-B hold.",
+   "next": "Zero-spend polish of Little Pinch (5 fixes), then a re-recorded watch.",
+   "prompt": {
+    "what": "Five zero-spend wiring fixes for Little Pinch.",
+    "before": [],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read card c-lpspolish1 in data/board.json and claude/studio/lps-matte-run1.md. Fix the five items in its reports, zero spend. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Started from Tom chat 12-11 19:22 on t-lps-watch"
+    }
+   ]
+  },
+  {
+   "id": "t-lps-watch2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "title": "Watch Deedee's Little Pinch again (polish)",
+   "next": "Watch the video returned in chat, then tap All good or Something is wrong on this card.",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "thread": "anim-deedee-1"
   }
  ],
  "sessions": [
