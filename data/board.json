@@ -40686,29 +40686,6 @@
    "done": "2026-12-12"
   },
   {
-   "id": "t-svc-voice-gen",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Tools",
-   "title": "voice-gen needs you",
-   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
-   "ask": "voice",
-   "fyi": true,
-   "chat": {
-    "url": "",
-    "opening": "service run"
-   },
-   "history": [
-    {
-     "d": "2026-12-12",
-     "t": "voice-gen asked for a person."
-    }
-   ],
-   "blocks": [],
-   "created": "2026-12-12",
-   "changed": "2026-12-12"
-  },
-  {
    "id": "t-stuck-animpace1",
    "lane": "tom",
    "col": "up",
@@ -40761,6 +40738,29 @@
      "t": "Added by board-sync: card c-stdanim4 stalled after its rescue"
     }
    ],
+   "created": "2026-12-12",
+   "changed": "2026-12-12"
+  },
+  {
+   "id": "t-svc-voice-gen",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Tools",
+   "title": "voice-gen needs you",
+   "next": "needs-human: 4 voice lines need a person (branch generated, file needs-human.txt)",
+   "ask": "voice",
+   "fyi": true,
+   "chat": {
+    "url": "",
+    "opening": "service run"
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "voice-gen asked for a person."
+    }
+   ],
+   "blocks": [],
    "created": "2026-12-12",
    "changed": "2026-12-12"
   }
