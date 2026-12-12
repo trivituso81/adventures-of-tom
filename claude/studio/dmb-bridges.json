@@ -7,7 +7,7 @@
  "slot": "skill1",
  "length_s": 5.0,
  "endpoint": "minimax/h3-max/image-to-video",
- "status": "THREE RAW BRIDGES MADE, once each, for Tom's visual QA (deedeekf1b, 2026-12-11 18:35 PT). Tom's GO 12-11 18:29. $0.2208 spent (ledger rows logged). No Bria, not baked, not wired. See claude/studio/dmb-bridges-qa.md.",
+ "status": "Bridges 1 and 3 PASS (Tom, 12-11 18:42). Bridge 2 t1 FAILED (hand over mouth 0.33 s); t2 (prompt-only retry, Tom's revised prompt) made once, measured and looked at: same failure. STOPPED at two misses. No Bria. Total $0.2944.",
  "settings": {
   "duration": 0.92,
   "resolution": "768P",
@@ -100,7 +100,17 @@
    },
    "request_id": "01a26816-0a4c-73b0-a8f1-b4c3dab5a2ad",
    "fal_url": "https://v3b.fal.media/files/b/0ab611c4/ZO-Oxe88pqFFvoac7dfDh_minimax-h3.mp4",
-   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736",
+   "t1_result": "FAIL (Tom 12-11 18:42): near hand flattens over mouth and nose base, frames 5 to 13 (0.33 s)",
+   "t2": {
+    "out": "art/raw/clips/dmb-bridge2-A-B-t2.mp4",
+    "request_id": "01a26821-660d-79a3-9404-ff90fe9a5b66",
+    "fal_url": "https://v3b.fal.media/files/b/0ab6120f/S_yjxn0f4UMFiLddsNHe6_minimax-h3.mp4",
+    "change": "prompt only (Tom-supplied revised physical-motion prompt); same seed 1, same first and last frames, expansion off",
+    "prompt": "In one continuous fluid motion with no pause, her near hand on the side of her SCHOOL NURSE badge lifts off her hip with the open palm angled upward, rises smoothly to touch the flat upturned palm briefly against her forward-puckering lips for a single quick instant without covering her nose or holding over her mouth, and immediately lowers to rest completely flat and horizontal palm-up directly beneath her chin while her lips hold their soft forward pucker and her eyes glance slightly upward over her palm. Her far hand on the side of her pocket with two pens stays firmly planted on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+    "cost_usd": 0.0736,
+    "result": "FAIL by my look (see dmb-bridges-qa.md): hand over mouth frames 7 to 16 (0.42 s), eyes closed frames 5 to 16"
+   }
   },
   {
    "name": "dmb3-B-idle",
@@ -148,8 +158,8 @@
  },
  "after_bridges": "Tom's visual QA on the three raw clips, then a Bria matte GO, then matte, bake and wire.",
  "spent": {
-  "usd": 0.2208,
-  "rows": 3,
+  "usd": 0.2944,
+  "rows": 4,
   "ledger": "claude/studio/fal-spend.json (move deedee_makes_it_better, now $0.22; no $2 alert)",
   "uploads": "keyframes were sent to fal from their public raw.githubusercontent.com links"
  }

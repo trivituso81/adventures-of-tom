@@ -22639,6 +22639,10 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as deedeekf1b: Deedee Makes It Better: three raw H3 Max bridges made once each, $0.2208, no Bria"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "dmb bridge 2 t2 made once ($0.0736, dmb $0.2944), same failure as t1, stopped at two misses; no Bria (deedeekf1c). Tom decides on t-dmb-bridge2-t2."
     }
    ],
    "chat": {
@@ -36590,7 +36594,7 @@
   {
    "id": "t-dmb-bridges-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-deedee-1",
@@ -36605,8 +36609,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by c-deedeekf1 (deedeekf1b)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom QA 18:42: B1 pass, B3 pass, B2 fail; GO retry t2 at $0.0736."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "Something is wrong: bridge 2",
+   "note": "Bridge 1 PASS, Bridge 3 PASS, Bridge 2 FAIL: badge-side hand flat over mouth and nose base, frames 5 to 13 (0.33 s). GO one prompt-only retry as t2, up to $0.08, hold Bria."
   },
   {
    "id": "t-flb-watch",
@@ -36797,6 +36808,37 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-dmb-bridge2-t2",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Deedee dmb bridge 2: t2 failed the same way, what next?",
+   "next": "t2 (your revised prompt) ran once, $0.0736, dmb at $0.2944. By the frames it is the same failure: the near hand is flat over her mouth and nose for frames 7 to 16 (0.42 s) with eyes shut. Stopped at two misses. Watch art/raw/clips/dmb-bridge2-A-B-t2.mp4 (strip beside it in claude/studio/) if you want to overrule me, otherwise pick one. Bria is still held. Your pick unblocks c-deedeekf1.",
+   "choices": [
+    "Add a middle picture: hand an inch from the lips, palm facing her, then two bridges A to middle and middle to B, about $0.15 plus the picture (Recommended)",
+    "t2 is good enough, go on to Bria on bridges 1, 2 (t2) and 3",
+    "Drop the palm kiss: use bridge 1 and bridge 3 and fade A to B in the game, no more spend"
+   ],
+   "leads": [
+    "I make the middle picture, quote it first, and nothing is paid until you tap Go.",
+    "I quote the Bria matte for the three bridges and wait for your Go.",
+    "I wire the move with a cut from A to B and no bridge 2, $0."
+   ],
+   "blocks": [
+    "c-deedeekf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by dmb bridge 2 t2 session (deedeekf1c)."
+    }
+   ]
   }
  ],
  "sessions": [

@@ -25,3 +25,11 @@ Geometry: the video is the 720 x 1280 keyframe scaled uniformly by 1.0667 and cr
 ## Verdict
 
 None of the three is a failure by the checks (right hands, no left or right errors, no drawn hearts, no prop, no drift, first and last frames match). Bridge 2 is the one that might not read as "a brief palm kiss": a call for Tom's eye, not a miss. Nothing is retried (one try each, as ordered). Next: Tom's look on card t-dmb-bridges-qa. A Bria matte quote is held until he answers.
+
+## Bridge 2 retry t2 (Tom's GO 12-11 18:42, prompt-only, $0.0736)
+
+Tom's QA of t1: bridges 1 and 3 PASS, bridge 2 FAIL (badge-side hand flat over mouth and nose base, frames 5 to 13, 0.33 s). Retry: Tom's revised physical-motion prompt (word for word in `dmb-bridges.json`, bridge 2 `t2`), same seed 1, same first and last frames, expansion off. Clip `art/raw/clips/dmb-bridge2-A-B-t2.mp4`, strip `claude/studio/dmb-bridge2-A-B-t2-strip.jpg`. 22 frames, 768 x 1344. First and last frames match dmb-A and dmb-B (mean difference 1.9 and 1.7). Spend logged: dmb total $0.2944, no alert. Bridge 1, bridge 3, t1 stay as they are.
+
+What the frames show (all 22 looked at): frames 1 to 4 the near hand leaves the hip and crosses the chest; frame 5 to 6 the hand is at the lower chest and her eyes are shut; frames 7 to 16 the hand is flat over her mouth and nose with eyes shut (10 frames, 0.42 s); frames 17 to 22 the hand drops to palm-up under the chin, lips puckered, eyes open and glancing up; far hand stays on the hip throughout. Verdict: **same failure as t1, a little longer** (10 frames covered against 9, and now the eyes are shut from frame 5). The prompt words "without covering her nose or holding over her mouth" did not change it. The end pose, the far hand and the eye glance are right.
+
+Two misses the same way, so I stop (stop-loss). No third try was made and no Bria. What I think is going on: both clips make the same move, hand to mouth and hold, because the model has no way to show a palm kiss in under one second between these two locked frames. A change of method would be needed rather than more wording, for example a plan where the palm kiss is two shorter bridges through a middle keyframe (hand an inch from the lips, palm facing her), which is a new picture (paid) and needs Tom's go.
