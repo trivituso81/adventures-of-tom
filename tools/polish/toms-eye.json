@@ -251,14 +251,15 @@
   {
    "id": "E15",
    "line": "L4",
-   "check": "looked",
+   "check": "measured",
    "rule": "The mouth moves from the first word of the line to the last, on moving clips as well as on the hold, and ends closed.",
    "source": {
     "who": "Tom",
     "when": "2026-12-04 22:35",
     "move": "Overweight Bag Bash",
     "words": "his mouth needs to start moving as soon as he says oops (and 2026-12-05 16:37, Reserve Card Flex on the reel: \"his mouth should be moving at the moment he talks\")"
-   }
+   },
+   "tool": "pacing_test.py: talk_ms (the mouth on moving parts), schema.py: a lip-sync hold over 0.30 s"
   },
   {
    "id": "E16",
@@ -447,14 +448,15 @@
   {
    "id": "E31",
    "line": "L13",
-   "check": "looked",
+   "check": "measured",
    "rule": "A hit has weight the eye can see: one or more of a camera punch, a stop, a shake and a painted burst, on the frame of contact. The damage number and any words sit clear of each other and of the joke.",
    "source": {
     "who": "Tom",
     "when": "2026-12-05 09:49",
     "move": "the whole Frequent Flier kit",
     "words": "I want polish. I want the timing to be perfect. I want it to be hilarious. I want to have beautiful visuals and animations"
-   }
+   },
+   "tool": "pacing_test.py: layers (payoff layers by tier)"
   },
   {
    "id": "E32",
@@ -1056,6 +1058,58 @@
     "move": "Grace moves QA (Jazz-Hands Cartwheel, Safety-Scissor Trim)",
     "words": "jazz cartwheel - she should cartwheel to the enemy not walk to it. safety scissor she should approach the enemy"
    }
+  },
+  {
+   "id": "E82",
+   "line": "L3",
+   "check": "measured",
+   "rule": "Active character animation (the body moving, a run, a step-out, a glide) is at least 60% of a Basic, 65% of Skills 1 to 4, and 65 to 70% of a Capstone with at least 6.5 s of it.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 21:45",
+    "move": "every move",
+    "words": "O2: active character animation at least 60% of a Basic, 65% of Skills 1 to 4, 65 to 70% of a Capstone and at least 6.5 s (Tom's approved override of 2026-12-11 21:45 (Executive Producer decision, work order c-animpace1))"
+   },
+   "tool": "pacing_test.py: active_pct, active_s"
+  },
+  {
+   "id": "E83",
+   "line": "L4",
+   "check": "measured",
+   "rule": "The spoken line starts over active action (a bridge or a moving part), and any static talking hold is at most 0.30 s.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 21:45",
+    "move": "every move",
+    "words": "O1: the line starts over active action (a bridge or moving part), and any static talking hold is at most 0.30 s (Tom's approved override of 2026-12-11 21:45 (Executive Producer decision, work order c-animpace1))"
+   },
+   "tool": "pacing_test.py: talk_ms"
+  },
+  {
+   "id": "E84",
+   "line": "L3",
+   "check": "measured",
+   "rule": "Dead air (no character motion and no camera motion) is at most 0.25 s anywhere in a move, outside hit-stop.",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 21:45",
+    "move": "every move",
+    "words": "O2: dead air at most 0.25 s outside hit-stop (Tom's approved override of 2026-12-11 21:45 (Executive Producer decision, work order c-animpace1))"
+   },
+   "tool": "pacing_test.py: dead_ms"
+  },
+  {
+   "id": "E85",
+   "line": "L13",
+   "check": "measured",
+   "rule": "Effect layers live at the payoff (within 0.15 s of the first hit): at least 2 for a Basic (T1), 3 for Skill 1 and Skill 2 (T2), 4 for Skill 3 (T3), 4 for Skill 4 (T4), 6 for a Capstone (T5). Every layer is painted (E12).",
+   "source": {
+    "who": "Tom",
+    "when": "2026-12-11 21:45",
+    "move": "every move",
+    "words": "O2: VFX layers live at the payoff (within 0.15 s of the first hit) at least T1 Basic 2, T2 S1-S2 3, T3 S3 4, T4 S4 4, T5 Capstone 6 (Tom's approved override of 2026-12-11 21:45 (Executive Producer decision, work order c-animpace1))"
+   },
+   "tool": "pacing_test.py: layers"
   }
  ]
 }

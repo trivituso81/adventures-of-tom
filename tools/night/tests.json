@@ -162,6 +162,12 @@
       "minutes": 1
     },
     {
+      "id": "movebench_pacing_test",
+      "cmd": "python3 -I tools/movebench/pacing_test.py",
+      "group": "g1",
+      "minutes": 1
+    },
+    {
       "id": "edit_test_movebench",
       "cmd": "python3 -I tools/movebench/edit_test.py",
       "group": "g1",
@@ -2384,6 +2390,30 @@
       "cmd": "python3 -I tools/movebench/studiomove_test.py soup_dumpling_squeeze",
       "group": "g2",
       "minutes": 2
+    },
+    {
+      "id": "studio_local_matte_test",
+      "cmd": "python3 -I tools/studio/local_matte_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
+      "id": "studio_preexec_gate_test",
+      "cmd": "python3 -I tools/studio/preexec_gate_test.py",
+      "group": "g7",
+      "minutes": 3
+    },
+    {
+      "id": "studio_std_prompts_test",
+      "cmd": "python3 -I tools/studio/std_prompts_test.py",
+      "group": "g7",
+      "minutes": 1
+    },
+    {
+      "id": "studio_fal_dispatch_test",
+      "cmd": "python3 -I tools/studio/fal_dispatch_test.py",
+      "group": "g7",
+      "minutes": 1
     }
   ]
 }

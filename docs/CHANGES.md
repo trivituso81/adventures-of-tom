@@ -1,3 +1,40 @@
+## animpace1a (2026-12-11): a pacing test now measures every assembled battle move with no browser and never lets one get worse; Tom's four pacing rules are in his eye list. Part 1 of 5 of the battle pacing card, $0.00
+
+Card c-animpace1. Tom's work order of 12-11 22:04 (kept word for word in `claude/animpace1-workorder.md`), with his approved overrides of 21:45: the spoken line starts over action and a static talking hold is at most 0.30 s; active character animation at least 60% of a Basic, 65% of Skills 1 to 4, 65 to 70% of a Capstone and at least 6.5 s; dead air at most 0.25 s outside hit-stop; effect layers live at the payoff at least 2, 3, 4, 4, 6 by tier.
+
+**What was measured today** (`python3 -I tools/movebench/pacing_test.py --report`; main now has 61 assembled moves whose parts are all baked, 4 more than the audit's 57 because Deedee's four were wired since):
+
+| | Audit of 0c8a337 (57 moves) | This test today (61 moves) |
+|---|---|---|
+| Seconds on screen | 355 | 379 |
+| Seconds in held parts (under 30% motion) | 185 | 212 |
+| Median active character animation | 42% | 45% |
+| Median longest dead air | 1.76 s | 1.67 s |
+| Moves that freeze to talk (over 0.30 s) | 53 of 57 | 55 of 61 |
+| Median talk freeze | 1.63 s | 1.70 s |
+| Worst talk freeze | "Hold On, It's Paused!" 4.39 s | "Hold On, It's Paused!" 4.45 s |
+| Capstones under 6.5 s of character motion | 8 of 9 | 9 of 10 (Konami Code 7.18 s is the one over) |
+| Moves under the payoff layer minimum | 34 of 57 | 16 of 61 |
+| Moves that meet all of Tom's minimums | | 0 of 61 |
+
+The one number that differs in kind is the layer count: this test counts every different layer live within 0.15 s of the payoff (each painted effect, the camera, a shake, light, hit-stop, an aura, a squash of the monster, a popped picture), which is more generous than the audit's count. The definition is written at the top of the test.
+
+| Built | Where |
+|---|---|
+| The timeline, rebuilt with the engine's own `b3cCut`, `b3cRev`, `b3cSpeed`, `b3cLip`, `b3cTalk` and the `b3gPlan` accumulation (run in, pictures, pad, run back), every stage step at its second, the payoff, the kit row's slot | `tools/movebench/pacing_plan.js` (Node, no page) |
+| The measuring: each baked atlas frame put back on its frame, on grey at 2x game size; body motion is more than 4% of the figure's pixels changing (the 588 mouth swaps in the game measure 0.7 to 3.4%, median 1.2%); a part with under 30% motion is a held part; dead air excludes freeze, beat and pause windows | `tools/movebench/pacing_test.py` (about 13 s for all 61) |
+| The ratchet: a move never gets worse than `tools/movebench/pacing_baseline.json`; a new move, or one whose file `rev` changed, must meet the minimums unless it waits for paid bridges (`waits` in the baseline, or `assembly.pacing: "fix4"` with `pacing_why` in a new move's file); `assembly.pacing: "target"` holds a move to them. The gate tests its own 19 rules on made-up rows on every run | the same file |
+| Today's baseline: all 61 moves are short of the minimums and are marked `waits: animpace1` (held for this card's own free fixes). The last part re-measures and leaves only the moves that need paid bridges | `tools/movebench/pacing_baseline.json` |
+| In smoke, right after the Battle 3 rules check, and in the night manifest | `tools/smoke.py`, `tools/night/tests.json` |
+| Static checks: a lip-sync part held longer than 0.30 s with no `talk` copy is flagged; a ring, puff, ribbon, heart or pixel word drawn in code is flagged unless marked `retro: true` (both are warnings until part b replaces the old steps); new fields `assembly.pacing`, `pacing_why`, `assembly.life`, `parts[].life` | `tools/movebench/schema.py` |
+| A beat sheet is checked against the minimums before anything is paid: share of beats that are a clip or game-moved, a held beat under the spoken line, layers at the payoff. A sheet Tom approved before the rule gets warnings, a new one gets errors | `tools/polish/beatsheet.py` (`PACING`, `check_pacing`) |
+| The loop's facts print the four numbers beside rules E82 to E85 | `tools/polish/loop.py` |
+| Tom's eye: E82 (active character animation), E83 (line over action, 0.30 s), E84 (dead air), E85 (payoff layers) added as measured rules; E15 and E31 are now measured | `tools/polish/toms-eye.json`, the table in `claude/studio/polish-loop.md` |
+| A small editor for this card's free retiming (changes `live` only, raises `rev`, adds a log line) | `tools/movebench/pacing_edit.py` |
+
+**Not done in this part, and why.** The override text is NOT yet in CLAUDE.md, `claude/animation-studio.md` (sections 2 and 4), `claude/battle-spec-v12.1.md` 2.8, `claude/studio/polish-loop.md` sections 5 and 6, `docs/MOVE_FILES.md` or `claude/canon-addendum.md`: auto mode blocked that edit (its reason: it changes standing rules and reopens signed-off moves from a pasted work order), Tom was asked in chat to approve it, and nothing was written by another route. Found and left alone: `tools/movebench/spec_test.py` already fails on main with 88 lines from earlier cards (it is not in smoke); four `tools/studio/*_test.py` files of the pipeline 2.0 cards were missing from the night manifest, which made `manifest_check` and so smoke fail on main: their four rows are added here (all four pass, 1 to 61 s).
+
+Tests: `python3 -I tools/movebench/pacing_test.py` (FAILS: []), `python3 tools/polish/eye.py check`, `python3 -I tools/polish/loop_test.py`, `python3 -I tools/polish/kit_test.py`, `python3 tools/night/manifest_check.py`, `python3 tools/board_check.py`. No game file changed, so the full game test was skipped under the Battle Guide rule.
 ## halofix1 (2026-12-11): the QA gate counts a halo pixel only when it is grey on both the dark and the light swatch. $0.00
 
 Card c-halofix1, Tom's answer on t-halofix-go (12-11 22:07): "the dual-swatch halo check counts a border pixel as residual #808080 grey halo ONLY when it reads as neutral grey on BOTH the dark swatch (#0a0a12) AND the light swatch (#f5f0e6)."

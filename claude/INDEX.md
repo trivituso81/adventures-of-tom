@@ -786,6 +786,7 @@ Written by tools/claude_index.py; do not edit by hand. This folder replaces the 
 | adminhub-plan.md | Admin hub: one address for the board, one for all admin tools (adminhub plan, 2026-11-19) | 2026-11-19 |
 | adventures-of-tom-ability-revamp.md | Adventures of Tom: The Ability Revamp | 2026-12-11 |
 | adventures_of_tom_ability_revamp_plan.md | Adventures of Tom: Complete Ability Revamp & Design Plan | 2026-12-11 |
+| animpace1-workorder.md | Work order: card c-animpace1 (Battle pacing), as Tom pasted it on 2026-12-11 22:04 | 2026-12-11 |
 | animux-plan.md | animux: edit a clip yourself, and a clearer animation screen on the Duo held sideways | 2026-12-11 |
 | animux1-controls.md | animux1: every control of the Move Workbench and where it goes (2026-11-29) | 2026-11-29 |
 | approved-install-table-11-08.md | Approved Art Library entries: install table (2026-11-08, main at ddabfb0) | 2026-11-08 |

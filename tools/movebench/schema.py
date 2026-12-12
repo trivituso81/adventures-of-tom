@@ -17,6 +17,9 @@ STEP_RANGE={'dur':(0.03,6),
   'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,200),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
+# animpace1: the stage steps the game draws in code instead of from a painted sheet (rule E12)
+def CODE_DRAWN(s): return s.get('do') in ('rings','poof','ribbon','heart') or (s.get('do')=='words' and s.get('style') not in ('story','pill'))
+
 def split_top(s):
     out=[];cur='';d=0;q=False
     for ch in s:
@@ -140,6 +143,10 @@ def check_stage(st,path,C,E,W):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
+            # animpace1 (eye rule E12, Tom's override O3 of 2026-12-11): effects are painted sheets (data/vfx-paint.js), words are storybook lettering. A ring, puff, ribbon, heart or pixel word drawn in code is flagged;
+            # the one exception is a Gamer Geek retro step marked retro: true (Konami Code glyphs, CHEAT ACCEPTED, +30 LIVES, Cartridge Blow PFFFFT).
+            if 'retro' in s and s['retro'] is not True: E.append(q+'.retro: true or absent (a Gamer Geek pixel-word step that stays drawn in code)')
+            if CODE_DRAWN(s) and s.get('retro') is not True: W.append('%s: %s is drawn in code (rule E12): use a painted effect (`paint`, or an `fx` preset) or `words` with style story'%(q,'pixel words' if s.get('do')=='words' else s.get('do')))
             if 'sit' in s and not (s['sit'] is True and s.get('do') in ('fly','pop')): E.append(q+'.sit: true on a fly or pop step stands the picture on its end point by its foot (bait2)')
             if 'while_ghost' in s and not (s['while_ghost'] is True and s.get('do')=='pop'): E.append(q+'.while_ghost: true on a pop step keeps it up while the mover is see-through (bait2)')
             if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop','glow')): E.append(q+'.under: true on a fly, drop, cross, pop or glow step draws the thing behind the people (polishloop7c, filfix1)')
@@ -334,7 +341,8 @@ def check_parts(parts,path,C,E,W):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk','dx','dx0'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk','dx','dx0','life'): E.append('%s: unknown field %s'%(q,k))
+        if 'life' in p and p['life'] is not False: E.append(q+'.life: false or absent (animpace1: false keeps the engine\'s automatic life off this held part, for a still Tom approved)')
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -362,6 +370,8 @@ def check_parts(parts,path,C,E,W):
             else:
                 for k,lo,hi in (('sec',0.1,4),('hold',0.1,6),('toggle',0.04,0.5),('skip',0,4)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
+                # animpace1 (Tom 2026-12-11 21:45, eye rules E15 and E83): the line is spoken over action; a static lip-sync hold lasts 0.30 s at most. A longer one is flagged unless the part itself moves (dx) or carries a talk copy.
+                if isnum(lp.get('hold')) and lp['hold']>0.30+1e-9 and 'talk' not in p and 'dx' not in p: W.append('%s.lipsync: a static talking hold of %.2f s (0.30 s at most): start the line on a bridge or a moving part with a `talk` copy and cut this hold (tools/clip-bake/mouthpaste.py; python3 -I tools/movebench/pacing_test.py --report)'%(q,lp['hold']))
                 w=lp.get('windows')   # zoneone1: seconds from the part's start the mouth is open, for a line that is not baked yet
                 if 'windows' in lp and not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=4 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.lipsync.windows: up to 12 [from, to] pairs in seconds, in order, not overlapping')
         # studiowire1: talk swaps each picture of the part for the same picture of a mouth-open copy while the line's mouth timeline says open: {clip: the copy's clip id (same number of pictures), line: "<voice>|<text>", at: the second the line starts, sec, toggle}
@@ -424,7 +434,12 @@ def check_assembly(A,path,C,E,W):
     stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
     if not isinstance(A,dict): E.append(path+': must be an object'); return
     for k in A:
-        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later','on','nobody','name'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later','on','nobody','name','pacing','pacing_why','life'): E.append('%s: unknown field %s'%(path,k))
+    # animpace1 (Tom's motion minimums, tools/movebench/pacing_test.py): pacing "target" = this move must meet them; "fix4" = it needs a paid bridge and waits for card Fix 4 (say what is missing in pacing_why); life false = no automatic life on its held parts
+    if 'pacing' in A and A['pacing'] not in ('target','fix4'): E.append(path+'.pacing: "target" (must meet the pacing minimums) or "fix4" (waits for a paid bridge)')
+    if A.get('pacing')=='fix4' and not(isinstance(A.get('pacing_why'),str) and len(A['pacing_why'])>=12): E.append(path+'.pacing_why: say in a few words which bridge or picture is missing (a move marked fix4 is not held to the minimums)')
+    if 'pacing_why' in A and not isinstance(A['pacing_why'],str): E.append(path+'.pacing_why: words')
+    if 'life' in A and A['life'] is not False: E.append(path+'.life: false or absent (false keeps the automatic life off every held part of the move, for stills Tom approved)')
     if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
     if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
     if 'nobody' in A and A['nobody'] is not True: E.append(path+'.nobody: true or absent (tomanswers1: a staged moment with no body video, only stage steps)')
