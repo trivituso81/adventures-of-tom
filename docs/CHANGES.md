@@ -1,3 +1,38 @@
+## animpace1c (2026-12-12): a held pose in a battle move is no longer dead still: the game adds a settle, a slow lean and a slow camera push-in by itself, and afterimages on runs. Part 3 of 5 of the battle pacing card, $0.00
+
+Card c-animpace1. Tom's override O2 (12-11 21:45): outside hit-stop, no stretch of a move longer than 0.25 s with no character or camera motion.
+
+**What a held stretch gets, with nothing written in the move file** (`engine/b3-fxkit.js` `b3fLifePlan`, `b3fLifeBegin`; the stage engine hands every family move of parts to it):
+
+| Life | What it is | When |
+|---|---|---|
+| Settle | A small squash that recovers in 0.22 s: the pose lands | A held stretch that follows body motion |
+| Lean | A slow lean toward the monsters, 1.5 degrees in over at most 0.6 s, creeping to about 2.2 until the stretch ends, let go in 0.16 s | Every held stretch, unless the move's own `sway` step already covers it |
+| Squash on the hit | A 4% squash for 0.18 s | A hit that lands while the mover holds a pose |
+| Camera drift | ONE slow push-in on the mover for the whole move: it grows only during held stretches (1.2% a second at most, never past 3.5%) and eases out with the last one or at the hand-over | Every move with a held stretch |
+| Afterimages | The mover's own last pictures, fading behind them | From Skill 1 up: a run-in, a run home, a glide, a step-out, and a snap (0.2 to 0.7 s of body motion in a part played at 1.5x or more) |
+
+A held stretch is more than 0.25 s in which the body does not move: no picture change that moves it (a mouth swap does not count), no run, glide or step-out. The game cannot measure pictures while it plays, so the pacing tool measures them once: **`data/b3-still.js`** (new, 12 KB, 317 clips) holds one character a picture, 1 where the picture differs from the one before by more than 4% of the figure. It is written only by `python3 -I tools/movebench/pacing_test.py --write-still`; the pacing test fails when an entry no longer matches a clip that was baked again and prints a note for a clip with no entry (the game adds no life to that clip until the table is written again).
+
+Opt out for a still Tom approved: `parts[].life: false` or `assembly.life: false` (docs/MOVE_FILES.md). All of it runs on the battle clock, so a `beat` holds it and a `slow` slows it. A fault in it adds no life and never reaches the fight. A move's end clears its life, lets a camera push ease out instead of cutting it, and the kit's camera now closes on the weighted middle of every push that is on, so nothing jumps when one overtakes another.
+
+**Decision made on the frames:** the work order asked for afterimages on bridges. Tried on Rose's Tattered Lamby Boomerang in a real fight at 951 x 648: behind a bridge at its own speed the afterimage of the held Lamby read as a second, faint Lamby (Tom's one-held-prop rule). So a bridge at its own speed gets none; only a body that travels or snaps leaves them. On Nana's Joy Buzzer the run-in's afterimages read as speed.
+
+**Measured** (`python3 -I tools/movebench/pacing_test.py --report`, 61 moves, 379 s):
+
+| | Before this build | Now |
+|---|---|---|
+| Median longest dead air | 1.67 s | 0 s |
+| Moves with dead air over 0.25 s | 61 of 61 | 0 |
+| Median active character animation | 45% | 45% (life is NOT counted as character animation) |
+| Median talk freeze | 1.70 s | 1.70 s (part d) |
+| Moves that meet every minimum | 0 | 2 (Konami Code, Tattered Lamby Boomerang) |
+
+Honest note: dead air is now covered by the lean and the drift, which are deliberately small. Whether a held pose now reads as alive is for Tom's eye on the reel; the active share and the talk freeze are untouched by this part.
+
+Looked at in real fights at 951 x 648: Hold On, It's Paused! with and without life side by side (the hold drifts in about 3% over the move and returns before the hand-over; the lean and the settles read from the mover's transform: lean up to 2.1 degrees, drift 1.000 to 1.032 and back to 1.000 at 7.03 s), Tattered Lamby Boomerang (afterimages, see above), Nana's Joy Buzzer (run-in afterimages, the hit).
+
+Tests: `python3 -I tools/movebench/fxkit_test.py` (K9 to K14 and S5 to S7 are new: the table, the held stretch and what it gets, the opt-outs, the drift's limit and its release, afterimages by tier, the game side and a fault), `python3 -I tools/movebench/pacing_test.py` (baseline rewritten, no move worse), 66 move and battle tests of the night manifest run on this build; the 19 that fail were run again on the build before it and fail there with the same lines (lasting, assembly, milertransfer, jhc, wct, revcache, fse, gsp, hip, realfight, timing, capbanner, golden, preview, spec, stage, fx, ruckus, zoneone: other cards' leftovers, not fixed here), `python3 tools/smoke.py`. One flake found and not fixed: `golden_test` plays 220 animations in four pages at once, and the Big One's four attacks take 16 to 20 s to load there against the bench's 20 s limit, so one to three of them are sometimes skipped as not loaded; recorded alone they match the golden record exactly.
 ## route3lock1 (2026-12-12): the routing Tom gave after his Tier 0 watch is locked in the dispatcher, the brief and the prompts: the hit and the level up are Turbo bridges, ko2 is an H3 Max bridge, Tier 0 is the dodge and two clips played backward. A Vibe's ceiling is $1.0070, a kit's $2.8590. $0.00, no fal call
 
 Card c-route3lock1. Tom (12-12 00:55): "Lock the final post-watch 3-tier routing everywhere: Tier 0 ($0.00): guard_out (reversed guard), runstop (reversed runstart), ddg (crisp 1-frame cut still + lateral lunge, zero alpha crossfade). Tier 1 Turbo ($0.04/s h3-max-turbo 768P, 0.92s): guard, guardidle, hit, vic, lvl (levelup, skipped for Tom), giv, cst, trd, plus default first pass for 0.92s upper-body/prop custom bridges. Tier 2 H3 Max ($0.08/s h3-max 768P, 0.92s): ko1, ko2, runstart, runab, runba, idle, plus single-shot fallback for a failed custom bridge (separate quote + GO)."

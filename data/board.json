@@ -39665,6 +39665,10 @@
     {
      "d": "2026-12-12",
      "t": "Part shipped as animpace1b: every battle effect is now drawn from the painted sheets by one shared kit, with a preset per tier; the square burst, the code ball, the white blink and the flat flash are gone. Part 2 of 5 of the battle pacing card, $0.00"
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Part animpace1c shipped: a held pose is no longer dead still. The game adds, by itself, a settle, a slow lean, a squash on a hit and one slow camera push-in to every held stretch over 0.25 s, and afterimages on runs, glides, step-outs and fast snaps from Skill 1 up (engine/b3-fxkit.js b3fLifePlan; the table of which pictures move the body is data/b3-still.js, written by pacing_test.py --write-still). Measured: moves with dead air over 0.25 s 61 of 61 before, 0 now; active character animation unchanged at a median 45% (life is not counted as animation). Decision: no afterimages on a bridge at its own speed (looked at in a real fight: a held prop's afterimage read as a second prop). Opt out: parts[].life false or assembly.life false."
     }
    ],
    "after": "nothing for Tom: end",

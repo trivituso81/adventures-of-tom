@@ -72,4 +72,10 @@ check('S3c every fx step (%d) names one real preset or one real primitive' % nfx
 ix = rd('index.html'); pos = lambda s: ix.find(s)
 check('S4 index.html loads engine/b3-fxkit.js once, after data/vfx-paint.js, engine/vfx-paint.js and engine/vfx-library.js, before engine/b3-stage.js',
       ix.count('engine/b3-fxkit.js') == 1 and max(pos('data/vfx-paint.js'), pos('engine/vfx-paint.js'), pos('engine/vfx-library.js')) < pos('engine/b3-fxkit.js') < pos('engine/b3-stage.js'))
+# S5 to S7 (animpace1c): the automatic life of held parts is wired, has its table, and is marked so a move's end clears it
+stage = rd('engine/b3-stage.js'); spec = rd('engine/b3-spec.js')
+check('S5 index.html loads data/b3-still.js once, and the file is one string of 0 and 1 a clip', ix.count('data/b3-still.js') == 1 and len(re.findall(r'^"[a-z0-9_]+":"[01]+",?$', rd('data/b3-still.js'), re.M)) > 100)
+check('S6 the stage engine hands a family move of parts to b3fLifeBegin, draws the life transforms (squash, lean) and clears the mover\'s at the move\'s end',
+      "b3fLifeBegin(R,head,PL,steps,env.hits.map((h,k)=>hitMoment(k)),end)" in stage and "o.kind==='squash'" in stage and "o.kind==='lean'" in stage and "B3G.tfs=B3G.tfs.filter(o=>!(o.life&&o.key===src))" in stage)
+check('S7 a part and an assembly carry life: false from the move file to the game (engine/b3-spec.js)', "life:p.life===false?false:null" in spec and "life:A.life===false?false:null" in spec)
 print('FAILS:', json.dumps(fails) if fails else '[]'); sys.exit(1 if fails else 0)

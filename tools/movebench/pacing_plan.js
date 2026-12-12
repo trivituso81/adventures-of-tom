@@ -14,6 +14,7 @@ const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{
 const run=(f,src)=>vm.runInContext(src==null?rd(f):src,ctx,{filename:f});
 for(const f of ['data/b3-rules.js',...fs.readdirSync(path.join(ROOT,'data')).filter(f=>/^b3-kit-.*\.js$/.test(f)).sort().map(f=>'data/'+f)]) { try { run(f); } catch(e) {} }
 run('data/lipsync.js'); run('engine/b3-clips.js');
+if(fs.existsSync(path.join(ROOT,'data/b3-still.js'))) run('data/b3-still.js');   // animpace1c: which picture of each clip moves the body (the kit's held stretches read it)
 if(fs.existsSync(path.join(ROOT,'engine/b3-fxkit.js'))) run('engine/b3-fxkit.js');
 const G=name=>vm.runInContext(name,ctx);
 const b3cCut=G('b3cCut'),b3cRev=G('b3cRev'),b3cSpeed=G('b3cSpeed'),b3cLip=G('b3cLip'),b3cTalk=G('b3cTalk'),b3cLipSeq=G('b3cLipSeq'),B3LIP=G('B3LIP'),SK=G('B3_SKILLS'),SPEEDMAX=G('B3C_SPEEDMAX');
@@ -63,7 +64,7 @@ function planOf(file,spec) {
       const pics=CL.frames.map((f,k)=>({t:+(t+T0+CL.ms[k]/1000).toFixed(4),clip:f.clip,i:f.i}));
       // when the part's line is being said: a lip-sync hold starts `skip` seconds into its line, a talking part names the line's start (`talk.at`)
       const LS=p.lipsync||p.talk||null,LL=LS?lipLine(LS):null,lsec=LS?(LL&&LL.sec)||LS.sec||0:0,l0=p.lipsync?t+T0-(p.lipsync.skip||0):p.talk?(p.talk.at||0):0;
-      plays.push({part:p.id,clip:p.clip,at:+t.toFixed(4),T0,dur:+dur.toFixed(4),pad,back,travel,lipsync:!!p.lipsync,talk:!!CL.talk,reverse:p.reverse,speed:p.speed,slide:TM.approach==='slide',line:LS&&lsec>0?[+l0.toFixed(4),+(l0+lsec).toFixed(4)]:null,
+      plays.push({part:p.id,clip:p.clip,talkClip:p.talk&&!p.lipsync?p.talk.clip:null,at:+t.toFixed(4),T0,dur:+dur.toFixed(4),pad,back,travel,lipsync:!!p.lipsync,talk:!!CL.talk,reverse:p.reverse,speed:p.speed,slide:TM.approach==='slide',line:LS&&lsec>0?[+l0.toFixed(4),+(l0+lsec).toFixed(4)]:null,
         glide:(p.dx!=null||p.dx0!=null)&&String(p.dx0==null?0:p.dx0)!==String(p.dx==null?0:p.dx),life:p.life===false?false:null,pics});
       for(const m in p.marks) { const ms=markMs(p.marks,CL,m); if(ms!=null) marks[p.id+'.'+m+(pl>1?'#'+pl:'')]=t+T0+ms/1000; }
       if(travel) there=true;
@@ -86,7 +87,7 @@ function planOf(file,spec) {
   const payoff=hits?hits[0]:(typeof at.late==='string'&&at.late)?lateT:(cName&&ids[cName]!=null)?ids[cName]:statusStep?statusStep.T:lateT,SE=typeof at.settle==='number'?clamp(at.settle,0,.15):null;
   const nHits=hasHit?Math.max(1,S&&S.hits||1):0,gp=num(TM.gap,.35,0,5),lastHit=hits&&nHits?(nHits<=hits.length?hits[nHits-1]:hits[hits.length-1]+(nHits-hits.length)*gp):payoff;
   const end=Math.max(total+(SE==null?.1:SE),lastEnd+(SE==null?.15:SE),lastHit+.3,stg.setpiece&&stg.setpiece.dur||0);
-  const out={id:spec.id,file,rev:spec.rev,owner:(BCLIPS[parts[0].clip]||{}).owner||null,slot:S?S.slot:null,tier:S?TIER[S.slot]||null:null,power:S?S.power:null,flavor:S&&S.flavor?S.flavor[0]:null,budget:A.budget,pacing:A.pacing||null,
+  const out={id:spec.id,file,rev:spec.rev,owner:(BCLIPS[parts[0].clip]||{}).owner||null,slot:S?S.slot:null,tier:S?TIER[S.slot]||null:null,power:S?S.power:null,flavor:S&&S.flavor?S.flavor[0]:null,budget:A.budget,pacing:A.pacing||null,life:A.life===false?false:null,
     total:+total.toFixed(4),end:+end.toFixed(4),payoff:+payoff.toFixed(4),hits:hits?hits.map(h=>+h.toFixed(4)):null,hasHit,plays,steps,spark:at.spark!==false,approach:TM.approach,
     hitStop:Math.round(num(st.hitStop,0,0,12))};
   if(FX) { try { out.fx=FX.plan(out); } catch(e) { out.fxError=String(e&&e.message||e); } }

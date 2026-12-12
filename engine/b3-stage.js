@@ -510,8 +510,9 @@ function b3gPlay(R,env) {
   else b3After(lateT,()=>{ mark(); for(const b of env.late) b3Show(b); });
   const SE=R.timing&&typeof R.timing.settle==='number'?Math.max(0,Math.min(.15,R.timing.settle)):null;   // zoneone1: timing.settle is the time kept after the move's own end before it hands over (.1 and .15 when left out); a move that is exactly its length (Zone One Blockade, 5.00 s) says 0
   const end=Math.max(O+dur+(SE==null?.1:SE),lastEnd+(SE==null?.15:SE),(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
+  if(PL&&!fm&&typeof b3fLifeBegin==='function') b3fLifeBegin(R,head,PL,steps,env.hits.map((h,k)=>hitMoment(k)),end);   // animpace1c: the automatic life of the move's held stretches (a settle, a slow lean, a slow camera push-in, afterimages on travel)
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; run.extra=B3X.extra-(run.x0||0); b3xEnd(); if(typeof b3fEnd==='function') b3fEnd(); b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; run.extra=B3X.extra-(run.x0||0); b3xEnd(); if(typeof b3fEnd==='function') b3fEnd(); B3G.tfs=B3G.tfs.filter(o=>!(o.life&&o.key===src)); b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 
@@ -859,7 +860,11 @@ function b3gCutinText(text,color) {
 }
 function b3gMemberTf(key,t) {
   B3G.tfs=B3G.tfs.filter(o=>t<o.t0+o.dur+.02); let sx=1,sy=1,k=0,any=false;
-  for(const o of B3G.tfs) { if(o.key!==key||t<o.t0) continue; const e=t-o.t0,env=Math.max(0,Math.min(1,e/Math.max(.05,o.inn),(o.dur-e)/Math.max(.05,o.out))),w=env*env*(3-2*env); any=true;
+  for(const o of B3G.tfs) { if(o.key!==key||t<o.t0) continue; const e=t-o.t0; any=true;
+    // animpace1c (engine/b3-fxkit.js b3fLifeBegin): the automatic life of a held part. squash: the pose lands, or a hit lands in it (a dip that recovers). lean: in over `inn`, creeping `grow` more until the end, let go over `out`.
+    if(o.kind==='squash') { const q=Math.min(1,e/o.dur),f=Math.sin(Math.PI*q)*(1-q)*1.6*o.amp; sy*=1-f; sx*=1+f*.6; continue; }
+    if(o.kind==='lean') { const sm=v=>{ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); },a=(o.deg*sm(e/Math.max(.05,o.inn))+o.grow*Math.min(1,e/o.dur))*sm((o.dur-e)/Math.max(.05,o.out))*Math.PI/180; k+=Math.tan(a); sy*=Math.cos(a); continue; }
+    const env=Math.max(0,Math.min(1,e/Math.max(.05,o.inn),(o.dur-e)/Math.max(.05,o.out))),w=env*env*(3-2*env);
     if(o.kind==='pitch') { k+=Math.tan(o.deg*Math.PI/180)*w; sy*=1-(1-Math.cos(o.deg*Math.PI/180))*w; }
     else { const b=Math.sin(Math.PI*2*o.hz*e)*w*o.amp; sy*=1+b; sx*=1-b*.4; } }
   return any?{sx,sy,k}:null;

@@ -11,6 +11,7 @@
 //   shockwave  2 to 4 staggered painted rings on a ground ellipse
 //   emitter    painted cells with velocity, gravity, spin and a lifetime
 //   hitstop    the mover and the ones hit hold their picture: frames by tier (T1 2, T2 3, T3 4, T4 5, T5 8 plus one impact frame)
+//   life       (animpace1c) automatic, on every held stretch of a move of parts: a settle, a slow lean, a squash on a hit, a slow camera push-in, afterimages on motion (see b3fLifePlan)
 //   burst      the flavor's painted impact sheet at the hit
 // PRESETS compose them by tier, to the layer minimum of that tier (T1 2, T2 3, T3 4, T4 4, T5 6), in the move's flavor:
 //   T1-tap     burst, hitstop                                    (Basic)
@@ -84,15 +85,111 @@ function b3fPlan(m) {
   const auto=!!(m.hasHit&&(m.spark||!(m.hits&&m.hits.length))),at=m.hits&&m.hits.length?Math.min(4,m.tier||2):2;
   if(auto) for(const h of (m.hits&&m.hits.length?m.hits:[m.payoff])) add({do:'fx',preset:at,flavor:m.flavor,only:['burst','shockwave','emitter','light']},h);
   const life=b3fLifePlan(m.plays||[],m.steps||[],m.end||0,m);
-  return {layers,cam:cam.concat(life.cam),hitstop,life:life.char,auto};
+  for(const it of life.items) if(it.k==='trail') layers.push({k:'trail',a:it.a,b:it.a+it.dur});   // animpace1c: a body's afterimages are an effect layer while they show
+  return {layers,cam:cam.concat(life.cam),hitstop,life:life.char,held:life.held,items:life.items,auto};
 }
-// animpace1c fills this in: the automatic life of held parts. Until then a move has none.
-function b3fLifePlan(plays,steps,end,m) { return {char:[],cam:[],items:[]}; }
+// ---------- animpace1c: the automatic life of held parts ----------
+// Tom's override O2 (2026-12-11): outside hit-stop, no stretch of a move longer than 0.25 s has no character or camera motion. A HELD STRETCH is a time when the mover's body does not move:
+// no picture change that moves the body (data/b3-still.js: one character a picture of each clip, 1 where it differs from the picture before by more than 4% of the figure; a mouth swap does not)
+// and no travel. Every held stretch longer than B3F_LIFE.min gets, by itself: a SETTLE when it follows motion (the pose lands: a small squash that recovers), a slow LEAN toward the monsters that
+// keeps creeping until the stretch ends and then lets go (the anticipation before the next action), a SQUASH on a hit that lands inside it, and its share of ONE slow camera push-in on the mover
+// (the DRIFT: it grows only during held stretches, never past B3F_LIFE.zmax, and eases out with the last of them). From Skill 1 up the body leaves AFTERIMAGES behind it on a run-in, a run home,
+// a glide, a step-out and a snap: 0.2 to 0.7 s of body motion in a part played fast, 1.5x and up (b3fTrail: its own last pictures, fading). A bridge at its own speed gets none: tried on 2026-12-12 and looked at in a real fight, the
+// afterimage of a held prop reads as a second prop (Tom's one-held-prop rule), so only a body that travels or snaps leaves them. All of it is timed on the battle clock, so a `beat` holds it and a `slow` slows it with everything else.
+// A part with `life: false` (a still Tom approved) gets none and counts as no held stretch; an assembly with `life: false` gets none at all. A stretch a `sway` step of the move already
+// covers keeps the move's own sway and gets no lean. Life is NOT active character animation (tools/movebench/pacing_test.py counts it only against dead air).
+const B3F_LIFE={min:.25,cap:.125,settle:.22,settleAmp:.022,leanIn:.6,leanOut:.16,deg:1.5,grow:.45,rate:.012,zmax:1.035,release:.3,squash:.18,squashAmp:.04,trailTier:2,trailMin:.2,trailMax:.7,trailSpeed:1.5};
+// Does the body move from picture a to picture b of one clip? A clip the table does not have counts as moving (no life is added on a guess).
+function b3fMoves(clip,a,b) {
+  if(a===b) return false; const S=typeof B3_STILL!=='undefined'?B3_STILL[clip]:null; if(typeof S!=='string') return true;
+  const lo=Math.min(a,b),hi=Math.max(a,b); if(!(lo>=0)||hi>=S.length) return true;
+  for(let i=lo+1;i<=hi;i++) if(S.charCodeAt(i)===49) return true;
+  return false;
+}
+// The move's body over time. plays: [{at, T0, dur, pad, back, glide, life, clip, talkClip, pics:[{t, clip, i}]}] (seconds of the move; the engine builds it from b3gPlan's plays,
+// tools/movebench/pacing_plan.js from the move file). Answers {held:[{a, b, moved}], moving:[[a, b]], travel:[[a, b]]}: `moved` says the stretch follows body motion.
+function b3fHeld(plays,total) {
+  const L=B3F_LIFE,mv=[],pm=[],block=[],travel=[]; let prev=null,lastMv=0;
+  for(const q of plays||[]) {
+    const c0=q.at+(q.T0||0),c1=c0+q.dur+(q.pad||0),pics=q.pics||[];
+    if(q.T0>0) { mv.push([q.at,c0]); travel.push([q.at,c0]); prev=null; }
+    if(q.glide) { mv.push([c0,c0+q.dur]); travel.push([c0,c0+q.dur]); }
+    if(q.life===false||!pics.length) { block.push([q.at,c1+(q.back||0)]); prev=null; }
+    else pics.forEach((p,k)=>{ const t1=k+1<pics.length?pics[k+1].t:c1,cur={clip:q.talkClip&&p.clip===q.talkClip?q.clip:p.clip,i:p.i};   // an open-mouth copy is the same body as its own picture
+      if(prev&&prev.clip===cur.clip&&b3fMoves(cur.clip,prev.i,cur.i)) { mv.push([p.t,Math.min(t1,p.t+L.cap)]); if((q.speed||1)>=L.trailSpeed) pm.push([p.t,Math.min(t1,p.t+L.cap)]); }   // two parts meet on the same pose (docs/MOVE_FILES.md: no jump cuts), so a change of clip is no motion
+      prev=cur; });
+    if(q.back>0) { mv.push([c1,c1+q.back]); travel.push([c1,c1+q.back]); prev=null; }
+  }
+  const iv=mv.map(x=>[x[0],x[1],1]).concat(block.map(x=>[x[0],x[1],0])).sort((x,y)=>x[0]-y[0]),held=[]; let t=0,moved=false;
+  for(const x of iv) { if(x[0]-t>L.min&&x[0]<=total+1e-6) held.push({a:t,b:x[0],moved}); if(x[1]>t) { t=x[1]; moved=!!x[2]; } }
+  if(total-t>L.min) held.push({a:t,b:total,moved});
+  // the stretches a part played fast moves the body in place, merged across the 1/8 s a picture counts as moving
+  const moving=[]; for(const x of pm.slice().sort((p,q)=>p[0]-q[0])) { const m=moving[moving.length-1]; if(m&&x[0]-m[1]<=L.cap+.02) m[1]=Math.max(m[1],x[1]); else moving.push([x[0],x[1]]); }
+  return {held,moving,travel};
+}
+// The life of one move. steps carry T (their second of the move); `end` is the hand-over, m: {total (the body's end), tier, hits:[seconds], life}. Answers {char:[[a,b]], cam:[[a,b]], items:[...], held:[[a,b]], drift}.
+// From the body's end to the hand-over the mover stands on the idle video (it breathes by itself: no lean); only the drift carries on there.
+function b3fLifePlan(plays,steps,end,m) {
+  const out={char:[],cam:[],items:[],held:[],drift:null}; m=m||{};
+  if(m.life===false||!plays||!plays.length) return out;
+  const L=B3F_LIFE,total=m.total>0?m.total:end,B=b3fHeld(plays,total),tier=m.tier||2,hits=m.hits||[];
+  const sways=(steps||[]).filter(s=>s&&s.do==='sway'&&(s.on==null||s.on==='self')).map(s=>[s.T,s.T+(s.dur||1)]);
+  for(const h of B.held) {
+    out.held.push([h.a,h.b]);
+    if(h.moved) { out.items.push({k:'settle',a:h.a,dur:L.settle,amp:L.settleAmp}); out.char.push([h.a,h.a+L.settle]); }
+    if(!sways.some(s=>s[0]<h.b&&s[1]>h.a)) { const la=h.a+(h.moved?L.settle*.5:0),len=h.b-la,inn=Math.min(L.leanIn,len*.5),o=Math.min(L.leanOut,len*.3);
+      out.items.push({k:'lean',a:la,dur:len,inn,out:o,deg:L.deg,grow:L.deg*L.grow}); out.char.push([la,h.b]); }
+    for(const t of hits) if(t>h.a+.04&&t<h.b-.02) { out.items.push({k:'squash',a:t,dur:L.squash,amp:L.squashAmp}); out.char.push([t,Math.min(h.b,t+L.squash)]); }
+  }
+  const segs=B.held.map(h=>[h.a,h.b]),lastB=segs.length?segs[segs.length-1][1]:-1;
+  if(end-total>1e-6&&lastB>=total-1e-6) segs[segs.length-1][1]=end; else if(end-total>L.min) segs.push([total,end]);
+  if(segs.length) {   // the drift: one push-in for the whole move
+    let sec=0; for(const g of segs) sec+=g[1]-g[0];
+    const last=segs[segs.length-1],rel=last[1]-last[0]>L.release+.1?last[1]-L.release:last[1],rate=Math.min(L.rate,(L.zmax-1)/Math.max(.001,sec));
+    out.drift={segs:segs.map(g=>[g[0],Math.min(g[1],rel)]).filter(g=>g[1]>g[0]),rate,rel,out:L.release};
+    for(const s of out.drift.segs) out.cam.push([s[0],s[1]]); out.cam.push([rel,rel+L.release]);
+  }
+  if(tier>=L.trailTier) {
+    for(const x of B.travel) out.items.push({k:'trail',a:x[0],dur:x[1]-x[0],n:3});
+    for(const s of steps||[]) if(s&&s.do==='stepout') out.items.push({k:'trail',a:s.T,dur:Math.max(.1,s.in||.3),n:3});
+    for(const x of B.moving) if(x[1]-x[0]>=L.trailMin&&x[1]-x[0]<=L.trailMax&&!B.travel.some(v=>v[0]<x[1]&&v[1]>x[0])) out.items.push({k:'trail',a:x[0],dur:x[1]-x[0],n:2});   // a snap: a fast part of 0.2 to 0.7 s
+  }
+  return out;
+}
+// The engine side: b3gPlay hands the plan of a family move of parts here once its steps and hits have their seconds.
+function b3fLifeBegin(R,head,PL,steps,hits,end) {
+  try {
+    if(!R||R.life===false||!PL||!PL.plays||!head) return null;
+    const src=head.src,now=b3fNow();
+    // which picture of its clip each shown picture is: the game's pictures are the clip's own frame objects (an open-mouth copy's are its copy's, the same numbers)
+    const num=(q,f)=>{ const C=BCLIPS[q.p.clip]; let i=C?C.frames.indexOf(f):-1; if(i<0&&q.p.talk&&BCLIPS[q.p.talk.clip]) i=BCLIPS[q.p.talk.clip].frames.indexOf(f); return i; };
+    const plays=PL.plays.map(q=>({at:q.at,T0:q.T0,dur:q.dur,pad:q.pad,back:q.back,glide:(q.dx0||0)!==(q.dx1||0),life:q.stand||q.p.life===false?false:null,clip:q.p.clip,talkClip:null,speed:q.p.speed||1,
+      pics:q.stand||!q.CL||!q.CL.frames?[]:q.CL.frames.map((f,k)=>({t:q.at+q.T0+q.CL.ms[k]/1000,clip:q.p.clip,i:num(q,f)}))}));
+    const S=typeof B3_SKILLS!=='undefined'&&B3_SKILLS[head.id],P=b3fLifePlan(plays,(steps||[]).map(s=>Object.assign({},s,{T:s._T})),end>PL.total?end:PL.total,{total:PL.total,tier:S?b3fTierOf(S.slot):2,hits:hits||[],life:R.life});
+    for(const it of P.items) {
+      if(it.k==='settle'||it.k==='squash') B3G.tfs.push({key:src,t0:now+it.a,dur:it.dur,kind:'squash',amp:it.amp,life:true});
+      else if(it.k==='lean') B3G.tfs.push({key:src,t0:now+it.a,dur:it.dur,kind:'lean',deg:it.deg,grow:it.grow,inn:it.inn,out:it.out,life:true});
+      else if(it.k==='trail') b3After(it.a,()=>{ try { b3fTrailOn(src,{t0:b3fNow(),dur:it.dur,n:it.n}); } catch(e) { b3fFault('trail',e); } });
+    }
+    if(P.drift) B3F.drift=Object.assign({t0:now,key:src},P.drift);
+    B3F.log.push({do:'life',t:now,held:P.held,items:P.items.map(i=>i.k)});
+    return P;
+  } catch(e) { b3fFault('life',e); return null; }
+}
+// The drift's zoom at second e of its move: it grows while a held stretch is on, stays where it is in between, and eases out from `rel`.
+function b3fDriftZ(D,e) {
+  const upTo=t=>{ let s=0; for(const g of D.segs) s+=b3fClamp(t-g[0],0,g[1]-g[0]); return s; };
+  if(e>=D.rel+D.out) return 1;
+  return e<D.rel?1+D.rate*upTo(e):1+D.rate*upTo(D.rel)*(1-b3fEase((e-D.rel)/D.out));
+}
 
 // ---------- the engine side ----------
 function b3fFault(what,e) { B3F.faults++; try { if(typeof gameFault==='function') gameFault('fxkit '+what,e); } catch(x) {} }
 function b3fReset() { B3F.fx.length=0; B3F.auras.length=0; B3F.trail={}; B3F.cams.length=0; B3F.drift=null; B3F.log.length=0; }
-function b3fEnd() { B3F.cams.length=0; B3F.drift=null; B3F.trail={}; }   // a move ends: its camera and trails end with it; bursts and sparks already in the air finish
+// A move ends: its trails end with it; a camera push still in or held starts easing out now and the drift lets go now (animpace1c: neither is cut, a cut camera is a jump); bursts and sparks already in the air finish.
+function b3fEnd() { const t=b3fNow(); B3F.trail={};
+  for(const c of B3F.cams) { const e=t-c.t0; if(c.reveal) { if(e<c.hold) c.hold=Math.max(0,e); } else if(e<c.inn+c.hold) c.hold=Math.max(0,e-c.inn); }
+  const D=B3F.drift; if(D) { const e=t-D.t0; if(e<D.rel) D.rel=Math.max(0,e); } }
 const b3fNow=()=>typeof B3P!=='undefined'?B3P.t:0;
 const b3fHOf=key=>{ try { return b3gH(key); } catch(e) { return 60; } };
 function b3fSpot(key) { try { const s=b3Spot(key); return {x:s.x,y:s.y,base:s.base,top:s.top,h:Math.max(20,s.base-s.top)}; } catch(e) { return null; } }
@@ -248,13 +345,14 @@ function b3fDrawAura(A,t,back) {
 }
 // The kit's camera (engine/b3-play.js b3Draw asks once a frame, after the sundae camera and the punch): null, or {z, fx, fy}. Several pushes at once: the deepest wins.
 function b3fCamAt(t) {
-  let z=1,fx=288,fy=200; const keep=[];
+  let z=1,w=0,sx=0,sy=0; const keep=[];   // the zoom is the deepest one; the point it closes on is the mean of every push's own point, weighted by how deep each is (so nothing jumps when one overtakes another)
+  const add=(zz,x,y,key)=>{ if(!(zz>1)) return; if(key) { const s=b3fSpot(key); if(s) { x=s.x; y=s.y; } } const k=zz-1; w+=k; sx+=x*k; sy+=y*k; if(zz>z) z=zz; };
   for(const c of B3F.cams) { const e=t-c.t0; if(e<0) { keep.push(c); continue; } const end=c.inn+c.hold+c.out; if(e>=end) continue; keep.push(c);
-    const k=c.reveal?(e<c.hold?1:1-b3fEase((e-c.hold)/(c.inn+c.out))):e<c.inn?b3fEase(e/c.inn)*1.04:e<c.inn+c.hold?1:1-b3fEase((e-c.inn-c.hold)/c.out),zz=1+(c.z-1)*Math.min(1.04,k);
-    if(zz>z) { z=zz; fx=c.x; fy=c.y; if(c.key) { const s=b3fSpot(c.key); if(s) { fx=s.x; fy=s.y; } } } }
+    const k=c.reveal?(e<c.hold?1:1-b3fEase((e-c.hold)/(c.inn+c.out))):e<c.inn?b3fEase(e/c.inn)*1.04:e<c.inn+c.hold?1:1-b3fEase((e-c.inn-c.hold)/c.out);
+    add(1+(c.z-1)*Math.min(1.04,k),c.x,c.y,c.key); }
   B3F.cams=keep;
-  const D=B3F.drift; if(D) { const e=t-D.t0; if(e>=D.dur+D.out) B3F.drift=null; else if(e>=0) { const k=e<D.dur?e/D.dur:1-b3fEase((e-D.dur)/D.out),zz=1+(D.z-1)*k; if(zz>z) { z=zz; fx=D.x; fy=D.y; if(D.key) { const s=b3fSpot(D.key); if(s) { fx=s.x; fy=s.y; } } } } }
-  return z-1<.0005?null:{z,fx:b3fClamp(fx,0,576),fy:b3fClamp(fy,0,324)};
+  const D=B3F.drift; if(D) { const e=t-D.t0; if(e>=D.rel+D.out) B3F.drift=null; else if(e>=0) add(b3fDriftZ(D,e),288,200,D.key); }   // animpace1c: the slow push-in of a move's held stretches
+  return z-1<.0005||!(w>0)?null:{z,fx:b3fClamp(sx/w,0,576),fy:b3fClamp(sy/w,0,324)};
 }
 // A body's afterimages (engine/b3-play.js b3DrawMember calls this right before it draws the person): its own last pictures, fading, behind it. Never a new picture.
 function b3fTrail(key,frame,pal,x,y,scale,t) {

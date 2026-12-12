@@ -35,7 +35,7 @@ Usage (repo root):
         a move still short keeps its `waits`; --mark-waits <fix4|animpace1> marks every move that is short (--clear-waits drops the mark from moves that now meet the targets, which is the default)
   python3 -I tools/movebench/pacing_test.py --spec <file>   measure one draft move file against the targets
 """
-import json, os, subprocess, sys, statistics, datetime
+import json, os, re, subprocess, sys, statistics, datetime
 import numpy as np
 from PIL import Image
 
@@ -270,6 +270,41 @@ def measure_all(spec=None):
     return [measure(m, P) for m in D['moves']], D
 
 
+# ---------- data/b3-still.js (animpace1c): which pictures of a clip move the body ----------
+STILL = os.path.join(ROOT, 'data', 'b3-still.js')
+STILL_HEAD = ("// data/b3-still.js: which pictures of a battle clip move the body. WRITTEN BY `python3 -I tools/movebench/pacing_test.py --write-still`; never edit it by hand.\n"
+              "// One character a picture of the clip: 1 where the picture differs from the one before it by more than 4% of the figure's pixels (a mouth swap measures 1 to 3%), else 0.\n"
+              "// engine/b3-fxkit.js reads it to find the held stretches of a move (animpace1c: the automatic life of held parts). A clip that is not here counts as moving.\n")
+
+
+def still_table(D):
+    """For every clip an assembled move shows: one character a picture, 1 where it differs from the picture before by more than MOTION (the same measure as measure())."""
+    P = Pictures(D['clips']); out = {}
+    for cid in sorted(D['clips']):
+        n = len(D['clips'][cid]['rects']); bits = ['0']
+        for i in range(1, n): bits.append('1' if P.diff((cid, i - 1), (cid, i)) > MOTION else '0')
+        out[cid] = ''.join(bits); P.cache.clear(); P.atlas.pop(cid, None)
+    return out
+
+
+def still_text(T): return STILL_HEAD + 'const B3_STILL={\n' + ',\n'.join('%s:"%s"' % (json.dumps(k), T[k]) for k in sorted(T)) + '\n};\n'
+
+
+def still_read():
+    if not os.path.exists(STILL): return None
+    return dict(re.findall(r'^"([^"]+)":"([01]*)"', open(STILL, encoding='utf-8').read(), re.M))
+
+
+def still_check(D):
+    """(fails, notes): an entry that no longer matches its clip (the clip was baked again) fails; a clip with no entry is a note (the game adds no life on it until the table is written again)."""
+    cur = still_read()
+    if cur is None: return ['data/b3-still.js is missing: run python3 -I tools/movebench/pacing_test.py --write-still'], []
+    T = still_table(D); stale = sorted(k for k in T if k in cur and cur[k] != T[k]); new = sorted(k for k in T if k not in cur)
+    fails = ['data/b3-still.js no longer matches %d clip(s) that were baked again (%s): run python3 -I tools/movebench/pacing_test.py --write-still and ship the file with a new tag' % (len(stale), ', '.join(stale[:6]))] if stale else []
+    notes = ['data/b3-still.js has no entry for %d clip(s) (%s): the game adds no life to their held stretches until you run python3 -I tools/movebench/pacing_test.py --write-still' % (len(new), ', '.join(new[:6]))] if new else []
+    return fails, notes
+
+
 def summary(rows):
     med = lambda k: statistics.median([r[k] for r in rows]) if rows else 0
     caps = [r for r in rows if r['tier'] == 5]
@@ -290,6 +325,12 @@ def report(rows):
 def main():
     a = sys.argv[1:]
     spec = a[a.index('--spec') + 1] if '--spec' in a else None
+    if '--write-still' in a:
+        T = still_table(plan(None)); old = still_read() or {}
+        T = dict(old, **T)   # a clip no assembled move shows today keeps its entry
+        open(STILL, 'w', encoding='utf-8').write(still_text(T))
+        print('data/b3-still.js written: %d clips, %d pictures, %d clips with no body motion at all; changed: %d' % (len(T), sum(len(v) for v in T.values()), sum(1 for v in T.values() if '1' not in v), sum(1 for k in T if old.get(k) != T[k])))
+        return
     rows, D = measure_all(spec)
     if '--json' in a:
         json.dump({'rows': rows, 'summary': summary(rows)}, open(a[a.index('--json') + 1], 'w'), indent=1)
@@ -318,6 +359,8 @@ def main():
         return
     fails, waits = verdict(rows, base)
     fails += selftest()
+    sf, snotes = still_check(D); fails += sf
+    for n in snotes: print('note: ' + n)
     S = summary(rows)
     wtxt = ', '.join('%d %s' % (waits.count(w), {'fix4': 'wait for paid bridges (Fix 4)', 'animpace1': 'wait for the free fixes of card c-animpace1'}.get(w, 'wait: ' + w)) for w in sorted(set(waits))) or 'none waiting'
     print('pacing: %d moves, %.0f s; median active %.1f%%, median dead air %d ms, median talk freeze %d ms; %d meet the targets; %s%s' % (
