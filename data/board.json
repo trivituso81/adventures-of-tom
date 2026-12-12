@@ -34821,11 +34821,15 @@
     "url": "",
     "opening": "\"i approve repo access for: Keyframes for ssr attached. Load aot-orchestrator and process Rose's Supersonic Raspberry\""
    },
-   "next": "Keyframes prepped and piccheck PASS; two bridges being made on fal ($0.1472). Next: Tom's look at the clips (t-ssr-bridges-qa), then matte, bake and wire.",
+   "next": "Shipped as rosekf23: ssr keyframes prepped (piccheck PASS, height 745 px), two bridges made once ($0.1472), both reach their last picture, eyes close briefly mid-move in both. E12: old build has three concentric rings (rose/ripple), dropped at wiring. Waits on Tom: t-ssr-bridges-qa, then matte (Bria v3, about $0.26), bake and wire.",
    "history": [
     {
      "d": "2026-12-11",
      "t": "Started: Tom (17:37) sent the ssr keyframes and approved two paid bridges ($0.1472). No session link in context, so chat url is blank."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as rosekf23: Rose's Supersonic Raspberry keyframes prepped and two raw bridges made once, $0.1472, waiting on Tom's look"
     }
    ]
   },
@@ -34842,7 +34846,7 @@
    "blocks": [
     "c-rosekf23"
    ],
-   "next": "Claude is making the two ssr bridges once each (about $0.1472 list). The clips and frame strips will be in the chat reply and in art/raw/clips/ssr-bridge1-stand-A-t1.mp4 and ssr-bridge2-A-B-t1.mp4. Look at both, then tap one answer. This unblocks c-rosekf23.",
+   "next": "Claude made the two ssr bridges once each ($0.1472 list) and sent them in chat (art/raw/clips/ssr-bridge1-stand-A-t1.mp4 and ssr-bridge2-A-B-t1.mp4; frames in claude/studio/ssr-bridge1-t1-strip.jpg and ssr-bridge2-t1-strip.jpg). Both are 768x1344, 22 pictures, and land exactly on their last picture with no extra props. In both, her eyes close for a few frames mid-move (the same miss as bas B3 and B4, which you accepted); bridge 2's forward lean is small because A and B are nearly the same body. Look at both, then tap one answer. This unblocks c-rosekf23.",
    "choices": [
     "Both bridges OK: matte them (Recommended)",
     "Retry one bridge: my note says which",

@@ -4193,6 +4193,22 @@
    "what": "rounding correction: H3 Max 0.08 per second, 25.8 s = 2.064",
    "endpoint": "minimax/h3-max/image-to-video",
    "n": 15
+  },
+  {
+   "at": "2026-12-12T01:44Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.07,
+   "what": "bridge ssr1 stand to A",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
+  },
+  {
+   "at": "2026-12-12T01:44Z",
+   "move": "supersonic_raspberry",
+   "usd": 0.07,
+   "what": "bridge ssr2 A to B",
+   "endpoint": "minimax/h3-max/image-to-video",
+   "n": 1
   }
  ]
 }

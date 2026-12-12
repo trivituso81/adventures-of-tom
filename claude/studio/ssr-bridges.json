@@ -1,0 +1,92 @@
+{
+ "move": "supersonic_raspberry",
+ "move_code": "ssr",
+ "name": "Supersonic Raspberry (remade)",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-1",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "RAN ONCE 12-11 on Tom's GO. Both bridges delivered (22 frames, 0.917 s, 768x1344, no overrun, nothing trimmed). Raw clips in art/raw/clips/ssr-bridge*-t1.mp4 wait on Tom's visual QA (t-ssr-bridges-qa). No Bria, no retry, no second seed.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion words (script-checked); both hands move together so no hand naming is needed",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 2,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost, 0.92 s x $0.08 per second at 768P, list price (the ledger's figure for every earlier bridge)",
+  "bria_later_usd": "about 0.26 for two mattes, only after both clips pass; not part of this run",
+  "log_each_with": "python3 tools/polish/spend.py add supersonic_raspberry 0.0736 \"bridge ssrN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "keyframes": {
+  "ssr-A": "standing, both hands beside her head, thumbs touching her ears, fingers spread, upper body leaning slightly forward, lips closed in a small smile",
+  "ssr-Aopen": "ssr-A with the open-mouth 'Nyah nyah' mouth (mouth-only composite)",
+  "ssr-B": "same stance and hands as ssr-A, tongue tip pushed out between her lips, eyes wide"
+ },
+ "timeline_s": {
+  "bridge1": "0.0 to 0.5 paid; reversed free 4.4 to 5.0",
+  "A_hold": "0.5 to 1.6 (ssr-A / ssr-Aopen; spoken tease 'Nyah nyah!' 0.7 to 1.5; tiny jiggle of the held picture for the finger wiggle)",
+  "bridge2": "1.6 to 1.9 paid; reversed free 2.6 to 2.9; replayed forward free 2.9 to 3.2; reversed free 4.0 to 4.3",
+  "B_holds": "1.9 to 2.6 (first blast 1.9), 3.2 to 4.0 (second blast 3.2)",
+  "A_beats": "2.9 beat, 4.3 to 4.4"
+ },
+ "bridges": [
+  {
+   "name": "ssr1-stand-A",
+   "paid": true,
+   "window_s": "0.0 to 0.5 s",
+   "reversed_free": "4.4 to 5.0 s",
+   "scheduled_action": "Both hands lift from the waist to the ears, thumbs at the ears, fingers spread, slight lean",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/ssr-A.png",
+   "out": "art/raw/clips/ssr-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. Both hands lift from her waist up to the sides of her head, the thumbs touch her ears and the fingers spread wide, and her upper body leans slightly forward. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. Both hands lift from her waist up to the sides of her head, the thumbs touch her ears and the fingers spread wide, and her upper body leans slightly forward. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+    "image_url": "https://v3b.fal.media/files/b/0ab610a7/K1pv4DBCi5RUfULui9NpY_studio-rose-silly-idle-grey.png",
+    "end_image_url": "https://v3b.fal.media/files/b/0ab610a7/_xF7mn2JFTIpluHmkBVrJ_ssr-A.png"
+   },
+   "plays": "forward 0.0 to 0.5; reversed 4.4 to 5.0"
+  },
+  {
+   "name": "ssr2-A-B",
+   "paid": true,
+   "window_s": "1.6 to 1.9 s",
+   "reversed_free": "2.6 to 2.9 s, 4.0 to 4.3 s; replayed forward 2.9 to 3.2 s",
+   "scheduled_action": "Lean further forward, cheeks puff, tongue tip pushed out, thumbs stay at the ears",
+   "first": "art/raw/keyframes/rose-prankster/ssr-A.png",
+   "last": "art/raw/keyframes/rose-prankster/ssr-B.png",
+   "out": "art/raw/clips/ssr-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both thumbs touching her ears and her fingers spread wide beside her head. Her upper body leans further forward while both thumbs stay on her ears and the fingers stay spread, her cheeks puff out, and the tip of her tongue pushes out between her lips. Her feet stay flat on the ground in place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both thumbs touching her ears and her fingers spread wide beside her head. Her upper body leans further forward while both thumbs stay on her ears and the fingers stay spread, her cheeks puff out, and the tip of her tongue pushes out between her lips. Her feet stay flat on the ground in place. Her eyes stay open with no blinking. The motion ends with her held still in that pose.",
+    "image_url": "https://v3b.fal.media/files/b/0ab610a7/_xF7mn2JFTIpluHmkBVrJ_ssr-A.png",
+    "end_image_url": "https://v3b.fal.media/files/b/0ab610a7/ZReFJ5IIrxwqtgx-17AdC_ssr-B.png"
+   },
+   "plays": "forward 1.6 to 1.9 and 2.9 to 3.2; reversed 2.6 to 2.9 and 4.0 to 4.3"
+  }
+ ],
+ "spent_usd": 0.1472,
+ "fal_requests": {
+  "ssr1": "01a267eb-b62e-7562-be03-f4a12ac83bb2",
+  "ssr2": "01a267eb-b5f5-71b1-adc2-03fbf6b3abbd"
+ }
+}
