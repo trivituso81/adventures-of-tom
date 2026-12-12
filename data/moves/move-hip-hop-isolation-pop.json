@@ -1,0 +1,344 @@
+{
+ "v": 1,
+ "id": "move:hip_hop_isolation_pop",
+ "rev": 3,
+ "live": {
+  "body": {
+   "motion": "strike"
+  },
+  "timing": {
+   "budget": 5.0,
+   "impactMs": 2200,
+   "hitStop": 3
+  },
+  "stage": {
+   "steps": []
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "lead",
+     "clip": "grace_hip_lead",
+     "budget": 0.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.625,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing on her spot, ready (bridge 1, picture 0 held)."
+    },
+    {
+     "id": "stand",
+     "clip": "grace_hip_stand",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.145,
+     "action": "Standing to A: the chest pops and both fists settle at hip height, eyes open (bridge 1, pictures 0 to 10)."
+    },
+    {
+     "id": "holda",
+     "clip": "grace_hip_holda",
+     "budget": 0.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.25,
+     "action": "A held: the pop, mouth open (bridge 1, picture 10 held)."
+    },
+    {
+     "id": "wave",
+     "clip": "grace_hip_wave",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1314,
+     "action": "A to B: the far arm sweeps across her chest, then the bangle arm opens and the wave ripples out until both arms are straight out at shoulder height (bridge 2 try 2, pictures 0 to 18)."
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_hip_holdb",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.4167,
+     "action": "B held: both arms out at shoulder height (bridge 2 try 2, picture 18 held)."
+    },
+    {
+     "id": "stomp",
+     "clip": "grace_hip_stomp",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.834,
+     "action": "B to the landing: the far knee lifts and a small hop (bridge 3, pictures 0 to 9)."
+    },
+    {
+     "id": "settle",
+     "clip": "grace_hip_settle",
+     "budget": 0.417,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "talk": {
+      "clip": "grace_hip_settleo",
+      "line": "grace|STOMP!",
+      "at": 2.2,
+      "sec": 0.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.0,
+        0.5
+       ]
+      ]
+     },
+     "action": "The landing at 2.2 s: the far foot lands, the far arm points ahead and the bangle hand goes to the hip (bridge 3, pictures 10 to 19). STOMP! mouth."
+    },
+    {
+     "id": "holdc",
+     "clip": "grace_hip_holdc",
+     "budget": 1.183,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.2815,
+     "marks": {
+      "hit": {
+       "f": 0
+      }
+     },
+     "talk": {
+      "clip": "grace_hip_holdco",
+      "line": "grace|STOMP!",
+      "at": 2.2,
+      "sec": 0.5,
+      "toggle": 0.1,
+      "windows": [
+       [
+        0.0,
+        0.5
+       ]
+      ]
+     },
+     "action": "C held: the far arm pointing ahead, the bangle hand on the hip (bridge 3, picture 19 held). STOMP! mouth to 2.7 s."
+    },
+    {
+     "id": "land",
+     "clip": "grace_hip_land",
+     "budget": 0.625,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "C to standing: the arm comes down, the stance narrows (bridge 4, pictures 0 to 14)."
+    },
+    {
+     "id": "holdi",
+     "clip": "grace_hip_holdi",
+     "budget": 0.575,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5791,
+     "action": "Standing, settled (bridge 4, picture 14 held)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "hits": [
+     0.6,
+     1.4,
+     2.2
+    ],
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "objects": {},
+    "steps": [
+     {
+      "at": 0.6,
+      "do": "say",
+      "kind": "hip_pop"
+     },
+     {
+      "at": 0.6,
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 1
+     },
+     {
+      "at": 0.6,
+      "do": "sfx",
+      "sfx": "hipHit"
+     },
+     {
+      "at": 0.6,
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 1
+     },
+     {
+      "at": 0.6,
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.25
+     },
+     {
+      "at": 0.6,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.55,
+      "dur": 0.3
+     },
+     {
+      "at": 1.3,
+      "do": "say",
+      "kind": "hip_wave"
+     },
+     {
+      "at": 1.4,
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 2
+     },
+     {
+      "at": 1.4,
+      "do": "sfx",
+      "sfx": "hipHit"
+     },
+     {
+      "at": 1.4,
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 2
+     },
+     {
+      "at": 1.4,
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.25
+     },
+     {
+      "at": 1.4,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.6,
+      "dur": 0.3
+     },
+     {
+      "at": 1.75,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 2.2,
+      "do": "say",
+      "kind": "hip_stomp"
+     },
+     {
+      "at": 2.2,
+      "do": "freeze",
+      "ms": 80,
+      "for_hit": 3
+     },
+     {
+      "at": 2.2,
+      "do": "sfx",
+      "sfx": "hipHit"
+     },
+     {
+      "at": 2.2,
+      "do": "foe",
+      "react": "squash",
+      "for_hit": 3
+     },
+     {
+      "at": 2.2,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.25
+     },
+     {
+      "at": 2.2,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.9,
+      "dur": 0.4
+     },
+     {
+      "at": 2.2,
+      "do": "shake",
+      "amp": 6,
+      "dur": 0.3
+     },
+     {
+      "at": 2.2,
+      "do": "sfx",
+      "sfx": "step"
+     },
+     {
+      "at": 2.2,
+      "do": "status"
+     },
+     {
+      "at": 0.1,
+      "do": "sfx",
+      "sfx": "hipBeat",
+      "id": "gf_b1"
+     },
+     {
+      "at": 2.3,
+      "do": "sfx",
+      "sfx": "hipBeat",
+      "id": "gf_b2"
+     }
+    ]
+   }
+  }
+ },
+ "draft": null,
+ "finished": {
+  "rev": 2,
+  "at": "2026-12-11T11:59:00-08:00",
+  "by": "tom",
+  "build": "hipkf3"
+ },
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T19:30:00Z",
+   "by": "claude",
+   "what": "hipkf3 (Tom 12-11 11:30): Hip-Hop Isolation Pop on Tom's four bridges, on her spot: lead, bridge 1 0.2 to 0.6 s, bridge 2 (try 2) 0.7 to 1.4 s, bridge 3 landing on beat 3 at 2.2 s and C held, bridge 4 3.8 to 5.0 s; three hits at 0.6, 1.4 and 2.2 s (hit stop, ding, squash, punch-in, painted burst), the stomp shakes the ground; Pop! Wave! STOMP! as three lines (not recorded), STOMP! mouth swap; 10 parts, no prop."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T19:30:00Z",
+   "by": "claude",
+   "what": "hipkf3 (Tom 12-11 11:30): Hip-Hop Isolation Pop on Tom's four bridges, on her spot: lead, bridge 1 0.2 to 0.6 s, bridge 2 (try 2) 0.7 to 1.4 s, bridge 3 landing on beat 3 at 2.2 s and C held, bridge 4 3.8 to 5.0 s; three hits at 0.6, 1.4 and 2.2 s (hit stop, ding, squash, punch-in, painted burst), the stomp shakes the ground; Pop! Wave! STOMP! as three lines (not recorded), STOMP! mouth swap; 10 parts, no prop."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: a hip hop hit on each pop and a beat under it; the dance itself needs new video keyframes from Tom (QA 12-11)"
+  }
+ ]
+}

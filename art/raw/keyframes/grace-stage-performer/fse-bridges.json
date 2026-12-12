@@ -1,0 +1,287 @@
+{
+ "move": "five_six_seven_eight",
+ "move_code": "fse",
+ "name": "Five-Six-Seven-Eight!",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "s1",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "wired, waits on Tom's look (t-fsewatch)",
+ "blockers": [],
+ "warnings": [
+  "Bridge 2 is played forward and back three times inside 1.1 s (clap contacts at 0.9, 1.3, 1.7 s), so one pass has 0.2 s. A 0.92 s clip played whole would need 4.6x, over the 4x limit. The clap itself should fill only part of the clip: trim to the frames from open hands to contact at the bake (free, no new video). If the clap fills the whole clip, stop and report before any retry.",
+  "Bridge 1 has only 0.25 s on screen (0.45 to 0.7 s): the 0.92 s clip is played at about 3.7x, under 4x.",
+  "Bridge 3 is the kick: the model must swing one leg up and forward to chest height with the knee straight, keep the other foot planted and open both arms to shoulder height. If it turns her to face the camera, lifts the standing foot, kicks higher than chest height or adds a limb, stop and report, no second seed on my own.",
+  "fse-A has parted lips showing teeth (a smile); the brief says closed. fse-B is a closed smile. Not redrawn. The mouth changes a little between A and B on every clap; the engine's fse-B / fse-Bopen swap sits on top of it.",
+  "fse-C stands 760 px tall (top of ponytail to the standing foot), 8 px more than the 752 of the standing frames, because the figure leans into the kick. Only its feet row was aligned (brief rule for one-foot poses).",
+  "Matte rule (Tom 12-10 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. fse-C spans x 90 to 638 of 720 (kicked foot at x 90, 90 px margin; arm tip at x 638, 81 px margin), so nothing is cropped.",
+  "No prop video: the game draws the painted hit burst and the turn-bar swap with the next monster."
+ ],
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum. Windows are 0.25, 1.1 (three passes of 0.2 s), 0.4 and 0.9 s, so the clips are sped or trimmed to their windows in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.2944,
+  "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 4 requests, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2944 total, list price before account discounts",
+  "worst_case_usd": 0.5184,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, $0.1296, estimate_cost on 2026-12-11, confidence exact)",
+  "spent_on_this_move_usd": 0.0,
+  "log_each_with": "python3 tools/polish/spend.py add five_six_seven_eight <usd> \"bridge fseN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Hands are named by position, never left or right: both hands act together in this move. Legs are named by near and far: the near leg stays planted, the far leg kicks (brief).",
+ "line": {
+  "text": "Five, six, seven, EIGHT!",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 0.7,
+  "length_s": 1.5,
+  "frames": [
+   "fse-B",
+   "fse-Bopen",
+   "fse-C"
+  ],
+  "note": "One word per clap: Five at 0.9 s, six at 1.3 s, seven at 1.7 s (the engine swaps fse-B / fse-Bopen on each count word and ends closed), EIGHT at 2.2 s on the kick (fse-C is already open). New entry in data/lines.js with its say step when wired. No Ivy recording until Tom asks to batch-record Grace's lines."
+ },
+ "props": [],
+ "prop_files": "0: the game draws the painted hit burst and the turn-bar swap; nothing is made for a prop.",
+ "keyframes": {
+  "A": "art/raw/keyframes/grace-stage-performer/fse-A.png",
+  "B": "art/raw/keyframes/grace-stage-performer/fse-B.png",
+  "Bopen": "art/raw/keyframes/grace-stage-performer/fse-Bopen.png",
+  "C": "art/raw/keyframes/grace-stage-performer/fse-C.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png"
+ },
+ "standing_endpoint": "gpf-idle.png (the performer idle, pixel-identical to the attached studio-grace-performer-idle-grey.jpeg after the standard prep) is the first frame of bridge 1 and the last frame of bridge 4, as in jhc. No performer idle VIDEO exists in data/clips (only the everyday-clothes grace-idle and the Craft Artist grace_ca_idle); the bridges need only the still. A looping idle video in the leotard is a wiring and game question, not a bridge input.",
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.45
+   ],
+   "part": "existing run video brings her to the monster"
+  },
+  {
+   "s": [
+    0.45,
+    0.7
+   ],
+   "part": "bridge fse1 standing to fse-A (hands rise in front of her chest)"
+  },
+  {
+   "s": [
+    0.7,
+    1.8
+   ],
+   "part": "bridge fse2 fse-A to fse-B, played forward / back / forward / back / forward: claps at 0.9, 1.3 and 1.7 s (one pass 0.2 s); line 'Five, six, seven, EIGHT!' starts at 0.7 s, fse-Bopen on each count word"
+  },
+  {
+   "s": [
+    1.8,
+    2.2
+   ],
+   "part": "bridge fse3 fse-B to fse-C (far leg kicks straight up and forward, arms out to shoulder height); contact at 2.2 s: game draws the hit burst"
+  },
+  {
+   "s": [
+    2.2,
+    3.0
+   ],
+   "part": "hold fse-C (mouth open, EIGHT ends at 2.2 s); turn-bar swap with the next monster drawn by the game"
+  },
+  {
+   "s": [
+    3.0,
+    3.9
+   ],
+   "part": "bridge fse4 fse-C to standing (leg lowers, arms lower to her sides)"
+  },
+  {
+   "s": [
+    3.9,
+    4.0
+   ],
+   "part": "standing, gpf-idle (free)"
+  },
+  {
+   "s": [
+    4.0,
+    4.4
+   ],
+   "part": "existing run video takes her home"
+  },
+  {
+   "s": [
+    4.4,
+    5.0
+   ],
+   "part": "standing at home, gpf-idle (free)"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "fse1-stand-A",
+   "window_s": [
+    0.45,
+    0.7
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/fse-A.png",
+   "out": "art/raw/clips/fse-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Both hands rise together in front of her chest with the elbows bent and stop apart from each other at chest height, palms facing each other and fingers pointing up. Her mouth opens slightly. Her feet stay planted and her body stays still. The motion ends in that pose.",
+   "plays": "played once at its window (0.25 s, about 3.7x).",
+   "speed_note": "0.92 s clip into 0.25 s = 3.7x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Both hands rise together in front of her chest with the elbows bent and stop apart from each other at chest height, palms facing each other and fingers pointing up. Her mouth opens slightly. Her feet stay planted and her body stays still. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-A.png>"
+   },
+   "request_id": "01a2665e-7e2e-7f23-b5a3-aa54a60b731c",
+   "tom_qa": "waiting (t-fsebridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60684/rkrbfh8XJojxuEY5BgWu9_minimax-h3.mp4",
+   "claude_look": "Frame 0 is the standing idle. Both arms swing out and up in a wide arc (frames 3 to 6, eyes shut frames 4 to 8, head turns toward the viewer), then both hands meet in front of the chest by frame 10 and hold to frame 21. The move is done by frame 10 (0.42 s), so the 0.25 s window needs about 1.7x. Last frame matches fse-A's pose; hands touch at the palms where fse-A has them slightly apart. No extra limbs, feet planted, nothing above the head.",
+   "sheet": "claude/studio/fse-bridge-1-stand-A-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s)"
+  },
+  {
+   "name": "fse2-A-B",
+   "window_s": [
+    0.7,
+    1.8
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/fse-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/fse-B.png",
+   "out": "art/raw/clips/fse-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both hands held apart at chest height, palms facing each other and fingers pointing up. Both hands move together and clap once, palms meeting flat in front of her chest, and stay pressed together with the fingertips pointing up. Her mouth closes. Her feet, body and head stay still. The motion ends in that pose.",
+   "plays": "one clap, reused forward and back: forward 0.7 to 0.9 s (contact), back 0.9 to 1.1 s, forward to 1.3 s (contact), back to 1.5 s, forward to 1.7 s (contact), hold to 1.8 s. Free reuse, one video.",
+   "speed_note": "each pass 0.2 s: trim to the frames from open hands to contact at the bake; a whole 0.92 s clip would need 4.6x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both hands held apart at chest height, palms facing each other and fingers pointing up. Both hands move together and clap once, palms meeting flat in front of her chest, and stay pressed together with the fingertips pointing up. Her mouth closes. Her feet, body and head stay still. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-B.png>"
+   },
+   "request_id": "01a2665e-7e2f-7252-851f-7eb0cd0fe527",
+   "tom_qa": "waiting (t-fsebridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60684/QdVMGKgpWgJacKKWB4_UC_minimax-h3.mp4",
+   "claude_look": "Hands apart (frames 0 to 3), palms meet at frame 5 (0.21 s), open again by frame 8, meet at frame 11, then hold pressed to frame 21. The clap does NOT fill the 0.92 s clip: the free trim is frames 0 to 5 at about 1x for a 0.2 s pass (a reversed copy of the same frames gives the back pass). The hand motion is small (fse-A's hands are already close); it will read as a soft clap. Smile closes by frame 4. Feet and body still, no extra limbs.",
+   "sheet": "claude/studio/fse-bridge-2-A-B-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s)"
+  },
+  {
+   "name": "fse3-B-C",
+   "window_s": [
+    1.8,
+    2.2
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/fse-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/fse-C.png",
+   "out": "art/raw/clips/fse-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with her palms pressed together at chest height. Her far leg swings straight up and forward in front of her until the foot is at chest height with the knee straight, while her near leg stays planted on the floor. At the same time both arms swing apart and stretch straight out to her sides at shoulder height, palms facing down. Her mouth opens wide and her ponytail swings with the motion. The motion ends in that pose.",
+   "plays": "played once at its window (0.4 s, about 2.3x); the kick reaches chest height at 2.2 s (contact).",
+   "speed_note": "0.92 s clip into 0.4 s = 2.3x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with her palms pressed together at chest height. Her far leg swings straight up and forward in front of her until the foot is at chest height with the knee straight, while her near leg stays planted on the floor. At the same time both arms swing apart and stretch straight out to her sides at shoulder height, palms facing down. Her mouth opens wide and her ponytail swings with the motion. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-C.png>"
+   },
+   "request_id": "01a2665e-7e2d-7b81-9e7c-8989c3524a2a",
+   "tom_qa": "waiting (t-fsebridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60684/cAVSVJuXl9_F_k2CVQnmz_minimax-h3.mp4",
+   "claude_look": "Kick holds: near leg stays planted, far leg swings up and forward, both arms go out to the sides at shoulder height, mouth opens wide, ponytail swings, she keeps facing the viewer's left, no extra limb. Not asked for: a knee dip with eyes shut (frames 2 to 9) before the kick, then the leg is straight and held from about frame 12 (0.5 s) to 21. Foot ends near chest height as in fse-C. The move is done by frame 13 (0.58 s) so the 0.4 s window needs about 1.45x, with the dip inside it.",
+   "sheet": "claude/studio/fse-bridge-3-B-C-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s)"
+  },
+  {
+   "name": "fse4-C-stand",
+   "window_s": [
+    3.0,
+    3.9
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/fse-C.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/fse-bridge4-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts balanced on her near leg with her far leg kicked straight up and forward at chest height and both arms stretched straight out to her sides at shoulder height. The kicked leg lowers straight down and the foot lands on the floor next to the other foot, feet close together, while both arms lower to hang at her sides. Her knees straighten and her mouth closes. The motion ends standing with her arms at her sides.",
+   "plays": "played once at its window (0.9 s, about 1.0x).",
+   "speed_note": "0.92 s clip into 0.9 s = 1.0x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts balanced on her near leg with her far leg kicked straight up and forward at chest height and both arms stretched straight out to her sides at shoulder height. The kicked leg lowers straight down and the foot lands on the floor next to the other foot, feet close together, while both arms lower to hang at her sides. Her knees straighten and her mouth closes. The motion ends standing with her arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/fse-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
+   },
+   "request_id": "01a2665e-7e2e-7673-b1ce-3997529e8342",
+   "tom_qa": "waiting (t-fsebridge-qa)",
+   "url": "https://v3b.fal.media/files/b/0ab60684/JzMF4roXLY_L-poOyIQ7d_minimax-h3.mp4",
+   "claude_look": "The kicked leg lowers (frames 0 to 8), she dips at the knees (eyes shut frames 7 to 12), arms lower to her sides (frames 9 to 14) and she stands from frame 13 to 21, ending in the standing idle pose. Stays facing left, no extra limbs, feet land together. Move done by frame 14 (0.58 s) for a 0.9 s window, so about 0.65x (slower), or hold the last frame.",
+   "sheet": "claude/studio/fse-bridge-4-C-stand-t1-sheet.jpg",
+   "delivered": "768x1344, 22 frames at 24 fps (0.917 s)"
+  }
+ ],
+ "spent": {
+  "bridges_booked_usd": 0.28,
+  "bridges_list_usd": 0.2944,
+  "mattes_booked_usd": 0.12,
+  "mattes_list_usd": 0.0958,
+  "total_booked_usd": 0.4
+ },
+ "matte": {
+  "endpoint": "bria/video/background-removal/v3",
+  "requests": {
+   "1": "01a2666b-06f0-7d13-b0b7-b799d82dc481",
+   "2": "01a2666b-06f2-7340-971a-45c433995dbe",
+   "3": "01a2666b-06b6-7401-8bba-de53b04dad3f",
+   "4": "01a2666b-06ee-74c3-b3cf-9f0a06d0de89"
+  },
+  "trim_frames": {
+   "1": 11,
+   "2": 6,
+   "3": 14,
+   "4": 15
+  },
+  "price_list_usd": 0.0958,
+  "booked_usd": 0.12,
+  "stills": 0,
+  "build": "fsekf3"
+ },
+ "baked": {
+  "clips": [
+   "grace_fse_stand",
+   "grace_fse_clap",
+   "grace_fse_clapo",
+   "grace_fse_holdb",
+   "grace_fse_holdbo",
+   "grace_fse_kick",
+   "grace_fse_holdc",
+   "grace_fse_land",
+   "grace_fse_holdi"
+  ],
+  "script": "tools/clip-bake/fse_bake.py",
+  "wire": "tools/polish/fse_wire.py",
+  "test": "tools/movebench/fse_test.py",
+  "build": "fsekf3"
+ }
+}

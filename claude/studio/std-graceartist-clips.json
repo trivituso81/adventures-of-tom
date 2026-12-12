@@ -1,0 +1,163 @@
+{
+ "who": "grace-artist",
+ "card": "c-stdanim6",
+ "endpoint": "minimax/h3-max/image-to-video, 768P, 1 seed, prompt expansion off, first and last picture locked",
+ "matte": "Bria v3 (bria/video/background-removal/v3), held until raw clip QA passes; quoted at 0.05 per second",
+ "status": "drafted, nothing run, $0.00 spent",
+ "total_seconds": 25.8,
+ "h3_max_usd": 2.064,
+ "bria_usd_at_0_05": 1.29,
+ "combined_usd": 3.354,
+ "clips": [
+  {
+   "code": "idle",
+   "name": "Idle (loop)",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "seconds": 4,
+   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, weight even, head turning slightly, hair moving gently, arms hanging, gold bracelets still. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-idle-t1.mp4",
+   "game": "Loops."
+  },
+  {
+   "code": "guard",
+   "name": "Guard (raise)",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/grd.png",
+   "seconds": 1,
+   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one motion the person brings both forearms up across the front of the chest and chin, fists closed, brows furrowed. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-guard-t1.mp4",
+   "game": "Lowering the guard is this clip played backward (free)."
+  },
+  {
+   "code": "guardidle",
+   "name": "Guard idle (loop)",
+   "first": "art/raw/keyframes/standard/grace-artist/grd.png",
+   "last": "art/raw/keyframes/standard/grace-artist/grd.png",
+   "seconds": 4,
+   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed, fists closed, breathing slowly, body steady. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-guardidle-t1.mp4",
+   "game": "Loops while the guard is up."
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/hit.png",
+   "seconds": 0.92,
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick motion, both open hands fling outward with fingers spread, the front slipper tilts back, eyes squeeze shut, teeth clench in a wince. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-hit-t1.mp4",
+   "game": "Played forward, then backward to stand again (free)."
+  },
+  {
+   "code": "dodge",
+   "name": "Dodge",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/ddg.png",
+   "seconds": 0.92,
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the person leans backward into a wide sidestep, the bare forward arm angles out low, the braceleted arm bends back, a calm closed-mouth smile. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-dodge-t1.mp4",
+   "game": "The game slides the body back and plays the clip backward (free)."
+  },
+  {
+   "code": "ko1",
+   "name": "Knocked out, part 1",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/koa.png",
+   "seconds": 1.4,
+   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks onto one knee, back knee on the ground, front slipper planted flat, torso slumping forward, eyes closing peacefully, mouth turning down, the bare hand coming to rest over the front knee, the braceleted arm drooping down. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-ko1-t1.mp4",
+   "game": "Then part 2."
+  },
+  {
+   "code": "ko2",
+   "name": "Knocked out, part 2",
+   "first": "art/raw/keyframes/standard/grace-artist/koa.png",
+   "last": "art/raw/keyframes/standard/grace-artist/kob.png",
+   "seconds": 1.4,
+   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person sits down onto the ground, legs bent loosely forward with the slippers out ahead, leaning back propped on the braceleted hand touching the ground behind the hip, eyes shut. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-ko2-t1.mp4",
+   "game": "The game holds the last picture and draws the stars."
+  },
+  {
+   "code": "victory",
+   "name": "Victory",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/vic.png",
+   "seconds": 2,
+   "prompt": "Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Both slippers planted, both arms rise high into a wide V, closed fists, a big open-mouthed smile. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-victory-t1.mp4",
+   "game": "The game holds the last picture for the rest of the win."
+  },
+  {
+   "code": "levelup",
+   "name": "Level up",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/lvl.png",
+   "seconds": 1.4,
+   "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. One braceleted arm punches straight up high above the head, the other elbow bent with the fist near the waist, the front knee and slipper lift, a beaming open-mouthed smile. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-levelup-t1.mp4",
+   "game": "The game holds it through the level-up jingle and draws the glow, then plays it backward (free)."
+  },
+  {
+   "code": "runstart",
+   "name": "Run, start",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/runa.png",
+   "seconds": 0.92,
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a sprint in place, hair streaming back. The bare arm swings forward with the fist ahead of the chest, the braceleted arm swings back behind the hip and apron tie, the near leg drives forward and the far leg pushes off behind. The face stays sharp and unchanged through the stride. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-runstart-t1.mp4",
+   "game": "Stopping is this clip played backward (free)."
+  },
+  {
+   "code": "runab",
+   "name": "Run, stride A to B",
+   "first": "art/raw/keyframes/standard/grace-artist/runa.png",
+   "last": "art/raw/keyframes/standard/grace-artist/runb.png",
+   "seconds": 0.92,
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place, the arms counter-rotate: the bare arm swings back and tucks behind the back above the apron tie while the braceleted forearm sweeps across the front of the apron, fist raised near the chin. The legs alternate, the front leg reaching forward and the other leg pushing down and back, hair streaming back. The face stays sharp and unchanged through the stride. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-runab-t1.mp4",
+   "game": "With the next clip, loops while the game moves the body in."
+  },
+  {
+   "code": "runba",
+   "name": "Run, stride B to A",
+   "first": "art/raw/keyframes/standard/grace-artist/runb.png",
+   "last": "art/raw/keyframes/standard/grace-artist/runa.png",
+   "seconds": 0.92,
+   "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place, the arms counter-rotate: the braceleted arm swings back behind the hip and apron tie while the bare arm swings forward, fist ahead of the chest. The legs alternate into a wide stride, the near leg driving forward and the far leg pushing off behind, hair streaming back. The face stays sharp and unchanged through the stride. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-runba-t1.mp4",
+   "game": "Escape is the same loop mirrored by the game (free)."
+  },
+  {
+   "code": "give",
+   "name": "Give",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/giv.png",
+   "seconds": 1,
+   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The bare forward arm extends out at waist height, empty open hand turned palm up toward the side she faces, while the braceleted arm rests gently bent across the apron pocket. The hand stays empty. The motion ends on the last picture, held still. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-give-t1.mp4",
+   "game": "The game draws the item. Played backward to stand again (free)."
+  },
+  {
+   "code": "cast",
+   "name": "Cast",
+   "first": "art/raw/stage/studio-grace-artist-idle-grey.png",
+   "last": "art/raw/keyframes/standard/grace-artist/cst.png",
+   "seconds": 1,
+   "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person raises both open curved hands forward to shoulder-to-chest height, brows focused, feet planted. No light, sparks or magic effects. The motion ends on the last picture, held still. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-cast-t1.mp4",
+   "game": "The game draws the effect. Played backward to stand again (free)."
+  },
+  {
+   "code": "tired",
+   "name": "Tired (low health loop)",
+   "first": "art/raw/keyframes/standard/grace-artist/trd.png",
+   "last": "art/raw/keyframes/standard/grace-artist/trd.png",
+   "seconds": 4,
+   "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Standing fatigued on both slippers, knees bent, torso hunched slightly forward, both hands resting at the lower apron edge on the thighs, half-lidded eyes, mouth slightly parted, chest rising and falling with heavy breaths. Keep her exact muted grey-blue eyes, soft painterly storybook brushwork, paint-splattered beige apron with two brushes and a pencil in the pocket, dark tee, grey leggings, cream fluffy slippers and wavy hair the same in every frame, with no face smoothing.",
+   "out": "art/raw/clips/std-graceart-tired-t1.mp4",
+   "game": "Loops. Needs a low-health state wired (next card)."
+  }
+ ]
+}

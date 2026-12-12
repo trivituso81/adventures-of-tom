@@ -826,82 +826,11 @@
      "prompt": "Locked camera, flat bright magenta background, silent. The car does not move. 0.0 to 0.2 s: the car holds still with its rear door open and nobody in view. 0.2 to 1.0 s: the man in aviator sunglasses steps out of the open rear door, one foot reaching down to the ground in front of the door, one hand on the door frame, his chin lifting with a confident smile, into the final frame. 1.0 to 1.5 s: he holds still in the exact final frame.",
      "est": 0.12,
      "max": 0.18
-    },
-    {
-     "n": 21,
-     "step": "pictures",
-     "name": "studio-tom-fc-micdown",
-     "rev": 1,
-     "sources": [
-      {
-       "repo": "art/raw/stage/studio-tom-idle-grey.png"
-      },
-      {
-       "repo": "art/raw/stage/studio-tom-fc-mic.png"
-      }
-     ],
-     "seed": 1,
-     "prompt": "He holds the black handheld microphone of the second picture in the forward hand, the one without the wristwatch: that arm hangs straight down at his side and the microphone points down beside his thigh. Everything else stays exactly as in the first picture: his face, his other arm, legs, feet, clothes and the flat grey background, with no shadow.",
-     "est": 0.04,
-     "max": 0.04
-    },
-    {
-     "n": 22,
-     "step": "pictures",
-     "name": "studio-prop-car-front2",
-     "rev": 1,
-     "sources": [
-      {
-       "repo": "art/raw/stage/studio-clip-car-side.png"
-      },
-      {
-       "repo": "art/raw/stage/studio-clip-car-far.png"
-      }
-     ],
-     "seed": 1,
-     "prompt": "The same black car as the first picture, in the same hatched painted style, with the same white TOM card in its rear window, now seen from the same three-quarter front angle as the car in the second picture: its front toward the viewer and to the left, headlights on. The whole car fills the picture. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
-     "est": 0.04,
-     "max": 0.04,
-     "aspect": "3:2"
-    },
-    {
-     "n": 23,
-     "step": "pictures",
-     "name": "studio-prop-car-tomseated",
-     "rev": 1,
-     "sources": [
-      {
-       "repo": "art/raw/stage/studio-clip-car-openb.png"
-      },
-      {
-       "repo": "art/raw/stage/studio-tom-mmt-A-t2.png"
-      },
-      {
-       "repo": "art/raw/stage/studio-clip-car-tomstand.png"
-      }
-     ],
-     "seed": 1,
-     "prompt": "The man of the second picture (the same face, aviator sunglasses and clothes, the same size as the man in the third picture) sits on the rear seat of this car, seen through the open rear door, turned toward the viewer and partly hidden behind the door's edge, chin up with a confident smile, about to step out. The car and its door stay exactly as they are, the whole car at the same size and position. Plain flat bright magenta background (#FF00FF) everywhere around it, no shadow, no other objects.",
-     "est": 0.04,
-     "max": 0.04,
-     "aspect": "3:2"
-    },
-    {
-     "n": 24,
-     "step": "matte",
-     "name": "studio-tom-bb-shrugup-matte",
-     "rev": 1,
-     "source": {
-      "job": 15
-     },
-     "secs": 1.625,
-     "est": 0.23,
-     "max": 0.33
     }
    ]
   },
   "batch-03": {
-   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): 29 pictures of Tom and 8 things the game draws (24 made again at rev 2 after the critic), then the 22 clips",
+   "title": "Batch 3: Tom's Gamer Geek, all six moves (Tom's own sheets): 29 pictures of Tom and 8 things the game draws (24 made again at rev 2 after the critic), then the 22 clips; 8 clips made again at rev 2 after the clip critic, and the cut-outs of the 12 clips that passed (jobs 60 to 71); then cc-pop and ho-up made in reverse (rev 3) and the cut-outs of the 6 clips that passed the second clip check (jobs 72 to 77)",
    "card": "t-polish6-pics",
    "cap": 1.63,
    "jobs": [
@@ -995,7 +924,7 @@
       }
      ],
      "seed": 1,
-     "prompt": "He has lowered the same cartridge to chest height under his chin, both hands on it, so his whole mouth and chin are clear. A dusty squint: eyes narrowed, brows pinched, mouth closed in a dry grimace. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
+     "prompt": "He has lowered the same cartridge to chest height under his chin, both hands on it, so his whole mouth and chin are clear. His eyes are gently closed and his mouth is closed, a calm relaxed face. His legs, feet, clothes and the flat grey background stay exactly as they are, with no shadow.",
      "est": 0.04,
      "max": 0.04
     },
@@ -1494,7 +1423,7 @@
     {
      "step": "clips",
      "name": "studio-tom-ct-up",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-ct-S.png"
      },
@@ -1503,16 +1432,17 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch arm swings the red controller up and back over that shoulder, gripping it by one end like a sword handle, while the other arm rises in front of him, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his fingers keep their grip on the small red controller the whole time; he bends the wristwatch arm at the elbow and carries the controller straight up beside his head, ready to throw, while the other arm reaches forward toward the left edge with the palm open, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 38,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)"
+     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)",
+     "redo": "clip critic 3: the controller was tossed up and caught, red smear f9 to f10"
     },
     {
      "step": "clips",
      "name": "studio-tom-ct-slip",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-ct-A.png"
      },
@@ -1521,11 +1451,12 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch arm swings forward in one big sword slash toward the left edge; at full reach, with that arm stretched forward at head height, the red controller slips out of the open hand and flies away off the left edge of the frame, spinning, and the other arm drops to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch arm swings straight forward from beside his head in one overhand arc toward the left edge, his head and chest staying turned toward the left edge; at full reach, with that arm stretched forward at head height, the red controller slips out of the open hand and flies away off the left edge of the frame, spinning, and the other arm drops to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 39,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)"
+     "plan": "on screen 0.60 s at its slowest play, about 2.7 times (made 1.625 s)",
+     "redo": "clip critic 4: the arm swung down and behind him first, head turned away at f15"
     },
     {
      "step": "clips",
@@ -1557,7 +1488,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the grey cartridge from in front of his thighs up to his chest, turning it sideways, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the upright cartridge, open end up, from belt height to his chest, and he looks down at it, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 41,
      "est": 0.12,
      "max": 0.18,
@@ -1566,7 +1497,7 @@
     {
      "step": "clips",
      "name": "studio-tom-cb-blow",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-cb-R.png"
      },
@@ -1575,11 +1506,12 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands raise the cartridge to his lips, his cheeks puff out round and his eyes squeeze shut as he blows across it, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Lips pressed together the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he bends his head down until his lips are just above the open end at the top of the cartridge, which stays upright in both hands, his eyes close and his cheeks puff out round; the air around him stays plain empty grey, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. No teeth showing.",
      "n": 42,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s)"
+     "plan": "on screen 0.50 s at its slowest play, about 3.2 times (made 1.625 s)",
+     "redo": "clip critic 5: the video drew its own grey smoke puff f17 to f29 (the game draws the dust)"
     },
     {
      "step": "clips",
@@ -1593,7 +1525,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his cheeks go flat, both hands lower the cartridge to just under his chin, and his eyes narrow to a squint, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his cheeks go flat and his lips close into a small calm smile while both hands lower the upright cartridge to his upper chest; his head stays tipped slightly down and his eyes stay closed, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 43,
      "est": 0.12,
      "max": 0.18,
@@ -1611,7 +1543,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lower the cartridge to in front of his thighs and his face relaxes, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lower the upright cartridge, open end up, to belt height in front of him, and he lifts his head and opens his eyes toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 44,
      "est": 0.12,
      "max": 0.18,
@@ -1629,7 +1561,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand lifts the shut guide up to his chest, both hands open it wide, and a finger of the other hand points down onto the page, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand lifts the shut guide up in front of his waist, both hands open it wide, the wristwatch hand holds its right side, and the index finger of the other hand points down onto the left page, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 45,
      "est": 0.12,
      "max": 0.18,
@@ -1647,7 +1579,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his body turns a quarter toward the left edge and both arms swing the open guide out toward the left edge, turning it so its open pages face the viewer, and his head snaps toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the open guide and his pointing finger stay where they are; his eyes glance toward the right edge and his face lights up into a pleased closed smile with lifted brows, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 46,
      "est": 0.12,
      "max": 0.18,
@@ -1665,7 +1597,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he turns back, both hands close the guide, and the wristwatch hand lowers it upright to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: his head turns forward, both hands close the guide, and the wristwatch hand lowers it upright to his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 47,
      "est": 0.12,
      "max": 0.18,
@@ -1683,7 +1615,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the controller from in front of his belt up in front of his chest, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both hands lift the controller from in front of his belt to in front of his stomach and he turns his face to the viewer with a smile, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 48,
      "est": 0.12,
      "max": 0.18,
@@ -1710,7 +1642,7 @@
     {
      "step": "clips",
      "name": "studio-tom-cc-mash",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-cc-B.png"
      },
@@ -1719,34 +1651,36 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both thumbs press the controller's buttons quickly four times, his shoulders jiggling, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both thumbs hammer up and down hard on the controller's buttons four times, the controller jolting in his hands and both elbows pumping with each press, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 50,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s)"
+     "plan": "on screen 0.80 s at its slowest play, about 2.0 times (made 1.625 s)",
+     "redo": "clip critic 6: the mash barely moved (a held pose with a tremble)"
     },
     {
      "step": "clips",
      "name": "studio-tom-cc-pop",
-     "rev": 1,
+     "rev": 3,
      "first": {
-      "repo": "art/raw/stage/studio-tom-cc-B.png"
+      "repo": "art/raw/stage/studio-tom-cc-C.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-cc-C.png"
+      "repo": "art/raw/stage/studio-tom-cc-B.png"
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: he springs up tall and both arms shoot up into a wide V, the controller raised high in one hand, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down from the wide V; the raised hand brings the controller down in front of his chest, the wristwatch hand meets it there, and he hunches forward over it holding it in both hands, eyes on the controller, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 51,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+     "plan": "made in reverse, from cc-C to cc-B, and played BACKWARD by the game (the hunch springing up into the V); on screen 0.40 s, about 4.1 times (made 1.625 s)",
+     "redo": "stop-loss after two misses the same way with motion words (the controller blurred out at the spring, critic 5 then 3): a new method, the clip made in reverse (arms coming down, which cc-down shows this model does cleanly) and played backward"
     },
     {
      "step": "clips",
      "name": "studio-tom-cc-down",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-cc-C.png"
      },
@@ -1755,34 +1689,36 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down and both hands lower the controller to in front of his belt, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: both arms come down; the raised hand brings the controller down in front of his chest, the wristwatch hand meets it there, and together they turn it flat and lower it to in front of his belt, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 52,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s)"
+     "plan": "on screen 0.70 s at its slowest play, about 2.3 times (made 1.625 s)",
+     "redo": "clip critic 6: the controller smeared while it flipped from one hand to both, f13 to f14"
     },
     {
      "step": "clips",
      "name": "studio-tom-ho-up",
-     "rev": 1,
+     "rev": 3,
      "first": {
-      "repo": "art/raw/stage/studio-tom-ho-S.png"
+      "repo": "art/raw/stage/studio-tom-ho-A.png"
      },
      "last": {
-      "repo": "art/raw/stage/studio-tom-ho-A.png"
+      "repo": "art/raw/stage/studio-tom-ho-S.png"
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand lifts the handheld up in front of his chest, turned three quarters toward the viewer, and the other hand shoots up high above it, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the wristwatch hand keeps the handheld where it is, its screen toward the viewer, while the raised flat hand drops straight down in front of his body to hang at his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 53,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+     "plan": "made in reverse, from ho-A to ho-S, and played BACKWARD by the game (the hand coming up over the handheld); on screen 0.40 s, about 4.1 times (made 1.625 s)",
+     "redo": "stop-loss after two misses the same way with motion words (the free arm waved out wide before coming over the handheld, critic 5 then 3): a new method, the clip made in reverse (a lowering arm has no reason to wave) and played backward"
     },
     {
      "step": "clips",
      "name": "studio-tom-ho-slam",
-     "rev": 1,
+     "rev": 2,
      "first": {
       "repo": "art/raw/stage/studio-tom-ho-A.png"
      },
@@ -1791,11 +1727,12 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the raised hand slams straight down onto the red START button, palm flat, as he leans a little over the handheld toward the left edge, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the raised flat hand stays where it is above the handheld; the wristwatch hand slides down to the handheld's bottom right corner and its thumb lifts high and jabs down hard onto the small START button below the cross pad, the handheld dipping with the press, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 54,
      "est": 0.12,
      "max": 0.18,
-     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)"
+     "plan": "on screen 0.40 s at its slowest play, about 4.1 times (made 1.625 s)",
+     "redo": "clip critic 4: the press on START was too small to see"
     },
     {
      "step": "clips",
@@ -1809,7 +1746,7 @@
      },
      "duration": 1.5,
      "seed": 1,
-     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the hand lifts off the button and the wristwatch hand lowers the handheld to hang at his side, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
+     "prompt": "Locked camera, flat grey background, silent. His feet stay planted on the same spot. 0.0 to 0.2 s: he holds still. 0.2 to 1.0 s: the thumb lifts off the START button and the wristwatch hand slides back up to grip the handheld's right side, the handheld staying at his chest, while the raised flat hand drops down to hang at his side and his face relaxes into a calm smile, into the pose of the final frame. 1.0 to 1.5 s: he settles into the exact final frame and holds still. Mouth closed the whole time.",
      "n": 55,
      "est": 0.12,
      "max": 0.18,
@@ -1886,6 +1823,248 @@
      "est": 0.12,
      "max": 0.18,
      "plan": "on screen 1.05 s at its slowest play, about 1.5 times (made 1.625 s)"
+    },
+    {
+     "n": 60,
+     "step": "matte",
+     "name": "studio-tom-ct-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 40
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 61,
+     "step": "matte",
+     "name": "studio-tom-cb-up-matte",
+     "rev": 1,
+     "source": {
+      "job": 41
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 62,
+     "step": "matte",
+     "name": "studio-tom-cb-lower-matte",
+     "rev": 1,
+     "source": {
+      "job": 43
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 63,
+     "step": "matte",
+     "name": "studio-tom-cb-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 44
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 64,
+     "step": "matte",
+     "name": "studio-tom-sg-up-matte",
+     "rev": 1,
+     "source": {
+      "job": 45
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 65,
+     "step": "matte",
+     "name": "studio-tom-cc-up-matte",
+     "rev": 1,
+     "source": {
+      "job": 48
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 66,
+     "step": "matte",
+     "name": "studio-tom-cc-drop-matte",
+     "rev": 1,
+     "source": {
+      "job": 49
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 67,
+     "step": "matte",
+     "name": "studio-tom-ho-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 55
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 68,
+     "step": "matte",
+     "name": "studio-tom-kc-hopon-matte",
+     "rev": 1,
+     "source": {
+      "job": 56
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 69,
+     "step": "matte",
+     "name": "studio-tom-kc-win-matte",
+     "rev": 1,
+     "source": {
+      "job": 58
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 70,
+     "step": "matte",
+     "name": "studio-tom-kc-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 59
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 71,
+     "step": "matte",
+     "name": "studio-tom-kc-hop-matte",
+     "rev": 1,
+     "source": {
+      "job": 57
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 72,
+     "step": "matte",
+     "name": "studio-tom-ct-slip-matte",
+     "rev": 1,
+     "source": {
+      "job": 39
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 73,
+     "step": "matte",
+     "name": "studio-tom-cb-blow-matte",
+     "rev": 1,
+     "source": {
+      "job": 42
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 74,
+     "step": "matte",
+     "name": "studio-tom-sg-pivot-matte",
+     "rev": 1,
+     "source": {
+      "job": 46
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 75,
+     "step": "matte",
+     "name": "studio-tom-sg-stow-matte",
+     "rev": 1,
+     "source": {
+      "job": 47
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 76,
+     "step": "matte",
+     "name": "studio-tom-cc-mash-matte",
+     "rev": 1,
+     "source": {
+      "job": 50
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 77,
+     "step": "matte",
+     "name": "studio-tom-cc-down-matte",
+     "rev": 1,
+     "source": {
+      "job": 52
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33
+    },
+    {
+     "n": 78,
+     "step": "matte",
+     "name": "studio-tom-cc-pop-matte",
+     "rev": 1,
+     "source": {
+      "job": 51
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33,
+     "plan": "the clip failed its critic (rev 3); only its clean end frames are played (cc-pop sources 12 to 0, ho-up 6 to 0), joined behind a game-drawn flash (polishloop6g)"
+    },
+    {
+     "n": 79,
+     "step": "matte",
+     "name": "studio-tom-ho-up-matte",
+     "rev": 1,
+     "source": {
+      "job": 53
+     },
+     "secs": 1.625,
+     "est": 0.23,
+     "max": 0.33,
+     "plan": "the clip failed its critic (rev 3); only its clean end frames are played (cc-pop sources 12 to 0, ho-up 6 to 0), joined behind a game-drawn flash (polishloop6g)"
     }
    ]
   },

@@ -407,7 +407,7 @@ function makeBig(n){
  for(var k in P){var b=P[k].head.querySelector('[data-a=big]');if(b)b.setAttribute('aria-label',(+k===n?'Put this pane back':'Make this pane big'));}
 }
 // ---- Change page menu: every tool of admin.html's GROUPS (read from that page, so it cannot drift)
-var FALLBACK=[['Tools',[['Board',null,'board.html'],['Builds',null,'builds.html'],['Art Library',null,'art.html'],['Voice Library',null,'voices.html'],['Music Library',null,'music.html'],['Script Editor',null,'script.html'],['Battle Guide',null,'battle-guide.html']]]];
+var FALLBACK=[['Tools',[['Board',null,'board.html'],['Game Map',null,'gamemap.html'],['Builds',null,'builds.html'],['Art Library',null,'art.html'],['Voice Library',null,'voices.html'],['Music Library',null,'music.html'],['Script Editor',null,'script.html'],['Battle Guide',null,'battle-guide.html']]]];
 function loadTools(cb){
  if(tools)return cb();
  fetch('admin.html?t='+Date.now()).then(function(r){return r.text();}).then(function(t){

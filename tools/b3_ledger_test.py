@@ -44,8 +44,8 @@ srv = Srv(('127.0.0.1', 0), functools.partial(Q, directory=ROOT))
 PORT = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
-# name, width, height, query, a scroll must not be needed for seven rows
-LIST_SIZES = [('duo', 951, 648, '', True), ('fold', 466, 657, '', False), ('iphone', 393, 852, '', False), ('foldside', 678, 445, '', False), ('side', 852, 393, '', False)]
+# name, width, height, query, a scroll must not be needed for seven rows (oldlist1: no wide size, the Duo sideways has the radial menu)
+LIST_SIZES = [('fold', 466, 657, '', False), ('iphone', 393, 852, '', False), ('foldside', 678, 445, '', False), ('side', 852, 393, '', False)]
 PAGE_SIZES = [('duo', 951, 648, '?duo=1'), ('phone', 393, 852, ''), ('land', 852, 393, ''), ('fold', 466, 657, ''), ('desk', 1280, 720, '')]
 
 LIST = """()=>{ const scr=document.querySelector('#b3-list .scr'),pen=document.querySelector('#b3-list .pen');

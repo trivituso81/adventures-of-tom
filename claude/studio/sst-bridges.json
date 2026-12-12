@@ -1,0 +1,20 @@
+{
+ "move": "safety_scissor_trim",
+ "move_code": "sst",
+ "who": "grace",
+ "vibe": "craft_artist",
+ "slot": "skill1",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "run 1 done, bridge 3 retry t2 made; Bria matte not run",
+ "settings": {"duration": 0.92, "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true},
+ "price": {"per_bridge_usd": 0.0736, "spent_usd": 0.3680, "basis": "5 passes x 0.92 s x $0.08; ledger rounds each row to cents ($0.29 + $0.07)"},
+ "bridges": [
+  {"name": "sst1-stand-A", "first": "gca-idle.png", "last": "sst-A.png", "out": "art/raw/clips/sst-bridge1-stand-A-t1.mp4", "window_s": [0.0, 0.5], "request_id": "01a265d1-f8f4-7353-88c7-4723ac73e525", "tom_qa": "PASS (clean pull from behind the hip, brief blink fine)"},
+  {"name": "sst2-A-B", "first": "sst-A.png", "last": "sst-B.png", "out": "art/raw/clips/sst-bridge2-A-B-t1.mp4", "window_s": [0.5, 1.7], "request_id": "01a265d1-f8f2-7ee3-bceb-02f5ef5a55b0", "tom_qa": "PASS"},
+  {"name": "sst3-B-C", "first": "sst-B.png", "last": "sst-C.png", "out": "art/raw/clips/sst-bridge3-B-C-t1.mp4", "window_s": [1.8, 2.2], "request_id": "01a265d1-f8f8-7280-a5e4-aa3376ab57ee", "tom_qa": "FAIL (scissors cross nose and mouth, frames 8 to 12)"},
+  {"name": "sst3-B-C retry", "first": "sst-B.png", "last": "sst-C.png", "out": "art/raw/clips/sst-bridge3-B-C-t2.mp4", "seed": 2, "window_s": [1.8, 2.2], "request_id": "01a265d4-fbae-7e51-b831-796b04778a6d", "tom_qa": "waiting", "claude_look": "scissors stay upright out from the face all 22 frames, eyes open, hand on hip, ends at the sst-C smile"},
+  {"name": "sst4-C-stand", "first": "sst-C.png", "last": "gca-idle.png", "out": "art/raw/clips/sst-bridge4-C-stand-t1.mp4", "window_s": [4.0, 5.0], "request_id": "01a265d1-f8f3-7620-b482-2bfec56c0799", "tom_qa": "PASS"}
+ ],
+ "matte_quote": {"video_each_usd": 0.0458, "video_four_usd": 0.1833, "video_four_worst_usd": 0.20, "stills_usd": 0.072, "total_usd": 0.2553, "basis": "bria/video/background-removal/v3 $0.05 per second x 22 frames at 24 fps = 0.9167 s each; fal-ai/bria/background/remove $0.018 each for sst-A, sst-B, sst-C, sst-Copen"}
+}

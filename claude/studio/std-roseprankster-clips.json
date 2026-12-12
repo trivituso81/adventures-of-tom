@@ -1,0 +1,570 @@
+{
+ "who": "rose-prankster",
+ "card": "c-stdanim-rose-prankster",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "matte": "bria/video/background-removal/v3 (never the older bria/video/background-removal, which bills $0.14 a second)",
+ "status": "Raw H3 Max run done 2026-12-11 (stdanim-rp-raw): 15 of 15 clips, one pass each, $2.064 logged under std_rose_prankster. QA by eye plus measure: 15 PASS. Bria v3 held until Tom approves. Clips in art/raw/clips/std-roseprankster-*-t1.mp4.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "duration is the seconds in the table; the model may run up to about 0.7 s longer (Bria bills delivered length)."
+ },
+ "price": {
+  "clip_seconds": 25.8,
+  "h3_rate_per_s": 0.08,
+  "h3_usd": 2.064,
+  "h3_basis": "estimate_cost exact, list price (0.92 s = 0.0736, 4 s = 0.32); get_pricing lists 0.05 but the request estimate bills 0.08",
+  "bria_rate_per_s": 0.05,
+  "bria_usd": 1.29,
+  "bria_basis": "bria/video/background-removal/v3 = 0.05 a second; about 1.52 if clips run as long as the Rose Cozy ones (30 s)",
+  "total_usd": 3.354,
+  "worst_case_usd": 3.9,
+  "worst_case_basis": "Bria on clips that run 0.7 s over, all 15; H3 bills requested seconds",
+  "log_each_with": "python3 tools/polish/spend.py add std_rose_prankster <usd> \"<what>\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "clips": [
+  {
+   "code": "idle",
+   "name": "Idle (loop)",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands relaxed in place, hands clasped gently in front of the hips, and takes one slow, deep breath: the chest and shoulders rise gently, then fall. They blink once, halfway through. Nothing else moves. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/stage/studio-rose-silly-idle-grey.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-idle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops."
+  },
+  {
+   "code": "guard",
+   "name": "Guard (raise)",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/grd.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person raises both forearms and crosses them in an X in front of the chest, tucks the chin and bends the knees slightly. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/grd.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-guard-t1.mp4",
+   "price_usd": 0.08,
+   "game": "Lowering the guard is this clip played backward (free)."
+  },
+  {
+   "code": "guardidle",
+   "name": "Guard idle (loop)",
+   "first": "art/raw/keyframes/standard/rose-prankster/grd.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/grd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: the shoulders rise gently, then fall. They blink once, halfway through. The arms stay crossed. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/rose-prankster/grd.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/grd.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-guardidle-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops while the guard is up."
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/hit.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The upper body snaps back in one quick jolt: the eyes squeeze shut and the mouth opens, the arm farther from the viewer flings out ahead, the arm closer to the viewer flings back behind the body, and the front shoe lifts off the ground. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/hit.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-hit-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Played forward, then backward to stand again (free)."
+  },
+  {
+   "code": "dodge",
+   "name": "Dodge",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/ddg.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one quick move the person ducks low, bending both knees wide and pitching the torso forward and down, the brow furrowing, both arms bent low beside the body with the fists closed. The motion ends on the last picture, held still.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/ddg.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-dodge-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "The game slides the body back and plays the clip backward (free)."
+  },
+  {
+   "code": "ko1",
+   "name": "Knocked out, part 1",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/koa.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The knees give way and the person sinks straight down onto both knees, the back shoe tucked behind the bent leg, the shoulders slumping and the eyes closing, both hands coming to rest on the thighs. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/koa.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-ko1-t1.mp4",
+   "price_usd": 0.112,
+   "game": "Then part 2."
+  },
+  {
+   "code": "ko2",
+   "name": "Knocked out, part 2",
+   "first": "art/raw/keyframes/standard/rose-prankster/koa.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/kob.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. From kneeling, the person lowers down onto the bottom, both legs bending out in front with the shoes forward, both arms hanging limp and the hands settling in the lap, eyes shut. The motion ends on the last picture, held still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/rose-prankster/koa.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/kob.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-ko2-t1.mp4",
+   "price_usd": 0.112,
+   "game": "The game holds the last picture and draws the stars. Getting up (Pick-Me-Up) is part 2 then part 1 played backward (free)."
+  },
+  {
+   "code": "victory",
+   "name": "Victory",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/vic.png",
+   "input": {
+    "prompt": "Length: 2 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person stands tall and swings both arms up high above the shoulders into a wide V with small closed fists, a big open smile spreading. They settle into the last picture by 1.2 seconds and hold still.",
+    "duration": 2.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/vic.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-victory-t1.mp4",
+   "price_usd": 0.16,
+   "game": "The game holds the last picture for the rest of the win.",
+   "hold_until_tom_answers": [
+    "vic keyframe feet row 1104 (7 px low, not shifted)"
+   ]
+  },
+  {
+   "code": "levelup",
+   "name": "Level up",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/lvl.png",
+   "input": {
+    "prompt": "Length: 1.4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person pumps the arm closer to the viewer straight up above the head with a small closed fist while the other hand drops onto the hip, chest lifting and mouth opening wide in a happy cheer. The motion settles into the last picture and holds still.",
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/lvl.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-levelup-t1.mp4",
+   "price_usd": 0.112,
+   "game": "The game holds it through the level-up jingle and draws the glow, then plays it backward (free).",
+   "rose_adjustment": "Rose's no-arms-above-head rule: both bent arms pump to ear and shoulder height, as in lvl.png (the base prompt throws the arms straight up)."
+  },
+  {
+   "code": "runstart",
+   "name": "Run, start",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward and breaks into a run in place on the same spot: the arm farther from the viewer swings forward with a closed fist and the arm closer to the viewer swings back behind the hip. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/runa.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-runstart-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Stopping is this clip played backward (free)."
+  },
+  {
+   "code": "runab",
+   "name": "Run, stride A to B",
+   "first": "art/raw/keyframes/standard/rose-prankster/runa.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/runb.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the shoulders counter-rotate, the arm closer to the viewer bends forward across the front of the torso with the fist near chest height, the arm farther from the viewer tucks behind the back, and the legs swap their stride. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/rose-prankster/runa.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/runb.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-runab-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "With the next clip, loops while the game moves the body in.",
+   "hold_until_tom_answers": [
+    "runb keyframe feet row 1085 (12 px high, not shifted)"
+   ]
+  },
+  {
+   "code": "runba",
+   "name": "Run, stride B to A",
+   "first": "art/raw/keyframes/standard/rose-prankster/runb.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/runa.png",
+   "input": {
+    "prompt": "Length: 0.92 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Running in place on the same spot, one stride: the shoulders counter-rotate, the arm farther from the viewer swings forward with a closed fist, the arm closer to the viewer swings back behind the hip, and the legs swap their stride. The motion ends on the last picture.",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/rose-prankster/runb.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/runa.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-runba-t1.mp4",
+   "price_usd": 0.0736,
+   "game": "Escape is the same loop mirrored by the game (free).",
+   "hold_until_tom_answers": [
+    "runb keyframe feet row 1085 (12 px high, not shifted)"
+   ]
+  },
+  {
+   "code": "give",
+   "name": "Give",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/giv.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. The person leans forward a little and extends the arm farther from the viewer forward at chest height, turning the empty hand palm up, with a warm closed smile, while the arm closer to the viewer lowers gently against the waist. The hand stays empty. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/giv.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-give-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the item. Played backward to stand again (free).",
+   "rose_adjustment": "Rose's far-side staging rule: the reaching arm is the nose-side (far) arm, as in giv.png; the near arm hangs relaxed."
+  },
+  {
+   "code": "cast",
+   "name": "Cast",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/cst.png",
+   "input": {
+    "prompt": "Length: 1 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. In one push the person steps into a widened braced stance, the brow furrowing and the mouth opening, and raises both arms with the open hands, fingers spread and curved inward. The motion ends on the last picture, held still.",
+    "duration": 1.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/stage/studio-rose-silly-idle-grey.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/cst.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-cast-t1.mp4",
+   "price_usd": 0.08,
+   "game": "The game draws the effect. Played backward to stand again (free)."
+  },
+  {
+   "code": "tired",
+   "name": "Tired (loop, low health)",
+   "first": "art/raw/keyframes/standard/rose-prankster/trd.png",
+   "last": "art/raw/keyframes/standard/rose-prankster/trd.png",
+   "input": {
+    "prompt": "Length: 4 seconds. Locked camera, flat grey background, silent, shoes stay on the same spot. Hunched forward with the knees slightly bent and both hands resting on the thighs just above the knees, the person takes two heavy breaths: the back and shoulders rise and fall. They blink once, half-lidded. The hands stay on the thighs. The clip ends exactly as it began.",
+    "duration": 4.0,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "art/raw/keyframes/standard/rose-prankster/trd.png",
+    "end_image_url": "art/raw/keyframes/standard/rose-prankster/trd.png"
+   },
+   "out": "art/raw/clips/std-roseprankster-tired-t1.mp4",
+   "price_usd": 0.32,
+   "game": "Loops. New for the game: it needs a low-health state wired (next card).",
+   "hold_until_tom_answers": [
+    "trd keyframe feet row 1111 (14 px low, not shifted)"
+   ]
+  }
+ ],
+ "notes": [
+  "Keyframes: Tom's zip rose_prankster_poses.zip (12 poses matched by eye; the Lamby sheep and the pink-outfit girl in it are not part of the set and were left out). Prepped with std_prep.py --fit (one scale factor) and force-shifted to feet row 1097.",
+  "vic is both arms in a V (not fists on hips); lvl is the near arm straight up with the far hand on the hip, so its last frame has a fist above the head: check the levelup clip frames at the arm's top (the arms-above-head rule is for moves, this is Tom's own pose).",
+  "koa is kneeling, kob is seated with the hands in the lap (ko2 does not lean back on the hands).",
+  "runab and runba use the counter-rotated runb geometry: near arm across the shirt, far arm behind the back.",
+  "Zero left or right words in any prompt (checked by script)."
+ ],
+ "vibe": "Prankster (blue SILLY shirt)",
+ "requested_under": "c-stdanim2",
+ "raw_run": {
+  "request_ids": {
+   "idle": "01a26808-8e8f-7203-b966-cd62408e623e",
+   "guard": "01a26808-8e8f-75f2-a4ec-0c27b0c3bd4d",
+   "guardidle": "01a26808-8ecd-7ba3-8e44-d5af9dd50874",
+   "hit": "01a26808-8e8f-75f2-a4ec-0c38f20a0ccf",
+   "dodge": "01a26808-8eca-71f0-8ea5-4158ce586fee",
+   "ko1": "01a26808-8ecd-7b31-9375-8b96a8f08a15",
+   "ko2": "01a26808-8ec8-7aa2-a888-f18877ac8421",
+   "victory": "01a26808-8ece-7370-86bc-f20179890472",
+   "levelup": "01a26808-92e4-72e3-be0b-212156c299e6",
+   "runstart": "01a26808-92e4-7210-924b-6a73d7401066",
+   "runab": "01a26808-92e4-7b40-990b-cdac9a16e2a7",
+   "runba": "01a26808-92e4-7c53-9c71-d014f94124d4",
+   "give": "01a26808-941b-7040-81c0-b4e60c3e1667",
+   "cast": "01a26808-941b-7442-8854-b0ff5663117e",
+   "tired": "01a26808-946a-7a12-a5f7-d31f244c87b7"
+  },
+  "delivered_video_seconds": 30.04,
+  "bria_v3_estimate_usd": 1.5,
+  "verdicts": {
+   "idle": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 107,
+     "first_diff": 6.3,
+     "last_diff": 6.28,
+     "bg": [
+      123.1,
+      123.1,
+      123.1
+     ]
+    },
+    "note": "clasped hands hold, one breath, one blink"
+   },
+   "guard": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 6.1,
+     "last_diff": 6.53,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "guardidle": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 107,
+     "first_diff": 6.49,
+     "last_diff": 6.47,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "hit": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 22,
+     "first_diff": 5.93,
+     "last_diff": 6.06,
+     "bg": [
+      123.8,
+      123.8,
+      123.8
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "dodge": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 22,
+     "first_diff": 5.9,
+     "last_diff": 6.29,
+     "bg": [
+      123.6,
+      123.6,
+      123.6
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "ko1": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 5.92,
+     "last_diff": 6.93,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "sinks onto both knees, hands on thighs, feet row matches the others"
+   },
+   "ko2": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 6.62,
+     "last_diff": 6.52,
+     "bg": [
+      123.7,
+      123.7,
+      123.7
+     ]
+    },
+    "note": "kneel to seated, legs forward, hands in lap"
+   },
+   "victory": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 56,
+     "first_diff": 5.9,
+     "last_diff": 6.74,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "levelup": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 5.85,
+     "last_diff": 6.53,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "runstart": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 22,
+     "first_diff": 5.83,
+     "last_diff": 5.96,
+     "bg": [
+      124.1,
+      124.1,
+      124.1
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "runab": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 22,
+     "first_diff": 6.02,
+     "last_diff": 5.97,
+     "bg": [
+      124.0,
+      124.0,
+      124.0
+     ]
+    },
+    "note": "near arm across the shirt, far arm back, legs swap, no limb teleport"
+   },
+   "runba": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 22,
+     "first_diff": 5.93,
+     "last_diff": 5.9,
+     "bg": [
+      124.9,
+      125.0,
+      124.7
+     ]
+    },
+    "note": "return stride clean, ends on runa pose"
+   },
+   "give": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 6.49,
+     "last_diff": 6.72,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "far arm out, open palm up, near arm at waist, hand empty"
+   },
+   "cast": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 39,
+     "first_diff": 5.97,
+     "last_diff": 6.74,
+     "bg": [
+      123.0,
+      123.0,
+      123.0
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   },
+   "tired": {
+    "verdict": "PASS",
+    "measure": {
+     "frames": 107,
+     "first_diff": 6.58,
+     "last_diff": 6.54,
+     "bg": [
+      123.1,
+      123.1,
+      123.1
+     ]
+    },
+    "note": "clean motion between the two pictures, outfit and face steady"
+   }
+  }
+ }
+}

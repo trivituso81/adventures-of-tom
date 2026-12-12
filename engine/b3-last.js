@@ -62,7 +62,7 @@ function b3RepickSeats(F) { return F.party.length; }
 function b3RepickList(F) {
   return b3RepickPool(F).map(id=>{
     const u=F.party.find(p=>p.id===id)||(F.bench&&F.bench[id])||null,here=!!F.party.find(p=>p.id===id);
-    return {id,name:(B3_CAST[id]||{}).name||id,here,fresh:!u,hp:u?u.hp:null,maxHp:u?u.maxHp:null,pep:u?u.pep:B3_RULES.pep.start,ko:!!(u&&u.ko)};
+    return {id,name:(B3_CAST[id]||{}).name||id,here,fresh:!u,hp:u?u.hp:null,maxHp:u?u.maxHp:null,pep:u?u.pep:b3StartPep(F.cfg),ko:!!(u&&u.ko)};
   });
 }
 function b3Repick(F,ids) {
@@ -80,7 +80,7 @@ function b3Repick(F,ids) {
     const leaver=out.shift(),slot=leaver.slot,row=leaver.row,key=leaver.key,i=F.party.indexOf(leaver);
     let u=F.bench[id]; delete F.bench[id];
     if(u) { u.st={}; u.shields=[]; u.charge=null; u.frame=null; u.broken=false; u.flusterMove=false; u.pushes=0; u.pulls=0; u.placed=false; u.granted=0; u.jumped=0; }
-    else { u=b3PartyUnit(F,id,(F.cfg.levels&&F.cfg.levels[id])||F.cfg.level||1,slot); u.hp=u.maxHp; u.pep=B3_RULES.pep.start; joined.push(u); }   // a newcomer is fresh (a story fight's HP carry is for those who walked in)
+    else { u=b3PartyUnit(F,id,(F.cfg.levels&&F.cfg.levels[id])||F.cfg.level||1,slot); u.hp=u.maxHp; u.pep=b3StartPep(F.cfg); joined.push(u); }   // a newcomer is fresh (a story fight's HP carry is for those who walked in)
     if(!F.everIn.includes(id)) F.everIn.push(id);
     u.key=key; u.slot=slot; u.row=row; u.side='party';
     u.wait=b3WaitFor(F,u,B3_RULES.arrive); u.pri=0;

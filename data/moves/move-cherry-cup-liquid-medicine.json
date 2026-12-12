@@ -1,0 +1,333 @@
+{
+ "v": 1,
+ "id": "move:cherry_cup_liquid_medicine",
+ "rev": 3,
+ "draft": null,
+ "finished": null,
+ "live": {
+  "timing": {
+   "budget": 7.0,
+   "noHit": true,
+   "contact": {
+    "step": "land"
+   },
+   "impactMs": 4200,
+   "hitStop": 0
+  },
+  "effects": [],
+  "body": {
+   "clip": "deedee_ccm_heldb",
+   "motion": "give",
+   "hand": [
+    14.0,
+    41.0
+   ]
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_ccm_b1",
+     "budget": 0.6,
+     "pad": 0,
+     "speed": 0.9722,
+     "at": "home",
+     "first": "hero",
+     "action": "Standing to A: both hands bring the white tray of four red cups from her side to chest height (bridge ccm1, pictures 1 to 14)."
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_ccm_helda",
+     "budget": 2.2,
+     "pad": 0,
+     "at": "home",
+     "lipsync": {
+      "line": "deedee|Down the hatch, everybody! It's cherry!",
+      "sec": 2.2,
+      "hold": 2.2,
+      "toggle": 0.1,
+      "skip": 0,
+      "windows": [
+       [
+        0.1,
+        0.23
+       ],
+       [
+        0.32,
+        0.45
+       ],
+       [
+        0.54,
+        0.67
+       ],
+       [
+        0.76,
+        0.89
+       ],
+       [
+        0.98,
+        1.11
+       ],
+       [
+        1.2,
+        1.33
+       ],
+       [
+        1.42,
+        1.55
+       ],
+       [
+        1.64,
+        1.77
+       ],
+       [
+        1.86,
+        1.99
+       ]
+      ]
+     },
+     "action": "A held, the mouth swapping with \"Down the hatch, everybody! It's cherry!\" (0.7 to 2.6 s), ending closed."
+    },
+    {
+     "id": "bump",
+     "clip": "deedee_ccm_bump",
+     "budget": 0.25,
+     "pad": 0,
+     "speed": 1.0,
+     "at": "home",
+     "action": "Free canvas tray bump (Tom 20:37, replaces bridge ccm2): A dips, then B snaps up past rest and settles; the game launches the cups at the snap."
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_ccm_heldb",
+     "budget": 2.55,
+     "pad": 0,
+     "speed": 0.7843,
+     "at": "home",
+     "action": "B held: the empty tray, watching the cups land."
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_ccm_b3",
+     "budget": 0.75,
+     "pad": 0,
+     "speed": 1.0,
+     "at": "home",
+     "action": "B to standing: the empty tray goes behind her back (bridge ccm3, pictures 1 to 18)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     4.2
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "tray": [
+      14.0,
+      43.0
+     ]
+    },
+    "objects": {
+     "deedee/ccm_cup": {
+      "name": "Tom's ccm-prop-cup: a clear medicine cup of red cherry syrup",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.09,
+       "ar": 0.865
+      },
+      "entry": "stage-deedee-ccm_cup",
+      "words": "Tom's ccm-prop-cup.png: one clear plastic medicine cup with graduations, full of red syrup, cut out locally (no Bria)"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.7,
+      "do": "say",
+      "kind": "cherry_hatch"
+     },
+     {
+      "at": 2.93,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 2.93,
+      "do": "fly",
+      "asset": "deedee/ccm_cup",
+      "from": "tray",
+      "to": "famhead_0",
+      "dur": 1.26,
+      "arc": 110,
+      "top": true,
+      "rot0": 0,
+      "rot1": 25
+     },
+     {
+      "at": 2.97,
+      "do": "fly",
+      "asset": "deedee/ccm_cup",
+      "from": "tray",
+      "to": "famhead_1",
+      "dur": 1.22,
+      "arc": 120,
+      "top": true,
+      "rot0": 0,
+      "rot1": 25
+     },
+     {
+      "at": 3.0100000000000002,
+      "do": "fly",
+      "asset": "deedee/ccm_cup",
+      "from": "tray",
+      "to": "famhead_2",
+      "dur": 1.18,
+      "arc": 130,
+      "top": true,
+      "rot0": 0,
+      "rot1": 25
+     },
+     {
+      "at": 3.0500000000000003,
+      "do": "fly",
+      "asset": "deedee/ccm_cup",
+      "from": "tray",
+      "to": "famhead_3",
+      "dur": 1.1400000000000001,
+      "arc": 140,
+      "top": true,
+      "rot0": 0,
+      "rot1": 25
+     },
+     {
+      "at": 4.2,
+      "do": "pop",
+      "asset": "deedee/ccm_cup",
+      "on": "famhead_0",
+      "dy": -6,
+      "rot": 110,
+      "hold": 0.45,
+      "fade": 0.2,
+      "top": true,
+      "id": "land"
+     },
+     {
+      "at": 4.2,
+      "do": "pop",
+      "asset": "deedee/ccm_cup",
+      "on": "famhead_1",
+      "dy": -6,
+      "rot": 110,
+      "hold": 0.45,
+      "fade": 0.2,
+      "top": true
+     },
+     {
+      "at": 4.2,
+      "do": "pop",
+      "asset": "deedee/ccm_cup",
+      "on": "famhead_2",
+      "dy": -6,
+      "rot": 110,
+      "hold": 0.45,
+      "fade": 0.2,
+      "top": true
+     },
+     {
+      "at": 4.2,
+      "do": "pop",
+      "asset": "deedee/ccm_cup",
+      "on": "famhead_3",
+      "dy": -6,
+      "rot": 110,
+      "hold": 0.45,
+      "fade": 0.2,
+      "top": true
+     },
+     {
+      "at": 4.2,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 4.25,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "family",
+      "h": 1.05,
+      "dur": 0.9,
+      "alpha": 0.35
+     },
+     {
+      "at": 4.25,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "family",
+      "h": 1.3,
+      "dur": 0.9,
+      "tint": "#ff6b6b",
+      "alpha": 0.3,
+      "back": true
+     },
+     {
+      "at": {
+       "step": "land"
+      },
+      "do": "status",
+      "all": true
+     },
+     {
+      "at": 4.2,
+      "do": "fx",
+      "preset": "T3-slam",
+      "only": [
+       "shockwave"
+      ],
+      "flavor": "support",
+      "on": "family",
+      "scale": 0.8
+     },
+     {
+      "at": 4.2,
+      "do": "fx",
+      "prim": "emitter",
+      "on": "family",
+      "flavor": "support",
+      "n": 6,
+      "dur": 0.7
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
+ },
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "deedeekf7: Cherry-Cup Liquid Medicine on Tom's keyframes, two passed bridges (Bria v3) and a free canvas tray bump in place of bridge 2 (Tom 20:37): the tray, the line, the bump, four cups off the tray at the snap over every head, tipped above each family member at 4.2 s with the heal glow and the clear, back to standing, 6.35 s."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 3): painted kit layers added at the payoff (a ring and rising heal sparkles on each family member as the cups land). Nothing else changed."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
+  }
+ ]
+}

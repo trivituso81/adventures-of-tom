@@ -23,7 +23,9 @@ NOTE = 'SECRET-STAGING-NOTE'
 class Mock:
     """Answers each stage by the tag its prompt starts with, and keeps every request."""
     def __init__(self): self.reqs = []; self.audits = 0; self.punches = 0
-    def of(self, tag): return [r for r in self.reqs if r['prompt'].startswith(tag)]
+    def of(self, tag): return [r for r in self.reqs if r['prompt'].startswith(tag) or (tag.startswith('[STAGE 4') and tag in r['prompt'] and not r['prompt'].startswith('[STAGE 5B'))]
+    def entry(self, n, speaker, mood, text):
+        return {'lineNumber': n, 'speaker': speaker, 'beat': 'the one beat', 'prevRead': 'prev', 'knowledgeState': 'knows', 'sceneGoalStep': 'step', 'relationshipFraming': 'frame', 'concreteDetails': 'detail', 'genericLine': 'GENERIC-%d' % n, 'referenceQuote': 'QUOTE-%d' % n, 'text': text, 'mood': mood}
     def handler(self, route):
         body = json.loads(route.request.post_data); prompt = body['contents'][0]['parts'][0]['text']
         model = route.request.url.split('/models/')[1].split(':')[0]
@@ -44,16 +46,27 @@ class Mock:
         elif prompt.startswith('[STAGE 3: FUNCTIONAL PASS]'):
             nums = [int(x) for x in re.findall(r'--- SCENE (\d+) ---', prompt)]
             ok(json.dumps({'summaries': [{'sceneNumber': n, 'summary': 'Tom and TNB settle what scene %d is for.' % n} for n in nums]}))
-        elif prompt.startswith('[STAGE 4: SCRIPT DRAFT]'):
+        elif '[STAGE 4: SCRIPT DRAFT]' in prompt and not prompt.startswith('[STAGE 5B'):
             sid = re.search(r'SCENE: (\S+)', prompt).group(1)
-            ok("TOM (ask): Is the sky supposed to be purple in %s?\nACTION: Tom squints at the hill.\nTNB: Huh. It's been like that since Tuesday, babe.\nTOM: I'm going to pretend that's a normal sentence." % sid)
-        elif prompt.startswith('[STAGE 4: REWRITE UNLOCKED LINES]') or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
+            rows = [('Tom', 'ask', 'Is the sky supposed to be purple in %s?' % sid), ('Narrator', 'none', 'Tom squints at the hill.'), ('TNB', 'none', "Huh. It's been like that since Tuesday, babe."), ('tom', 'none', "I'm going to pretend that's a normal sentence.")]
+            ok(json.dumps({'lines': [self.entry(i + 1, sp, mood, t) for i, (sp, mood, t) in enumerate(rows)]}))
+        elif '[STAGE 4: REWRITE UNLOCKED LINES]' in prompt or prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
             cur = prompt.split('=== CURRENT LINES ===')[1].split('=== END CURRENT LINES ===')[0]
             opens = re.findall(r'^L(\d+) \[OPEN\] ([^:(]+)', cur, re.M)
             locked = re.findall(r'^L(\d+) \[LOCKED', cur, re.M)
-            patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
-            patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
-            ok(json.dumps({'patches': patches}))
+            if prompt.startswith('[STAGE 5B: FIX FLAGGED ISSUES]'):
+                patches = [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': 'none', 'text': 'Rewritten line %s, fresh and short.' % n} for n, sp in opens]
+                patches += [{'lineNumber': int(n), 'speaker': 'Tom', 'mood': 'none', 'text': 'THE MODEL TRIED TO CHANGE A LOCKED LINE'} for n in locked]
+                ok(json.dumps({'patches': patches}))
+            else:
+                es = [self.entry(int(n), sp.strip(), 'none', 'Rewritten line %s, fresh and short.' % n) for n, sp in opens]
+                es += [self.entry(int(n), 'Tom', 'none', 'THE MODEL TRIED TO CHANGE A LOCKED LINE') for n in locked]
+                ok(json.dumps({'lines': es}))
+        elif prompt.startswith('You are the Showrunner'):
+            # the Critic: hands every line back unchanged (the clean-room contract is asserted on what it was sent)
+            dr = prompt.split('=== THE DRAFT ===')[1].split('=== END THE DRAFT ===')[0]
+            rows = re.findall(r'^L(\d+) \[(?:OPEN|LOCKED)\] ([^:(]+?)(?: \((\w+)\))?: (.*)$', dr, re.M)
+            ok(json.dumps({'lines': [{'lineNumber': int(n), 'speaker': sp.strip(), 'mood': mood or 'none', 'text': t} for n, sp, mood, t in rows], 'showrunnerNotes': [], 'budgetWarning': ''}))
         elif prompt.startswith('[STAGE 5B: LOGIC AND CONTINUITY AUDIT]'):
             self.audits += 1
             issues = [{'lineNumber': 2, 'mode': 'Physical', 'problem': 'TNB talks as if he lives at Tom\'s house. They do not live together.', 'fix': 'Have TNB say it from his own loft.'}] if self.audits == 1 else []
@@ -149,7 +162,17 @@ with sync_playwright() as p:
     c0 = T('beat-card').nth(0); c1 = T('beat-card').nth(1)
     check(c0.get_by_test_id('beat-join-chip').all_inner_texts() == ['TNB'] and c1.get_by_test_id('beat-join-none').count() == 1, 'Party Join: the card shows who joins (TNB on card 1), None by default')
     check('### 2.1 Tom' not in s1 and 'PLAYABLE MAPS' not in s1 and len(s1) < 8000, 'Stage 1 sends no vault dump (%d chars)' % len(s1))
-    T('beat-card').nth(2).drag_to(T('beat-card').nth(0), source_position={'x': 14, 'y': 22}, target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
+    # Text selection (Tom 12-08): the card itself is not draggable, so a click, double click or triple click in a text box works like a normal editor.
+    check(T('beat-card').nth(0).get_attribute('draggable') in (None, 'false'), 'a card is not draggable as a whole (it would block text selection)')
+    bx = T('beat-bullet').nth(0); orig = bx.input_value(); bx.fill('alpha beta gamma\ndelta epsilon'); bx.click()
+    sel = lambda: pg.evaluate("() => { const e = document.activeElement; return e.value.slice(e.selectionStart, e.selectionEnd); }")
+    bx.dblclick(position={'x': 12, 'y': 10}); check(sel().strip() == 'alpha', 'double click selects a word in a text box: %r' % sel())
+    pos = pg.evaluate("() => document.activeElement.selectionStart")
+    bx.click(position={'x': 60, 'y': 10}); check(pg.evaluate("() => document.activeElement.selectionStart") == pg.evaluate("() => document.activeElement.selectionEnd") and pg.evaluate("() => document.activeElement.selectionStart") != pos, 'a click moves the cursor')
+    bx.click(click_count=3, position={'x': 12, 'y': 10}); check(sel().startswith('alpha beta gamma'), 'triple click selects the line or paragraph: %r' % sel())
+    hd = T('beat-header').nth(0); hv = hd.input_value(); hd.dblclick(); check(len(sel().strip()) > 0 and sel().strip() in hv, 'double click selects a word in the header box: %r' % sel())
+    bx.fill(orig)
+    T('beat-grip').nth(2).drag_to(T('beat-card').nth(0), target_position={'x': 300, 'y': 20}); pg.wait_for_timeout(250)
     dragged = T('beat-bullet').nth(0).input_value()
     check('number 3' in dragged, 'cards reorder by drag and drop: %s' % dragged[:40])
     T('beat-down').nth(0).click(); T('beat-down').nth(1).click(); pg.wait_for_timeout(150)
@@ -235,6 +258,38 @@ with sync_playwright() as p:
     check(T('edit-join').inner_text().strip() == 'None' and T('edit-join').evaluate('e => e.tagName') == 'DIV', 'the drawer shows Party Join read-only (it is set on the beat card)')
     for tid in ('edit-who', 'edit-facts', 'edit-leaves', 'edit-beat', 'edit-map', 'state-in', 'state-out'):
         check(T(tid).count() == 1, 'the drawer still has ' + tid)
+    # Map Room picker: grouped by category and subcategory, searchable, one pick sets the row's map
+    before = T('edit-map').get_attribute('data-value')
+    T('edit-map').click(); pg.wait_for_timeout(150)
+    check(T('map-picker-panel').count() == 1 and T('map-cat').count() >= 3, 'Map Room opens a panel with categories')
+    check(T('map-option').count() < 40, 'Map Room opens mostly folded, not as one long list (%d rooms shown)' % T('map-option').count())
+    T('map-cat').first.locator('button').first.click(); pg.wait_for_timeout(100)
+    T('map-search').fill('tower'); pg.wait_for_timeout(150)
+    ids = [e.get_attribute('data-id') for e in T('map-option').all()]
+    check('towerlobby' in ids and 'tower' in ids and 'town' not in ids and 'bakery' not in ids, 'Map Room search finds rooms across categories and unfolds them')
+    pg.screenshot(path=SHOTS + '/studio-2-mappicker.png')
+    T('map-search').fill('Kettle'); pg.wait_for_timeout(150)
+    T('map-option').first.click(); pg.wait_for_timeout(200)
+    check(T('map-picker-panel').count() == 0 and T('edit-map').get_attribute('data-value') == 'tea', 'picking a room closes the panel and sets the map')
+    check('Long Island' in T('edit-map').inner_text() and 'Shops and cafes' in T('edit-map').inner_text(), 'the picker shows the chosen room\'s category and subcategory')
+    T('edit-map').click(); pg.wait_for_timeout(150)
+    check(T('map-option').filter(has_text='Kettle Cottage').count() == 1, 'reopening shows the chosen room\'s subcategory unfolded')
+    T('map-search').fill('zzzz'); pg.wait_for_timeout(100)
+    check('No room matches' in T('map-picker-panel').inner_text(), 'a search with no match says so')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+    check(T('map-picker-panel').count() == 0, 'Escape closes the picker')
+    pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(250)
+    T('edit-map').scroll_into_view_if_needed(); T('edit-map').click(); pg.wait_for_timeout(200)
+    pb = T('map-picker-panel').bounding_box()
+    check(pb is not None and pb['x'] >= 0 and pb['x'] + pb['width'] <= 391, 'phone width: the picker panel fits the screen %s' % pb)
+    check(pg.evaluate('document.documentElement.scrollWidth') <= 391, 'phone width: no sideways scroll with the picker open')
+    pg.screenshot(path=SHOTS + '/studio-2-mappicker-phone.png')
+    pg.keyboard.press('Escape'); pg.set_viewport_size({'width': 1440, 'height': 900}); pg.wait_for_timeout(250)
+    if before != 'tea':
+        T('edit-map').click(); pg.wait_for_timeout(100)
+        T('map-none').click() if not before else T('map-search').fill(before)
+        if before: T('map-option').first.click()
+        pg.wait_for_timeout(150)
     T('turning-point').check(); pg.wait_for_timeout(150)
     T('state-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
     bud = [x.strip() for x in T('row-budget').all_inner_texts()]
@@ -277,7 +332,9 @@ with sync_playwright() as p:
     st = [r.get_attribute('data-status') for r in T('rail-scene').all()]
     check(len(d) == 3 and st[:4] == ['drafted', 'drafted', 'drafted', 'empty'], 'Draft Next 3 drafts three scenes in order')
     toks = [len(x['prompt']) // 4 + 1 for x in d]
-    check(all(t < 5000 for t in toks), 'every Writer call is under 5,000 tokens: %s' % toks)
+    END_SYS = 'Return strict JSON only, matching the schema, with one entry per line you are asked to write.'
+    ctx_toks = [len(x['prompt'].split(END_SYS, 1)[-1]) // 4 + 1 for x in d]
+    check(all(t < 5000 for t in ctx_toks) and all(t < 5500 for t in toks), 'every Writer call carries under 5,000 tokens of micro-context %s, under 5,500 with the fixed Writer rules %s' % (ctx_toks, toks))
     check('first scene of the chapter' in d[0]['prompt'] and "TNB: Huh. It's been like that since Tuesday, babe." in d[1]['prompt'] and "Tom: I'm going to pretend that's a normal sentence." in d[1]['prompt'] and 'purple in ch2_s1' not in d[1]['prompt'], 'each scene gets the final 2 spoken lines of the scene before it, and only those')
     hosted = lambda n: open(os.path.join(ROOT, 'script-studio/reference-vault', n), encoding='utf-8').read()
     probes = {n: [l[:70] for l in hosted(n).split('\n') if len(l) > 90][5:40] for n in ('story-thread.md', 'bestiary-v11.md', 'battle-spec-v11.md')}
@@ -293,7 +350,8 @@ with sync_playwright() as p:
     check(T('scene-room').locator('[data-testid=line-card]').count() == 3 and T('stage-draft').get_by_text('Punch').count() == 0 and T('stage-draft').get_by_text('Audit').count() == 0, 'no audit or punch-up tools on the drafting screen')
     T('inspect-payload').click(); pg.wait_for_timeout(300)
     ptxt = T('payload-text').inner_text(); ptok = int(T('payload-tokens').inner_text().replace(',', ''))
-    check(ptok < 5000 and ptxt.startswith('[STAGE 4: SCRIPT DRAFT]') and abs(ptok - toks[0]) < 40, 'Inspect Payload shows the exact micro-context and its token count (%d)' % ptok)
+    wtok = int(re.search(r'Writer request ([\d,]+) tokens', T('payload-cache').inner_text()).group(1).replace(',', ''))
+    check(ptok < 5000 and '[STAGE 4: SCRIPT DRAFT]' in ptxt and ptxt.startswith('You are the dialogue writer') and abs(wtok - toks[0]) < 60, 'Inspect Payload shows the exact Writer request, the micro-context token count (%d) and the whole request count (%d vs %d sent)' % (ptok, wtok, toks[0]))
     check(len(T('payload-sections').locator('li').all()) == 7, 'payload drawer lists each part with its size')
     pg.screenshot(path=SHOTS + '/studio-4-payload.png')
     T('payload-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
@@ -320,7 +378,7 @@ with sync_playwright() as p:
     T('payload-drawer').locator('button[aria-label=Close]').click(); pg.wait_for_timeout(200)
     # Delivery Lens: Auto by default, a preset, a custom type, reset, and what is sent
     check(T('line-lens').count() == 3 and all(T('line-lens').nth(i).input_value() == 'auto' for i in range(3)) and 'Auto (Character Default)' in T('line-lens').first.inner_text(), 'every dialogue line has a Delivery Lens, Auto (Character Default) by default')
-    check(T('line-lens').first.locator('option').count() == 12, 'Auto, ten archetypes and Custom...: %d options' % T('line-lens').first.locator('option').count())
+    check(T('line-lens').first.locator('option').count() == 15, 'Auto, thirteen archetypes and Custom...: %d options' % T('line-lens').first.locator('option').count())
     T('line-lens').nth(0).select_option('rose'); T('line-lens').nth(1).select_option('custom'); pg.wait_for_timeout(100)
     T('line-lens-custom').fill('tired NY deli regular'); pg.wait_for_timeout(100)
     check(T('line-lens-custom').count() == 1 and T('line-lens-reset').count() == 2, 'Custom... opens a text box, and a non-Auto lens shows a reset')
@@ -328,7 +386,7 @@ with sync_playwright() as p:
     check(T('line-lens').nth(0).input_value() == 'rose' and T('line-lens-custom').input_value() == 'tired NY deli regular', 'the lenses are still there when you come back to the scene')
     T('inspect-payload').click(); pg.wait_for_timeout(300)
     rt = T('payload-routing').inner_text()
-    check('Sentiment-to-Comp routing' in rt and 'Larry David cadence' in rt and 'Cadence-Not-Impersonation Rule' in rt and 'zero exclamation marks' in rt, 'Inspect Payload shows the sentiment-to-comp rule and the Cadence-Not-Impersonation Rule')
+    check('Sentiment-to-Comp routing' in rt and 'David Rose cadence' in rt and 'Cadence-Not-Impersonation Rule' in rt and 'zero exclamation marks' in rt, 'Inspect Payload shows the sentiment-to-comp rule and the Cadence-Not-Impersonation Rule')
     check(T('payload-lens').count() == 2 and 'David Rose' in T('payload-lens').nth(0).inner_text() and 'Custom: tired NY deli regular' in T('payload-lens').nth(1).inner_text(), 'Inspect Payload lists the per-line Delivery Lens overrides')
     check('CADENCE-NOT-IMPERSONATION RULE' in T('payload-text').inner_text() and 'DELIVERY ROUTING' in T('payload-text').inner_text(), 'the routing rules are in the text that is sent')
     pg.screenshot(path=SHOTS + '/studio-4-lens.png')
@@ -544,5 +602,20 @@ with sync_playwright() as p:
     check(not errs, 'no page errors %s' % errs)
     if os.environ.get('DUMP'): open(os.environ['DUMP'], 'w').write(json.dumps(pg.evaluate('() => localStorage.getItem("aot_script_studio_state_v2")')))
     b.close()
+
+    # Firefox is where the bug was (a draggable card swallows mouse selection in its text boxes): run the same check there when it is installed.
+    try:
+        fb = p.firefox.launch()
+    except Exception:
+        fb = None; print('SKIP Firefox text selection (Firefox is not installed for Playwright)')
+    if fb:
+        fp = fb.new_context(viewport={'width': 1440, 'height': 900}).new_page(); fp.goto(URL); fp.wait_for_timeout(1500)
+        fp.get_by_test_id('add-beat').click(); fp.wait_for_timeout(300)
+        fbx = fp.get_by_test_id('beat-bullet').first; fbx.fill('alpha beta gamma\ndelta epsilon'); fbx.click(position={'x': 60, 'y': 10})
+        fsel = lambda: fp.evaluate("() => { const e = document.activeElement; return [e.selectionStart, e.selectionEnd, e.value.slice(e.selectionStart, e.selectionEnd)]; }")
+        c = fsel(); check(c[0] == c[1] and c[0] < 30, 'Firefox: a click places the cursor where clicked: %r' % (c,))
+        fbx.dblclick(position={'x': 12, 'y': 10}); check(fsel()[2].strip() == 'alpha', 'Firefox: double click selects a word: %r' % (fsel(),))
+        fbx.click(click_count=3, position={'x': 12, 'y': 10}); check(fsel()[2].startswith('alpha beta gamma'), 'Firefox: triple click selects the line: %r' % (fsel(),))
+        fb.close()
 srv.shutdown()
 print('FAILED %d' % len(fails) if fails else 'ALL PASS'); sys.exit(1 if fails else 0)

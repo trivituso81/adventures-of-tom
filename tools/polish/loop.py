@@ -45,6 +45,19 @@ def facts(a):
         if B and B.get('line'):
             Ln = B['line']; bad = ['%s at %s' % (s['do'], s['at']) for s in st if s.get('do') in ('beat', 'slow') and isinstance(s.get('at'), (int, float)) and Ln['at'] - .011 <= s['at'] <= Ln['at'] + Ln['seconds'] + .011]
             flag('E15', not bad, 'no hold or slow motion while the line is spoken' if not bad else 'inside the spoken line: ' + '; '.join(bad))
+    # animpace1 (Tom's override of 2026-12-11 21:45, rules E82 to E85): the move file's own pacing, measured with no browser (tools/movebench/pacing_test.py)
+    if spec:
+        try:
+            sys.path.insert(0, os.path.join(ROOT, 'tools', 'movebench')); import pacing_test
+            rows, _ = pacing_test.measure_all(rep['spec'] if rep.get('spec') else move_file(a.move))
+            for r in rows:
+                t = pacing_test.TARGET.get(r['tier'])
+                if not t: continue
+                flag('E82', r['active_pct'] >= t[0] * 100 and r['active_s'] >= t[1], 'character animation %.2f s of %.2f s (%.1f%%); this slot needs %d%%%s' % (r['active_s'], r['total'], r['active_pct'], t[0] * 100, ' and %.1f s' % t[1] if t[1] else ''))
+                flag('E83', r['talk_ms'] <= 300, 'longest static talking hold %d ms (300 at most; the line is said over a bridge or a moving part)' % r['talk_ms'])
+                flag('E84', r['dead_ms'] <= 250, 'longest dead air %d ms (250 at most outside hit-stop)' % r['dead_ms'])
+                flag('E85', r['layers'] >= t[2], '%d effect layers live at the payoff (%s); this slot needs %d' % (r['layers'], ', '.join(r['live']) or 'none', t[2]))
+        except Exception as e: flag('E82', None, 'pacing not measured: %s' % str(e)[:160])
     # the length
     if slot in beatsheet.LENGTH:
         L = beatsheet.LENGTH[slot]; secs = [c['on_screen_seconds'] for c in caps if not c.get('later')]

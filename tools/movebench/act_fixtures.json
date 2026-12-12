@@ -19,7 +19,7 @@
    "body": {"clip": "log_timber", "until": "log_timber", "marks": {"hit": {"f": 0.5}}},
    "timing": {"contact": {"mark": "hit"}, "hitStop": 2, "shake": 4},
    "stage": {"steps": [
-    {"id": "warn", "at": 0.2, "do": "words", "text": "TIMBER", "where": "over:target", "size": 2, "hold": 0.8},
+    {"id": "warn", "at": 0.2, "style": "story", "do": "words", "text": "TIMBER", "where": "over:target", "size": 2, "hold": 0.8},
     {"id": "dark", "at": {"mark": "hit", "plus": -0.3}, "do": "dim", "amount": 0.5, "in": 0.2},
     {"id": "thump", "at": "hit", "do": "sfx", "sfx": "thud"},
     {"id": "rock", "at": "hit", "do": "shake", "amp": 4, "dur": 0.4},

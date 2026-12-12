@@ -1,141 +1,194 @@
 {
  "v": 1,
  "id": "move:pocket_pretzel_and_pat",
- "rev": 4,
+ "rev": 9,
  "live": {
-  "body": {
-   "clip": "rose_pretzel",
-   "motion": "strike",
-   "marks": {
-    "bonk": {
-     "f": 0.35
-    },
-    "pretzel": {
-     "f": 0.55
-    }
-   }
-  },
   "timing": {
-   "contact": {
-    "mark": "bonk"
-   },
-   "budget": 2.7,
-   "impactMs": 950,
+   "budget": 4.0,
+   "impactMs": 2100,
    "hitStop": 3
   },
   "stage": {
-   "steps": [
-    {
-     "at": "bonk",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "bonk",
-     "do": "shake",
-     "amp": 2,
-     "dur": 0.15
-    },
-    {
-     "at": "pretzel",
-     "do": "words",
-     "text": "PAT PAT",
-     "where": "over:ally",
-     "size": 2,
-     "color": "#ffe9b0",
-     "hold": 0.9
-    },
-    {
-     "at": "pretzel",
-     "do": "sfx",
-     "sfx": "ding"
-    }
-   ]
+   "steps": []
   },
   "effects": [],
   "assembly": {
    "assembling": false,
-   "budget": 2.2,
+   "budget": 4.0,
    "parts": [
     {
+     "id": "in",
+     "clip": "rose_lbp_in",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.584,
+     "first": "hero",
+     "action": "Standing to A: Lamby comes round from behind her back to her belly (bridge lbp1, pictures 1 to 19; the still tail is cut)."
+    },
+    {
+     "id": "talk",
+     "clip": "rose_lbp_helda",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Lamby bop!",
+      "sec": 0.8,
+      "hold": 1.0,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.1,
+        0.28
+       ],
+       [
+        0.34,
+        0.5
+       ],
+       [
+        0.6,
+        0.86
+       ]
+      ]
+     },
+     "action": "A held, Lamby at her belly: Lamby bop! from 0.6 s for 0.8 s on the lbp-A / lbp-Aopen mouth swap, ending closed. The line is not baked yet. The game glides her to the monster from 1.5 s."
+    },
+    {
      "id": "bop",
-     "clip": "rose_lamby_bop",
-     "budget": 1.2,
+     "clip": "rose_lbp_bop",
+     "budget": 0.3,
      "at": "target",
+     "pad": 0,
+     "speed": 2.5,
      "marks": {
-      "hit": {
-       "f": 0.54
+      "start": {
+       "f": 0
+      },
+      "swing": {
+       "f": 0.8
       }
      },
-     "speed": 0.9
+     "action": "A to B: she leans and steps into the lunge and swings Lamby out in front (bridge lbp2, all 18 pictures; the still tail is cut)."
+    },
+    {
+     "id": "heldb",
+     "clip": "rose_lbp_heldb",
+     "budget": 0.6,
+     "at": "target",
+     "pad": 0,
+     "speed": 3.3333,
+     "action": "B held: Lamby swung out in front of her, a gentle plush flop on the monster. The game bops the monster and flies the heart from it to the most hurt family member."
+    },
+    {
+     "id": "back",
+     "clip": "rose_lbp_bop",
+     "reuse": "bop",
+     "reverse": true,
+     "budget": 0.2998,
+     "at": "target",
+     "pad": 0,
+     "speed": 2.5017,
+     "action": "B to A: bridge 2 played backward, Lamby comes back to her belly."
+    },
+    {
+     "id": "out",
+     "clip": "rose_lbp_in",
+     "reuse": "in",
+     "reverse": true,
+     "budget": 0.4998,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5846,
+     "action": "A to standing: bridge 1 played backward, Lamby goes behind her back."
     }
    ],
    "timing": {
-    "approach": "run",
-    "approachSec": 0.85,
-    "returnSec": 0.95,
+    "approach": "slide",
+    "approachSec": 0.3,
+    "returnSec": 0.5,
+    "settle": 0,
+    "tailSec": 0,
     "hits": [
-     "bop.hit"
+     {
+      "step": "bop",
+      "plus": 0
+     }
     ]
    },
    "stage": {
+    "anchors": {},
+    "objects": {
+     "rose/lambybop-heart": {
+      "name": "Heart",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.3,
+       "ar": 1.152
+      },
+      "video": "art/raw/keyframes/rose-lamby-lover/lbp-prop-heart-cut.png (Tom's keyframe lbp-prop-heart, Bria cut-out), baked by bake_stage.py --bg alpha"
+     }
+    },
     "steps": [
      {
-      "at": {
-       "mark": "bop.hit",
-       "plus": -0.45
-      },
+      "at": 0.6,
       "do": "say",
       "kind": "lamby_bop"
      },
      {
-      "at": "bop.hit",
+      "id": "bop",
+      "at": 2.1,
+      "do": "sfx",
+      "sfx": "bonk"
+     },
+     {
+      "at": 2.1,
       "do": "freeze",
       "ms": 70,
       "for_hit": 1
      },
      {
-      "at": "bop.hit",
-      "do": "sfx",
-      "sfx": "bonk"
-     },
-     {
-      "at": "bop.hit",
+      "at": 2.1,
       "do": "shake",
       "amp": 2,
       "dur": 0.15
      },
      {
-      "at": "bop.hit",
+      "at": 2.1,
       "do": "foe",
       "react": "squash",
       "for_hit": 1
      },
      {
-      "at": {
-       "mark": "bop.hit",
-       "plus": 0.15
-      },
-      "do": "heart",
+      "at": 2.25,
+      "do": "fly",
+      "asset": "rose/lambybop-heart",
       "from": "target",
       "to": "most_hurt",
       "dur": 0.7,
-      "arc": 40,
-      "h": 22
+      "arc": 85
      },
      {
-      "at": {
-       "mark": "bop.hit",
-       "plus": 0.8
-      },
+      "at": 2.4,
+      "do": "words",
+      "text": "PAT PAT",
+      "where": "over:ally",
+      "style": "story",
+      "dy": -30,
+      "size": 2,
+      "color": "#ffe9b0",
+      "hold": 0.9
+     },
+     {
+      "at": 2.95,
       "do": "sfx",
       "sfx": "heal"
      },
      {
-      "at": {
-       "mark": "bop.hit",
-       "plus": 0.8
-      },
+      "at": 3.0,
       "do": "glow",
       "on": "most_hurt",
       "color": "#ff9ec2",
@@ -146,7 +199,12 @@
   }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 9,
+  "at": "2026-12-11T13:39:00-08:00",
+  "by": "tom",
+  "build": "lbpfinish3"
+ },
  "log": [
   {
    "rev": 1,
@@ -171,6 +229,42 @@
    "at": "2026-12-01T21:00:00Z",
    "by": "claude",
    "what": "cozyrosie2: Tom's own Lamby bop video installed as an assembly (one part); the heart the game draws flies to the most hurt family member"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.6 s, the slide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the slide home 3.1 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.6 s, the slide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the slide home 3.1 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (seven parts, Rose stays home: in 0.0 to 0.5, the line from 0.6 s, the slide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the slide home 3.1 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (six parts and two glides, Rose glides to the targeted monster's edge and ground line (rosekf20b): in 0.0 to 0.5, the line from 0.6 s, the glide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the glide home 3.0 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "rosekf20: Lamby Bop (Basic, 4.0 s) on Tom's keyframe bridges lbp1 (19 pictures) and lbp2 (18) and the stills lbp-A, lbp-Aopen, lbp-B, with the heart drawn by the game (six parts and two glides, Rose glides to the targeted monster's edge and ground line (rosekf20b): in 0.0 to 0.5, the line from 0.6 s, the glide out 1.5 to 1.8, the lunge 1.8 to 2.1, the bop at 2.1 s, the heart from the monster to the most hurt member 2.25 to 2.95, PAT PAT from 2.4, the lunge backward 2.7 to 3.0, the glide home 3.0 to 3.5, the pink glow 3.0 to 4.0, bridge 1 backward 3.5 to 4.0). Replaces the old one-part build on rose_lamby_bop. The spoken line is not baked."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T21:40:00Z",
+   "by": "claude",
+   "what": "lbp approved by Tom 12-11 13:39 (build lbpfinish2, commit 4515d83) at 4.0 s: approach glide, contact on the Big Fish and the Mudling, upright lbp-A return glide and the backward stow all pass; no old body clip, job or prompt is played or kept; the assembly is the move; the spoken line is not baked"
   }
  ]
 }

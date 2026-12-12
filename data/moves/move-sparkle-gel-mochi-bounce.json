@@ -1,0 +1,386 @@
+{
+ "v": 1,
+ "id": "move:sparkle_gel_mochi_bounce",
+ "rev": 3,
+ "live": {
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_smb_reach",
+     "budget": 0.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.5,
+     "action": "Standing pose to A0: she steps her weight and the far hand goes behind her back (bridge 1a, pictures 0 to 11; Tom trimmed the video to its moving frames)."
+    },
+    {
+     "id": "a0",
+     "clip": "grace_smb_a0",
+     "budget": 0.15,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5533,
+     "action": "A0 held: the far hand is behind her back and the near hand is open. The game draws the squishy coming out from behind her to the near hand."
+    },
+    {
+     "id": "a",
+     "clip": "grace_smb_a",
+     "budget": 0.15,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.5533,
+     "action": "A held: the squishy rests in her near hand beside her shoulder (bridge 2, picture 0). The change from A0 is hidden behind the white flash."
+    },
+    {
+     "id": "windup",
+     "clip": "grace_smb_windup",
+     "budget": 0.35,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.7143,
+     "action": "The far arm swings down and back; the squishy rests on her open palm in the last picture (bridge 2, pictures 0 to 5)."
+    },
+    {
+     "id": "follow",
+     "clip": "grace_smb_follow",
+     "budget": 0.29,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.4414,
+     "action": "The throw: the video squishy is cleared from picture 5 on (Tom 12-10), the game draws it from the 0.85 s release; she ends on B (bridge 2, pictures 5 to 21)."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_smb_held",
+     "budget": 2.96,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Did you guys SEE that?",
+      "sec": 1.4,
+      "hold": 2.96,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.48,
+        0.74
+       ],
+       [
+        0.84,
+        1.1
+       ],
+       [
+        1.2,
+        1.5
+       ],
+       [
+        1.6,
+        1.86
+       ]
+      ]
+     },
+     "action": "B held, proud: \"Did you guys SEE that?\" from 1.6 s for 1.4 s on the smb-B / smb-Bopen mouth swap, ending closed."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_smb_lower",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0189,
+     "action": "B to standing: both arms come down and she stands (bridge 3, 22 pictures)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.45
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "backhand": [
+      -6.0,
+      36.0
+     ],
+     "balla": [
+      23.8,
+      60.0
+     ],
+     "ballhand": [
+      28.0,
+      35.2
+     ],
+     "bounce": [
+      28.6,
+      10.0
+     ]
+    },
+    "objects": {
+     "grace/smb_mochi": {
+      "name": "the sparkle-gel mochi squishy",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.2,
+       "ar": 1.024
+      },
+      "entry": "stage-grace-smb_mochi",
+      "words": "Tom's smb-prop-mochi.png: the sparkle-gel mochi squishy, a round, glittery gel-and-mochi ball"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.2,
+      "do": "fly",
+      "asset": "grace/smb_mochi",
+      "from": "backhand",
+      "to": "balla",
+      "arc": 18,
+      "dur": 0.15,
+      "under": true,
+      "scale": 0.55
+     },
+     {
+      "at": 0.33,
+      "do": "flash",
+      "color": "#ffffff",
+      "dur": 0.16
+     },
+     {
+      "at": 0.5,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 0.84,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "drop",
+      "at": 0.85,
+      "do": "fly",
+      "asset": "grace/smb_mochi",
+      "from": "ballhand",
+      "to": "bounce",
+      "arc": 0,
+      "dur": 0.15,
+      "scale": 0.55
+     },
+     {
+      "at": 1.0,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "id": "ball",
+      "at": 1.0,
+      "do": "fly",
+      "asset": "grace/smb_mochi",
+      "from": "bounce",
+      "to": "target",
+      "arc": 60,
+      "dur": 0.45,
+      "scale": 0.55,
+      "grow": [
+       1,
+       2.727
+      ]
+     },
+     {
+      "at": 1.6,
+      "do": "say",
+      "kind": "sparkle_gel_mochi_bounce"
+     },
+     {
+      "id": "hit",
+      "at": 1.45,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.9,
+      "dur": 0.45,
+      "dy": 16
+     },
+     {
+      "at": 1.45,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "at": 1.45,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.84,
+      "sx": 1.08,
+      "dy": 4,
+      "dur": 0.4
+     },
+     {
+      "at": 1.45,
+      "do": "punch",
+      "zoom": 1.05,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.14,
+      "out": 0.3
+     },
+     {
+      "id": "bounce",
+      "at": 1.45,
+      "do": "roll",
+      "asset": "grace/smb_mochi",
+      "front": true,
+      "on": "target_feet",
+      "rest": [
+       0,
+       0
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": "face",
+        "yo": -20,
+        "rot": 0,
+        "a": 1,
+        "sx": 2.175,
+        "sy": 0.825
+       },
+       {
+        "t": 0.08,
+        "x": 0,
+        "y": "face",
+        "yo": -20,
+        "rot": 0,
+        "a": 1,
+        "ease": "lin",
+        "sx": 2.175,
+        "sy": 0.825
+       },
+       {
+        "t": 0.22,
+        "x": "near",
+        "xo": 0,
+        "y": "face",
+        "yo": 12,
+        "rot": -14,
+        "a": 1,
+        "ease": "out",
+        "sx": 1.32,
+        "sy": 1.74
+       },
+       {
+        "t": 0.42,
+        "x": "near",
+        "xo": 30,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "in",
+        "sx": 1.98,
+        "sy": 1.02
+       },
+       {
+        "t": 0.56,
+        "x": "near",
+        "xo": 30,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out",
+        "sx": 1.38,
+        "sy": 1.68
+       },
+       {
+        "t": 0.7,
+        "x": "near",
+        "xo": 30,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "ease": "out",
+        "sx": 1.5,
+        "sy": 1.5
+       },
+       {
+        "t": 1.0,
+        "x": "near",
+        "xo": 30,
+        "y": 0,
+        "rot": 0,
+        "a": 1,
+        "sx": 1.5,
+        "sy": 1.5
+       },
+       {
+        "t": 1.3,
+        "x": "near",
+        "xo": 30,
+        "y": 0,
+        "rot": 0,
+        "a": 0,
+        "ease": "in",
+        "sx": 1.5,
+        "sy": 1.5
+       }
+      ]
+     },
+     {
+      "at": 1.67,
+      "do": "sfx",
+      "sfx": "boing"
+     },
+     {
+      "at": 1.8699999999999999,
+      "do": "sfx",
+      "sfx": "bump"
+     }
+    ]
+   }
+  },
+  "timing": {
+   "budget": 5.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1450,
+   "hitStop": 3
+  },
+  "effects": [],
+  "stage": {
+   "steps": []
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T03:30:00Z",
+   "by": "claude",
+   "what": "gracekf1q: assembly built from Tom's keyframe bridges 1a, 2 and 3 (reach, A0 with the game's squishy coming out from behind her, a white flash over the A0 to A swap, windup, release with the video squishy cleared from picture 6, B held with the line from 1.6 s, lower); the squishy takes over at the 0.85 s release, bounces off the ground at 1.0 s and hits the monster at 1.45 s"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T03:30:00Z",
+   "by": "claude",
+   "what": "gracekf1q: assembly built from Tom's keyframe bridges 1a, 2 and 3 (reach, A0 with the game's squishy coming out from behind her, a white flash over the A0 to A swap, windup, release with the video squishy cleared from picture 6, B held with the line from 1.6 s, lower); the squishy takes over at the 0.85 s release, bounces off the ground at 1.0 s and hits the monster at 1.45 s"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T03:30:00Z",
+   "by": "claude",
+   "what": "gracekf1q: assembly built from Tom's keyframe bridges 1a, 2 and 3 (reach, A0 with the game's squishy coming out from behind her, a white flash over the A0 to A swap, windup, release with the video squishy cleared from picture 6, B held with the line from 1.6 s, lower); the squishy takes over at the 0.85 s release, bounces off the ground at 1.0 s and hits the monster at 1.45 s"
+  }
+ ]
+}

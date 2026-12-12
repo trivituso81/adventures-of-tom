@@ -1,0 +1,253 @@
+{
+ "bar": 7,
+ "saw": "With the sound off, a stranger sees a girl in a purple leotard step into a spotlight, jump into the air, strike a brown monster that shows a 43, and then stand among red roses while a banner names the move. Her poses, in three words each: standing, chin up; crouched, arm up; airborne, arms wide; striking, arm out; standing, arms out; standing in roses; standing, arms low.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 7,
+   "frame": "951x648-trio-strip-4.jpg",
+   "second": 5.0,
+   "why": "At 5.00 s the girl stands beside a monster that is knocked back with its mouth open and a 43 over its head, and at 6.00 s she stands alone on open grass after stepping off. The banner at the start names the move and the strike and the falling roses carry the rest, so a stranger can say a girl struck a monster and roses fell on her.",
+   "fix": ""
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-sharp-5.jpg",
+   "second": 4.35,
+   "why": "At 4.35 s the strike lands on the upper monster, which tilts back with its mouth open and eyes wide under a 43, so the hit reads. At 5.46 s she is still pressed against that monster with a foot on the second monster, so the room after the hit goes to the contact instead of to her stance.",
+   "fix": "Hold the strike still for the three frames before she steps back, and move the step back so she is clear of both monsters by 5.8 s, which leaves the stance to carry the room after the hit."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-sharp-7.jpg",
+   "second": 5.46,
+   "why": "At 5.46 s her foot still rests on the second monster's head, so the step back that should be under way by 5.4 s has not moved her, and by 6.78 s she is on open grass. The roses drop in from above the top edge of the frame rather than from the body's action, and the move fills its 10.02 s on screen.",
+   "fix": "Start the step back at 5.4 s so she is off the monster by 5.8 s, and start the roses at waist height beside her at 6.6 s instead of from above the frame."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-trio-sharp-2.jpg",
+   "second": 3.41,
+   "why": "No frame in this packet shows her mouth between 1.30 s and about 3.10 s, which is the whole line: the sharp stills start at 3.41 s, after the line ends, and the strips are too small to show lips. Sound cannot be judged from frames either, so this scores 0 as not judged, not as a fault.",
+   "fix": "Add sharp stills at 1.30, 1.80, 2.30 and 2.80 s so the mouth can be checked, then score this line."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 5,
+   "frame": "951x648-trio-sharp-2.jpg",
+   "second": 3.41,
+   "why": "At 3.41 s her eyes are closed in a smile while she crouches, and at 3.65 s and 3.95 s her face is a calm smile with eyes open looking ahead, not at the monster. The faces stay warm and read at 951 x 648, but no frame shows the fierce, determined look that the crouch and the strike need.",
+   "fix": "Give the crouch (3.41 s) and the strike (4.35 s) pictures brows set down and eyes fixed on the monster, keeping the warm mouth, then re-check those two frames."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-sharp-3.jpg",
+   "second": 3.65,
+   "why": "At 3.65 s she is airborne with both arms wide and legs split, a natural shape for this caricature, and she is the same girl with the same ponytail and leotard in every frame. At 6.78 s and 8.19 s she stands with feet apart and arms low, so the settled stance does not show one leg in front, and the pose holds still for about 2 s.",
+   "fix": "Pose the 6.78 s and 8.19 s stance with one leg in front and both arms held out, then check it at 951 x 648."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 7,
+   "frame": "951x648-trio-sharp-9.jpg",
+   "second": 8.19,
+   "why": "At 8.19 s the red roses are big enough to read against the grass and the curtains stand tall at both sides of the stage. The spotlight is only a faint olive wedge behind the family and reads more as a light than as a beam.",
+   "fix": ""
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-trio-sharp-6.jpg",
+   "second": 4.37,
+   "why": "At 4.37 s her back foot sits on top of the second monster's head instead of on the grass, and it is still there at 5.46 s. At 8.19 s the roses hang at her head height, and by 9.28 s they have gone, with none reaching the floor at her feet.",
+   "fix": "Move the lunge so the back foot lands on open grass beside the monsters, start the step back at 5.4 s, and make each rose fall to the grass by her feet and stop there before it fades."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 7,
+   "frame": "951x648-trio-sharp-9.jpg",
+   "second": 8.19,
+   "why": "At 8.19 s a rose stem and a leaf cross in front of her face and a rose sits over her hip, and Deedee stands in front of the right curtain rather than behind it. At 4.37 s her foot overlaps the second monster in front of it, so the layering is right even where the contact is wrong (see L8).",
+   "fix": ""
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 5,
+   "frame": "951x648-trio-strip-4.jpg",
+   "second": 4.5,
+   "why": "At 4.50 s the left curtain runs off the left edge as the camera pushes in, and it is still cut at 5.00 s. At 7.00 s the tops of the roses are cut by the top of the game frame, so they start out of view.",
+   "fix": "Hold the camera push so the left curtain stays on screen, or let it leave before the strike at 4.2 s, and start the roses below the top edge of the game frame."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-sharp-6.jpg",
+   "second": 4.37,
+   "why": "At 4.37 s the gold burst has a white centre, sparks and a bright round ring around the monster's head, and the 43 is printed across it so its first digit is partly lost. The grass, curtains, figures and roses share one painted look, with no box or placeholder.",
+   "fix": "Remove the bright ring so the burst is only the painted gold splash, and move the 43 above the burst so the whole number reads."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-strip-5.jpg",
+   "second": 6.5,
+   "why": "The move starts and ends on her standing spot (0.06 s and 10.10 s), and the leap, strike and stance follow each other without a size pop. Between 5.50 s and 6.00 s she travels a long way across the grass in half a second with no visible footwork, so the step back reads as a slide.",
+   "fix": "Give the step back its own short clip (about 0.4 s) so the feet travel on the floor, then check that it ends in the 6.50 s stance."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-strip-4.jpg",
+   "second": 5.0,
+   "why": "At 5.00 s the camera has pushed in (the left curtain is larger and Tom is cut at the right edge) and the monster leans back against a gold burst, so the hit has weight. The three-frame stop and the shake cannot be seen at this step size, and the 43 sits on the burst (see L11).",
+   "fix": "Move the 43 clear of the burst, and check the three-frame stop and the shake by recording the 4.2 to 4.4 s window at full frame rate."
+  },
+  {
+   "id": "L14",
+   "name": "Capstone: epic and full screen",
+   "asks": "Capstones only. Banner, then the fight's panels gone, a big beat that really happens on screen, music, and a clean return?",
+   "rules": [
+    "E25",
+    "E26",
+    "E46"
+   ],
+   "score": 6,
+   "frame": "951x648-trio-strip-1.jpg",
+   "second": -0.5,
+   "why": "The banner shows from -1.50 s to -0.50 s, in navy and cream like the round label, and the party cards and bars are gone by 0.06 s while the field goes dark. The big moment is a short strike with a small 43 and roses that never reach the floor, and the music and flashes cannot be judged from frames.",
+   "fix": "Make the strike a full-screen beat with a longer hold on the recoil and the roses landing at her feet, then listen to the music on the phone, since frames cannot judge it."
+  }
+ ]
+}

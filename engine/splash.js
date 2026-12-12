@@ -42,7 +42,7 @@ function startSplash() {
   // index.html?admin=1 (the Area Builder's Exit from its first screen) opens the Welcome screen on the ADMIN list with ADMIN highlighted.
   try{ if(new URLSearchParams(location.search).get('admin')) { splashSetMode('admin',0); history.replaceState(null,'',location.pathname); } }catch(e){}
   // index.html?go=<name> (admin.html, adminhub1) opens one admin tool straight away; an unknown name opens the ADMIN list.
-  try{ const q=new URLSearchParams(location.search),go=q.get('go'); if(go) { history.replaceState(null,'',location.pathname); splashGoTool(go,q.get('i'),{move:q.get('move'),act:q.get('act'),from:q.get('from')}); } }catch(e){}
+  try{ const q=new URLSearchParams(location.search),go=q.get('go'); if(go) { history.replaceState(null,'',location.pathname); splashGoTool(go,q.get('i'),{move:q.get('move'),act:q.get('act'),from:q.get('from'),reel:q.get('reel'),moves:q.get('moves'),vibes:q.get('vibes')}); } }catch(e){}
   if(!splash.wired) {
     splash.wired=true;
     splashWire(el.querySelector('.sp-choices'));
@@ -65,6 +65,7 @@ function splashGoTool(name,arg,extra) {
   // fight (B3_LAB index), solo = the Solo fighter picker (engine/b3-lab.js).
   // battle-guide.html's See it in a fight: &move=<skill id> or &act=<monster id>:<act id> (engine/b3-lab.js b3LabFirst)
   if(name==='new'&&B3_LAB[n]) { b3LabGo(n,b3LabFirstOpt(extra)||undefined); return; }
+  if(name==='reel'&&extra&&extra.reel&&typeof b3LabReel==='function'&&b3LabReel(extra.reel,extra)) return;   // reellink1: battle-lab.html?reel=std_<person> or ?reel=batch_<id>&moves=... (the review links tools/studio/fal_dispatch.py prints)
   if(name==='reel'&&typeof B3_VIBES!=='undefined'&&B3_VIBES[arg]&&typeof b3LabSolo==='function') { b3LabSolo(B3_VIBES[arg].owner,arg,true); return; }   // polishloop1: index.html?go=reel&i=<vibe id> opens that Vibe's Solo reel
   const tools={
     'solo':()=>splashSetMode('solo'),

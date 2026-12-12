@@ -18,7 +18,8 @@ B3_SKILLS.lounge_pass_flex={id:'lounge_pass_flex',vibe:'tom_flier',slot:'basic',
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'eyes_on_me',to:'self'}],line:null,
   short:'Light hit. Monsters aim at Tom more.',
   desc:'Light Racket hit. Eyes On Me: monsters aim at Tom more until his next turn ends.'};
-B3_SKILLS.zone_one_blockade={id:'zone_one_blockade',vibe:'tom_flier',slot:'s1',name:'Baggage Blockade',pep:2,flavor:['clobber'],power:0,hits:0,
+// rank1pep: opens at Rank 2 (Skill 1's slot, but it opens after Overweight Bag Bash).
+B3_SKILLS.zone_one_blockade={id:'zone_one_blockade',vibe:'tom_flier',slot:'s1',rank:2,name:'Baggage Blockade',pep:2,flavor:['clobber'],power:0,hits:0,
   target:'self',tags:[],composure:0,effects:[{op:'status',id:'zone_one',to:'self'}],line:null,
   short:'For 2 turns, Tom throws a bag at monsters that hit him.',
   desc:'For 2 turns, any monster that hits Tom with a melee or thrown attack gets a Clobber bag thrown back from the wall.'};
@@ -155,7 +156,8 @@ B3_QUIRKS.caramelized_crust={id:'caramelized_crust',vibe:'tom_baker',name:'Caram
 
 // v12.1 new moves (spec v12.1 section 4.1). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
 // Overweight Bag Bash (was Overhead-Bin Bag Bash; Tom 12-05): standard Clobber, then Bag Bashed (20% less Attack, 2 turns).
-B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',name:'Overweight Bag Bash',pep:2,flavor:['clobber'],power:'standard',hits:1,
+// rank1pep: opens at Rank 1 (Frequent Flier's Rank 1 Skill is an attack: the bag hit, not the counter stance).
+B3_SKILLS.overhead_bin_bag_bash={id:'overhead_bin_bag_bash',vibe:'tom_flier',slot:'s2',rank:1,name:'Overweight Bag Bash',pep:2,flavor:['clobber'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'bag_bash',to:'target'}],line:null,
   short:'Hit. The monster\u2019s Attack drops.',
   desc:'Tom heaves his overstuffed roller bag into the monster: a standard Clobber hit that cuts its Attack by 20% for 2 turns.'};

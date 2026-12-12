@@ -99,6 +99,9 @@ function cfgFor(id) {
 function check() {
   let checks=0; const fails=[],ok=(cond,what)=>{ checks++; if(!cond) fails.push(what); },near=(a,b,eps)=>Math.abs(a-b)<=(eps==null?1e-6:eps);
   const [next,act,foeTurn,U,RULES_,SK,ST,FOES]=['b3Next','b3Act','b3FoeTurn','b3Unit','B3_RULES','B3_SKILLS','B3_STATUS','B3_FOES'].map(G);
+  // rank1pep (2026-12-11): fights now start at 0 Pep (4 in Rose Mode). Every group below was written against the old 4, so the suite plays with B3_RULES.pep.testStart;
+  // tools/b3-check-rank1pep.js (last) puts the real start back and checks it.
+  const START_PEP=G('B3_RULES').pep.start; G('B3_RULES').pep.start=G('B3_RULES').pep.testStart;
   // The groups of stages 1 to 3 were written against the bare unit: first Vibe only, Skill 1 and Skill 2, no Lean, no Pocket Vibe,
   // no Trait (cfg.plain in engine/b3-core.js). They keep it, so their numbers stay what they were. Stage 4's file tests real loadouts.
   const NF=cfg=>G('b3NewFight')(Object.assign({plain:true},cfg)),playPlain=(cfg,log,opt)=>play(Object.assign({plain:true},cfg),log,opt);
@@ -323,6 +326,8 @@ function check() {
   // Spec v12.1 Stage D (build v12pins): the 20 signature passives, the gate before chapter 7, certain drops, the win counter, the Pin slot and Rose Mode's Pin.
   require('./b3-check-v12g.js')({G,ok,near,play,noCrit});
   require('./b3-check-v12h.js')({G,ok,near,play,noCrit});
+  // rank1pep: one Core Skill per Rank and the 0 Pep start, with the real starting Pep put back.
+  require('./b3-check-rank1pep.js')({G,ok,near,play,noCrit,startPep:START_PEP});
   console.log('CHECKS:',checks);
   console.log('FAILS:',JSON.stringify(fails,null,1));
   process.exit(fails.length?1:0);

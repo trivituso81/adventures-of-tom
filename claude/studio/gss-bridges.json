@@ -1,0 +1,91 @@
+{
+ "move": "colossal_diamond_gold_dumpling",
+ "move_code": "gss",
+ "name": "Ultra-Rare Golden Squishy Share",
+ "who": "grace",
+ "vibe": "grace_squishy",
+ "slot": "cap",
+ "length_s": 10.0,
+ "note": "Capstone: the engine's 1.5 s banner plays first, then this 10.0 s timeline starts at 0.0.",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "QUOTED, NOT RUN (gracekf2a). Waits for Tom's Go.",
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "Bridges 1 to 3 ask the model's 0.92 s minimum and are sped to their windows (0.8, 0.6, 0.7 s); Bridge 4 asks 1.4 s to match its 1.4 s window. One pass per bridge, seed 1. fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": [0.0736, 0.0736, 0.0736, 0.112],
+  "total_usd": 0.3328,
+  "basis": "fal estimate_cost 2026-12-10, confidence exact, $0.08 per video second at 768P, list price",
+  "worst_case_usd": 0.5568,
+  "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62, 1.62, 1.62, 2.1 s)",
+  "log_each_with": "python3 tools/polish/spend.py add colossal_diamond_gold_dumpling <usd> \"bridge gssN ..., seed 1, one pass (req <id>)\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "move_spend_so_far_usd": 0.0
+ },
+ "prompt_rules": "Physical motion words only; no left or right words; no emotion metaphors. Hands named as far hand and bangle hand; the cheek is named 'her far cheek' (the side away from the viewer, where Tom's figure does not cover it).",
+ "bridges": [
+  {
+   "name": "gss1-idle-A",
+   "window_s": [0.0, 0.8],
+   "first": "art/raw/stage/studio-grace-idle-grey.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/gss-A.png",
+   "out": "art/raw/clips/gss-bridge1-idle-A-t1.mp4",
+   "plays": "once in its 0.8 s window (0.92 s clip sped about 1.15x)",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true, "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts standing with both arms down. Both hands come out from behind her back together holding a golden dumpling squishy with a pleated top and a small smiling face, and rise to hold it at chest height. Her eyes stay open. The motion ends with the dumpling held still at her chest.",
+    "image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-A.png>"
+   }
+  },
+  {
+   "name": "gss2-A-B",
+   "window_s": [3.5, 4.1],
+   "first": "art/raw/keyframes/grace-squishy-collector/gss-A.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/gss-B.png",
+   "out": "art/raw/clips/gss-bridge2-A-B-t1.mp4",
+   "plays": "once in its 0.6 s window (0.92 s clip sped about 1.5x); the engine's golden light-copy rises at 4.0 s",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true, "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts holding a golden dumpling squishy at chest height in both hands. Both thumbs press gently into the dumpling so it squishes slightly. Her eyes stay open, on the dumpling. The motion ends with both thumbs pressed in and the dumpling held still at chest height.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-B.png>"
+   }
+  },
+  {
+   "name": "gss3-B-C",
+   "window_s": [6.3, 7.0],
+   "first": "art/raw/keyframes/grace-squishy-collector/gss-B.png",
+   "last": "art/raw/keyframes/grace-squishy-collector/gss-C.png",
+   "out": "art/raw/clips/gss-bridge3-B-C-t1.mp4",
+   "plays": "once in its 0.7 s window (0.92 s clip sped about 1.3x)",
+   "usd": 0.0736,
+   "input": {
+    "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true, "duration": 0.92,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts holding a golden dumpling squishy at chest height in both hands, thumbs pressed in. Both hands lift the dumpling up against her far cheek, and her head tilts down onto it, shoulders lifting, eyes closing. The motion ends with the dumpling held still against her far cheek and her head resting on it.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-C.png>"
+   }
+  },
+  {
+   "name": "gss4-C-idle",
+   "window_s": [8.6, 10.0],
+   "first": "art/raw/keyframes/grace-squishy-collector/gss-C.png",
+   "last": "art/raw/stage/studio-grace-idle-grey.png",
+   "out": "art/raw/clips/gss-bridge4-C-idle-t1.mp4",
+   "plays": "once in its 1.4 s window at 1.0x",
+   "usd": 0.112,
+   "input": {
+    "resolution": "768P", "prompt_expansion_mode": "disabled", "seed": 1, "enable_safety_checker": true, "duration": 1.4,
+    "prompt": "Locked camera, flat grey background. A girl with long wavy light-brown hair, a pale pink t-shirt and dark leggings, three thin gold bangles on one wrist (the bangle hand). Feet planted in place. She starts with a golden dumpling squishy held against her far cheek, her head tilted onto it, eyes closed. Her head lifts upright and her eyes open. Both hands take the dumpling down and behind her back, and her arms come down to her sides. The motion ends with her standing with both arms at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-squishy-collector/gss-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-grace-idle-grey.png>"
+   }
+  }
+ ]
+}

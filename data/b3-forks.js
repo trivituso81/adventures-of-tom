@@ -17,7 +17,7 @@ function fk(id,A,B) { const S=B3_SKILLS[id]; if(!S) throw new Error('fork row fo
 const FK_COLOR={buff:'#8fd6a0',debuff:'#e0a0a0',mark:'#e0c08f'};
 function fkSt(id,name,kind,n,mods,desc,x) {
   if(B3_STATUS[id]) throw new Error('fork status exists: '+id);
-  Object.defineProperty(B3_STATUS,id,{value:Object.assign({id,name,kind,group:null,dur:{n,unit:'turn'},mods:mods||[],flags:[],short:name.toUpperCase().slice(0,10),color:FK_COLOR[kind],weight:4,desc},x||{}),enumerable:false,writable:true,configurable:true});
+  Object.defineProperty(B3_STATUS,id,{value:Object.assign({id,name,kind,group:null,dur:{n,unit:'turn'},mods:mods||[],flags:[],short:name.toUpperCase(),color:FK_COLOR[kind],weight:4,desc},x||{}),enumerable:false,writable:true,configurable:true});
 }
 const fkAdd=(...e)=>({add:e}),fkStat=(id,to)=>({op:'status',id,to:to||'target'});
 // ---- the statuses the paths add ----

@@ -1,0 +1,361 @@
+{
+ "move": "masterpiece_portrait_makeover",
+ "move_code": "mpm",
+ "name": "Masterpiece Portrait Makeover",
+ "who": "grace",
+ "vibe": "craft_artist",
+ "slot": "capstone",
+ "length_s": 10.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Bridges 1, 3, 4 passed; bridge 2 clips retired. Bria matte priced ($0.3169, cap $0.35), not run. Waits on Tom's Go (t-mpmbria-go).",
+ "blockers": [],
+ "warnings": [
+  "Bridge 1: the anchor's hands are empty, so the brush has to come out from behind her back. Earlier bridges had props fall in or pop in. If the brush falls in, pops in, or a second brush appears in any bridge, stop and report, no second seed on my own.",
+  "Bridge 2 is played 7 times (forward and back) at about 3.07x. Its last picture is mpm-B in the way the pictures are made, so the 4 dabs end on mpm-B where bridge 3 starts. If the backward passes look wrong (brush appears to lift off the arm), the fix is free (play it forward only, 4 passes, 0.525 s each, about 1.75x).",
+  "mpm-C has an open mouth and is held 5.5 to 8.6 s (3.1 s). The line 'Ta-da!' is about 1 s, so the mouth stays open about 2 s after it. There is no closed-mouth C picture. Left as is; if it reads wrong a closed-mouth mpm-C is one more Gemini picture.",
+  "The line 'Hold that pose. Perfect. Don't move.' runs 0.8 to 2.8 s on mpm-A / mpm-Aopen. Bridge 1 ends at 0.6 s and bridge 2 starts at 2.9 s, so the swap sits inside the hold on mpm-A, clear of both bridges.",
+  "Keep every matte, bridge and still at the full 720x1280 frame, never cropped to the figure (Tom 12-10 23:14). mpm-A's brush tip is about 100 px from the left edge, mpm-C's hand about 60 px."
+ ],
+ "settings": {
+  "duration": "0.92 for bridges 1 to 3 (the model's minimum, sped to their windows in the game, parts[].speed, free); 1.4 for bridge 4 (its window, played at 1.0x)",
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "Windows are 0.6, 2.1 (seven passes), 0.5 and 1.4 s. fal says output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": [
+   0.0736,
+   0.0736,
+   0.0736,
+   0.112
+  ],
+  "total_usd": 0.3328,
+  "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 3 requests at 0.92 s ($0.2208) and 1 at 1.4 s ($0.112), confidence exact, $0.08 per video second at 768P, list price before account discounts",
+  "worst_case_usd": 0.5568,
+  "worst_case_basis": "if billed on delivered length (up to +0.7 s each: 1.62 s = $0.1296 three times, 2.1 s = $0.168)",
+  "cheaper_option_usd": 0.2944,
+  "cheaper_option_basis": "bridge 4 at 0.92 s too, slowed to about 0.66x in the game; not recommended, the settle would run at about 16 pictures a second",
+  "log_each_with": "python3 tools/polish/spend.py add masterpiece_portrait_makeover <usd> \"bridge mpmN ...\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "booked_usd": 0.3328,
+  "booked_note": "ledger rows $0.0736 x 3 and $0.112 (list price from the estimate). Bridge 4 delivered 1.625 s (39 pictures) against 1.4 s asked; billed on delivered length it would be $0.13 (+$0.018)."
+ },
+ "hands": "Hands are named by position: the near bangle hand (near hand, wears three thin gold bangles) goes to her hip and stays there; the far hand holds the fat paintbrush. Near and far only, no left or right word in any prompt. The brush is named once per prompt (a fat paintbrush), then 'the brush'.",
+ "line": {
+  "text": "Hold that pose. Perfect. Don't move.",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 0.8,
+  "length_s": 2.0,
+  "frames": [
+   "mpm-A",
+   "mpm-Aopen"
+  ],
+  "note": "from the work order (0.8 to 2.8 s); new entry in data/lines.js with its say step when wired, pending Tom's approval of the wording; the engine alternates mpm-A / mpm-Aopen while it plays and ends closed. Second line 'Ta-da!' at 5.5 s is on mpm-C, whose mouth is already open (no swap)."
+ },
+ "props": {
+  "easel": {
+   "file": "art/raw/keyframes/grace-craft-artist/mpm-prop-easel.png",
+   "note": "game-drawn, never in a video: stands on the open grass between Grace and the monster from 0.3 s, never covering a family member, fades out by 9.0 s. Content bbox x 172 to 546, y 266 to 1102."
+  },
+  "portrait": {
+   "file": "art/raw/keyframes/grace-craft-artist/mpm-prop-portrait.png",
+   "note": "game swaps the easel canvas to this at 5.4 s. Content bbox x 151 to 568, y 318 to 961."
+  },
+  "glitterblast": {
+   "file": "art/raw/keyframes/grace-craft-artist/mpm-prop-glitterblast.png",
+   "note": "game-drawn heavy hit on the monster at 5.8 s with punch and slow (never a beat or slow while a line is spoken: the line ends at 2.8 s and Ta-da at about 6.5 s, so check at wiring). Content bbox x 31 to 689, y 314 to 972."
+  }
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    1.5
+   ],
+   "part": "Capstone banner (engine, 1.5 s, stage dim) per CLAUDE.md; the 10 s move below follows it"
+  },
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "part": "bridge mpm1 standing to mpm-A: brush comes out from behind her back to chest height, bangle hand onto hip"
+  },
+  {
+   "s": [
+    0.3,
+    9.0
+   ],
+   "part": "game stands mpm-prop-easel on open grass from 0.3 s, fade out by 9.0 s"
+  },
+  {
+   "s": [
+    0.6,
+    2.9
+   ],
+   "part": "hold mpm-A; line 0.8 to 2.8 s with mpm-A / mpm-Aopen swapped by the engine"
+  },
+  {
+   "s": [
+    2.9,
+    5.0
+   ],
+   "part": "bridge mpm2 mpm-A to mpm-B, forward and back, 4 dabs (7 passes of 0.3 s), game draws the 4 brush strokes"
+  },
+  {
+   "s": [
+    5.0,
+    5.5
+   ],
+   "part": "bridge mpm3 mpm-B to mpm-C: arms fling wide, mouth opens"
+  },
+  {
+   "s": [
+    5.4,
+    5.4
+   ],
+   "part": "game swaps the easel canvas to mpm-prop-portrait"
+  },
+  {
+   "s": [
+    5.5,
+    8.6
+   ],
+   "part": "hold mpm-C; 'Ta-da!' at 5.5 s"
+  },
+  {
+   "s": [
+    5.8,
+    5.8
+   ],
+   "part": "game blasts mpm-prop-glitterblast on the monster, heavy hit, punch and slow"
+  },
+  {
+   "s": [
+    8.6,
+    10.0
+   ],
+   "part": "bridge mpm4 mpm-C to standing: brush behind her back, arms down"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "mpm1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+   "last": "art/raw/keyframes/grace-craft-artist/mpm-A.png",
+   "out": "art/raw/clips/mpm-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. The far hand brings a fat paintbrush out from behind her back and raises it to chest height, the bristles pointing forward. At the same time the near bangle hand moves onto her hip. The motion ends with the far hand holding the brush up at chest height and the near bangle hand on her hip, held.",
+   "plays": "played once at its window (0.6 s, sped about 1.53x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. The far hand brings a fat paintbrush out from behind her back and raises it to chest height, the bristles pointing forward. At the same time the near bangle hand moves onto her hip. The motion ends with the far hand holding the brush up at chest height and the near bangle hand on her hip, held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-A.png>"
+   },
+   "request_id": "01a26638-6d29-7850-ae3b-4bb8a2be4141",
+   "tom_qa": "made, waits on Tom's look. Claude saw: ends on mpm-A; the far hand crosses to the apron pocket (pictures 9 and 10) and the brush appears in it at picture 13, not from behind her back; one brush in hand; eyes shut pictures 5 to 10 (not asked for)."
+  },
+  {
+   "name": "mpm2-A-B",
+   "window_s": [
+    2.9,
+    5.0
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/mpm-A.png",
+   "last": "art/raw/keyframes/grace-craft-artist/mpm-B.png",
+   "out": "art/raw/clips/mpm-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a fat paintbrush held up at chest height in the far hand and the near bangle hand on her hip. The far arm extends forward at chest height and the bristles press forward in one dab, while her upper body leans slightly forward. The near bangle hand stays on her hip. The motion ends with the far arm fully extended, the bristles pressed ahead, and held.",
+   "plays": "one clip, played 7 times in 2.1 s: forward, back, forward, back, forward, back, forward (4 dabs, ends on mpm-B), each pass 0.3 s, about 3.07x (parts[].reverse for the backward passes); under the 4x limit",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a fat paintbrush held up at chest height in the far hand and the near bangle hand on her hip. The far arm extends forward at chest height and the bristles press forward in one dab, while her upper body leans slightly forward. The near bangle hand stays on her hip. The motion ends with the far arm fully extended, the bristles pressed ahead, and held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-B.png>"
+   },
+   "request_id": "01a26638-6d29-7850-ae3b-4ba2bb6b50ce",
+   "tom_qa": "t1, t2 failed (Tom). Split passes 2a and 2b made 12-11, wait on Tom's look.",
+   "retry_t2": {
+    "out": "art/raw/clips/mpm-bridge2-A-B-t2.mp4",
+    "request_id": "01a2663d-7c8e-76f3-8668-4319ca8b4d19",
+    "prompt": "Locked camera on flat mid-grey background. The girl keeps her eyes open the entire clip, her feet planted still, and her bangle hand resting still on her hip. In one slow, steady, continuous forward painting stroke across the full clip, her torso leans slightly forward while her far forearm extends straight ahead at chest height to dab the paintbrush bristles forward. The paintbrush stays at chest height the entire time and never lifts toward her face or head. Her eyebrows soften smoothly into a slight closed-lip smile as the bristles reach forward.",
+    "input": "duration 0.92, 768P, seed 1, prompt expansion off, same locked A and B pictures as t1",
+    "booked_usd": 0.0736,
+    "result": "MISS, same way as t1: pictures 3 to 7 the brush lifts up beside her cheek and her eyes shut (4 to 6), then it reaches forward at 8 and 9 and holds still from 10 to 22."
+   },
+   "split": {
+    "mid2": "art/raw/keyframes/grace-craft-artist/mpm-mid2.png",
+    "2a": {
+     "first": "mpm-A",
+     "last": "mpm-mid2",
+     "out": "art/raw/clips/mpm-bridge2a-A-mid2-t1.mp4",
+     "request_id": "01a26646-4d38-7421-b6ee-b41495d42b8c",
+     "prompt": "Locked camera on flat mid-grey background. The girl keeps her eyes open, her feet planted still, and her bangle hand resting still on her hip. Her eyebrows lower slightly into a relaxed position and her closed lips curve slightly upward while her far forearm drops down and forward to mid-chest height, bringing the fat wooden paintbrush below her chin with the bristles pointing ahead toward the side she is facing.",
+     "booked_usd": 0.0736,
+     "plays": "once on screen 2.9 to 3.2 s (about 3.1x)",
+     "result": "made, waits on Tom's look. Claude saw the same detour: pictures 4 to 10 the brush goes up beside her cheek and her eyes shut, then it comes down and out (11 to 22)."
+    },
+    "2b": {
+     "first": "mpm-mid2",
+     "last": "mpm-B",
+     "out": "art/raw/clips/mpm-bridge2b-mid2-B-t1.mp4",
+     "request_id": "01a26646-4d39-7273-b51a-1e718f0506e3",
+     "prompt": "Locked camera on flat mid-grey background. The girl keeps her eyes open, her closed-lip smile steady, her feet planted still, and her bangle hand resting still on her hip. In one steady continuous forward stroke across the full clip, her far forearm extends straight ahead at chest height and her torso tilts slightly forward so the paintbrush bristles reach out ahead toward the side she is facing. The paintbrush stays at chest height the entire time and never lifts toward her face.",
+     "booked_usd": 0.0736,
+     "plays": "looped forward and back 3.2 to 5.0 s",
+     "result": "made, waits on Tom's look. Claude saw: starts well (pictures 1 to 3 the brush is out at chest height) but 4 to 9 it goes up beside her cheek with her eyes shut, then returns out and holds (10 to 22)."
+    }
+   }
+  },
+  {
+   "name": "mpm3-B-C",
+   "window_s": [
+    5.0,
+    5.5
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/mpm-B.png",
+   "last": "art/raw/keyframes/grace-craft-artist/mpm-C.png",
+   "out": "art/raw/clips/mpm-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning slightly forward, the far arm extended at chest height holding a fat paintbrush, the near bangle hand on her hip. Both arms swing wide open to shoulder height with the palms turned upward while the brush stays gripped in the far hand. Her upper body straightens, her head turns toward the viewer and her mouth opens wide. The motion ends with both arms spread wide and held.",
+   "plays": "played once at its window (0.5 s, sped about 1.84x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts leaning slightly forward, the far arm extended at chest height holding a fat paintbrush, the near bangle hand on her hip. Both arms swing wide open to shoulder height with the palms turned upward while the brush stays gripped in the far hand. Her upper body straightens, her head turns toward the viewer and her mouth opens wide. The motion ends with both arms spread wide and held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-C.png>"
+   },
+   "request_id": "01a26638-6d60-7ef3-8ac5-cfe3776a7a9d",
+   "tom_qa": "made, waits on Tom's look. Claude saw: ends on mpm-C; arms fold in toward her face (pictures 5 to 9, eyes shut 6 to 9), then both arms swing wide with the brush gripped; one brush all the way; pictures 11 to 22 hold still."
+  },
+  {
+   "name": "mpm4-C-stand",
+   "window_s": [
+    8.6,
+    10.0
+   ],
+   "first": "art/raw/keyframes/grace-craft-artist/mpm-C.png",
+   "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+   "out": "art/raw/clips/mpm-bridge4-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with both arms spread wide at shoulder height, palms upward, a fat paintbrush gripped in the far hand, her mouth open. The far arm lowers and the far hand carries the brush behind her back, out of view. Both arms come down relaxed to her sides, her head turns away from the viewer and her mouth closes. The motion ends in a relaxed standing pose with both arms at her sides, held.",
+   "plays": "played once at its window (1.4 s, 1.0x)",
+   "input": {
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with both arms spread wide at shoulder height, palms upward, a fat paintbrush gripped in the far hand, her mouth open. The far arm lowers and the far hand carries the brush behind her back, out of view. Both arms come down relaxed to her sides, her head turns away from the viewer and her mouth closes. The motion ends in a relaxed standing pose with both arms at her sides, held.",
+    "image_url": "<upload of art/raw/keyframes/grace-craft-artist/mpm-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
+   },
+   "request_id": "01a26638-6d5e-7590-9be2-4b543eb810eb",
+   "tom_qa": "made, waits on Tom's look. Claude saw: ends on gca-idle; arms lower, the brush goes down by her far leg (15 to 17) and behind her far hip (tip visible at 23 to 26), gone from 27; one brush; eyes shut 16 to 22; pictures 27 to 39 are a held settle."
+  }
+ ],
+ "run1": {
+  "made": "2026-12-11",
+  "delivered": [
+   {
+    "bridge": 1,
+    "pictures": 22,
+    "seconds": 0.917,
+    "size": "768x1344",
+    "file": "art/raw/clips/mpm-bridge1-stand-A-t1.mp4"
+   },
+   {
+    "bridge": 2,
+    "pictures": 22,
+    "seconds": 0.917,
+    "size": "768x1344",
+    "file": "art/raw/clips/mpm-bridge2-A-B-t1.mp4"
+   },
+   {
+    "bridge": 3,
+    "pictures": 22,
+    "seconds": 0.917,
+    "size": "768x1344",
+    "file": "art/raw/clips/mpm-bridge3-B-C-t1.mp4"
+   },
+   {
+    "bridge": 4,
+    "pictures": 39,
+    "seconds": 1.625,
+    "size": "768x1344",
+    "file": "art/raw/clips/mpm-bridge4-C-stand-t1.mp4"
+   }
+  ]
+ },
+ "bria_quote": {
+  "status": "priced 2026-12-11, NOT run, $0.00 spent",
+  "passed_video_bridges": [
+   "art/raw/clips/mpm-bridge1-stand-A-t1.mp4",
+   "art/raw/clips/mpm-bridge3-B-C-t1.mp4",
+   "art/raw/clips/mpm-bridge4-C-stand-t1.mp4"
+  ],
+  "retired_bridge_2": [
+   "t1",
+   "t2",
+   "2a",
+   "2b"
+  ],
+  "video_usd": {
+   "endpoint": "bria/video/background-removal/v3",
+   "rate_per_s": 0.05,
+   "seconds": [
+    0.917,
+    0.917,
+    1.625
+   ],
+   "total": 0.1731
+  },
+  "stills_usd": {
+   "endpoint": "fal-ai/bria/background/remove",
+   "rate": 0.018,
+   "n": 8,
+   "ids": [
+    "mpm-A",
+    "mpm-Aopen",
+    "mpm-mid2",
+    "mpm-B",
+    "mpm-C",
+    "mpm-prop-easel",
+    "mpm-prop-portrait",
+    "mpm-prop-glitterblast"
+   ],
+   "total": 0.144
+  },
+  "gca_idle": "already matted: bridges/gca-idle-cut.png",
+  "total_usd": 0.3169,
+  "worst_case_usd": 0.344,
+  "cap_usd": 0.35,
+  "painting_window": "no video: Battle 3 draws four dabs between matted stills mpm-mid2 and mpm-B, lands on mpm-B at 5.0 s"
+ },
+ "matte_run": {
+  "date": "2026-12-11",
+  "status": "ran once each, all 11 completed",
+  "booked_usd": 0.3171,
+  "video_ids": {
+   "bridge1": "01a2665b-7a05-7593-8e9f-0b507a7d70db",
+   "bridge3": "01a2665b-7abb-73a2-a907-569a63eaff0b",
+   "bridge4": "01a2665b-7aae-7472-94dc-a517c9e9dd5a"
+  },
+  "move_total_usd": 0.85,
+  "recording": "tools/shots/polish/masterpiece_portrait_makeover/r3/"
+ }
+}

@@ -1,25 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:cast",
- "rev": 3,
+ "rev": 4,
  "live": {
   "body": {
-   "clip": "rose_cast",
-   "cut": {
-    "n": 71,
-    "lo": 8,
-    "hi": 70,
-    "parts": [
-     {
-      "from": 0,
-      "to": 70,
-      "speed": 1,
-      "hold": 0,
-      "name": "",
-      "del": false
-     }
-    ]
-   }
+   "clip": "rose_std_cast"
   }
  },
  "draft": null,
@@ -42,6 +27,12 @@
    "at": "2026-11-29T05:51:32Z",
    "by": "claude",
    "what": "body:rose:cast: trim pictures 8 to 70"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_cast (cast), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }

@@ -18,7 +18,7 @@
 // Every kind ends by calling reveal(), which shows the next hit's beats.
 
 const B3={active:false,F:null,cfg:null,view:null,ui:'busy',sel:0,opts:[],pending:null,actor:null,result:null,artWait:false,log:[]};
-const B3P={t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null,lv:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
+const B3P={t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},cheer:false,cheerAt:null,cheerKey:null,lv:null};   // at: where each family member was last drawn (vfxfight1: library effects land there)
 // How an enemy stands that is not in its art: flyers hover this many pixels off the ground.
 const B3_BOSS_SIZE=2.5;   // every boss is drawn 2.5 times the usual fit (Tom 2026-11-21, report r-20261121-180138-yorh: "all bosses should be HUGE, at least 2.5x larger")
 const B3_FOE_LOOK={skeeter:{hover:14},bigone:{size:2.5}};   // size: drawn this many times larger than the usual fit (Tom 2026-11-21: the Big One 2.5x)
@@ -43,9 +43,8 @@ function b3Update(dt) {
     try { s.fn(); } catch(err) { gameFault('battle step',err); }
   }
   B3P.fx=B3P.fx.filter(f=>B3P.t-f.t0<f.dur);
-  if(B3P.flash&&B3P.t-B3P.flash.t0>=B3P.flash.dur) B3P.flash=null;
 }
-function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},flash:null,cheer:false,cheerAt:null,cheerKey:null,lv:null}); if(typeof coClear==='function') coClear(); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
+function b3PlayReset() { Object.assign(B3P,{t:0,q:[],body:{},foe:{},fa:{},fx:[],at:{},cheer:false,cheerAt:null,cheerKey:null,lv:null}); if(typeof coClear==='function') coClear(); if(typeof B3C!=='undefined') B3C.gs={}; if(typeof b3gReset==='function') b3gReset(); if(typeof b3vReset==='function') b3vReset(); }   // wanch1: guard clip state starts fresh with the fight's clock
 
 // ---------- The view: what the screen shows right now ----------
 function b3ViewSync() {
@@ -73,14 +72,14 @@ function b3ViewIcons(key) {
 // ---------- Where everyone stands (576 x 324) ----------
 // Someone in the Back row stands a little further from the monsters.
 // icfinisher1: a mover who has stepped out of the line (engine/b3-sundae.js, step `stepout`) stands that far toward the monsters; the spotlight, her hand points and her idle video follow.
-function b3PartyHome(u) { const h=b3PartyHome0(u),dx=typeof b3sdStepDx==='function'?b3sdStepDx(u.key):0; return dx?Object.assign({},h,{cx:h.cx+dx}):h; }
+function b3PartyHome(u) { const h=b3PartyHome0(u),dx=typeof b3sdStepDx==='function'?b3sdStepDx(u.key):0,dy=typeof b3sdStepDy==='function'?b3sdStepDy(u.key):0; return dx||dy?Object.assign({},h,{cx:h.cx+dx,base:h.base+dy}):h; }
 function b3PartyHome0(u) { const sh=b3StoryHome(u); if(sh) return sh; const T=[null,BATTLE_POS1,BATTLE_POS2,BATTLE_POS3][B3.F.party.length]||BATTLE_POS4,p=T[u.slot]; return {cx:p.x*3+(u.row==='back'?14:0),base:p.base*3}; }
 // Enemy slots: the front row stands around the old centre spot, the back row behind it further left. Slots stay put when someone falls.
 function b3LayoutFoes() {
   const F=B3.F,fr=F.foes.filter(f=>f.row!=='back'),bk=F.foes.filter(f=>f.row==='back'),n=F.foes.length,want=[0,96,80,68,60][n]||60;
   const fy={1:[264],2:[224,302],3:[218,262,306]},fx={1:[168],2:[184,156],3:[188,158,188]},by={1:[236],2:[214,268]},bx={1:[84],2:[92,70]};
   const place=(f,px,py,k)=>{ const def=btBattleDef(MONSTERS[f.D.art||f.id]),base=def.scale||3,w=def.sprite[0].length;
-    B3P.foe[f.key]={def,px,py,sc:Math.max(base*.7,Math.min(base*1.3,want/w))*k*(def.shrink||1)*(b3Look(f).size||(f.D&&f.D.size)||(f.D&&f.D.role==='boss'&&!f.add?B3_BOSS_SIZE:1))}; B3P.fa[f.key]={lunge:null,hurtUntil:0,shakeUntil:0,flashUntil:0,die:null,hold:0}; };
+    B3P.foe[f.key]={def,px,py,sc:Math.max(base*.7,Math.min(base*1.3,want/w))*k*(def.shrink||1)*(b3Look(f).size||(f.D&&f.D.size)||(f.D&&f.D.role==='boss'&&!f.add?B3_BOSS_SIZE:1))}; B3P.fa[f.key]={lunge:null,hurtUntil:0,shakeUntil:0,die:null,hold:0}; };
   fr.forEach((f,k)=>place(f,(fx[fr.length]||fx[3])[k%3],(fy[fr.length]||fy[3])[k%3],1));
   // A helper of a linked foe (data/b3-foes-ch13.js `helperLink`) stands in the gap between the boss and the family, not behind the boss: the boss is drawn 2.5 times large and would hide it,
   // and knocking the helper out is the point of the fight. Every other Back foe keeps its slot.
@@ -104,7 +103,7 @@ function b3LayoutAdd(key) {
   const F=B3.F,f=b3Unit(F,key),def=btBattleDef(MONSTERS[f.D.art||f.id]),base=def.scale||3,w=def.sprite[0].length,back=f.row==='back';
   const best=b3FreeSpot(f,back);
   B3P.foe[key]={def,px:best[0],py:best[1],sc:Math.max(base*.7,Math.min(base*1.3,58/w))*(back?.9:1)*(def.shrink||1)*(typeof B3_GROW!=='undefined'?B3_GROW:1)};   // an add is drawn small: 58 wide
-  B3P.fa[key]={lunge:null,hurtUntil:0,shakeUntil:0,flashUntil:0,die:null,hold:0,born:B3P.t};
+  B3P.fa[key]={lunge:null,hurtUntil:0,shakeUntil:0,die:null,hold:0,born:B3P.t};
 }
 function b3FoeBox(key) { const L=B3P.foe[key],R=L.def.sprite,w=R[0].length*L.sc,h=R.length*L.sc,hov=(B3_FOE_LOOK[L.def.id]||{}).hover||0; return {x:L.px,y:L.py-hov,w,h}; }
 // A point on a unit: its middle (aim here), the top of its head, and the spot an attacker stands at.
@@ -143,6 +142,10 @@ function b3Ouch(b) {
 // ---------- Showing one beat ----------
 function b3Show(b) {
   const V=B3.view,vu=b.tgt?V.u[b.tgt]:null,now=B3P.t;
+  if(b.t==='hit') {   // tomanswers1: a hit that waits for a staged moment's flying thing to land (b3OnPassive), and a splash a status or Quirk set off that has its own staged picture (assembly.on['via:<id>'])
+    if(b.stageDelay>0&&!b.staged) { b.staged=true; b3After(b.stageDelay,()=>{ if(B3.active&&B3.F) b3Show(b); }); return; }
+    if(b.via&&!b.viaDone&&typeof msOnRow==='function') { b.viaDone=true; const O=msOnRow(b3OnKey(b)); if(O) { b3gOverlay(O.R,{src:b.src&&B3.F&&b3Unit(B3.F,b.src)?b.src:b.tgt,tgts:[b.tgt]}); if(O.R.timing&&O.R.timing.spark===false) B3G.quietHit=B3P.t+.8; } }
+  }
   const staged=(b.t==='react'||b.t==='intercept')&&typeof b3gBeat==='function'&&b3gBeat(b)===true;   // movestage2: a lasting stage element answers (engine/b3-stage.js); polishloop4: true when it draws its own thump (spark false)
   if(b.t==='round') { b3Word('ROUND '+b.n,'#fff1cb'); }
   else if(b.t==='turn') { V.bar=b.bar; B3.turnOf=b.who; b3FxClear(); b3RenderBar(); }
@@ -156,12 +159,12 @@ function b3Show(b) {
     if(b.tick) coStatus(b.tgt,B3_STATUS[b.tick].short,'info');
     if(b.soak) { vu.sh=b.sh; if(b.tgt[0]==='f') coStamp(b.tgt,'Shield took '+b.soak,'slate'); }
     const quiet=(typeof b3hgNoSpark==='function'&&b3hgNoSpark())||(typeof b3wpNoSpark==='function'&&b3wpNoSpark());   // whoopee1 (and lambyhug1): the Group Hug's squash and fleece burst are its hit: no code burst, shake or white flash on the monster
-    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); a.flashUntil=own||quiet?0:now+.09; b3Sfx('hitEnemy'); }
+    if(b.tgt[0]==='f') { const a=B3P.fa[b.tgt],hc=b3cFoeClip(b.tgt,'hit'); a.hurtUntil=now+.7; a.shakeUntil=now+(hc||quiet?0:.28); b3Sfx('hitEnemy'); }
     else { if(b3GuardShown(b.tgt)) B3P.body[b.tgt]={kind:'hit',guard:true,t0:now,dur:.4};   // braced: the guard video takes the hit and slides back a little
-      else if(!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); b3Ouch(b); }
-    if(!own&&!quiet) B3P.fx.push({kind:'burst',x:b3Spot(b.tgt).x,y:b3Spot(b.tgt).y,color:fl.color,t0:now,dur:.35});
+      else if(!(typeof b3t0Begin==='function'&&b3t0Begin(b.tgt,'hit'))&&!b3cBodyClip(b.tgt,'hit',true)) B3P.body[b.tgt]={kind:'hit',t0:now,dur:.45}; b3Sfx('hitParty'); b3Ouch(b); }   // tier0std1: a Vibe with a Tier 0 hit plays its keyframe picture (engine/b3-tier0.js)
+    if(!own&&!quiet&&typeof b3fHit==='function') b3fHit(b);   // animpace1b (Tom's override O3): the hit's look is the painted preset of the move's power in the hit's flavor (T1-tap to T4-burst), with a squash on a monster; the eight squares and the white blink are gone
   }
-  else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
+  else if(b.t==='miss') { b3Pop(b.tgt,b.why==='dodge'?'DODGE':'MISS','#e8ecf4'); b3Sfx('whoosh'); if(b.tgt[0]!=='f'&&!(typeof b3t0Begin==='function'&&b3t0Begin(b.tgt,'dodge'))&&!b3cBodyClip(b.tgt,'dodge')&&b3cVideoOnly(b3Unit(B3.F,b.tgt))) B3P.body[b.tgt]={kind:'dodge',t0:now,dur:B3_DODGE.dur}; if(b.why==='hidden') b3Say(b3Name(b.src)+' cannot find '+b3Name(b.tgt)+'. It misses.'); }
   else if(b.t==='status') {
     // The new status is a slim pill over the head (engine/b3-book.js coStatus).
     if(!vu.st.includes(b.id)) vu.st.push(b.id);
@@ -171,10 +174,10 @@ function b3Show(b) {
   else if(b.t==='statusEnd') { vu.st=vu.st.filter(id=>id!==b.id); if(b.why==='strip') b3Pop(b.tgt,'LOST '+B3_STATUS[b.id].short,'#e8ecf4',{sc:2}); else if(b.why==='cleanse') b3Pop(b.tgt,'CLEARED '+B3_STATUS[b.id].short,'#9be39a',{sc:2}); }
   else if(b.t==='heal') { vu.hp=b.hp; if(b.tgt[0]==='f'&&typeof b3HudHpNow==='function') b3HudHpNow(b.tgt); b3Pop(b.tgt,'+'+b.n,'#8fe3a6'); b3Sfx('heal'); }
   else if(b.t==='shield') { vu.sh=b.sh; if(b.n) b3Pop(b.tgt,'SHIELD +'+b.n,'#9fd0ff',{sc:2}); }
-  else if(b.t==='shieldBroken') { b3Pop(b.tgt,'SHIELD BROKE','#9fd0ff',{sc:2}); }
+  else if(b.t==='shieldBroken') { B3G.shieldAt=b.tgt; b3Pop(b.tgt,'SHIELD BROKE','#9fd0ff',{sc:2}); }
   else if(b.t==='survive') { b3Pop(b.tgt,'HELD ON!','#ffe08a',{sc:2}); }
   else if(b.t==='immune') { b3Pop(b.tgt,'NOT TODAY','#c8e6c9'); }
-  else if(b.t==='shieldEnd') { vu.sh=b.sh; }
+  else if(b.t==='shieldEnd') { vu.sh=b.sh; B3G.shieldAt=b.tgt; }
   else if(b.t==='soak') { b3Pop(b.tgt,'NO '+B3_STATUS[b.id].short,'#9fd0ff',{sc:2}); }
   else if(b.t==='revive') {
     vu.ko=false; vu.hp=b.hp; vu.st=[]; delete B3P.body[b.tgt]; V.bar=b.bar; b3RenderBar(b.tgt);
@@ -187,8 +190,8 @@ function b3Show(b) {
   else if(b.t==='react') {
     // A reaction begins: its owner strikes a pose and sends the answer across; the hit itself follows in the same group of beats.
     const S=B3_STATUS[b.id],a=b3Spot(b.src),z=b3Spot(b.tgt),K=B3_TEMPO;
-    b3Say(b3Name(b.src)+': '+b.name+'!'); b3Pop(b.src,S?S.short:'ANSWER',S?S.color:'#fff1cb',{sc:2});
-    if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};
+    b3Say(b3Name(b.src)+': '+b.name+'!'); if(staged&&typeof coPill==='function') coPill(b.src,S?S.short:'ANSWER','info',null); else b3Pop(b.src,S?S.short:'ANSWER',S?S.color:'#fff1cb',{sc:2});   // bbfix1: a staged answer names its status in the same pill the move showed (rule E35), not a yellow plate
+    if(b.src[0]==='f') B3P.fa[b.src].hold=now+.4*K; else if(!(B3P.body[b.src]&&B3P.body[b.src].kind==='cmove'&&B3P.body[b.src].t0>=now-.02)) B3P.body[b.src]={kind:'pose',f:B3_BODY.strike,t0:now,dur:.6*K};   // bbfix1: a counter clip the stage answer just started is not replaced by the strike pose
     if(!staged) { B3P.fx.push({kind:'proj',x0:a.x,y0:a.y,x1:z.x,y1:z.y,color:(S&&S.color)||'#fff1cb',t0:now+.05,dur:.28*K,arc:22}); b3Sfx('whoosh'); }   // polishloop4: a staged answer throws its own painted thing, not the code ball
   }
   else if(b.t==='unmark') { delete V.mark[b.foe]; b3Pop(b.tgt,'MARK CLEARED','#ffe27a',{sc:2}); b3Say(b3Name(b.foe)+' loses its Mark on '+b3Name(b.tgt)+'.'); }   // v12kits: Third-Row Carpool Swap
@@ -199,7 +202,7 @@ function b3Show(b) {
   }
   else if(b.t==='break') {
     V.bar=b.bar; b3RenderBar(b.tgt);
-    b3Word('BREAK!','#ff9a8a'); B3P.flash={color:'#ff9a8a',t0:now,dur:.45}; b3Sfx('combo'); B3P.fa[b.tgt].shakeUntil=now+.5; B3P.fa[b.tgt].hurtUntil=now+.9; B3P.fa[b.tgt].flusT=now; B3P.fa[b.tgt].windId=null;
+    b3Word('BREAK!','#ff9a8a'); if(typeof b3fBreak==='function') b3fBreak(b.tgt,now); b3Sfx('combo'); B3P.fa[b.tgt].shakeUntil=now+.5; B3P.fa[b.tgt].hurtUntil=now+.9; B3P.fa[b.tgt].flusT=now; B3P.fa[b.tgt].windId=null;
     b3Say('BREAK! '+b3Name(b.tgt)+' is Flustered: it takes 35% more damage until its next turn.');
   }
   else if(b.t==='summon') {
@@ -210,7 +213,7 @@ function b3Show(b) {
     b3Word(b.name.toUpperCase(),'#9ec9ff'); b3Sfx('intro'); b3Say(b3Name(b.tgt)+' swaps to its '+b.name+'.');
   }
   else if(b.t==='phase') {   // stage 22 (chapter 20): the Collector's HP reached a phase line; the next phase starts at once
-    vu.hp=b.hp; const nm=b.phase===2?'PHASE 2':b.phase===3?'PHASE 3':'PHASE '+b.phase; b3Word(nm,'#ffd27a'); B3P.flash={color:'#ffd27a',t0:now,dur:.5}; b3Sfx('intro');
+    vu.hp=b.hp; const nm=b.phase===2?'PHASE 2':b.phase===3?'PHASE 3':'PHASE '+b.phase; b3Word(nm,'#ffd27a'); if(typeof b3fFlash==='function') b3fFlash({color:'#ffd27a',dur:.5},null,now); b3Sfx('intro');
     b3Say(b3Name(b.tgt)+' starts '+nm.toLowerCase()+'. Damage past a phase line is lost.');
   }
   else if(b.t==='frame') {   // stage 22 (chapter 20): Still Frame snapshots the family
@@ -258,7 +261,7 @@ function b3Show(b) {
   else if(b.t==='crack') { b3Pop(b.tgt,'CRACKED','#e6b08a',{sc:2}); }
   // A Trait or Quirk went off (only the ones whose row asks to be named: engine/b3-hooks.js `show`).
   else if(b.t==='aura') { b3Pop(b.src,'AURA','#ffd27a',{sc:2}); b3Say(b.name+': the pair\u2019s aura is up for '+b.rounds+' rounds.'); }   // v12bonds: the Super Tag Team's aura (its statuses show on the cards)
-  else if(b.t==='passive') { b3Pop(b.src,b.name.toUpperCase(),'#c9e6a8',{sc:2}); b3Say(b3Name(b.src)+': '+b.name+'.'); }
+  else if(b.t==='passive') { b3Pop(b.src,b.name.toUpperCase(),'#c9e6a8',{sc:2}); b3Say(b3Name(b.src)+': '+b.name+'.'); b3OnPassive(b); }
   // A granted action: the family member who got it picks a free Skill as soon as this move has played (engine/b3-ui.js b3AfterAct).
   else if(b.t==='grant') { b3Pop(b.tgt,'FREE SKILL!','#ffe27a'); b3Sfx('combo'); b3Say(b3Name(b.tgt)+' gets a free Skill from '+b3Name(b.src)+'. It does not use up '+b3Name(b.tgt)+'’s turn.'); }
   else if(b.t==='grantEnd') { V.bar=b.bar; b3RenderBar(); }
@@ -272,7 +275,7 @@ function b3Show(b) {
   else if(b.t==='detonate') {
     const D=B3_DETONATIONS.find(d=>d.id===b.id),c=B3_FLAVORS[D.flavor].color;
     vu.st=vu.st.filter(id=>id!==b.prime);   // the Prime is used up
-    b3Word(b.name,c); B3P.flash={color:c,t0:now,dur:.4}; b3Sfx('combo');
+    b3Word(b.name,c); if(typeof b3fFlash==='function') { b3fFlash({color:c,dur:.4},null,now); const z=b3Spot(b.tgt); b3fTap(z.x,z.y,'detonation'); } b3Sfx('combo');
     b3Say(b.name+' '+b3Name(b.src)+' set off '+b3Name(b.tgt)+'’s '+B3_STATUS[b.prime].name+'.');
   }
   else if(b.t==='push') { V.bar=b.bar; b3RenderBar(b.tgt); if(b.tgt[0]==='f') b3FxTag(b.tgt,'','Pushed back'); else b3Pop(b.tgt,'PUSHED BACK','#ffb070',{sc:2}); }
@@ -296,6 +299,26 @@ function b3Show(b) {
   b3RenderCards();
 }
 
+// ---------- tomanswers1: staged moments a move's effects set off (engine/b3-stage.js b3OnKey, engine/b3-spec.js msOnRow) ----------
+// A passive beat (a Quirk's pill) whose Quirk has a staged row plays that row's steps beside the fight and holds the Quirk's hit on a monster until the row's first `timing.hits` moment.
+function b3OnAnnotate(beats) {
+  if(typeof msOnRow!=='function') return;
+  beats.forEach((b,i)=>{ if(b.t==='passive'&&b.id&&msOnRow(b3OnKey(b))) b.onHits=beats.slice(i+1).filter(x=>x.t==='hit'&&x.g===b.g&&x.tgt&&x.tgt[0]==='f'); });
+}
+function b3OnPassive(b) {
+  const O=typeof msOnRow==='function'?msOnRow(b3OnKey(b)):null; if(!O) return;
+  const hs=b.onHits||[],d=b3gOverlay(O.R,{src:b.src,tgts:hs.length?[hs[0].tgt]:[]});
+  for(const h of hs) h.stageDelay=d;
+  if(O.R.timing&&O.R.timing.spark===false) B3G.quietHit=B3P.t+d+.8;
+}
+// A react beat whose status or Quirk has a staged row plays that row as a move of its own, inside the monster's turn: the row's body video (or none), its steps and its hits, and the monster's turn goes on when it has finished.
+// `group` is the beats of one reaction (the react beat first). Returns false when there is no row (the default answer plays).
+function b3AnswerPlay(group,next) {
+  const rb=group[0],O=rb&&rb.t==='react'&&typeof msOnRow==='function'?msOnRow(b3OnKey(rb)):null; if(!O) return false;
+  const out=[{t:'act',g:'pre',src:rb.src,id:'ans_'+String(b3OnKey(rb)).replace(/[^a-z0-9_]/g,'_'),name:O.name||String(rb.name).replace(/[!?.]+$/,''),flavor:['clobber'],shape:'strike',hits:[],tgts:[rb.tgt],row:O.R,answer:true}]; let n=0;
+  for(const b of group.slice(1)) { if(b.t==='hit') { const g='lh'+(n++); out.push({t:'swing',g,src:rb.src,tgts:[b.tgt]}); out.push(Object.assign({},b,{g})); } else out.push(Object.assign({},b,{g:'post'})); }
+  b3PlayMove(out,next,true); return true;
+}
 // ---------- Playing a list of beats ----------
 // Beats that come before a move (round dividers, the turn start, burns) are shown first. Then the move plays: its shape's
 // default animation calls reveal() once per hit. The beats after the last hit follow, and then done() runs.
@@ -315,6 +338,8 @@ function b3LaterHead(beats) {
 }
 function b3Play(beats,done) {
   beats=b3LaterHead(beats);
+  b3OnAnnotate(beats);   // tomanswers1
+  B3P.curBeats=beats;
   const i=beats.findIndex(b=>b.t==='act'||b.t==='telegraph'),lead=i<0?beats:beats.slice(0,i),rest=i<0?[]:beats.slice(i);
   let wait=0,link=null;
   for(const b of lead) { if(b.t==='over') continue; const w=wait; b3After(w,()=>b3Show(b)); if(b.t==='round') wait+=.55; else if(b.t==='stance'||b.t==='stamp'||b.t==='phase'||b.t==='frame') wait+=.7; else if(b.t==='repick') wait+=.6; else if(b.t==='hit'||b.t==='heal') wait+=.45; else if(b.t==='ko') wait+=.5; else if(b.t==='hazardTrip') wait+=.6; else if(b.t==='skip') wait+=.8; else if(b.t==='script') wait+=1.7; else if(b.t==='ruckusSpend') { wait+=.9; if(rest.length&&lead.filter(x=>x.t!=='over').pop()===b&&b3RuckusLinked(b)) link={b,w}; } }
@@ -349,25 +374,37 @@ function b3RuckusLink(b,cont,waited) {
     cue(b3cLandAt({dur:bud*1000},msTiming(H))); end();   // no stage (or not baked): the effects, the freeze and the shake alone, the same moment the stage would have used
   } catch(err) { try { gameFault('ruckus link',err); } catch(e) {} end(); }
 }
+function b3SkillLines(head,SR) {   // ddlines2: the [speaker, kind] pairs of a family skill's `line` field
+  try { if(!head||head.t!=='act'||head.answer||typeof B3_SKILLS==='undefined') return []; const S=B3_SKILLS[head.id]; if(!S||!S.line) return [];
+    if(SR&&Array.isArray(SR.steps)&&SR.steps.some(x=>x&&x.do==='say')) return [];
+    const u=b3Unit(B3.F,head.src); if(!u||u.side!=='party') return [];
+    return (Array.isArray(S.line)?S.line:[S.line]).map(k=>[u.id,k]); } catch(e) { return []; }
+}
 function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super Tag Team pair (the screen is synced when the pair has finished)
   const head=beats[0];
   // Clips (engine/b3-clips.js): ask for what this move will show. A move whose clip is still loading waits for it (2.5 s at most), then plays its default animation.
   b3cWarmBeats(beats);
+  try { if(typeof b3fWarm==='function') b3fWarm([b3fFlavorOfHead(head)].concat(beats.filter(b=>b&&b.t==='hit'&&b.flavor).map(b=>b.flavor))); } catch(e) {}   // animpace1b: the painted sheets of the hit's preset
   const SR=typeof b3gRowFor==='function'?b3gRowFor(head):null;   // movestage2: a staged move (its spec's stage section, engine/b3-spec.js msStageRow) waits for its body clip and stage assets like any clip, then plays its row
-  if(SR) { b3gWarm(SR); if(!b3gReady(SR)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; } }
+  if(SR) { b3gWarm(SR); if(!b3gReady(SR)&&(waited||0)<(b3gPartsOf(SR)?B3C.waitAsm:B3C.waitMax)) {   // polishloop6e: a move made of parts waits up to B3C.waitAsm (8 s) for all its clips
+    b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; } }
   let PR=b3cPair(head);   // pairmove1: a two-person video when the partner is standing (engine/b3-clips.js)
   const AN=head.t==='act'?msAnimOf(head):null,own=AN?AN.clip:null,cid=PR?PR.clip:own;   // movebench12: the spec's body (clip, pair, sound, cut)
   if(cid&&BCLIPS[cid]&&!b3cReady(cid)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   // runwait1 (Tom 2026-11-30: "any move where a character approaches the enemy is preceded and followed by a run and never glide"): every move a family member makes waits (2.5 s at most)
   // for their RUN video, the one they cross the field in, as it does for the move's own video. Without it the crossing drew their idle video sliding along (a glide).
   // Their run video is always loaded while they choose (b3cWanted), so this costs nothing once it is. tools/run_always_test.py fails if a crossing ever draws anything but the run video.
-  const RU=head.t==='act'?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
+  const RU=head.t==='act'&&!head.answer?b3Unit(B3.F,head.src):null,rid=RU&&RU.side==='party'?b3cOf(RU.id,'run'):null;
   if(rid&&!b3cReady(rid)&&(waited||0)<B3C.waitMax) { b3cWant(rid,8000); b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
   if(head.t==='telegraph') { for(const b of beats) if(b.t!=='over') b3Show(b); B3P.fa[head.src].hold=B3P.t+.8; b3After(1.15,done); return; }
   // capbanner1: a family Capstone opens with its banner (engine/b3-stage.js b3gCapBanner); the move starts when the banner has gone. Its bust waits to load like a clip, 2.5 s at most, then the banner is skipped.
   if(!head.capb&&typeof b3gCapBanner==='function') { const CB=b3gCapBanner(head);
-    if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<B3C.waitMax) { b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
+    if(CB) { if(!b3gCapBannerReady(CB)&&(waited||0)<(SR&&b3gPartsOf(SR)?B3C.waitAsm:B3C.waitMax)) {   // polishloop6e: the wait above counts toward this one, so a move made of parts gives its banner the same 8 s
+      b3After(.1,()=>b3PlayMove(beats,done,mid,(waited||0)+.1)); return; }
       head.capb=true; if(b3gCapBannerReady(CB)) { b3gCapBannerShow(CB); b3After(CB.dur,()=>b3PlayMove(beats,done,mid,waited)); return; } } }
+  // ddlines2 (Tom 2026-12-11): a skill's `line` (data/b3-kit-<id>.js, a kind of data/lines.js, or [start kind, end kind]) is spoken when the move starts, and the second kind when it ends,
+  // unless the move's stage speaks for itself (a `say` step). Until the move is built its line plays this way over the default animation.
+  if(!head.lineSaid) { head.lineSaid=true; const SL=b3SkillLines(head,SR); if(SL[0]) say(SL[0][0],SL[0][1],.3); if(SL[1]) { const d0=done; done=(...x)=>{ say(SL[1][0],SL[1][1]); d0(...x); }; } }
   const pre=beats.filter(b=>b.g==='pre'),post=beats.filter(b=>b.g==='post'&&b.t!=='over'),swings=beats.filter(b=>b.t==='swing');
   // Reactions, each a group of beats that share a `g` ('r0', 'r1'...), and what the turn's end wrote ('end').
   const reacts=[],tail=beats.filter(b=>b.g==='end'&&b.t!=='over');
@@ -376,7 +413,9 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // whoopee1: a staged move with timing.pills shows what its hit put on the monsters (statuses, a lost stance, cracked Composure) with the hit, as pills one after another (engine/b3-stage.js b3gPills), not after the move
   if(SR&&SR.timing&&Array.isArray(SR.timing.pills)&&hits.length) for(const b of post.filter(b=>b.tgt&&b.tgt[0]==='f'&&(b.t==='status'||b.t==='statusEnd'||b.t==='pips'))) { post.splice(post.indexOf(b),1); hits[hits.length-1].beats.push(b); }
   // A move with no hits (a pass, a ward, a revive) shows its effects when the pose lands, not before: only the cost shows at once.
-  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  const held=(SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR))?pre.filter(b=>b.t==='status'||(b3gHoldsAll(SR)&&(b.t==='shield'||b.t==='heal'||b.t==='cleanse'))||(b3gHoldsStrip(SR)&&b.why==='strip'&&(b.t==='statusEnd'||b.t==='shieldEnd'))):[];   // cozyrosie3: a `status` step with all:true holds the shields, heals and cleanses too   // candystagea: a stage row with a `status` step shows these itself, when the buff lands
+  if(!held.length&&SR&&b3gReady(SR)&&typeof b3gHolds==='function'&&b3gHolds(SR)) for(const arr of [post,...hits.map(h=>h.beats)]) for(const b of arr.slice()) if(b.t==='status'&&b.tgt&&b.tgt[0]==='p'&&!held.length) { held.push(b); arr.splice(arr.indexOf(b),1); }   // njbfx1: a buff a HIT hands to a family member (Nana's Joy-Buzzer High-Five steals one) is held for the move's `status` step like one from the pre group (the first one only; it comes with the rules' beats in the post group), so the stolen buff can fly to whoever got it
+  const heldPull=(SR&&b3gReady(SR)&&typeof b3gHoldsPull==='function'&&b3gHoldsPull(SR))?tail.filter(b=>b.t==='pull'):[]; for(const b of heldPull) { tail.splice(tail.indexOf(b),1); held.push(b); }   // gspkf4: the move shows its turn-bar jump itself (a `status` step with pull:true); wrap() shows it if the step never ran
   const late=swings.length?[]:pre.filter(b=>b.t!=='act'&&!(b.t==='pep'&&b.n<0)&&!held.includes(b));
   for(const b of pre) if(!late.includes(b)&&!held.includes(b)) b3Show(b);
   const src=head.src,who=b3Name(src);
@@ -385,15 +424,16 @@ function b3PlayMove(beats,done,mid,waited) {   // mid: the first move of a Super
   // Every time below is written at the old quick pace and stretched by B3_TEMPO (K): at(), the body's keys and poses, things in flight.
   const K=B3_TEMPO,at=(s,fn)=>b3After(s*K,fn);
   const reveal=()=>{ const h=hits[shown++]; if(h) for(const b of h.beats) b3Show(b); };
-  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
+  const wrap=()=>{ if(mid) { b3After(.25,done); return; } for(const b of heldPull) if(!b._sh) { b._sh=true; b3Show(b); } for(const b of tail) b3Show(b); b3ViewSync(); b3RenderCards(); const G=typeof B3G!=='undefined'?B3G.run:null; b3After(G&&G.id===head.id&&typeof G.wrap==='number'?G.wrap:.6,done); };   // lambyhug1: a staged move may name its own wait before the next turn (timing.wrap; Lamby Group Hug: 0)
   const react=i=>{ const R=reacts[i]; if(!R) { wrap(); return; }
+    if(b3AnswerPlay(R.beats,()=>b3After(.5*K,()=>react(i+1)))) return;   // tomanswers1: a staged answer plays as a move of its own, then the turn goes on
     b3Show(R.beats[0]); b3After(.34*K,()=>{ for(const b of R.beats.slice(1)) b3Show(b); b3After(.5*K,()=>react(i+1)); }); };
   const finishNow=()=>{ while(shown<hits.length) reveal(); for(const b of post) b3Show(b); if(reacts.length) b3After(.3*K,()=>react(0)); else wrap(); };
   const finish=s=>at(s,finishNow);
   const shape=head.shape,foe=src[0]==='f',fl=B3_FLAVORS[head.flavor[0]]||B3_FLAVORS.support;
   // vfxfight1 (engine/b3-vfx.js): the move's library effects play from the moment its first hit lands; vfx(sec) arms them for `sec` seconds from now and says whether a library projectile will fly (then no default ball).
   const vfx=sec=>typeof b3vArm==='function'?b3vArm(head,own,sec,hits.length>0):false;   // hitstop1: a move with a hit also arms its hit stop for that moment
-  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx,held}); return; }   // movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
+  if(SR&&b3gReady(SR)) { b3gPlay(SR,{head,hits,late,reveal,finishNow,cue:vfx,held,pepTo:(beats.find(b=>b.t==='pep'&&b.n>0)||{}).tgt}); return; }   // bbu1: pepTo is the member the move's Pep goes to (the golden card's anchor lowest_pep); movestage2: the row's body clip, stage steps and set piece (engine/b3-stage.js)
   // A video clip plays the move (the move's or act's row says which, engine/b3-clips.js). It plays at the clock's own pace, not B3_TEMPO's:
   // the hit shows on the clip's impact frame (a clip with no impact lands at `at` of its length). A family member crosses to the monster first.
   let CL=cid&&b3cReady(cid)?b3cCut(BCLIPS[cid],cid===own?AN.cut:null):null;
@@ -480,7 +520,8 @@ function b3Draw() {
   const skk=typeof b3gShakeAt==='function'?b3gShakeAt(t):null; if(skk) gfx.translate(skk.x,skk.y);   // movestage2: a stage shake moves the whole field
   const vsk=typeof b3vShakeAt==='function'?b3vShakeAt(t):null; if(vsk) gfx.translate(vsk.x,vsk.y);
   const cam=typeof b3sdCam==='function'?b3sdCam(t):null; if(cam) { gfx.translate(cam.fx,cam.fy+cam.dy); gfx.scale(cam.z,cam.z); gfx.translate(-cam.fx,-cam.fy); }   // sundaestack1: a move's camera push about the mover and its short tug (engine/b3-sundae.js)   // movebench4: a move's own screen shake (timing.shake, engine/b3-vfx.js)
-  const pch=typeof b3xCam==='function'?b3xCam(t):null; if(pch) { gfx.translate(pch.fx,pch.fy); gfx.scale(pch.z,pch.z); gfx.translate(-pch.fx,-pch.fy); }   // polishloop1: a move's camera punch-in (engine/b3-stage.js, the polish kit)
+  const pch=typeof b3xCam==='function'?b3xCam(t):null; if(pch) { gfx.translate(pch.fx,pch.fy); gfx.scale(pch.z,pch.z); gfx.translate(-pch.fx,-pch.fy); }
+  const fcm=typeof b3fCamAt==='function'?b3fCamAt(t):null; if(fcm) { gfx.translate(fcm.fx,fcm.fy); gfx.scale(fcm.z,fcm.z); gfx.translate(-fcm.fx,-fcm.fy); }   // animpace1b: the effects kit's camera (a preset's push-in, the slow drift of a held part)   // polishloop1: a move's camera punch-in (engine/b3-stage.js, the polish kit)
   const bg=bgImage((B3.cfg&&B3.cfg.bg)||'pond');
   if(bg&&bg.complete&&bg.naturalWidth) { const sm=gfx.imageSmoothingEnabled; gfx.imageSmoothingEnabled=true; gfx.imageSmoothingQuality='high'; gfx.drawImage(bg,0,0,576,324); gfx.imageSmoothingEnabled=sm; }
   else rect(0,0,576,324,'#14141c');
@@ -504,19 +545,15 @@ function b3Draw() {
   // Enemies, back to front.
   for(const f of F.foes.filter(f=>B3P.foe[f.key]).sort((a,b)=>B3P.foe[a.key].py-B3P.foe[b.key].py)) b3vUnit(f.key,t,tt=>b3DrawFoe(f,tt));   // hitstop1: b3vUnit holds a unit at the hit for its hit stop   // an add shows once its `summon` beat has played
   // Party, back to front: by where each member's feet stand (lineup2: two slanted lines, so slot order is no longer up-screen to down-screen), slot order on a tie. lambyhug3: a mover who has stepped out of the line is drawn after every member who has not, so she is never behind an ally.
-  for(const u of F.party.map(u=>[b3PartyHome0(u).base,u,typeof b3sdStepDx==='function'&&b3sdStepDx(u.key,t)?1:0]).sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1].slot-b[1].slot).map(e=>e[1])) if(!solo||u.key===solo) { b3vUnit(u.key,t,tt=>b3DrawMember(u,tt)); if(typeof b3gDrawAfter==='function') b3gDrawAfter(u.key,t); }   // polishloop3d: the mover layer, between him and whoever stands in front
+  for(const u of F.party.map(u=>[b3PartyHome0(u).base,u,(typeof b3sdStepDx==='function'&&b3sdStepDx(u.key,t))||(typeof B3G!=='undefined'&&B3G.run&&B3G.run.lift===u.key&&B3G.run.end==null)?1:0]).sort((a,b)=>a[2]-b[2]||a[0]-b[0]||a[1].slot-b[1].slot).map(e=>e[1])) if(!solo||u.key===solo) { b3vUnit(u.key,t,tt=>b3DrawMember(u,tt)); if(typeof b3gDrawAfter==='function') b3gDrawAfter(u.key,t); }   // polishloop3d: the mover layer, between him and whoever stands in front
   b3vDraw('unit_overlay',t);   // vfxfight1: bursts, badges, shields and heals, over the units that stand behind them
   // Things in flight and bursts.
   for(const e of B3P.fx) {
     const q=(t-e.t0)/e.dur; if(q<0) continue;
-    if(e.kind==='proj') { const x=e.x0+(e.x1-e.x0)*q,y=e.y0+(e.y1-e.y0)*q-Math.sin(q*Math.PI)*(e.arc||0);
-      for(let k=3;k>=1;k--) { gfx.globalAlpha=.18*k/3+.1; ellipse(x-(e.x1-e.x0)*.05*k,y-(e.y1-e.y0)*.05*k+Math.sin((q-.05*k)*Math.PI)*0,9-k*2,9-k*2,e.color); }
-      gfx.globalAlpha=1; ellipse(x,y,8,8,'#141a22'); ellipse(x,y,6.5,6.5,e.color); ellipse(x-2,y-2,2.5,2.5,'#ffffff'); }
-    else if(e.kind==='burst') { gfx.globalAlpha=Math.max(0,1-q); for(let k=0;k<8;k++) { const a=k*.785+.3,r=10+q*34; rect(e.x+Math.cos(a)*r-2,e.y+Math.sin(a)*r*.8-2,5,5,k%2?'#ffffff':e.color); } gfx.globalAlpha=1; }
+    if(e.kind==='proj'&&q<=1&&typeof b3fDrawProj==='function') b3fDrawProj(e,q);   // animpace1b: a painted light with fading copies behind it (engine/b3-fxkit.js), not a ball drawn in code
   }
   if(typeof b3gDrawFront==='function') b3gDrawFront(t);   // movestage2: props, flying things, glows and words of a stage row
   b3vDraw('foreground_sweep',t);   // vfxfight1: waves, beams, vehicles and projectiles that cross the whole field
-  if(B3P.flash) { const q=(t-B3P.flash.t0)/B3P.flash.dur; gfx.globalAlpha=(B3P.flash.a||.3)*(1-q); rect(0,0,576,324,B3P.flash.color); gfx.globalAlpha=1; }
   b3vDraw('screen_lighting',t);   // vfxfight1: dims, spotlights and the moon: over the whole field, under the numbers and the big words
   if(typeof b3xDrawOver==='function') b3xDrawOver(t);   // polishloop1: an impact frame over the whole field
   gfx=ctx;
@@ -540,7 +577,7 @@ function b3DrawFoe(f,t) {
   const shake=t<A.shakeUntil?rand(-4,4):0,lean=holding&&!A.lunge&&!CFr?8:0,sway=fl&&!shake&&!CFr?Math.round(Math.sin(t*4.5+f.slot)*2):0;
   const x=Math.round(L.px-w/2+dx+shake-lean+sway),y=Math.round(L.py-h+bob+dy-(dc?0:dq*30));
   if(!dying||dc) ellipse(L.px+dx,L.py-1+(A.lunge?(A.lunge.ty-L.py)*lq:0),sw*.48*(hov?.8:1),Math.max(4,sc*2),hov?'rgba(30,50,40,.22)':'rgba(30,50,40,.3)');
-  const flash=t<A.flashUntil||(dying&&!dc&&dq>.1),alpha=(1-dq)*(A.born!=null?Math.min(1,(t-A.born)/.5):1);
+  const flash=dying&&!dc&&dq>.1,alpha=(1-dq)*(A.born!=null?Math.min(1,(t-A.born)/.5):1);
   const SO=typeof b3gFoeOffset==='function'?b3gFoeOffset(f.key,t):null;   // movestage2: pushed back or squashed by a stage row
   if(SO) { gfx.save(); gfx.translate(L.px+SO.dx,L.py+(SO.dy||0)); gfx.scale(SO.sx||1,SO.sq); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
   else if(breath&&!A.lunge&&!shake&&!holding&&!fl&&!CFr) { gfx.save(); gfx.translate(L.px,L.py); gfx.scale(1,1+breath); gfx.translate(-L.px,-L.py); drawSprite(R,def.pal,x,y,sc,{flash,alpha}); gfx.restore(); }
@@ -569,6 +606,7 @@ function b3KoDraw(u,sp,cx,base,t,koE) {
 // Is this family member (by key) standing in a guard video right now?
 function b3GuardShown(key) { const u=b3Unit(B3.F,key); return !!(u&&b3cGuardClip(u)&&b3cGuarding(u)); }
 function b3DrawMember(u,t) {
+  if(typeof b3t0Draw==='function'&&b3t0Draw(u,t)) return;   // tier0std1: a Tier 0 state of this member's Vibe (hit, dodge, ko2, levelup) is drawn from their keyframe picture
   const sp=b3Sp(u),home=b3PartyHome(u),vu=B3.view.u[u.key],A=B3P.body[u.key];
   let cx=home.cx,base=home.base,fk=B3_BODY.idle,flash=false,hop=0,CF=null;
   if(vu.ko) {
@@ -585,7 +623,7 @@ function b3DrawMember(u,t) {
   }
   const low=vu.hp/vu.maxHp<=B3_RULES.lowHp,cheer=B3P.cheer||B3P.cheerKey===u.key,lvOn=!!(B3P.lv&&B3P.lv.key===u.key&&!vu.ko);   // cheerKey: a test cheers one fighter; lvOn (levelup1): this person's turn in the victory card's level-up sequence
   if(A&&A.kind!=='ko'&&t-A.t0>=A.dur) delete B3P.body[u.key];
-  const B=B3P.body[u.key];
+  const B=B3P.body[u.key]; let bFade=0,bFrame=null;   // bbfix1: the dissolve of a move's last picture into the idle video
   if(B&&B.kind==='away') return;   // pairmove1: drawn inside the partner's two-person video for now
   if(B&&B.kind==='path') {
     const e=t-B.t0,K=B.keys; let i=0; while(i<K.length-2&&e>=K[i+1].t) i++;
@@ -596,12 +634,12 @@ function b3DrawMember(u,t) {
     // A move played by a clip: run over to the monster, play the clip where they stand, run home.
     const e=t-B.t0,cd=B.C.dur/1000,pd=B.pad!=null?B.pad:.12,ease=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); },R=b3cGet(u.id,'run');   // reservecard1: a part may hold its last picture for less than the usual .12 s (B.pad)
     if(e<B.T0) { const s=ease(e/B.T0); cx=home.cx+(B.jx-home.cx)*s; base=home.base+(B.jy-home.base)*s; if(B.slide) CF=b3cOnce(B.C,0); else if(R) CF=bclipLoopFrame(R,e*1000); else fk=B3_BODY.dash; }   // polishloop3b (rule E37): a slide glides on the part's first picture
-    else if(e<B.T0+cd+pd) { cx=B.jx+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy;   // icfinisher1: a mover who stepped out of the line plays her clip there
+    else if(e<B.T0+cd+pd) { if(B.blend>0&&e>=B.T0+cd+pd-B.blend) { bFade=1-(e-(B.T0+cd+pd-B.blend))/B.blend; bFrame=b3cMemberFrame(u,vu,t,null); } cx=B.jx+(B.dx1!=null?(B.dx0!=null?B.dx0:B.dx1)+(B.dx1-(B.dx0!=null?B.dx0:B.dx1))*Math.max(0,Math.min(1,(e-B.T0)/Math.max(.01,cd))):0)+(typeof b3sdStepDx==='function'&&!B.T0&&!B.back?b3sdStepDx(u.key,t):0); base=B.jy+(typeof b3sdStepDy==='function'&&!B.T0&&!B.back?b3sdStepDy(u.key,t):0);   // icfinisher1: a mover who stepped out of the line plays her clip there
       CF=b3cOnce(B.C,(e-B.T0)*1000); }
     else { const s=ease((e-B.T0-cd-pd)/Math.max(.01,B.back)); cx=B.jx+(home.cx-B.jx)*s; base=B.jy+(home.base-B.jy)*s; if(B.back&&s<1) { if(B.slide) CF=b3cOnce(B.C,Math.max(0,cd*1000-1)); else if(R) CF=b3cMirror(bclipLoopFrame(R,e*1000)); else fk=B3_BODY.dash; } }
   } else if(B&&B.kind==='pose') fk=B.f;
-  else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); flash=e<.08; }   // braced in the guard video: pushed back half a step, feet sliding home
-  else if(B&&B.kind==='hit') { fk=B3_BODY.hit; const e=t-B.t0; if(e<.25) cx+=rand(-4,4); flash=e<.08; }
+  else if(B&&B.kind==='hit'&&B.guard) { const e=t-B.t0; cx+=Math.round(7*Math.sin(Math.min(1,e/B.dur)*Math.PI)*(1-e/B.dur)*2); }   // braced in the guard video: pushed back half a step, feet sliding home
+  else if(B&&B.kind==='hit') { fk=B3_BODY.hit; const e=t-B.t0; if(e<.25) cx+=rand(-4,4); }   // animpace1b: no white blink on the person hit: the painted burst of the hit is on them (b3fHit)
   else if(B&&B.kind==='dodge') { const m=b3Slide(B3_DODGE,t-B.t0); fk=B3_BODY.windup; cx+=m.dx; hop=m.hop; }
   else if(lvOn) { fk=B3_BODY.idle; hop=0; }   // levelup1: standing (the level-up video, or the idle loop when they have none) inside the glow, not the cheer hop
   else if(cheer) { fk=B3_BODY.victory; hop=Math.abs(Math.sin(t*6+u.slot))*16; }
@@ -625,10 +663,15 @@ function b3DrawMember(u,t) {
   B3P.at[u.key]={cx:Math.round(cx),base:Math.round(base),h:Math.round(h),top:Math.round(y)};   // vfxfight1: where a library effect lands on this member
   const idle=fk===B3_BODY.idle&&!CF&&!msStateClip(u.id,'idle'),breath=idle?(.5+.5*Math.sin(t*1.7+u.slot*1.3))*.008:0;
   activeKneelCut=frame===sp.kneel&&!sp.noShift?Math.round(sp.idle.length*.62):0;
-  const MT=(typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null)||(typeof b3wpMemberTf==='function'?b3wpMemberTf(u.key,t):null);   // whoopee1 (the Whoopee blast's lean) and lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
-  if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
-  else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,{flash}); gfx.restore(); }
-  else drawSprite(frame,sp.pal,x,y,sp.scale,{flash});
+  if(bFade>0) { const UF=bFrame||(VO?b3cStandIn(u,vu,t,false,t):null); if(UF) { const uw=UF[0].length*sp.scale,uh=UF.length*sp.scale; drawSprite(UF,sp.pal,Math.round(cx-uw/2),Math.round(base-uh-hop),sp.scale,{flash}); gfx.globalAlpha=Math.max(0,Math.min(1,bFade)); } else bFade=0; }   // bbfix1: the idle under, the move's last picture fading out over it
+  const GA=!bFade&&typeof b3gGhostA==='function'?b3gGhostA(u,t):1; if(GA<1) gfx.globalAlpha=GA;   // bait1: a hidden mover is drawn see-through
+  const SO=GA<1?{flash,alpha:GA}:{flash};   // bait2: drawSprite sets its own alpha, so the see-through goes in its options
+  const MT=(typeof b3hgMemberTf==='function'?b3hgMemberTf(u.key,t):null)||(typeof b3wpMemberTf==='function'?b3wpMemberTf(u.key,t):null)||(typeof b3gMemberTf==='function'?b3gMemberTf(u.key,t):null);   // whoopee1 (the Whoopee blast's lean) and lambyhug1: the Group Hug's cozy squeeze and wind lean, about the feet
+  if(typeof b3fTrail==='function') b3fTrail(u.key,frame,sp.pal,x,y,sp.scale,t);   // animpace1b: afterimages of a fast part (the person's own last pictures, fading), behind them
+  if(MT) { gfx.save(); gfx.translate(cx,base); gfx.transform(MT.sx,0,MT.k*MT.sy,MT.sy,0,0); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,SO); gfx.restore(); }
+  else if(breath) { gfx.save(); gfx.translate(cx,base); gfx.scale(1,1+breath); gfx.translate(-cx,-base); drawSprite(frame,sp.pal,x,y,sp.scale,SO); gfx.restore(); }
+  else drawSprite(frame,sp.pal,x,y,sp.scale,SO);
+  if(bFade>0||GA<1) gfx.globalAlpha=1;
   if(lvOn) b3LvGlow(cx,base,h,t,true);
   activeKneelCut=0;
 }

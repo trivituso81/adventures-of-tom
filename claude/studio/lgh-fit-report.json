@@ -1,0 +1,50 @@
+{
+ "bridge1": {
+  "shift": [
+   0,
+   0
+  ],
+  "first": {
+   "keyframe": "stand",
+   "feet_row_err": 0,
+   "foot_x_err": 0.0
+  },
+  "last": {
+   "keyframe": "A",
+   "feet_row_err": -1,
+   "foot_x_err": 0.0
+  }
+ },
+ "bridge2": {
+  "shift": [
+   0,
+   0
+  ],
+  "first": {
+   "keyframe": "A",
+   "feet_row_err": 0,
+   "foot_x_err": 0.0
+  },
+  "last": {
+   "keyframe": "B",
+   "feet_row_err": 0,
+   "foot_x_err": -0.5
+  }
+ },
+ "bridge3": {
+  "shift": [
+   0,
+   0
+  ],
+  "first": {
+   "keyframe": "B",
+   "feet_row_err": 0,
+   "foot_x_err": -0.5
+  },
+  "last": {
+   "keyframe": "C",
+   "feet_row_err": -1,
+   "foot_x_err": 0.5
+  }
+ }
+}

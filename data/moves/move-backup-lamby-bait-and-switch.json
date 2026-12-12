@@ -1,88 +1,27 @@
 {
  "v": 1,
  "id": "move:backup_lamby_bait_and_switch",
- "rev": 4,
+ "rev": 18,
  "live": {
   "body": {
-   "clip": "rose_baitswitch",
+   "clip": "rose_bas_b3",
    "motion": "cast",
-   "marks": {
-    "place": {
-     "f": 0.25
-    },
-    "peek": {
-     "f": 0.5
-    }
-   }
+   "hand": [
+    28.6,
+    48.9
+   ]
   },
   "timing": {
-   "contact": {
-    "mark": "place"
-   },
-   "budget": 4.3,
+   "budget": 7.0,
    "noHit": true,
-   "impactMs": 1850,
-   "hitStop": 5
+   "contact": {
+    "step": "land"
+   },
+   "impactMs": 3020,
+   "hitStop": 0
   },
   "stage": {
-   "steps": [
-    {
-     "at": "place",
-     "do": "say",
-     "kind": "bait_lob"
-    },
-    {
-     "at": "place",
-     "do": "sfx",
-     "sfx": "thud"
-    },
-    {
-     "at": "peek",
-     "do": "words",
-     "text": "SHHHH...",
-     "where": "over:self",
-     "size": 2,
-     "color": "#ffe9b0",
-     "hold": 1.2
-    },
-    {
-     "at": "peek",
-     "do": "poof",
-     "on": "self",
-     "px": 46
-    }
-   ],
-   "lasting": [
-    {
-     "while": "lamby_hide",
-     "on": "self",
-     "do": "place",
-     "asset": "rose/backuplamby",
-     "side": "front",
-     "enter": {
-      "at": "place",
-      "from": "above",
-      "dur": 0.3
-     },
-     "exit": {
-      "do": "fly",
-      "to": "top",
-      "dur": 0.35
-     }
-    }
-   ],
-   "objects": {
-    "rose/backuplamby": {
-     "name": "Backup Lamby",
-     "kind": "prop",
-     "bg": "magenta",
-     "size": {
-      "h": 0.2
-     },
-     "entry": "stage-rose-backuplamby",
-     "prompt": "tools/art-library/prompts/stage-rose-backuplamby-v1.txt"
-    }
-   }
+   "steps": []
   },
   "effects": [],
   "answer": {
@@ -92,97 +31,128 @@
   "assembly": {
    "later": {
     "assembling": false,
-    "budget": 5.5,
+    "budget": 7.0,
     "parts": [
      {
-      "id": "scare",
-      "clip": "rose_prank_leapout",
-      "budget": 2.5,
+      "id": "b4r",
+      "clip": "rose_bas_b4",
+      "budget": 0.5,
+      "at": "home",
+      "pad": 0,
+      "speed": 1.084,
+      "reverse": true,
+      "first": "hero",
+      "action": "Standing to C: turn 1's bridge bas4 (C back to standing) played backward, free; she is see-through."
+     },
+     {
+      "id": "holdc",
+      "clip": "rose_bas_holdc",
+      "budget": 0.2,
       "at": "target",
-      "marks": {
-       "say": {
-        "f": 0.2
-       },
-       "hit": {
-        "f": 0.39
-       }
-      }
+      "pad": 0,
+      "speed": 2.71,
+      "action": "C held: the game has slid her to the monster on this picture (0.5 to 1.3 s), behind Backup Lamby."
+     },
+     {
+      "id": "b5",
+      "clip": "rose_bas_b5",
+      "budget": 0.4,
+      "at": "target",
+      "pad": 0,
+      "speed": 2.1875,
+      "action": "C to D (bridge bas5, pictures 0 to 20): she springs up onto her toes, claws beside her face."
+     },
+     {
+      "id": "holdd",
+      "clip": "rose_bas_holdd",
+      "budget": 1.3,
+      "at": "target",
+      "pad": 0,
+      "lipsync": {
+       "line": "rose|BOOOOO!",
+       "sec": 1.0,
+       "hold": 1.3,
+       "toggle": 0.1,
+       "skip": 0,
+       "trim": true,
+       "windows": [
+        [
+         0.1,
+         0.4
+        ],
+        [
+         0.5,
+         0.8
+        ],
+        [
+         0.9,
+         1.1
+        ]
+       ]
+      },
+      "action": "Held on D / Dopen: the mouth swap on BOOOOO! 2.0 to 3.0 s, ending closed."
+     },
+     {
+      "id": "b6",
+      "clip": "rose_bas_b6",
+      "budget": 0.4,
+      "at": "target",
+      "pad": 0,
+      "speed": 1.98,
+      "action": "D to E (bridge bas6, pictures 0 to 18): flat feet, eyes shut, both hands over her mouth."
+     },
+     {
+      "id": "holde",
+      "clip": "rose_bas_holde",
+      "budget": 0.9,
+      "at": "target",
+      "pad": 0,
+      "speed": 0.6022,
+      "action": "Held on E: giggling behind her hands (the game jiggles her a few pixels)."
+     },
+     {
+      "id": "b7",
+      "clip": "rose_bas_b7",
+      "budget": 0.5,
+      "at": "target",
+      "pad": 0,
+      "speed": 1.834,
+      "action": "E to standing (bridge bas7, pictures 0 to 21): hands clasped at her waist."
+     },
+     {
+      "id": "stand2",
+      "clip": "rose_bas_stand2",
+      "budget": 1.35,
+      "at": "home",
+      "pad": 0,
+      "speed": 0.4015,
+      "action": "Standing held to the end of the move (bridge bas7, last picture held, 13 copies)."
      }
     ],
     "timing": {
-     "approach": "run",
-     "approachSec": 0.5,
-     "returnSec": 0.5,
+     "approach": "slide",
+     "approachSec": 0.8,
+     "returnSec": 0.65,
+     "standoff": 48,
+     "settle": 0,
+     "tailSec": 0,
+     "spark": false,
      "hits": [
-      "scare.hit"
+      2.0
      ]
     },
     "stage": {
-     "steps": [
-      {
-       "at": 0,
-       "do": "pop",
-       "asset": "cathy/puff",
-       "on": "foes_front",
-       "hold": 0.8,
-       "scale": 0.8
-      },
-      {
-       "at": 0,
-       "do": "sfx",
-       "sfx": "pickup"
-      },
-      {
-       "at": "scare.say",
-       "do": "say",
-       "kind": "bait_boo"
-      },
-      {
-       "at": "scare.hit",
-       "do": "freeze",
-       "ms": 80,
-       "for_hit": 1
-      },
-      {
-       "at": "scare.hit",
-       "do": "sfx",
-       "sfx": "thud"
-      },
-      {
-       "at": "scare.hit",
-       "do": "shake",
-       "amp": 3,
-       "dur": 0.2
-      },
-      {
-       "at": "scare.hit",
-       "do": "foe",
-       "react": "knock",
-       "px": 18,
-       "for_hit": 1
-      },
-      {
-       "at": "scare.hit",
-       "do": "words",
-       "text": "BOOOOO!",
-       "where": "over:target",
-       "size": 3,
-       "color": "#fff1cb",
-       "hold": 1.0
-      },
-      {
-       "at": {
-        "mark": "scare.hit",
-        "plus": 1.3
-       },
-       "do": "pop",
-       "asset": "cathy/puff",
-       "on": "foes_front",
-       "hold": 0.6,
-       "scale": 0.6
-      }
-     ],
      "objects": {
+      "rose/backuplamby": {
+       "name": "Backup Lamby",
+       "kind": "prop",
+       "bg": "magenta",
+       "size": {
+        "h": 0.3
+       },
+       "entry": "stage-rose-backuplamby",
+       "prompt": "tools/art-library/prompts/stage-rose-backuplamby-v1.txt"
+      },
       "cathy/puff": {
        "name": "Puff of smoke",
        "kind": "prop",
@@ -195,11 +165,423 @@
        "words": "A giant round puff of cream white cartoon smoke"
       }
      },
-     "setpiece": {
-      "dur": 6.35,
-      "steps": []
-     }
+     "steps": [
+      {
+       "at": 0,
+       "do": "ghost",
+       "a": 0.45,
+       "in": 0.05,
+       "dur": 1.5,
+       "hard": true
+      },
+      {
+       "at": 0,
+       "do": "pop",
+       "asset": "rose/backuplamby",
+       "on": "foes_floor",
+       "dx": 22,
+       "sit": true,
+       "hold": 4.5,
+       "fade": 0.1
+      },
+      {
+       "at": 1.5,
+       "do": "pop",
+       "asset": "cathy/puff",
+       "on": "stand_feet",
+       "hold": 0.6,
+       "fade": 0.3,
+       "scale": 0.8
+      },
+      {
+       "at": 1.5,
+       "do": "sfx",
+       "sfx": "pickup"
+      },
+      {
+       "at": 2.0,
+       "do": "say",
+       "kind": "bait_boo"
+      },
+      {
+       "at": 2.0,
+       "do": "freeze",
+       "ms": 80,
+       "for_hit": 1
+      },
+      {
+       "at": 2.0,
+       "do": "sfx",
+       "sfx": "thud"
+      },
+      {
+       "at": 2.0,
+       "do": "shake",
+       "amp": 5,
+       "dur": 0.25,
+       "curve": "jolt"
+      },
+      {
+       "at": 2.0,
+       "do": "punch",
+       "on": "target",
+       "zoom": 1.12,
+       "in": 0.05,
+       "hold": 0.1,
+       "out": 0.2
+      },
+      {
+       "at": 2.0,
+       "do": "foe",
+       "react": "knock",
+       "px": 18,
+       "for_hit": 1
+      },
+      {
+       "at": 2.0,
+       "do": "words",
+       "text": "BOOOOO!",
+       "style": "story",
+       "where": "foes_front",
+       "dx": 0,
+       "dy": -26,
+       "size": 2,
+       "color": "#fff1cb",
+       "hold": 1.2
+      },
+      {
+       "at": 4.5,
+       "do": "fly",
+       "asset": "rose/backuplamby",
+       "from": "foes_floor",
+       "to": "self",
+       "dx": 0,
+       "dy": -150,
+       "dur": 0.75,
+       "arc": 25,
+       "spin": 0.15,
+       "under": true
+      },
+      {
+       "at": 5.25,
+       "do": "fly",
+       "asset": "rose/backuplamby",
+       "from": "self",
+       "fdx": 0,
+       "fdy": -150,
+       "to": "self",
+       "dx": 0,
+       "dy": -30,
+       "dur": 0.5,
+       "arc": 0,
+       "under": true
+      },
+      {
+       "at": 5.75,
+       "do": "pop",
+       "asset": "rose/backuplamby",
+       "on": "self",
+       "dx": 0,
+       "dy": -30,
+       "hold": 0.25,
+       "fade": 0.2,
+       "under": true
+      },
+      {
+       "at": 3.7,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 3.85,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 4.0,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 4.15,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 4.3,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 4.45,
+       "do": "hop",
+       "on": "self",
+       "px": 4,
+       "dur": 0.12
+      },
+      {
+       "at": 5.0,
+       "do": "hop",
+       "on": "self",
+       "px": 10,
+       "dur": 0.25
+      },
+      {
+       "at": 5.3,
+       "do": "hop",
+       "on": "self",
+       "px": 10,
+       "dur": 0.25
+      }
+     ]
     }
+   },
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "rose_bas_b1",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.666,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing to A: she unclasps her hands and pulls the white plush lamb from behind her back into both arms, looking down at it (bridge bas1, pictures 0 to 19)."
+    },
+    {
+     "id": "holda",
+     "clip": "rose_bas_holda",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Shh, stay put, Lamby!",
+      "sec": 1.4,
+      "hold": 1.6,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.0,
+        0.3
+       ],
+       [
+        0.4,
+        0.65
+       ],
+       [
+        0.75,
+        1.0
+       ],
+       [
+        1.1,
+        1.35
+       ]
+      ]
+     },
+     "action": "Held on A: the lamb in both arms, she says \"Shh, stay put, Lamby!\" on the A / Aopen mouth swap, ending closed."
+    },
+    {
+     "id": "b2",
+     "clip": "rose_bas_b2",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.98,
+     "action": "A to B: she swings the lamb out and lets go (bridge bas2, pictures 0 to 18); the lamb leaves her hands at picture 12 and is erased from those pictures, the game flies it."
+    },
+    {
+     "id": "holdb",
+     "clip": "rose_bas_holdb",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.084,
+     "action": "Held on B: both arms out, empty, watching the lamb land."
+    },
+    {
+     "id": "b3",
+     "clip": "rose_bas_b3",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.084,
+     "action": "B to C: she drops into a squat and puts a finger to her lips (bridge bas3, pictures 0 to 12)."
+    },
+    {
+     "id": "holdc",
+     "clip": "rose_bas_holdc",
+     "budget": 2.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.2581,
+     "action": "Held on C: the squat, a finger at her lips, while the game draws SHHHH..., the puff and the stealth."
+    },
+    {
+     "id": "b4",
+     "clip": "rose_bas_b4",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9033,
+     "action": "C back to standing (bridge bas4, pictures 0 to 12)."
+    },
+    {
+     "id": "stand",
+     "clip": "rose_bas_stand",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0.25,
+     "speed": 0.9855,
+     "action": "Standing held to the end of the move (bridge bas4, picture 12 held, 13 copies)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.02
+    ]
+   },
+   "stage": {
+    "objects": {
+     "rose/backuplamby": {
+      "name": "Backup Lamby",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.3
+      },
+      "entry": "stage-rose-backuplamby",
+      "prompt": "tools/art-library/prompts/stage-rose-backuplamby-v1.txt"
+     },
+     "cathy/puff": {
+      "name": "Puff of smoke",
+      "kind": "prop",
+      "bg": "magenta",
+      "size": {
+       "h": 0.9
+      },
+      "entry": "stage-cathy-puff",
+      "prompt": "tools/art-library/prompts/stage-cathy-puff-v1.txt",
+      "words": "A giant round puff of cream white cartoon smoke"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.5,
+      "do": "say",
+      "kind": "bait_lob"
+     },
+     {
+      "at": 2.42,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "toss",
+      "at": 2.42,
+      "do": "fly",
+      "asset": "rose/backuplamby",
+      "from": "hand",
+      "to": "foes_floor",
+      "dx": 22,
+      "sit": true,
+      "dur": 0.6,
+      "arc": 40,
+      "spin": 0.15
+     },
+     {
+      "id": "land",
+      "at": 3.02,
+      "do": "sfx",
+      "sfx": "thud"
+     },
+     {
+      "at": 3.6,
+      "do": "words",
+      "text": "SHHHH...",
+      "style": "story",
+      "where": "over:self",
+      "dy": 4,
+      "size": 1,
+      "color": "#ffe9b0",
+      "hold": 1.2
+     },
+     {
+      "at": 4.8,
+      "do": "pop",
+      "asset": "cathy/puff",
+      "on": "self",
+      "hold": 0.5,
+      "fade": 0.3,
+      "scale": 0.5
+     },
+     {
+      "at": 4.8,
+      "do": "sfx",
+      "sfx": "pickup"
+     },
+     {
+      "at": 3.02,
+      "do": "pop",
+      "asset": "rose/backuplamby",
+      "on": "foes_floor",
+      "dx": 22,
+      "sit": true,
+      "hold": 60,
+      "fade": 0.3,
+      "while_ghost": true
+     },
+     {
+      "at": 5.0,
+      "do": "ghost",
+      "a": 0.38,
+      "in": 0.3,
+      "dur": 2.5
+     },
+     {
+      "at": 3.02,
+      "do": "fx",
+      "preset": "T4-burst",
+      "only": [
+       "emitter",
+       "light"
+      ],
+      "flavor": "racket",
+      "on": "foes_floor",
+      "scale": 0.8
+     },
+     {
+      "at": 3.02,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "foes_floor",
+      "flavor": "racket",
+      "n": 2,
+      "dur": 0.45,
+      "scale": 0.8
+     }
+    ]
    }
   }
  },
@@ -229,6 +611,60 @@
    "at": "2026-12-01T21:40:00Z",
    "by": "claude",
    "what": "prankster2b: the next-turn part is parts: smoke puff and run in, Tom's leap-out video (BOOOOO!), hit, run home. The first turn keeps the old video (Tom's lob video has not arrived); Shh, stay put, Lamby! is spoken at the placing."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T20:00:00Z",
+   "by": "claude",
+   "what": "rosekf11 (Tom 12-11 10:32): Backup-Lamby Bait & Switch turn 1 on Tom's keyframes: bridge 1 (the lamb from behind her back), the line on the A / Aopen mouth swap 0.5 to 2.1 s, bridge 2 with the lamb let go at 2.35 s (the game flies it and seats it at 3.0 s), bridge 3 to the squat, SHHHH... 3.6 to 4.8 s, the puff at 4.8 s, see-through from 5.0 s, bridge 4 back to standing; 7.0 s. Turn 2 untouched. The lamb picture is the placeholder rose-backuplamby until bst-prop-backuplambysit lands."
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 (Tom 12-11 18:20): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, run video home 5.4 to 5.9 s, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-11T22:00:00Z",
+   "by": "claude",
+   "what": "bas2kf4 + bas2fix1 (Tom 12-11 18:20 and 18:56): Backup-Lamby Bait & Switch turn 2 on Tom's keyframes: turn 1's bridge bas4 played backward to C, she slides behind Backup Lamby, puff at 1.5 s, bridge C to D, D / Dopen hold with BOOOOO! 2.0 to 3.0 s and the hit at 2.0 s, bridge D to E, E giggle with Backup Lamby arcing home 3.6 to 4.4 s, bridge E to standing, hop-slide home on the standing picture 5.4 to 5.9 s (no run video), see-through 0.45 stays to 1.5 s, she stops clear of the monster's paddle (standoff 48), Backup Lamby arcs home high, puff 0.6 s, camera punch and shake on the 2.0 s hit, standing to 7.0 s. BOOOOO! is storybook lettering beside the monster 2.0 to 3.2 s, no sound rings (E12)."
+  },
+  {
+   "rev": 16,
+   "at": "2026-12-12T04:45:00Z",
+   "by": "claude",
+   "what": "rosesize1: Tom 12-11 20:33: bas and bas2 rebaked at her idle size (99 rows, was 83); hand x99/83"
+  },
+  {
+   "rev": 17,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (where Backup Lamby lands: a ring, sparks and a soft light). Nothing else changed."
+  },
+  {
+   "rev": 18,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

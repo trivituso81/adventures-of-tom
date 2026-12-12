@@ -266,6 +266,14 @@ const sfx={
   tubaBlast(){ tone({type:'sawtooth',f0:62,f1:52,dur:.7,vol:.32,filter:520,q:3,attack:.02}); tone({type:'sawtooth',f0:93,f1:78,dur:.6,vol:.18,filter:700,q:2,attack:.02}); tone({type:'triangle',f0:120,f1:40,dur:.28,vol:.34}); noise({dur:.6,vol:.14,f0:380,f1:220,type:'bandpass',q:.8}); [0,.06,.12,.18,.24,.3,.36,.42].forEach(d=>tone({type:'square',f0:58,f1:46,dur:.045,vol:.1,delay:.05+d,filter:900})); },
   // sfxclips1: the file sfx/whoopeeFart.mp3 (data/sfx-clips.js) plays under this name; until it is made, or if it cannot load, the tuba blast is what plays
   whoopeeFart(){ sfx.tubaBlast(); },
+  // gracefix1: sounds whose real file is made by ElevenLabs (data/sfx-clips.js); until the file exists these synthesized ones play
+  violinScreech(){ [0,.35,.7,1.05,1.4].forEach((d,i)=>{ tone({type:'sawtooth',f0:640+i*90,f1:980+i*40,dur:.34,vol:.12,filter:3200,q:4,delay:d,attack:.03}); tone({type:'square',f0:660+i*95,f1:1010+i*40,dur:.3,vol:.05,delay:d+.02}); }); },
+  glueSquirt(){ noise({dur:.5,vol:.14,f0:900,f1:300,type:'bandpass',q:.8}); tone({type:'sine',f0:260,f1:120,dur:.4,vol:.1}); [0,.09,.18].forEach(d=>tone({type:'triangle',f0:300,f1:150,dur:.07,vol:.08,delay:d})); },
+  danceClap(){ noise({dur:.07,vol:.26,f0:1800,f1:900,type:'bandpass',q:.9}); noise({dur:.03,vol:.18,f0:3500,f1:2500,type:'highpass',q:.7}); },
+  kickWhoosh(){ noise({dur:.28,vol:.16,f0:500,f1:3200,type:'bandpass',q:1}); noise({dur:.06,vol:.2,f0:1500,f1:800,type:'bandpass',q:.8,delay:.3}); },
+  hipHit(){ tone({type:'sine',f0:150,f1:50,dur:.22,vol:.3}); noise({dur:.14,vol:.2,f0:2400,f1:1400,type:'bandpass',q:.8,delay:.02}); },
+  hipBeat(){ [0,.67,1.33].forEach(d=>tone({type:'sine',f0:140,f1:50,dur:.2,vol:.26,delay:d})); [.33,1.0,1.67].forEach(d=>noise({dur:.12,vol:.18,f0:2400,f1:1400,type:'bandpass',q:.8,delay:d})); },
+  scrunchieShimmer(){ [0,.09,.18,.27,.36,.45,.54].forEach((d,i)=>tone({type:'sine',f0:1200+i*170,f1:1500+i*170,dur:.35,vol:.07,delay:d})); tone({type:'sine',f0:2093,f1:2093,dur:.9,vol:.08,delay:.6}); },
   giggle(){ [0,.09,.18,.27,.36].forEach((d,i)=>tone({type:'square',f0:900+i*120,f1:1300+i*120,dur:.07,vol:.1,delay:d})); },
   stun(){ tone({type:'sine',f0:300,f1:220,dur:.35,vol:.18,sweep:'linear'}); tone({type:'sine',f0:450,f1:330,dur:.35,vol:.12,delay:.05,sweep:'linear'}); },
   sulk(){ tone({type:'sawtooth',f0:160,f1:90,dur:.45,vol:.12,filter:500}); },

@@ -1,0 +1,143 @@
+{
+ "move": "alcohol_swab_wipe",
+ "move_code": "asw",
+ "name": "Alcohol-Swab Wipe",
+ "who": "deedee",
+ "vibe": "deedee_nurse (Registered Nut)",
+ "slot": "s2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Run once 2026-12-11 (deedeekf6, Tom GO 20:20): 3 raw clips, $0.2208, no retry, no Bria. Waits on Tom QA t-rn4-bridges-qa.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model minimum; each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "words_rule": "Position words only (near hand, far hand, the side she faces): no left or right, no emotion words, hands kept below the chin. Regex-checked when written.",
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "feet_row": 1097,
+  "top": 337,
+  "height": 761,
+  "feet_x_centre_measured": 360.0,
+  "brief_value": 359.5
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "paid_bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost 2026-12-11, confidence exact: 0.92 s x $0.08 per second at 768P",
+  "suggested_cap_usd": 0.24,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each); earlier bridges billed the asked 0.92 s",
+  "log_each_with": "python3 tools/polish/spend.py add alcohol_swab_wipe 0.0736 \"bridge <name> t1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "bria_after_qa": {
+  "rate_usd_per_s": 0.05,
+  "clips": 3,
+  "usd": 0.138,
+  "basis": "bria/video/background-removal/v3 list rate $0.05/s x 0.92 s per clip; a separate GO after Tom has seen the raw clips; only clips that pass"
+ },
+ "bridges": [
+  {
+   "name": "asw1-idle-A",
+   "window_s": [
+    0.45,
+    1.0
+   ],
+   "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/asw-A.png",
+   "out": "art/raw/clips/asw1-idle-A-t1.mp4",
+   "speed": 1.67,
+   "plays": "played forward 0.45 to 1.0 s after the run video (0.0 to 0.45 s), and reversed 4.0 to 4.55 s for asw-A to standing before the run home (4.55 to 4.93 s), free. Brief fallback: if the pocket entrance misses twice the same way, a 0.1 s flash covers it and the move starts on asw-A",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Her near hand slips out of her coat pocket and rises to chest height, pinching a small square white alcohol swab pad, while her far hand settles onto her hip. Her hands stay below her chin. The motion ends with the pad held up at chest height and the far hand on her hip, held still.",
+   "words": 118,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts standing with both arms hanging at her sides. Her near hand slips out of her coat pocket and rises to chest height, pinching a small square white alcohol swab pad, while her far hand settles onto her hip. Her hands stay below her chin. The motion ends with the pad held up at chest height and the far hand on her hip, held still.",
+    "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/asw-A.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   },
+   "request_id": "01a2687d-91d6-7a60-9bca-d0cc4cb4d249",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/XlisjDrKgP6wZjJjslb69_minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS",
+    "seen": "Feet locked. Near hand goes to the coat pocket and comes up pinching the white pad by picture 10; far hand settles on the hip; ends on asw-A. Eyes shut pictures 4 to 8."
+   },
+   "strip": "claude/studio/asw1-idle-A-t1-strip.jpg"
+  },
+  {
+   "name": "asw2-A-B",
+   "window_s": [
+    2.5,
+    2.8
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/asw-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/asw-B.png",
+   "out": "art/raw/clips/asw2-A-B-t1.mp4",
+   "speed": 3.07,
+   "plays": "played forward 2.5 to 2.8 s (the hit at 2.8 s) and reversed 3.7 to 4.0 s, free",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the square white swab pad up at chest height in her near hand, her far hand on her hip. She passes the pad across her chest, below her chin, from her near hand to her far hand. She leans forward toward the side she faces and extends her far arm straight forward at chest height, pressing the pad out, while her near hand moves to her hip. The motion ends with the far arm extended and the near hand on her hip, held still.",
+   "words": 139,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts holding the square white swab pad up at chest height in her near hand, her far hand on her hip. She passes the pad across her chest, below her chin, from her near hand to her far hand. She leans forward toward the side she faces and extends her far arm straight forward at chest height, pressing the pad out, while her near hand moves to her hip. The motion ends with the far arm extended and the near hand on her hip, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/asw-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/asw-B.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   },
+   "request_id": "01a2687d-919c-7ef1-a25e-71cce9ae8b5f",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/V6guDrOzhghFCjArTUpy__minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS, check",
+    "seen": "Pad passes across the chest pictures 6 to 10 and ends in the far hand, arm out, near hand on hip, on asw-B. At picture 10 the pad is close to chin height. Eyes shut pictures 6 to 10. No visible forward lean (the keyframes have none either)."
+   },
+   "strip": "claude/studio/asw2-A-B-t1-strip.jpg"
+  },
+  {
+   "name": "asw3-B-B2",
+   "window_s": [
+    2.8,
+    3.6
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/asw-B.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/asw-B2.png",
+   "out": "art/raw/clips/asw3-B-B2-t1.mp4",
+   "speed": 3.45,
+   "plays": "played forward, back, forward between 2.8 and 3.6 s for three downward wipes, free",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts leaning forward with her far arm extended straight forward at chest height, holding the square white swab pad, her near hand on her hip. Her extended far arm lowers by a hand's width, pressing the pad downward. Her torso, head, eyes and hip hand stay steady. The motion ends with the far arm a hand's width lower, held still.",
+   "words": 113,
+   "input": {
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings, turned three-quarters toward the side she faces. She starts leaning forward with her far arm extended straight forward at chest height, holding the square white swab pad, her near hand on her hip. Her extended far arm lowers by a hand's width, pressing the pad downward. Her torso, head, eyes and hip hand stay steady. The motion ends with the far arm a hand's width lower, held still.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/asw-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/asw-B2.png>",
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true
+   },
+   "speed_note": "each pass 0.267 s (three passes forward, back, forward in the 0.8 s window): 0.92 / 0.267",
+   "request_id": "01a2687d-91da-7f53-ae2b-8229af5348b7",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6146b/szlZBmhhXJjU3kQURm__e_minimax-h3.mp4",
+   "made": "try 1, 768 x 1344, 22 pictures at 24 fps (0.917 s), billed 0.92 s x $0.08 = $0.0736",
+   "qa_claude": {
+    "verdict": "PASS",
+    "seen": "Extended arm lowers about a hand width from picture 10; torso and hip hand steady. Eyes shut pictures 6 to 8."
+   },
+   "strip": "claude/studio/asw3-B-B2-t1-strip.jpg"
+  }
+ ]
+}

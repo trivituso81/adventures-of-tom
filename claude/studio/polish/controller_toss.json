@@ -1,6 +1,527 @@
 {
  "move": "controller_toss",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-09 09:08",
+   "changed": "first real round: the slip and settle cut-outs wired, the follow-through lip-synced, the painted burst",
+   "saw": "A man holds a small red controller up beside his head while his other hand is pressed on a girl's face, then (with no swing seen) stands with his hand resting on her head as a much bigger generic red gamepad pops out in front of her chest, arcs across the field and smacks the fish monster in the face for 13, and he drops his arm and stands. Tom's poses: 1) 'palming Grace's face' (0.04 to 0.76 s, controller raised in the far hand); 2) 'hand on Grace's head' (1.01 to 3.27 s, shocked face); 3) 'standing, arms down' (3.75 to 4.00 s).",
+   "scores": {
+    "L1": 3,
+    "L2": 3,
+    "L3": 4,
+    "L4": 4,
+    "L5": 6,
+    "L6": 3,
+    "L7": 4,
+    "L8": 3,
+    "L9": 4,
+    "L10": 5,
+    "L11": 4,
+    "L12": 3,
+    "L13": 5
+   },
+   "lowest": 3,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L3, L7, L8, L9 under the bar two rounds running with no gain (L1 6 then 3, L2 5 then 3, L3 5 then 4, L7 6 then 4, L8 5 then 3, L9 5 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.01,
+     "why": "The stranger reads 'Tom pats Grace's head and a red gamepad flies out of her and hits the fish', not a sword swing that slips: no swing is ever on screen, and the controller first appears in front of Grace's chest while Tom's hand rests on her head. The flying prop is a generic two-handled red gamepad with a cross pad and four buttons, not a Joy-Con, and does not match the small Joy-Con he holds at 0.00 to 0.76 s.",
+     "fix": "Make the release read as his: the game's controller must appear at his raised hand at head height above Grace (not at her chest), and the flying picture must be the same Joy-Con shape and size as the one in his hand, so the eye follows one object from his hand to the fish."
+    },
+    {
+     "id": "L2",
+     "score": 3,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "The payoff (the bonk on the fish's face at 1.70 s) lands on a hit and has room after, but the setup is missing: the wind-up pose has the controller held up beside his head with the other hand on Grace's face, never a sword slash, so 'it slipped out of his hand mid-swing' cannot be read and the bonk is just a throw.",
+     "fix": "Give the setup a visible sword slash: a wind-up with the controller held back like a sword hilt and a forward swing that is on screen for at least a few frames before the release, with his free hand off Grace."
+    },
+    {
+     "id": "L3",
+     "score": 4,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.1,
+     "why": "The move fills 4.02 s and the controller leaves at about 0.96 s, but the wind-up is one frozen picture from 0.04 to 0.76 s (no pull-back), the swing happens unseen between 0.76 and 1.01 s, and the follow-through (hand on Grace's head) is then held unchanged from 1.01 to about 3.4 s, about 2.4 s after the controller left, before a quick drop to standing at 3.5 to 3.75 s.",
+     "fix": "Let the follow-through come down about a second after the release (start the arm-down clip near 2.2 to 2.5 s) and spend the frozen wind-up time on a visible pull-back and swing."
+    },
+    {
+     "id": "L4",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "At 1.20 and 1.70 s his mouth is a small open oval and at 3.10 s it is closed, so a line is plausibly spoken in the right window, but the pose it is said in is his hand resting on Grace's head, which reads as patting her rather than an empty, shocked follow-through; syllable-by-syllable mouth movement cannot be confirmed from these frames.",
+     "fix": "Say the line in a follow-through where the empty hand is out in front at head height clear of Grace (open, fingers spread), so the line sits on the pose that explains it."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The wind-up face (brows knit, eyes on the monster, mouth closed) and the shocked face (eyes wide, brows up, small round open mouth) both read clearly at this size and stay warm, not cartoonish. But the same wide-eyed shocked face is held through the bonk and at 3.10 s; there is no embarrassed or sheepish look, and the settle passes through a closed-eye frame at 3.50 s before a neutral face.",
+     "fix": "Add the embarrassed and sheepish expressions: a mouth-closed, brows-tilted, small-grimace picture for the end of the line and a sheepish smile on the arm-down clip."
+    },
+    {
+     "id": "L6",
+     "score": 3,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "It is the same Tom in every frame, but my three-word names ('palming Grace's face', 'hand on Grace's head', 'standing arms down') do not match a sword wind-up or a sword follow-through: at 0.00 s his near hand is pressed flat over Grace's face while the far hand holds the Joy-Con up by his ear, and from 1.01 s his forearm lies across the top of her head. Neither reads as a slash.",
+     "fix": "Remake pictures A and B so the arms stay clear of Grace: A with the controller drawn back at shoulder height in a sword grip and the free hand at his side; B with the empty arm out forward and up above Grace's head, not resting on it."
+    },
+    {
+     "id": "L7",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The flying controller reads easily, but at 117 px (half of Tom's height, wider than his head and nearly covering the fish's face) it is far past a holdable controller and about four times the Joy-Con in his hand at 0.00 s, which is roughly hand-sized. Size is not the joke here, so the jump in size is a fault.",
+     "fix": "Draw the flying controller at the size of the one in his hand at release (about forearm length, roughly 0.2 to 0.25 of Tom's height) and let it stay that size in flight."
+    },
+    {
+     "id": "L8",
+     "score": 3,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.01,
+     "why": "The controller does travel all the way to the fish's face and the reaction follows the hit, but it starts in front of Grace's chest, well below and left of where his hand was holding it (beside his head at 0.76 s), and his hands touch Grace's face and head instead of the controller for most of the move.",
+     "fix": "Start the game's controller at the hand position of the release frame (head height, above Grace) and keep both of Tom's hands off Grace."
+    },
+    {
+     "id": "L9",
+     "score": 4,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 0.99,
+     "why": "At the release the big controller is drawn over Grace's torso, and from 0.00 to 0.76 s Tom's hand is drawn over Grace's face; the controller is correctly in front of the fish at the bonk.",
+     "fix": "Release the controller above Grace's head so it never crosses her body, and keep Tom's arm from overlapping her."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-trio-strip-2.jpg",
+     "second": 1.77,
+     "why": "The controller is on screen long enough and leaves past the left edge in flight (a slice of it is cut by the edge at 2.01 s in the trio), which is an acceptable exit, but the bonk burst shows only as a small orange glow partly covered by the controller and by the 13, so the named burst barely reads.",
+     "fix": "Place the burst on the contact point beside the controller (not under it) and clear of the damage number so it is seen whole for its 0.3 s."
+    },
+    {
+     "id": "L11",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "Nothing is drawn in code, but the flying controller is a flat, crayon-textured red shape with thin sketch lines and no shading or light from the upper left, so it looks lighter and flatter than the painted people and the fish, and it is a different object (a generic pad) from the glossy Joy-Con in his hand.",
+     "fix": "Repaint the controller picture as the same Joy-Con seen in his hand, with the game's soft shading and upper-left warm light."
+    },
+    {
+     "id": "L12",
+     "score": 3,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.04,
+     "why": "It ends on the standing idle, but it opens under the flash already in the wind-up pose with the controller in hand (not from standing), the wind-up to follow-through change happens between 0.76 and 1.01 s with no swing frames seen, and the controller pops from a small Joy-Con in his hand to a far bigger, different pad at Grace's chest at the handover.",
+     "fix": "Start from the standing pose and play the clip into the wind-up, and make the game's controller a size-and-shape match of the clip's Joy-Con at the release frame so the handover does not pop."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.01,
+     "why": "The fish's hit reaction (eyes shut, mouth wide open, arms flung out at 2.26 s) gives the bonk weight, and no square sparks show, but the painted burst is a small orange glow half under the controller and the 13 sits on top of it, and a shake cannot be seen in these frames.",
+     "fix": "Move the damage number clear of the burst and the controller (above the fish's hat) and make the burst readable beside the contact point."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "when": "2026-12-09 09:08",
+   "changed": "he steps out of the line so his arms never touch Grace; the whole swing on screen (wind-up and swing clips); the painted Joy-Con thrown from his hand, growing",
+   "saw": "Tom, holding a small red Switch Joy-Con up beside his shoulder with his other arm pointed at the blue fish monster, swings his arm forward; the Joy-Con flies in a high arc across the field and bonks the monster on the cheek, the monster howls and flails, while Tom stands frozen with his arm out and a surprised O mouth, then lowers it and walks back to his place. Tom's poses in three words: 'cocked to throw' (0.04 to 0.74 s), 'arm out, empty' (0.99 to 3.23 s, surprised face), 'lowering, walking home' (3.49 to 3.99 s).",
+   "scores": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 6,
+    "L4": 7,
+    "L5": 6,
+    "L6": 5,
+    "L7": 6,
+    "L8": 5,
+    "L9": 8,
+    "L10": 8,
+    "L11": 7,
+    "L12": 4,
+    "L13": 7
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L5 under the bar two rounds running with no gain (L5 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 0.99,
+     "why": "A stranger would say 'Tom throws his controller at the fish and hits it in the face'. The opening pose (controller cocked up by his shoulder, the other arm pointed at the monster like aiming) reads as a deliberate throw, not a sword swing, so the slip and the 'oops' only read from the O face after release; the Joy-Con is recognisable in flight (face buttons and stick showing) but in his hand at 0.24 s it is a small red blob.",
+     "fix": "Make the wind-up read as a sword slash, not a throw: controller held vertically like a sword hilt pulled back over his shoulder, the near arm not pointing at the monster (it reads as aiming). One picture change (A) and its clip."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.83,
+     "why": "The payoff lands on a hit (the Joy-Con on the monster's cheek, a glow and 13 at 1.83 s) and there is room after (the monster flails until 3.2 s). But the setup is not visible: an aimed-looking throw that hits its target is not a surprise, so the accident joke rests entirely on the spoken line.",
+     "fix": "Same fix as L1 (a sword-slash wind-up so the release reads as an accident); optionally a one-frame wobble of the controller leaving the fingers as the arm is still swinging, so the slip is seen before it flies."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.23,
+     "why": "Release at about 0.9 to 1.0 s and the bonk at 1.62 to 1.70 s are on their seconds, and the move fills 4.02 s. But Tom holds the same empty arm-out pose from 0.99 s to about 3.3 s, over 2 s after the controller left his hand, with nothing else in his body changing (E41 says let it go about a second after).",
+     "fix": "Start the arm-down clip at about 2.2 s instead of 3.1 s (after the bonk and while 'No wrist strap' is said), so the pose comes down about a second after the bonk; keep the end time."
+    },
+    {
+     "id": "L4",
+     "score": 7,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 3.1,
+     "why": "The mouth swaps between a small O and closed through the hold (O at 1.24, 1.48, 2.26, 2.99 s; closed at 1.83, 1.99, 2.49, 2.74 s) and is closed at 3.10 s, in the empty follow-through pose that fits the line. The audio itself cannot be judged from frames, so word-sync is unverified.",
+     "fix": ""
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "Wind-up face (0.00 s) has knit brows and eyes on the monster, reading stern more than playful; the release face (1.20 s on) is wide eyes, brows up, small O, a clear surprise at 951. But that same surprised face is held unchanged through the bonk (1.7 to 3.1 s) where an embarrassed look is wanted, and at 3.49 s the settle face has heavy half-closed lids (E55).",
+     "fix": "Swap the mouth-closed B picture used after 2.5 s for a sheepish closed-mouth smile with eyes open normally (one mouth-and-brows edit), and keep the eyes open in the arm-down clip's start."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "Same Tom in every frame and limbs look natural. But the wind-up (controller raised by his shoulder, the other arm stretched at the monster palm open) reads 'cocked to throw', which disagrees with the sheet's sword slash (E22), and he is frozen in the arm-out pose for over 2 s (E60).",
+     "fix": "Redo picture A as a sword wind-up (controller gripped like a hilt, pulled back over the far shoulder, near arm bent at the chest) and its two clips; shorten the arm-out hold as in L3."
+    },
+    {
+     "id": "L7",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 0.99,
+     "why": "In flight the Joy-Con is about a quarter of Tom's height and reads clearly (red, buttons and stick visible, 1.20 s and 1.70 s). In his hand (0.00 to 0.74 s) it is only about hand size, a small red shape with a strap that barely reads at 951, and at release it pops to roughly twice that size.",
+     "fix": "Make the held controller in pictures S and A the same size as the game's flying picture (about forearm length, as the sheet asks), so it reads in his hand and there is no size jump at release."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 0.99,
+     "why": "At release the game's Joy-Con appears flat at Tom's waist height, about a forearm below and in front of his open hand, which is up at shoulder height; it then rises into a high arc. It does travel all the way to the monster and touches its cheek at 1.70 s with the burst at that point, so the hit end is right; the start is not at the hand.",
+     "fix": "Set the flying controller's start point to the open hand of the release frame (shoulder height, at the palm), not the waist, so it leaves the fingers."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The held controller is in front of his fingers in the clip; the flying one passes over no person and is drawn in front of the monster's cheek at contact. Nothing covers a family member.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "The Joy-Con is on screen from about 0.9 s to its exit, whole and readable in flight, and the burst and 13 are clear of every panel. The flag 'switchpad never drawn' is a naming difference: the red Joy-Con is plainly drawn. Its only edge cut is the planned exit off the top-left at 1.99 s, which is very quick (about 0.15 s after the bonk).",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.83,
+     "why": "The Joy-Con is painted and clean with no box or fringe, and no code shapes or pixel words appear. The bonk burst is a soft white-gold glow ring that looks more like a lens flare than a painted impact, but it is in the painted look.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.04,
+     "why": "At 0.04 s, under the white flash, Tom is already in the cocked pose at his home spot (his arm across Grace's face), and by 0.24 s he is about a body width forward at the strike spot: the move does not start from the standing idle and he jumps forward. At release (0.99 s) the controller appears below the hand and about twice the held size, a prop teleport. The end is clean: arm down at 3.49 s, walk home, front idle at 3.99 s.",
+     "fix": "Start on the standing idle at home and play the S to A clip after the slide forward (or slide first, then flash), and start the flying controller at the open hand at the held size (L7, L8)."
+    },
+    {
+     "id": "L13",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.83,
+     "why": "On contact there is a painted glow on the monster's cheek, the 13 beside it, and the monster's own hit video (mouth wide, eyes shut, arms flung) gives real weight from 1.99 s. The 13 touches the right edge of the glow and sits over the monster's mouth, and any shake cannot be confirmed from stills.",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "when": "2026-12-09 09:17",
+   "changed": "the arm comes down from 2.2 s while he finishes the line (a mouth-open copy of the settle), an idle tail, the Joy-Con at the clip's size and placed by the measured hand",
+   "saw": "Tom stands holding a small red Switch Joy-Con up by his head, then his arm is out empty and the Joy-Con flies in an arc to the blue fish monster, bonks its cheek for 13 and bounces off over its hat while Tom stares open-mouthed, then he walks back to the family. Tom's poses: holds controller high; empty arm reaching; walks back home.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 7,
+    "L4": 6,
+    "L5": 6,
+    "L6": 5,
+    "L7": 7,
+    "L8": 5,
+    "L9": 8,
+    "L10": 8,
+    "L11": 7,
+    "L12": 6,
+    "L13": 5
+   },
+   "lowest": 5,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L2, L5, L6, L8 under the bar two rounds running with no gain (L2 5 then 5, L5 6 then 6, L6 5 then 5, L8 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.26,
+     "why": "A stranger would say Tom threw his controller at the monster: it is clearly a red Joy-Con (stick and buttons show) and his wide-eyed O face at 1.26 hints it was an accident, but nothing shows a sword swing, so the slip reads only as a throw with a surprised face.",
+     "fix": "Make the 0.26 to 0.74 pose read as a sword pull-back (controller gripped like a hilt, held back over the shoulder, body turned) so the flight that follows reads as a slip, not an aimed throw."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.01,
+     "why": "The setup (a sword slash) never appears: from 0.26 to 0.74 Tom holds the controller up beside his ear like he is aiming a throw, so the payoff is just a thrown object hitting; the bonk itself is small, a faint white glow at the eye mostly under the 13, though there is about 0.5 s of room before he walks off.",
+     "fix": "Show the slash: a sword pull-back pose and one visible swing frame with the controller still in hand before release, so the bonk lands as the punchline of a mistake."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.01,
+     "why": "Release lands on time (controller appears at 0.94), contact at 1.72 to 1.76, the move fills 4.02 s; but the wind-up is a still hold from 0.26 to 0.74 with no pull-back motion, and Tom starts walking home at 2.51, before the line's planned end and the 3.1 settle.",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The sound is not in the frames; the mouth is the same small open O at 1.20 and 1.70, the strips show it open and closed only roughly, and by 2.51 to 2.76 Tom is already turning and walking home, so the end of the line is not said in the empty follow-through; mouth is closed from 2.76 on.",
+     "fix": "Hold the empty follow-through until the line's last word (start the walk home at about 2.9 s instead of 2.5 s)."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "At 0.00 the face is a hard knit-brow side glance that reads stern, not playful; at 0.60, still in the wind-up, it already switches to wide-eyed surprise before anything slips; from 1.0 to 2.5 the same surprised O face holds with no embarrassed change; 3.10 is a plain pleasant look. All read clearly at 951 x 648.",
+     "fix": "Give the wind-up picture a small eager smile with level brows and keep it until the release frame at 1.0 s, so the surprise starts on the slip."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 0.0,
+     "why": "I named the first pose holds controller high: the controller is held upright beside his ear with the other arm pointing at the monster, a throwing-aim stance, which does not match a sword pull-back; no frame shows a swing between 0.74 and 1.01. Limbs look natural and Tom is the same Tom in every frame.",
+     "fix": "Re-pose picture A as a sword wind-up (controller gripped like a hilt, held back behind the shoulder, torso turned away from the monster)."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The flying Joy-Con is about 30 game px long at release and about 50 px at contact (0.13 to 0.22 of Tom's height), red with the stick and four buttons readable; a holdable, slightly oversized real controller, and size is not the joke.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.01,
+     "why": "At release the game's Joy-Con appears below and in front of Tom's open hand at belly height, about 50 px under the hand with a clear gap, not leaving the hand at head height; it then travels all the way to the monster's cheek (1.76) and bounces up over the hat, and in the trio fight it lands on the Mudling's head.",
+     "fix": "Start the game Joy-Con at the open hand's position (the palm) on the release frame, at the clip's angle, then arc it from there."
+    },
+    {
+     "id": "L9",
+     "score": 8,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The held controller sits in his gripping fingers at 0.00; the flying Joy-Con is drawn in front of the people and in front of the monster's body at contact; nothing is on the wrong side.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 8,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.01,
+     "why": "The Joy-Con is on screen from 0.94 to about 2.47, whole during flight and contact, and leaves off the left edge after the bounce (the 0.33 s cut by the edge is its exit); the 13 is readable; nothing sits behind a panel.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 7,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "The Joy-Con is painted in the game's look and keeps one colour; Tom's cut-out edges are clean with no halo or box; the hit burst is a faint whitish glow at the monster's eye (orange-white in the trio) that reads more like a lens glare than a painted burst, but nothing is drawn in code.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.06,
+     "why": "At 0.06, under the white flash, Tom is already in the wind-up pose but still in the family row, and by 0.26 he stands about 150 px forward in the same pose (a jump hidden by the flash); the Joy-Con grows from about 30 to 50 px during flight; the walk home at 2.76 and the idle at 3.26 to 4.00 join cleanly.",
+     "fix": "Slide Tom forward to his strike spot over the first 0.2 s after the flash is gone (or play the wind-up in place at his row spot), so no position jump hides under the flash."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.76,
+     "why": "At contact (1.76) the Joy-Con touches the cheek but no burst and no reaction show yet; at 2.01 the monster flinches with a faint white glow at the eye that the 13 sits right on top of, so burst and number overlap and the hit feels light; no shake can be seen in the stills.",
+     "fix": "Put the painted burst on the contact point (the cheek, or the head in the trio) at full strength on the contact frame, and move the damage number clear of it."
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-09 09:27",
+   "changed": "the Joy-Con now leaves from his real hand (the 'hand' point had named the old clip's hand at belly height), he slides out of the line instead of jumping, a full-size painted burst",
+   "saw": "After a white flash Tom steps up holding a small red game controller raised by his head, thrusts it forward, it flies high through the air and bonks the big blue fish monster on the eye (13 damage, the fish winces and rears) and bounces off the top-left of the screen while Tom stands with his arm out and a surprised round mouth, then he lowers his arm and slides back home. Tom's poses: (1) controller raised high, (2) controller thrust forward, (3) open-hand surprised follow-through, (4) standing at ease.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 7,
+    "L4": 4,
+    "L5": 6,
+    "L6": 5,
+    "L7": 7,
+    "L8": 7,
+    "L9": 7,
+    "L10": 6,
+    "L11": 8,
+    "L12": 5,
+    "L13": 5
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L1, L2, L4, L5, L6, L12, L13 under the bar two rounds running with no gain (L1 6 then 6, L2 5 then 5, L4 6 then 4, L5 6 then 6, L6 5 then 5, L12 6 then 5, L13 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.24,
+     "why": "A stranger reads 'Tom throws a Switch controller at the fish and looks surprised'; the controller is clearly a red Joy-Con with its stick and buttons facing the viewer. The sword swing never reads (at 0.26 to 0.73 the controller is just held up beside his head), so the slip reads as a deliberate throw, with only his round-mouthed face hinting it was an accident.",
+     "fix": "Make the wind-up read as a sword: the controller pulled back over the shoulder with the arm cocked, then a visible slash arc before the release, so the throw reads as an accident."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.51,
+     "why": "The payoff (the bonk on the fish's eye at about 1.7 s with the 13) lands on a hit and has about 1.5 s of room after, and there is only one gag. But the setup is missing: at 0.51 Tom stands still with the controller held up by his head and his other arm pointing at the fish, not pulling back for a sword slash, so there is no 'meant to slash, it slipped' contrast for the bonk to pay off.",
+     "fix": "Replace the wind-up picture with a clear sword pull-back (controller cocked behind the shoulder, both eyes on the fish) so the swing sets up the slip."
+    },
+    {
+     "id": "L3",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.03,
+     "why": "The controller leaves his hand at full forward reach about 1.0 s, hits the fish at about 1.7 s and is off screen by about 2.4 s; the move runs 4.02 s. The follow-through is let go at about 2.5 s and he is home by 3.0 s, leaving the last second as a plain idle while only the fish recovers, and the 0 to 0.73 s wind-up is one frozen pose.",
+     "fix": ""
+    },
+    {
+     "id": "L4",
+     "score": 4,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The line sits in the right pose (empty open-hand follow-through, nothing near the mouth), and the mouth is closed by 2.76 s. But every sampled frame from 1.20 to 2.24 s (sharp 1.20 and 1.70, strip 1.24, 1.49, 1.69, 1.99, 2.24) shows the same small open oval; no closed or different mouth shape appears anywhere during the line, so the mouth does not visibly move on syllables.",
+     "fix": "Make sure the lipsync alternates the closed-mouth follow-through picture with the open oval on the syllables of the line (and ends on closed), instead of holding the open oval."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "Wind-up face at 0.00 has knit brows and eyes on the fish (focused, readable); the follow-through face at 1.20 has raised brows, wide eyes and a small round mouth, a readable surprise. But that same shocked face is held unchanged from 1.2 to about 2.4 s, so the embarrassed look for the second half of the line never appears, and at 0.60 the face is close to neutral.",
+     "fix": "Add an embarrassed face (brows up and together, a small grimace or sheepish mouth) for the second half of the line, from about 1.9 s, on the same follow-through picture."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "Same Tom throughout with natural limbs, and the open-hand follow-through at 1.20 reads as a release. My three-word names ('controller raised high', 'controller thrust forward') do not match the sheet's sword wind-up and swing: at 0.60 the wristwatch hand holds the controller up beside his head while the near arm points at the fish, and at 1.03 he holds it out at face height like showing a phone, not slashing.",
+     "fix": "Redo picture A as a sword pull-back (controller cocked behind the shoulder, elbow bent, torso turned) so the S to A and A to B clips show a slash."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "The flying Joy-Con is about a quarter to two fifths of Tom's height, about as tall as the fish's eye, and its stick, buttons and strap read clearly at 951 x 648. In his hand at 0 to 0.73 s it is a holdable controller, smaller than his head, still recognisably red with a strap.",
+     "fix": ""
+    },
+    {
+     "id": "L8",
+     "score": 7,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.49,
+     "why": "His fingers wrap the controller while he holds it (sharp 0.60); it leaves from his hand at head height, arcs up over the field (well clear of Grace) and comes down onto the fish's eye at 1.49 to 1.70, and the fish's wince starts only at 1.99, after contact. In the trio fight it lands on the top of the front mudling's head. The arc climbs higher than the lake line, which is more of a lob than a toss, but it reaches its target.",
+     "fix": ""
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 0.6,
+     "why": "The held controller sits in his grip with the fingers over it, the controller at 1.03 is in front of his hand and face, and the flying controller is drawn in front of the fish's face at contact and in front of the background in flight. Nothing covers a family member.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 1.99,
+     "why": "The controller is on screen about 1.4 s, whole in flight and at contact, and its cut at the top-left edge is its exit in flight, which is fine. The painted bonk burst the sheet names does not read: in the big fight there is no burst on the fish at 1.69 or 1.99 (only a tiny orange glint at the controller tip in sharp 1.70), and in the trio fight only a small orange glow on the mudling at 2.00.",
+     "fix": "Make the bonk burst visible at the contact point for its 0.35 s (full opacity on the contact frame, sized about 0.4 of Tom, in front of the monster, clear of the 13)."
+    },
+    {
+     "id": "L11",
+     "score": 8,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "Tom, the Joy-Con and the monsters are all painted in the same warm look, with no code-drawn shapes or pixel text, and no halo, box or fringe around Tom or the controller in the sharp stills. The 13 is in the game's storybook lettering.",
+     "fix": ""
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.03,
+     "why": "It ends on the standing idle at home, and the step forward and back are slides. But the controller pops in size at the hand-off: held in the clip at 0.60 it is about half the length of the game-drawn one that is in his hand at 1.03 and flying at 1.20, so the prop visibly grows at release. The opening is also covered by the flash with Tom already frozen in the raised pose at home, then slid forward still frozen.",
+     "fix": "Scale the game-drawn Joy-Con on the release frame to match the clip's controller (same length and angle), growing only gradually in flight if at all."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 1.7,
+     "why": "At contact the controller sits on the fish's eye, then the fish winces and rears with a clean 13 placed clear of the controller, which reads as a hit. But the painted burst is barely there (a tiny orange glint at 1.70 and nothing visible at 1.69 or 1.99 in the big fight), and a shake cannot be seen in the stills, so the contact frame has little visible weight.",
+     "fix": "Bring the painted clobber burst up to full strength on the contact frame (see L10) so the bonk has a visible pop with the shake."
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

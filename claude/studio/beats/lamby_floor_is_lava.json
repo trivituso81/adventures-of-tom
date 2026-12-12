@@ -1,0 +1,149 @@
+{
+ "move": "lamby_floor_is_lava",
+ "name": "The Floor Is Lava!",
+ "who": "rose",
+ "slot": "s3",
+ "seconds": 7.0,
+ "note": "Written by rosekf16 (card c-rosekf16) from Tom's approved keyframe brief entry (claude/studio/rose-keyframe-brief.md, The Floor Is Lava! (fil)). Rose stays home for the whole move; the game draws the lava, the cushion and the splash.",
+ "idea": "Rose yells that the floor is lava, the monsters' floor turns to bubbling lava, she hops onto a couch cushion, the lava splashes the whole row, and her cushion keeps her safe.",
+ "beat": {
+  "kind": "joke",
+  "what": "A six year old declares pretend lava and the pretend turns real for the monsters: their floor bubbles, she hops safely onto a couch cushion, and the lava splashes up under every one of them",
+  "setup_at": 0.5,
+  "payoff_at": 3.4,
+  "room": 0.8
+ },
+ "line": {
+  "text": "The floor is LAVA! Get on a cushion!",
+  "whose": "tom",
+  "at": 0.5,
+  "seconds": 2.0,
+  "pose": "A: standing, knees a little bent, leaning toward the monsters, Lamby held against her chest by the near hand, the far arm pointing straight out and down at the floor ahead of the monsters",
+  "mouth": "mouth swaps between the fil-A and fil-Aopen pictures on the syllables, ending closed",
+  "late_why": "The first half second is the move's own opening: her eyes close and Lamby comes round to her chest (bridge fil1), so the shout starts as she finishes pointing."
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.5,
+   "name": "Lamby comes round",
+   "sees": "Rose stands with her eyes shut, Lamby behind her back; Lamby comes round to her chest and her far arm points out and down at the floor ahead of the monsters.",
+   "face": "eyes closed, then wide open, excited and bossy, brows up",
+   "body": "clip"
+  },
+  {
+   "n": 2,
+   "at": 0.5,
+   "to": 2.4,
+   "name": "The floor is LAVA",
+   "sees": "She shouts the line pointing at the floor; at 1.0 s the monsters' floor turns to bubbling orange lava, spreading out from under each monster in 0.4 s.",
+   "face": "excited and bossy, mouth swapping with the shout, ending closed",
+   "body": "hold"
+  },
+  {
+   "n": 3,
+   "at": 2.4,
+   "to": 3.0,
+   "name": "The cushion and the hop",
+   "sees": "At 2.4 s a fat blue couch cushion plops down beside her feet toward the monsters; at 2.6 s she crouches and hops straight up and lands on the cushion on her toes.",
+   "face": "thrilled grin, eyes open, on the monsters",
+   "body": "clip"
+  },
+  {
+   "n": 4,
+   "at": 3.0,
+   "to": 3.4,
+   "name": "On the cushion",
+   "sees": "She stands on the cushion on her toes, looking at the monsters, the lava bubbling under them.",
+   "face": "thrilled grin, eyes open, on the monsters",
+   "body": "hold"
+  },
+  {
+   "n": 5,
+   "at": 3.4,
+   "to": 5.2,
+   "name": "Splash",
+   "sees": "At 3.4 s the lava splashes up under every monster; they hop and buzz, Toasty. At 3.6 s the cushion glows soft gold under her for 0.8 s, her shield.",
+   "face": "thrilled grin, eyes open, on the monsters",
+   "body": "hold"
+  },
+  {
+   "n": 6,
+   "at": 5.2,
+   "to": 6.4,
+   "name": "Off the cushion",
+   "sees": "She hops back down onto the grass into the pointing pose; the lava fades out from 5.2 to 6.0 s and the cushion fades by 6.4 s.",
+   "face": "excited, mouth closed",
+   "body": "clip"
+  },
+  {
+   "n": 7,
+   "at": 6.4,
+   "to": 7.0,
+   "name": "Lamby behind her back",
+   "sees": "Lamby goes behind her back and her pointing arm comes down; she stands.",
+   "face": "eyes close as she settles",
+   "body": "clip"
+  }
+ ],
+ "things": [
+  {
+   "name": "lava floor",
+   "made": "have",
+   "h": 0.34,
+   "layer": "back",
+   "from": 1.0,
+   "to": 6.0,
+   "where": "on the floor under every monster, behind everyone, centred on each monster's feet (a wide flat puddle of bright orange-red lava with round bubbles and a dark crust edge)",
+   "enters": "spreads out from the middle over 0.4 s from 1.0 s",
+   "leaves": "fades out from 5.2 to 6.0 s"
+  },
+  {
+   "name": "couch cushion",
+   "made": "have",
+   "h": 0.36,
+   "layer": "back",
+   "from": 2.4,
+   "to": 6.4,
+   "where": "on the grass at Rose's feet, toward the monsters, behind her; she stands on its top",
+   "enters": "plops down at 2.4 s",
+   "leaves": "fades out ending at 6.4 s"
+  },
+  {
+   "name": "lava splash",
+   "made": "have",
+   "h": 0.5,
+   "layer": "front",
+   "from": 3.4,
+   "to": 4.4,
+   "where": "bursting up from the floor under each monster, clear of the damage number",
+   "enters": "bursts up at 3.4 s",
+   "leaves": "fades by 4.4 s"
+  }
+ ],
+ "polish": [
+  {
+   "at": 1.0,
+   "do": "shake",
+   "why": "a small rumble as the floor turns to lava"
+  },
+  {
+   "at": 3.4,
+   "do": "shake",
+   "why": "a short jolt on the hit"
+  },
+  {
+   "at": 3.4,
+   "do": "beat",
+   "why": "a 70 ms hold on the hit frame (the freeze); never while the line is spoken, which has ended by 2.5 s"
+  }
+ ],
+ "paid": [
+  {
+   "what": "the two bridge videos, the two Bria video mattes and the six Bria still cut-outs (lava floor, couch cushion and lava splash among them), all already made and logged in claude/studio/fal-spend.json",
+   "est": 0.34
+  }
+ ],
+ "status": "draft"
+}

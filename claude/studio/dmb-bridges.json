@@ -1,0 +1,212 @@
+{
+ "move": "deedee_makes_it_better",
+ "move_code": "dmb",
+ "name": "Deedee Makes It Better",
+ "who": "deedee",
+ "vibe": "deedee_nurse (Registered Nut)",
+ "slot": "skill1",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Bridges 1 and 3 PASS (t1, kept). Bridge 2 single hop RETIRED after t1 and t2 both failed. Middle keyframe dmb-M.png added (Tom's Gemini picture, prepped free). Two half-bridges 2a (A to M) and 2b (M to B) made once each, raw, for Tom's QA. No Bria. Total $0.4416.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum. Windows are 0.5, 0.65 and 0.6 s, so each clip is sped in the game (parts[].speed, free; 1.84x, 1.42x, 1.53x, none above 2.3x). fal says output can run up to about 0.7 s longer than asked."
+ },
+ "words_rule": "Position words only (near hand, far hand, the hand on the side of her badge): no left or right in any prompt. Physical motion words only, no emotion metaphors. Checked by regex when this file was written.",
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "feet_row": 1097,
+  "top": 337,
+  "height": 761,
+  "feet_x_centre_measured": 360.0,
+  "brief_value": 359.5
+ },
+ "keyframes": {
+  "dmb-A": "art/raw/keyframes/deedee-registered-nut/dmb-A.png",
+  "dmb-Aopen": "art/raw/keyframes/deedee-registered-nut/dmb-Aopen.png (mouth-only twin of dmb-A)",
+  "dmb-B": "art/raw/keyframes/deedee-registered-nut/dmb-B.png",
+  "dmb-prop-bandage": "art/raw/keyframes/deedee-registered-nut/dmb-prop-bandage.png"
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "paid_bridges": 3,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost (count 3), confidence exact: 0.92 s x $0.08 per second at 768P",
+  "suggested_cap_usd": 0.23,
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each); earlier bridges billed the asked 0.92 s",
+  "log_each_with": "python3 tools/polish/spend.py add deedee_makes_it_better 0.0736 \"bridge dmbN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "quote": {
+  "bridges_usd": 0.2208,
+  "bria_v3_video_mattes_usd": 0.39,
+  "bria_detail": "3 clips at about $0.13 each (0.92 s at the ledger rate of $0.14 per second, as ordered). fal's list rate for bria/video/background-removal/v3 is $0.05 per second: about $0.046 each, $0.1375 in all.",
+  "headline_total_usd": 0.61,
+  "headline_basis": "$0.2208 bridges + about $0.39 mattes at the ledger rate",
+  "list_rate_total_usd": 0.3583,
+  "move_total_after": "dmb is at $0.00 in the ledger now; $0.22 after the bridges; about $0.61 after mattes. No $2 alert at any step.",
+  "go_structure": "GO covers the three H3 Max bridges only (cap $0.23). The Bria matte is a separate GO after Tom has looked at the raw clips."
+ },
+ "bridges": [
+  {
+   "name": "dmb1-idle-A",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-A.png",
+   "out": "art/raw/clips/dmb-bridge1-idle-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both arms hanging at her sides. Both hands rise from her sides and settle firmly onto her hips as her chin tucks slightly. Her eyes stay open on the camera. The motion ends with both hands on her hips, held still.",
+   "plays": "played once at its window (0.92 s clip sped 1.84x); the game holds dmb-A 0.5 s onward for the line (mouth swap dmb-A and dmb-Aopen)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both arms hanging at her sides. Both hands rise from her sides and settle firmly onto her hips as her chin tucks slightly. Her eyes stay open on the camera. The motion ends with both hands on her hips, held still.",
+    "image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-A.png>"
+   },
+   "request_id": "01a26816-0a4c-7f60-b110-49117dc6bf90",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/qVan8chbwL6qbrKHMfyDK_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
+  },
+  {
+   "name": "dmb2-A-B",
+   "window_s": [
+    2.7,
+    3.35
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-B.png",
+   "out": "art/raw/clips/dmb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both hands on her hips. The hand on the side of her badge lifts off her hip toward her lips, touches its palm to her lips in a brief kiss, then settles flat and palm-up directly beneath her chin as her lips push forward gently and her chin lifts slightly. The far hand stays on her hip. Her eyes stay open and look over her palm. The motion ends with the palm held flat beneath her chin.",
+   "plays": "played once at its window (0.92 s clip sped about 1.42x); the bandage leaves the palm at 3.35 s, drawn by the game from dmb-prop-bandage",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with both hands on her hips. The hand on the side of her badge lifts off her hip toward her lips, touches its palm to her lips in a brief kiss, then settles flat and palm-up directly beneath her chin as her lips push forward gently and her chin lifts slightly. The far hand stays on her hip. Her eyes stay open and look over her palm. The motion ends with the palm held flat beneath her chin.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-B.png>"
+   },
+   "request_id": "01a26816-0a4c-73b0-a8f1-b4c3dab5a2ad",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/ZO-Oxe88pqFFvoac7dfDh_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736",
+   "t1_result": "FAIL (Tom 12-11 18:42): near hand flattens over mouth and nose base, frames 5 to 13 (0.33 s)",
+   "t2": {
+    "out": "art/raw/clips/dmb-bridge2-A-B-t2.mp4",
+    "request_id": "01a26821-660d-79a3-9404-ff90fe9a5b66",
+    "fal_url": "https://v3b.fal.media/files/b/0ab6120f/S_yjxn0f4UMFiLddsNHe6_minimax-h3.mp4",
+    "change": "prompt only (Tom-supplied revised physical-motion prompt); same seed 1, same first and last frames, expansion off",
+    "prompt": "In one continuous fluid motion with no pause, her near hand on the side of her SCHOOL NURSE badge lifts off her hip with the open palm angled upward, rises smoothly to touch the flat upturned palm briefly against her forward-puckering lips for a single quick instant without covering her nose or holding over her mouth, and immediately lowers to rest completely flat and horizontal palm-up directly beneath her chin while her lips hold their soft forward pucker and her eyes glance slightly upward over her palm. Her far hand on the side of her pocket with two pens stays firmly planted on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+    "cost_usd": 0.0736,
+    "result": "FAIL by my look (see dmb-bridges-qa.md): hand over mouth frames 7 to 16 (0.42 s), eyes closed frames 5 to 16"
+   },
+   "status": "RETIRED: t1 and t2 both failed (hand flat over mouth and nose). Files kept for reference."
+  },
+  {
+   "name": "dmb3-B-idle",
+   "window_s": [
+    4.4,
+    5.0
+   ],
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-B.png",
+   "last": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+   "out": "art/raw/clips/dmb-bridge3-B-idle-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with one palm held flat beneath her chin, the other hand on her hip and her lips pushed forward. Both arms lower smoothly from her chin and hip to hang relaxed at her sides, and her lips return to a soft closed smile. Her eyes stay open on the camera. The motion ends standing with both arms hanging at her sides.",
+   "plays": "played once at its window (0.92 s clip sped about 1.53x), ending on her standing idle",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A woman in her seventies with a chin-length light-brown bob, an open white lab coat over dark slate-blue scrubs, a burgundy stethoscope around her neck, a white badge on the near lapel and gold hoop earrings. She starts standing with one palm held flat beneath her chin, the other hand on her hip and her lips pushed forward. Both arms lower smoothly from her chin and hip to hang relaxed at her sides, and her lips return to a soft closed smile. Her eyes stay open on the camera. The motion ends standing with both arms hanging at her sides.",
+    "image_url": "<upload of art/raw/keyframes/deedee-registered-nut/dmb-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-deedee-nurse-idle-grey.png>"
+   },
+   "request_id": "01a26816-0a4d-7531-bc99-35bbf3ddd682",
+   "fal_url": "https://v3b.fal.media/files/b/0ab611c4/OikR9AVTiPsSKTKguT_rk_minimax-h3.mp4",
+   "made": "try 1, 22 frames at 24 fps (0.917 s), 768 x 1344, billed 0.92 s x $0.08 = $0.0736"
+  },
+  {
+   "name": "dmb2a-A-M",
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-A.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+   "out": "art/raw/clips/dmb-bridge2a-A-M-t1.mp4",
+   "target_on_screen_s": 0.35,
+   "request_id": "01a2682d-69d3-7231-a809-a3936680b378",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6125d/ny16V-I8SXpSdPNYjEtU2_minimax-h3.mp4",
+   "cost_usd": 0.0736,
+   "prompt": "Her near hand on the side of her SCHOOL NURSE badge lifts smoothly off her hip up toward her mouth with the palm open and angled toward her chin, stopping just beneath her puckering lips without ever covering her nose or mouth while her eyes stay wide open. Her far hand on the two-pens pocket side stays firmly on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "<dmb-A.png upload>",
+    "end_image_url": "<dmb-M.png upload>"
+   }
+  },
+  {
+   "name": "dmb2b-M-B",
+   "first": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+   "last": "art/raw/keyframes/deedee-registered-nut/dmb-B.png",
+   "out": "art/raw/clips/dmb-bridge2b-M-B-t1.mp4",
+   "target_on_screen_s": 0.3,
+   "request_id": "01a2682d-69d4-7651-8e22-bf58ab7548e3",
+   "fal_url": "https://v3b.fal.media/files/b/0ab6125d/VUphnQWMCm5B4Bqtxl7-V_minimax-h3.mp4",
+   "cost_usd": 0.0736,
+   "prompt": "Her raised near hand on the side of her SCHOOL NURSE badge lowers smoothly from just beneath her puckered lips to rest completely flat and horizontal palm-up under her chin, fingers pointing forward in the direction she is facing, while her lips hold their soft forward pucker and her open eyes glance slightly upward over her palm. Her far hand on the two-pens pocket side stays firmly on her hip, and her body, feet, coat, stethoscope, and badge stay steady in place.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "image_url": "<dmb-M.png upload>",
+    "end_image_url": "<dmb-B.png upload>"
+   }
+  }
+ ],
+ "timeline": {
+  "line": {
+   "text": "Registered nut, reporting. Let me see that.",
+   "start_s": 0.5,
+   "length_s": 2.1,
+   "starred": true,
+   "play": "swap dmb-A.png and dmb-Aopen.png"
+  },
+  "prop": {
+   "image": "dmb-prop-bandage.png",
+   "leaves_palm_s": 3.35,
+   "arrives_s": 4.2,
+   "lands_on": "the chosen family member's arm or shoulder, never over the face",
+   "lands_for_s": 0.6,
+   "then": "heal glow and cleared debuffs (All Better when something cleared), then fades",
+   "arc": "high, above everyone's heads"
+  }
+ },
+ "after_bridges": "Tom's visual QA on the three raw clips, then a Bria matte GO, then matte, bake and wire.",
+ "spent": {
+  "usd": 0.4416,
+  "rows": 6,
+  "note": "t1 bridges 0.2208, bridge 2 t2 0.0736, 2a and 2b 0.1472; ledger rows are rounded to cents per row"
+ },
+ "keyframe_M": {
+  "file": "art/raw/keyframes/deedee-registered-nut/dmb-M.png",
+  "raw": "art/raw/keyframes/deedee-registered-nut/dmb-M-raw.jpeg",
+  "prep": "tools/polish/dmb_prep_m.py: same 0.7542 scale about the feet then shift dx +14, dy -110 (as dmb-A and dmb-B); feet row 1097, feet x 360.0, piccheck PASS (feet row 1096 as A and B)",
+  "cdn": "https://v3b.fal.media/files/b/0ab6125c/GQyoXICV_B25-_F4GU9VB_dmb-M.png"
+ }
+}

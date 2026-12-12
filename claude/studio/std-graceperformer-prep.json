@@ -1,0 +1,337 @@
+{
+ "anchor": "art/raw/stage/studio-grace-performer-idle-grey.png",
+ "anchor_metrics": {
+  "top": 344,
+  "bottom": 1095,
+  "left": 251,
+  "right": 568,
+  "height": 752,
+  "feet_x": 369.5,
+  "centroid_x": 389.7
+ },
+ "frames": {
+  "grd": {
+   "raw_metrics": {
+    "top": 326,
+    "bottom": 1083,
+    "left": 217,
+    "right": 564,
+    "height": 758,
+    "feet_x": 354.5,
+    "centroid_x": 377.6
+   },
+   "shift": {
+    "dx": 15,
+    "dy": 12
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 338,
+    "bottom": 1095,
+    "left": 232,
+    "right": 579,
+    "height": 758,
+    "feet_x": 369.5,
+    "centroid_x": 392.6
+   },
+   "height_vs_anchor": 1.008
+  },
+  "hit": {
+   "raw_metrics": {
+    "top": 336,
+    "bottom": 1086,
+    "left": 106,
+    "right": 648,
+    "height": 751,
+    "feet_x": 348.0,
+    "centroid_x": 389.6
+   },
+   "shift": {
+    "dx": 22,
+    "dy": 9
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 345,
+    "bottom": 1095,
+    "left": 128,
+    "right": 670,
+    "height": 751,
+    "feet_x": 370.0,
+    "centroid_x": 411.6
+   },
+   "height_vs_anchor": 0.999
+  },
+  "ddg": {
+   "raw_metrics": {
+    "top": 331,
+    "bottom": 1086,
+    "left": 117,
+    "right": 625,
+    "height": 756,
+    "feet_x": 304.5,
+    "centroid_x": 399.9
+   },
+   "shift": {
+    "dx": 65,
+    "dy": 9
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 340,
+    "bottom": 1095,
+    "left": 182,
+    "right": 690,
+    "height": 756,
+    "feet_x": 369.5,
+    "centroid_x": 464.9
+   },
+   "height_vs_anchor": 1.005
+  },
+  "koa": {
+   "raw_metrics": {
+    "top": 405,
+    "bottom": 1087,
+    "left": 194,
+    "right": 529,
+    "height": 683,
+    "feet_x": 365.0,
+    "centroid_x": 355.0
+   },
+   "shift": {
+    "dx": 35,
+    "dy": 8
+   },
+   "rule": "ground: lowest point to the anchor feet row, body centroid x to the anchor",
+   "metrics": {
+    "top": 413,
+    "bottom": 1095,
+    "left": 229,
+    "right": 564,
+    "height": 683,
+    "feet_x": 400.0,
+    "centroid_x": 390.0
+   },
+   "height_vs_anchor": 0.908
+  },
+  "kob": {
+   "raw_metrics": {
+    "top": 362,
+    "bottom": 971,
+    "left": 87,
+    "right": 619,
+    "height": 610,
+    "feet_x": 324.5,
+    "centroid_x": 409.8
+   },
+   "shift": {
+    "dx": -20,
+    "dy": 124
+   },
+   "rule": "ground: lowest point to the anchor feet row, body centroid x to the anchor",
+   "metrics": {
+    "top": 486,
+    "bottom": 1095,
+    "left": 67,
+    "right": 599,
+    "height": 610,
+    "feet_x": 304.5,
+    "centroid_x": 389.8
+   },
+   "height_vs_anchor": 0.811
+  },
+  "vic": {
+   "raw_metrics": {
+    "top": 325,
+    "bottom": 1087,
+    "left": 169,
+    "right": 564,
+    "height": 763,
+    "feet_x": 362.5,
+    "centroid_x": 377.0
+   },
+   "shift": {
+    "dx": 7,
+    "dy": 8
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 333,
+    "bottom": 1095,
+    "left": 176,
+    "right": 571,
+    "height": 763,
+    "feet_x": 369.5,
+    "centroid_x": 384.0
+   },
+   "height_vs_anchor": 1.015
+  },
+  "lvl": {
+   "raw_metrics": {
+    "top": 325,
+    "bottom": 1087,
+    "left": 211,
+    "right": 564,
+    "height": 763,
+    "feet_x": 400.0,
+    "centroid_x": 377.5
+   },
+   "shift": {
+    "dx": -30,
+    "dy": 8
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 333,
+    "bottom": 1095,
+    "left": 181,
+    "right": 534,
+    "height": 763,
+    "feet_x": 370.0,
+    "centroid_x": 347.5
+   },
+   "height_vs_anchor": 1.015
+  },
+  "runa": {
+   "raw_metrics": {
+    "top": 317,
+    "bottom": 1060,
+    "left": 149,
+    "right": 578,
+    "height": 744,
+    "feet_x": 368.5,
+    "centroid_x": 366.3
+   },
+   "shift": {
+    "dx": 16,
+    "dy": 0
+   },
+   "rule": "run: airborne as drawn, no vertical shift; same x shift for runa and runb",
+   "metrics": {
+    "top": 317,
+    "bottom": 1060,
+    "left": 165,
+    "right": 594,
+    "height": 744,
+    "feet_x": 384.5,
+    "centroid_x": 382.3
+   },
+   "height_vs_anchor": 0.989
+  },
+  "runb": {
+   "raw_metrics": {
+    "top": 325,
+    "bottom": 1084,
+    "left": 206,
+    "right": 571,
+    "height": 760,
+    "feet_x": 463.0,
+    "centroid_x": 380.8
+   },
+   "shift": {
+    "dx": 16,
+    "dy": 0
+   },
+   "rule": "run: airborne as drawn, no vertical shift; same x shift for runa and runb",
+   "metrics": {
+    "top": 325,
+    "bottom": 1084,
+    "left": 222,
+    "right": 587,
+    "height": 760,
+    "feet_x": 479.0,
+    "centroid_x": 396.8
+   },
+   "height_vs_anchor": 1.011
+  },
+  "giv": {
+   "raw_metrics": {
+    "top": 325,
+    "bottom": 1086,
+    "left": 142,
+    "right": 564,
+    "height": 762,
+    "feet_x": 362.5,
+    "centroid_x": 379.2
+   },
+   "shift": {
+    "dx": 7,
+    "dy": 9
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 334,
+    "bottom": 1095,
+    "left": 149,
+    "right": 571,
+    "height": 762,
+    "feet_x": 369.5,
+    "centroid_x": 386.2
+   },
+   "height_vs_anchor": 1.013
+  },
+  "cst": {
+   "raw_metrics": {
+    "top": 325,
+    "bottom": 1086,
+    "left": 99,
+    "right": 564,
+    "height": 762,
+    "feet_x": 357.0,
+    "centroid_x": 365.8
+   },
+   "shift": {
+    "dx": 12,
+    "dy": 9
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 334,
+    "bottom": 1095,
+    "left": 111,
+    "right": 576,
+    "height": 762,
+    "feet_x": 369.0,
+    "centroid_x": 377.8
+   },
+   "height_vs_anchor": 1.013
+  },
+  "trd": {
+   "raw_metrics": {
+    "top": 329,
+    "bottom": 1087,
+    "left": 214,
+    "right": 512,
+    "height": 759,
+    "feet_x": 361.5,
+    "centroid_x": 361.0
+   },
+   "shift": {
+    "dx": 8,
+    "dy": 8
+   },
+   "rule": "stand: feet row and feet x-centre to the anchor",
+   "metrics": {
+    "top": 337,
+    "bottom": 1095,
+    "left": 222,
+    "right": 520,
+    "height": 759,
+    "feet_x": 369.5,
+    "centroid_x": 369.0
+   },
+   "height_vs_anchor": 1.009
+  }
+ },
+ "flags": [],
+ "run_loop": {
+  "centroid_x_runa": 382.3,
+  "centroid_x_runb": 396.8,
+  "top_runa": 317,
+  "top_runb": 325,
+  "bottom_runa": 1060,
+  "bottom_runb": 1084,
+  "height_runa": 744,
+  "height_runb": 760
+ }
+}

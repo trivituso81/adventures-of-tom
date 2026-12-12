@@ -1,0 +1,238 @@
+{
+ "bar": 7,
+ "saw": "A girl in a pink top holds a small orange cube at her chest, then punches her arm out toward the big blue fish monster, and a burst with the word CRUNCH! and the number 18 appears on its belly; the monster flings its lure, wails with its mouth open, droops, and recovers while the girl lowers her arm and the screen idles for about three more seconds. Grace's poses: standing holding cube, arm punched forward, eyes-closed smile.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 1.01,
+   "why": "A stranger sees a girl with her arm out and a burst with CRUNCH! and 18 on the monster, so it reads as a punch or a magic hit, but the orange cube is a tiny blob in her fist (about 25 px) and never visibly leaves her hand, so nobody can say 'sugar cube pop' from the picture.",
+   "fix": "Make the cube large enough to read in her hand and show it flying to the monster before the burst."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 1.99,
+   "why": "The payoff is clear: CRUNCH! and 18 land on the belly and the monster then wails with eyes shut and mouth wide open at 1.99, which gives it room. The setup is weak: Grace simply stands with the cube from 0.49 to 0.99 and her face does not change on the hit or after it, so there is one beat and no joke built around it.",
+   "fix": "Add a readable setup beat (cube raised and shown to the monster) and a reaction from Grace after the hit (a proud grin) so the monster's wail has something to answer."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 4.49,
+   "why": "The action is finished by about 3.5 s; from 3.99 to 6.99 s the frames are the idle pose with nothing moving but a smile at 5.49 to 5.99, so the 7.02 s length is mostly filler. The burst on the monster is already on screen at 1.01 while the arm only started to extend at 0.99, so the thing does not wait for the body to drive it.",
+   "fix": "Start the burst only when the cube reaches the monster (about 0.25 s after the arm is out) and stretch the setup, flight and reaction across the full 7 s so the last 3 s are not idle."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-sharp-1.jpg",
+   "second": 0.99,
+   "why": "No line can be judged: Grace's mouth is closed in every frame of the strips and stills, and no mouth swap or sign of speech appears before, during or after the throw.",
+   "fix": "If the move has a spoken line, show the mouth moving from its first word in the setup pose and ending closed; otherwise record that the move has no line."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 1.06,
+   "why": "Grace's face is a set frown with narrowed eyes and brows pulled down, readable at 951 x 648 but it is the same in every pose from 0.99 to 2.49, with no change when the hit lands; the only other face is a closed-eyes smile at 5.49 to 5.99 that has no cause on screen.",
+   "fix": "Give the hit a face change (brows up, big grin) after the burst and place the closed-eyes smile right after the hit instead of 4 s later."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 1.27,
+   "why": "The punch pose (arm straight toward the monster, back leg braced, other fist tucked) reads as a throw and her limbs are natural and the same Grace as in the standing frames; but the wind-up before it is just the standing pose with the cube at her chest, so there is no pull-back to make it feel thrown.",
+   "fix": "Add a clear wind-up (arm drawn back, torso turned) 0.3 s before the arm shoots out."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 1.27,
+   "why": "The sugar cube the move is named for is an orange blob about 25 px wide in her fist, roughly 15 percent of Grace's height, and the sparkle at 0.99 is as small; only the burst on the monster (141 px, 0.84 of her height) is large.",
+   "fix": "Draw the cube at least 0.3 of her height (about 50 px) in her hand and in flight."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 1.01,
+   "why": "At 1.01 the burst is already on the monster's belly while a small ring still sits at Grace's fist, and at 1.27 and 1.29 the cube is still in her hand with the burst on the monster, so the cube never travels from her to the monster across the roughly 600 px between them.",
+   "fix": "Fly the cube from her hand to the monster's belly over about 0.25 s and show the burst only at contact."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 7,
+   "frame": "951x648-big-sharp-5.jpg",
+   "second": 1.29,
+   "why": "The cube is drawn in front of Grace's fist and she stands in front of Tom with her arm clear of his body, so the layering is right; the cube is too small to show that it covers the hand.",
+   "fix": ""
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 1.27,
+   "why": "The facts show the cube and burst picture on screen only 0.69 s and the painted impact about 0.3 s, under the one second a prop should stay; CRUNCH! and 18 last longer and sit clear of the panels and screen edges, with nothing hidden behind the cards.",
+   "fix": "Hold the burst picture on the monster for at least 1 s with a fade out."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 7,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 1.27,
+   "why": "The burst, the CRUNCH! lettering and the 18 are painted storybook pictures in the same warm look as the scene, with no pixel text; small faults are the monster's body edge looking stair-stepped in the 1.29 frame and the crunch word touching the hat at 1.01.",
+   "fix": ""
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-1.jpg",
+   "second": 0.49,
+   "why": "The move starts and ends on the idle pose and the monster eases back (lure at its hand at 2.99, on its belly at 3.49) with no snaps, but Grace has no cube in her hand at 0.03 and a cube at her chest at 0.49, so it appears between frames, and the monster jumps from idle to squashed in a frame at 1.49.",
+   "fix": "Have the cube in her hand from the first frame, and give the monster one in-between frame between idle and the squash."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 7,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 1.06,
+   "why": "The hit has weight: a painted burst on the belly, the number 18 beside it, CRUNCH! lettering, the background shifting between frames (camera push) and the monster squashing then wailing, all on the frame of contact; the burst is short and the 18 overlaps the monster's open mouth.",
+   "fix": ""
+  }
+ ]
+}

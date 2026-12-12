@@ -1,0 +1,149 @@
+{
+ "move": "triple_threat_encore_finale",
+ "move_code": "tte",
+ "name": "Triple-Threat Encore Finale",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "capstone",
+ "length_s": 10.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "raw bridges run 2026-12-11: bridges 1, 2 and 4 pass; bridge 3 retried once (prompt-only). Matting not started; waits on the matting GO.",
+ "blockers": [],
+ "warnings": [
+  "tte-A is 762 px tall against the anchor 752 px (10 px taller, from the Gemini picture). Shifts were approved as measured, so the height was not corrected. Bridge 1 ends on tte-A, so it grows the figure by 10 px; say if you want tte-A rescaled.",
+  "tte-B reads its lowest foot row at 1096 (anchor 1095); piccheck still passes it.",
+  "The brief names the hem of a t-shirt for tte-C, but the outfit in the pictures is a purple leotard and black shorts with no t-shirt. The prompt puts both hands at the hips, as the picture shows.",
+  "The two props are not expected to stand on the feet row, so piccheck reports their feet check as FAIL; their ghost and background checks PASS.",
+  "Bridge 4 ends on gpf-idle, the standing anchor itself, so the move returns to its idle picture exactly.",
+  "Price: fal estimate_cost gives $0.0736 per bridge (0.92 s x $0.08 at 768P). get_pricing lists $0.05 per second for the same endpoint; the estimate is the billing formula, so the quote uses $0.08.",
+  "Bridge 3 was retried once (prompt-only, 2026-12-11) after the first run drifted; the retry is the kept clip. The retry rises out of the lunge around frames 5 to 10 and its knee dip is shallower than tte-C."
+ ],
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "durations_s": {
+   "tte1-stand-A": 0.92,
+   "tte2-leap-B": 0.92,
+   "tte3-curtsy-C": 0.92,
+   "tte4-standing": 0.92
+  },
+  "duration_note": "0.92 s is the model minimum; every bridge is requested at 0.92 s and the game speeds it to its window."
+ },
+ "price": {
+  "per_bridge_usd": {
+   "tte1-stand-A": 0.0736,
+   "tte2-leap-B": 0.0736,
+   "tte3-curtsy-C": 0.0736,
+   "tte4-standing": 0.0736
+  },
+  "total_usd": 0.2944,
+  "source": "fal estimate_cost, exact, 2026-12-11"
+ },
+ "spent_usd": 0.368,
+ "keyframes": {
+  "tte-A": "art/raw/keyframes/grace-stage-performer/tte-A.png",
+  "tte-Aopen": "art/raw/keyframes/grace-stage-performer/tte-Aopen.png",
+  "tte-B": "art/raw/keyframes/grace-stage-performer/tte-B.png",
+  "tte-C": "art/raw/keyframes/grace-stage-performer/tte-C.png",
+  "tte-prop-curtain": "art/raw/keyframes/grace-stage-performer/tte-prop-curtain.png",
+  "tte-prop-rose": "art/raw/keyframes/grace-stage-performer/tte-prop-rose.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png"
+ },
+ "props_reused": [
+  "art/raw/keyframes/grace-stage-performer/srb-prop-spotlight.png"
+ ],
+ "standing_endpoint": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+ "bridges": [
+  {
+   "name": "tte1-stand-A",
+   "window_s": [
+    0.6,
+    1.2
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/tte-A.png",
+   "out": "art/raw/clips/tte-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her far arm rises and stretches out to shoulder height, palm up. Her bangle hand comes up and presses flat against her chest. Her feet stay planted in place. Her mouth stays closed. The motion ends held still in that pose.",
+   "plays": "played once at its window; the game speeds it to fit.",
+   "speed_note": "0.92 s clip into 0.6 s = 1.53x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. Her far arm rises and stretches out to shoulder height, palm up. Her bangle hand comes up and presses flat against her chest. Her feet stay planted in place. Her mouth stays closed. The motion ends held still in that pose."
+   },
+   "estimate_usd": 0.0736
+  },
+  {
+   "name": "tte2-leap-B",
+   "window_s": [
+    3.4,
+    4.2
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/tte-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/tte-B.png",
+   "out": "art/raw/clips/tte-bridge2-leap-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts standing tall with her far arm stretched out at shoulder height and her bangle hand flat on her chest. She springs up in one big leap, both legs split apart in the air and both arms flung out to shoulder height. She lands in a deep lunge on the same spot, front knee bent and back leg long, both arms wide. Her feet stay inside the frame. Her mouth stays closed. The motion ends held still in the lunge.",
+   "plays": "played once at its window; the game speeds it to fit.",
+   "speed_note": "0.92 s clip into 0.8 s = 1.15x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts standing tall with her far arm stretched out at shoulder height and her bangle hand flat on her chest. She springs up in one big leap, both legs split apart in the air and both arms flung out to shoulder height. She lands in a deep lunge on the same spot, front knee bent and back leg long, both arms wide. Her feet stay inside the frame. Her mouth stays closed. The motion ends held still in the lunge."
+   },
+   "estimate_usd": 0.0736
+  },
+  {
+   "name": "tte3-curtsy-C",
+   "window_s": [
+    5.6,
+    6.4
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/tte-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/tte-C.png",
+   "out": "art/raw/clips/tte-bridge3-curtsy-C-t1.mp4",
+   "prompt": "Locked static camera on a flat mid-grey background. From a deep lunge with both arms outstretched at shoulder height, the girl smoothly draws her extended back foot in and crosses it neatly behind her front foot while keeping both knees softly bent in a curtsy. Simultaneously, both outstretched arms lower in one direct, steady downward arc from shoulder height to hip height with palms facing down, and her head dips gently forward as she settles completely still into the final curtsy pose. No extra arm waving, no camera motion, no background change.",
+   "plays": "retry 2026-12-11 (prompt-only): request 01a266bb-a7cd-79d2-8f99-0f7485fb77c0; first try (request 01a266b9-6f9b-7a02-9a41-d0f69c962068) replaced, arms wandered.",
+   "speed_note": "0.92 s clip into 0.8 s = 1.15x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked static camera on a flat mid-grey background. From a deep lunge with both arms outstretched at shoulder height, the girl smoothly draws her extended back foot in and crosses it neatly behind her front foot while keeping both knees softly bent in a curtsy. Simultaneously, both outstretched arms lower in one direct, steady downward arc from shoulder height to hip height with palms facing down, and her head dips gently forward as she settles completely still into the final curtsy pose. No extra arm waving, no camera motion, no background change."
+   },
+   "estimate_usd": 0.0736
+  },
+  {
+   "name": "tte4-standing",
+   "window_s": [
+    8.4,
+    9.2
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/tte-C.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/tte-bridge4-standing-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts in a curtsy with one foot crossed behind the other, both knees bent and both hands at her hips. She straightens up onto both feet. Her arms come down to hang at her sides. Her feet stay planted in place. Her mouth stays closed. The motion ends held still in that pose.",
+   "plays": "played once at its window; the game speeds it to fit.",
+   "speed_note": "0.92 s clip into 0.8 s = 1.15x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard with a swirl pattern and black shorts with black ballet slippers and a high ponytail. She starts in a curtsy with one foot crossed behind the other, both knees bent and both hands at her hips. She straightens up onto both feet. Her arms come down to hang at her sides. Her feet stay planted in place. Her mouth stays closed. The motion ends held still in that pose."
+   },
+   "estimate_usd": 0.0736
+  }
+ ],
+ "after_bridges": "Tom GO on t-ttebridge-go, then the four bridges are run one pass each; the result goes to the next card."
+}

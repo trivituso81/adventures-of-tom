@@ -1,0 +1,246 @@
+{
+ "move": "grand_jete_spotlight_finale",
+ "name": "Triple-Threat Encore Finale",
+ "who": "grace",
+ "slot": "cap",
+ "seconds": 10.0,
+ "note": "Written by polish round 4 (card c-ttepolish4, 2026-12-11) from Tom's keyframe brief (claude/studio/grace-keyframe-brief.md) and the round 3 critic's lines L1, L2, L4, L8, L13, L14. Round 5 (card c-ttepolish5): the line is approved by Tom as final; the curtsy beat is a crossed-leg stance because the tte-C picture is that stance (the brief's crossed-foot curtsy is not in the pictures; a new picture needs Tom's go). Seconds are screen seconds: the 1.5 s banner comes first, then this 10.0 s.",
+ "idea": "A showgirl leaps across the stage to lunge at a fish monster that flashes 41, then settles on open floor as roses fall at her feet.",
+ "beat": {
+  "kind": "epic",
+  "what": "an empty-handed leap across the field to a lunge that hits the monster, then a stance on open floor with roses raining down at her feet",
+  "setup_at": 3.4,
+  "payoff_at": 4.2,
+  "room": 0.6
+ },
+ "line": {
+  "text": "And now... my FINALE!",
+  "whose": "tom",
+  "at": 1.3,
+  "seconds": 1.8,
+  "pose": "holds the first pose, one arm out, the other on her hip",
+  "mouth": "two stills alternate, closed then open, ending closed",
+  "late_why": "the first pose settles from 0.6 to 1.2 s before she speaks"
+ },
+ "beats": [
+  {
+   "n": 1,
+   "at": 0.0,
+   "to": 0.6,
+   "name": "Curtains part",
+   "sees": "The curtains swing open and the spotlight finds her, standing on her spot with her chin up.",
+   "body": "hold",
+   "face": "a bright ready smile, eyes on the crowd"
+  },
+  {
+   "n": 2,
+   "at": 0.6,
+   "to": 1.2,
+   "name": "Stand to the first pose",
+   "sees": "She sweeps one arm out wide and brings the other to her hip.",
+   "body": "clip",
+   "face": "a proud grin, eyes forward"
+  },
+  {
+   "n": 3,
+   "at": 1.2,
+   "to": 1.5,
+   "name": "The line starts",
+   "sees": "She holds the pose and starts the line; the mouth is closed on the first still.",
+   "body": "hold",
+   "face": "a big confident grin, the mouth closed"
+  },
+  {
+   "n": 4,
+   "at": 1.5,
+   "to": 2.0,
+   "name": "Mouth opens",
+   "sees": "The mouth alternates to the open still as the line goes on, eyes forward.",
+   "body": "hold",
+   "face": "a big confident grin, the mouth opening"
+  },
+  {
+   "n": 5,
+   "at": 2.0,
+   "to": 2.5,
+   "name": "Mouth open",
+   "sees": "The open-mouth still holds through the middle of the line, eyes forward.",
+   "body": "hold",
+   "face": "a big confident grin, the mouth open mid-word"
+  },
+  {
+   "n": 6,
+   "at": 2.5,
+   "to": 3.0,
+   "name": "Mouth closes",
+   "sees": "The mouth closes again on the last syllables, eyes lifting to the monster.",
+   "body": "hold",
+   "face": "a big confident grin, the mouth closing"
+  },
+  {
+   "n": 7,
+   "at": 3.0,
+   "to": 3.4,
+   "name": "Eyes lock",
+   "sees": "The line ends and her eyes lock on the monster as she crouches for the leap.",
+   "body": "hold",
+   "face": "eyes fixed on the monster, a set mouth"
+  },
+  {
+   "n": 8,
+   "at": 3.4,
+   "to": 4.2,
+   "name": "Leap across the field",
+   "sees": "She leaps off her spot in a parabola across the field, arms wide, and lands in a deep lunge in front of the monster.",
+   "body": "clip",
+   "face": "a fierce, determined face, eyes on the target"
+  },
+  {
+   "n": 9,
+   "at": 4.2,
+   "to": 5.4,
+   "name": "The hit and the payoff",
+   "sees": "The camera pushes in on the lunge, the frame stops for three frames, the monster recoils and a painted gold impact burst fills the screen around its eye.",
+   "body": "hold",
+   "face": "a fierce, determined face, eyes on the monster"
+  },
+  {
+   "n": 10,
+   "at": 5.4,
+   "to": 5.8,
+   "name": "Step back to open floor",
+   "sees": "She steps back about 160 px from the monster onto open floor.",
+   "body": "game"
+  },
+  {
+   "n": 11,
+   "at": 5.8,
+   "to": 6.6,
+   "name": "Stance on open floor",
+   "sees": "She settles into a crossed-leg stance with her arms out, clear of the monster.",
+   "body": "clip",
+   "face": "a wide proud smile, eyes up to the crowd"
+  },
+  {
+   "n": 12,
+   "at": 6.6,
+   "to": 8.4,
+   "name": "Roses rain",
+   "sees": "Roses fall past her sides and land at her feet while she holds the stance; the applause fanfare plays.",
+   "body": "hold",
+   "face": "a wide proud smile, eyes up to the crowd"
+  },
+  {
+   "n": 13,
+   "at": 8.4,
+   "to": 9.2,
+   "name": "Close",
+   "sees": "She shifts her weight as the curtains swing closed over the sides of the stage.",
+   "body": "clip",
+   "face": "a calm, happy face"
+  },
+  {
+   "n": 14,
+   "at": 9.2,
+   "to": 9.6,
+   "name": "Glide home",
+   "sees": "She glides back to her spot in her stance as the curtains close.",
+   "body": "game"
+  },
+  {
+   "n": 15,
+   "at": 9.6,
+   "to": 10.0,
+   "name": "Standing on her spot",
+   "sees": "She stands solid on her spot with the curtains closed and the fight's panels returning.",
+   "body": "hold",
+   "face": "a calm, happy face"
+  }
+ ],
+ "things": [
+  {
+   "name": "red velvet curtain panels",
+   "made": "have",
+   "h": 2.2,
+   "layer": "front",
+   "from": 0.0,
+   "to": 9.5,
+   "where": "both sides of the stage, mirrored",
+   "enters": "swing in from the sides at frame 0",
+   "leaves": "pulled off the sides at 9.2 s, opaque until gone"
+  },
+  {
+   "name": "srb spotlight cone",
+   "made": "have",
+   "h": 2.0,
+   "layer": "back",
+   "from": 0.0,
+   "to": 8.6,
+   "where": "on her feet, pointing up behind her",
+   "enters": "at frame 0",
+   "leaves": "fades out at 8.4 s"
+  },
+  {
+   "name": "red roses",
+   "made": "have",
+   "h": 0.8,
+   "layer": "front",
+   "from": 6.6,
+   "to": 8.6,
+   "where": "past her sides onto the stage floor around her feet, never over her head",
+   "enters": "from waist height beside her",
+   "leaves": "lie on the floor at her feet"
+  },
+  {
+   "name": "gold hit burst",
+   "made": "paint",
+   "h": 1.4,
+   "layer": "front",
+   "from": 4.2,
+   "to": 4.8,
+   "where": "on the monster's eye and head",
+   "enters": "at contact, scaling up from the eye",
+   "leaves": "fades into the gold flash"
+  }
+ ],
+ "polish": [
+  {
+   "at": 0.0,
+   "do": "takeover",
+   "why": "the party cards, the HUD and the Double Team bar are gone from frame 0 (rule E25; round 3 showed them at 1.5 s)"
+  },
+  {
+   "at": 0.0,
+   "do": "dim",
+   "why": "the field goes dark behind the spotlight from frame 0"
+  },
+  {
+   "at": 4.2,
+   "do": "punch",
+   "why": "the camera push to the impact is the payoff (rule E31)"
+  },
+  {
+   "at": 4.2,
+   "do": "shake",
+   "why": "a strong shake sells the blow"
+  },
+  {
+   "at": 4.2,
+   "do": "slow",
+   "why": "three frames of stop and a half-speed beat at the hit so the payoff breathes"
+  },
+  {
+   "at": 4.2,
+   "do": "paint",
+   "why": "a big painted gold burst, 2.3 times the round 3 size"
+  }
+ ],
+ "paid": [],
+ "status": "approved",
+ "approved": {
+  "by": "Tom",
+  "when": "2026-12-11 13:41",
+  "words": "Tom approved the line 'And now... my FINALE!' as final (round 5, card c-ttepolish5); the curtsy stance and the painted impact burst are the round 5 plan.",
+  "line_ok": true
+ }
+}

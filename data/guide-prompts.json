@@ -1835,12 +1835,6 @@
    "source": "model-draft",
    "model": "claude-fable-5-2 (gracestage1, written in chat for Tom)"
   },
-  "move:jazz_hands_cartwheel": {
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: JAZZ HANDS CARTWHEEL\nFrom her starting relaxed stance, she raises both open hands beside her face and shakes them quickly with her fingers spread, smiling. She turns one cartwheel on the spot: both hands go down to the ground, her legs swing straight over her head, and she lands on her feet where she started with both arms stretched straight up. Without repeating the cartwheel, she lowers her arms and returns to her starting relaxed stance.",
-   "rev": 2,
-   "source": "model-draft",
-   "model": "claude-fable-5-2 (gracestage1, written in chat for Tom)"
-  },
   "move:good_scrunchie_pirouette": {
    "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: SCRUNCHIE SPIN\nFrom her starting relaxed stance, she takes a teal scrunchie out of her hoodie pocket and slides it onto her wrist. She raises both arms into a rounded circle above her head, rises onto her tiptoes and spins one full turn on the spot, ending facing the same way with one hand on her hip. Without spinning again, she slides the scrunchie off, tucks it back into her hoodie pocket and returns to her starting relaxed stance.",
    "rev": 2,

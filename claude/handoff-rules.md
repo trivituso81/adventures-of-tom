@@ -63,6 +63,8 @@ Between 11 pm and 3 am Los Angeles time the board job starts queued cards on Son
 
 ## A session that stops without shipping (attn1, 2026-11-20)
 
+- **Game Map thread (gamemap1, 2026-12-07).** A session that adds a board card sets `thread` to the id of the thread in `data/gamemap.json` it belongs to (Tools cards to a Tools thread) when one fits; a card with no fitting thread leaves it out. `board_check.py` refuses an id that is not on the map. A session never changes a thread's `stage` or `status`: those are Tom's taps on ADMIN > GAME MAP. Facts: docs/GAMEMAP.md.
+
 If a session stops without shipping its card, its last push must do one of two things: move the card to Queued behind a Tom card it creates (one action, with its ask), or write a history line containing "ended without shipping" with the reason. The board job rescues a card that goes quiet anyway (one automatic Sonnet 5.5 medium session per card, 4 a day, then a "Stuck twice" card for Tom): claude/attn-plan.md, claude/next-addendum-attn1.md. `tools/board_check.py` cannot see this rule, so the rescue is the backstop.
 
 ## How the before-steps are written (added 2026-11-18 15:13)
@@ -118,3 +120,7 @@ Two limits that do not change. (1) Effort fits the TASK, never the task's histor
 - 2026-11-18: Fable 5.2 at high wrote three Boop video prompts that all missed, by overcorrecting each time; a Gemini-written prompt worked. A stronger model and more effort do not fix a process mistake. Generator prompts stay in row D with the rule "Fix a miss with the smallest change" (repo CLAUDE.md).
 - 2026-11-18 16:22: the roofnpc/partybanner session handed off "install approved banners plus chapter 1 leftovers" as Fable High, then Opus Medium, without re-reading this file (it had the 11:08 version). By the logic it is row B (bake script exists, leftovers have written approaches in claude/next-addendum-roofnpc.md, tests catch mistakes): Sonnet 5.5, medium. Fix: re-read this file before every prompt (top of the file).
 - 2026-12-03 15:36: Tom, asked why the project never used xhigh or max: "it should only be recommended when it's appropriate ... based on what these effort levels were designed for". The old table banned both (unless Tom asked or a high attempt failed), which sent tasks that fit them (a rules spec, a change across many engine files) to high first. Step 3 now picks every level by fit, xhigh and max included (card c-effortfit1, with `sizeIdea` in `board.html` and `SIZES` in `tools/board_newcard_test.py` changed in the same push). Nothing measured yet: the first xhigh and max choices are the evidence to log here.
+
+## A decision Tom writes in chat is the board answer (Tom, 2026-12-11 18:41; applies to every session)
+
+Tom (12-11): "I do not tap the board UI; my only action is copy-pasting prompts in chat." An explicit GO or decision Tom writes in chat is full authorization. The session records it on the matching `t-*` card in `data/board.json` (`answer` = the exact choice text, `note` = his words, a history line quoting him, card to Done), in the same first push `board: start <card id>`, and then runs the dependent Claude card at once, without waiting for a board tap. Spend limits he states in the message still hold (a hard stop such as "no Bria, no retry" is part of the authorization). A chat message that is only a question or a change request is not a GO.

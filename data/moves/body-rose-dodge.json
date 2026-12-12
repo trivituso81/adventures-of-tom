@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:dodge",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
-   "clip": "rose_dodge"
+   "clip": "rose_std_dodge"
   }
  },
  "draft": null,
@@ -45,6 +45,12 @@
    "at": "2026-12-05T05:18:13Z",
    "by": "claude",
    "what": "body:rose:dodge: video rose_dodge from the Battle Guide"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_dodge (dodge), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }

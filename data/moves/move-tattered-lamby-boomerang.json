@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:tattered_lamby_boomerang",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "rose_boomerang",
@@ -129,8 +129,8 @@
    "stage": {
     "anchors": {
      "lamby_hand": [
-      14,
-      76
+      16.7,
+      90.7
      ]
     },
     "steps": [
@@ -392,6 +392,12 @@
    "at": "2026-12-01T21:00:00Z",
    "by": "claude",
    "what": "cozyrosie2: Tom's own throw and tackle videos installed (assembly and assembly.later); Lamby is drawn by the game once he leaves her hand"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-12T04:45:00Z",
+   "by": "claude",
+   "what": "rosesize1: Tom 12-11 20:33: Lamby Launch throw and tackle rebaked at her idle size (99 rows, was 83); anchors lamby_hand x99/83"
   }
  ]
 }

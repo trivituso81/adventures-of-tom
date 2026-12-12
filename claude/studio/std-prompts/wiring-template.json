@@ -1,0 +1,155 @@
+{
+ "about": "Standard states of ONE Vibe (pipev2, brief v2.0; tiers as Tom locked them on 2026-12-11 22:46). Replace <owner> and <vibe>; a 3-Vibe kit is this template stamped three times into B3C_VIBE_STATE (data/b3-clips.js). Tier 0 states have no video of their own.",
+ "clip_id": "<owner>_<vibe>_std_<state>",
+ "bake": {
+  "tool": "tools/clip-bake/bake_clip.py",
+  "key": "exact",
+  "fps": 24,
+  "step": 1,
+  "why_step_1": "a clip slowed to 0.55x must still show 8 pictures a second (B3C_MINPPS): 22 pictures over 1.67 s is 13 a second; every 2nd picture would be 6.6"
+ },
+ "states": [
+  {
+   "state": "idle",
+   "tier": 2,
+   "from": [
+    "idle"
+   ],
+   "kind": "loop",
+   "speed": 0.55,
+   "hold_s": 2.33
+  },
+  {
+   "state": "guard",
+   "tier": 1,
+   "from": [
+    "guard",
+    "guardidle"
+   ],
+   "kind": "guard",
+   "speed": 0.92,
+   "lower": {
+    "tier": 0,
+    "reverse_of": "guard",
+    "speed": 1.25
+   }
+  },
+  {
+   "state": "guardidle",
+   "tier": 1,
+   "from": [
+    "guardidle"
+   ],
+   "kind": "loop",
+   "speed": 0.55,
+   "hold_s": 2.33
+  },
+  {
+   "state": "hit",
+   "tier": 0,
+   "stills": [
+    "idle",
+    "hit"
+   ],
+   "in_s": 0.12,
+   "hold_s": 0.35,
+   "out_s": 0.45
+  },
+  {
+   "state": "dodge",
+   "tier": 0,
+   "stills": [
+    "idle",
+    "ddg"
+   ],
+   "slide": "b3Slide",
+   "total_s": 0.92
+  },
+  {
+   "state": "ko",
+   "tier": 2,
+   "from": [
+    "ko1"
+   ],
+   "kind": "state",
+   "speed": 0.66,
+   "then": {
+    "tier": 0,
+    "stills": [
+     "koa",
+     "kob"
+    ],
+    "fade_s": 0.25
+   }
+  },
+  {
+   "state": "victory",
+   "tier": 1,
+   "from": [
+    "victory"
+   ],
+   "kind": "state",
+   "speed": 0.76
+  },
+  {
+   "state": "levelup",
+   "tier": 0,
+   "reuse": "victory",
+   "accent_still": "lvl"
+  },
+  {
+   "state": "run",
+   "tier": 2,
+   "from": [
+    "runab",
+    "runba"
+   ],
+   "kind": "loop",
+   "wrap": true,
+   "speed": 1.0,
+   "start": "runstart"
+  },
+  {
+   "state": "give",
+   "tier": 1,
+   "from": [
+    "give"
+   ],
+   "kind": "state",
+   "speed": 0.92
+  },
+  {
+   "state": "cast",
+   "tier": 1,
+   "from": [
+    "cast"
+   ],
+   "kind": "state",
+   "speed": 0.92
+  },
+  {
+   "state": "tired",
+   "tier": 1,
+   "from": [
+    "tired"
+   ],
+   "kind": "loop",
+   "speed": 0.55,
+   "hold_s": 2.33,
+   "wired": false
+  }
+ ],
+ "tier0": {
+  "built": "tier0std1 (2026-12-11): engine/b3-tier0.js plays hit, dodge, ko2, guard_out and levelup; the timings in the states above are B3T0 there",
+  "bake": "python3 -I tools/studio/bake_tier0.py <owner> <owner>_<vibe>_std_t0 --idle <grey idle anchor.png> --keys <folder with hit.png ddg.png kob.png lvl.png>",
+  "pictures": [
+   "stand",
+   "hit",
+   "ddg",
+   "kob",
+   "lvl"
+  ],
+  "row": "B3C_TIER0['<vibe id>']={clip:'<owner>_<vibe>_std_t0'} in data/b3-clips.js (add review:true to keep a kit's older videos in story fights until Tom says swap; ko1:<picture> only when the knock-out clip also holds an older ko2 video)",
+  "test": "python3 -I tools/tier0_test.py"
+ }
+}

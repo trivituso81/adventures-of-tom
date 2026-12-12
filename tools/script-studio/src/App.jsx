@@ -41,14 +41,20 @@ import {
   QUICK_CAST,
   STAGES,
   DEFAULT_DIALS,
+  DEFAULT_EFFORTS,
+  EFFORT_LEVELS,
+  DEFAULT_REFINEMENT_LOOPS,
+  REFINEMENT_LOOPS_MIN,
+  REFINEMENT_LOOPS_MAX,
 } from './lib/constants.js';
+import { asBlocked } from './lib/ux.js';
 import { uid, approxTokens, copyTextSafe, downloadFile } from './lib/util.js';
 import { fetchHostedDocs, mergeHostedDefaults, resetCoreToHosted, extractPlayableMaps } from './lib/vault.js';
 import { getActiveModelId } from './lib/gemini.js';
 import { callModelJSON, testConnections, missingKeys, PROVIDERS } from './lib/providers.js';
 import { hydrateState, loadStateSafe, saveStateSafe } from './lib/storage.js';
 import { parseWorkshopText, branchLabel, numberedScript, formatWorkshopScene, formatMarkdownScene, formatTsvRows } from './lib/formats.js';
-import { mechanicalCheck } from './lib/lint.js';
+import { mechanicalCheck, styleFlags as styleFlagsOf } from './lib/lint.js';
 import {
   AUDIT_SCHEMA_VERSION,
   STORYLINE_AUDIT_SCHEMA,
@@ -64,13 +70,14 @@ import StepOutline from './components/StepOutline.jsx';
 import FunctionalPass from './components/FunctionalPass.jsx';
 import ScriptDraft from './components/ScriptDraft.jsx';
 import PolishQA from './components/PolishQA.jsx';
+import ChapterArchitect from './components/ChapterArchitect.jsx';
 
-import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText } from './lib/cloudsync.js';
+import { PUSH_DELAY_MS, snapshotOf, hashOf, isFresh, loadCloud, saveCloud, deviceName, readRemote, writeRemote, decideOnOpen, statusText, readToken, writeToken } from './lib/cloudsync.js';
 import { normalizeChaptersOnLoad } from './lib/storage.js';
 import StageWorkspace, { CopyBtn } from './components/StageRead.jsx';
 import { toText, chapterScript } from './lib/readtext.js';
 
-const STAGE_VIEW = { break: StoryBreak, outline: StepOutline, functional: FunctionalPass, draft: ScriptDraft, polish: PolishQA };
+const STAGE_VIEW = { architect: ChapterArchitect, break: StoryBreak, outline: StepOutline, functional: FunctionalPass, draft: ScriptDraft, polish: PolishQA };
 
 export default function App() {
   // One source of truth. `stateRef` always holds the newest state, so a long run (Draft Next 3) reads what the
@@ -84,7 +91,7 @@ export default function App() {
   }, []);
 
   const [view, setView] = useState('pipeline'); // pipeline | vault | read | io | audits
-  const [stage, setStage] = useState('break'); // break | outline | functional | draft | polish
+  const [stage, setStage] = useState('architect'); // architect | break | outline | functional | draft | polish
   const [selectedDocId, setSelectedDocId] = useState('canon-and-characters.md');
   const [docViewMode, setDocViewMode] = useState('preview'); // preview | edit
   const [showNewDocInput, setShowNewDocInput] = useState(false);
@@ -128,6 +135,9 @@ export default function App() {
   const [cloudClash, setCloudClash] = useState(null);
   const cloudBusy = useRef(false);
   const cloudReady = useRef(false);
+  const [cloudKick, setCloudKick] = useState(0);
+  const [tokenDraft, setTokenDraft] = useState('');
+  const [hasToken, setHasToken] = useState(() => !!readToken());
   const snapHash = useMemo(() => hashOf(JSON.stringify(snapshotOf(state))), [state.chapters, state.auditReports, state.activeChapterId]);
 
   const applyRemote = (remote) => {
@@ -205,7 +215,34 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [cloudKick]);
+
+  // API Settings: keep the GitHub token on this device and start (or stop) the cloud copy at once.
+  const saveGithubToken = () => {
+    const v = tokenDraft.trim();
+    if (!v) return;
+    if (!writeToken(v)) {
+      showToast('This browser would not keep the GitHub token (private or restricted storage).');
+      return;
+    }
+    setTokenDraft('');
+    setHasToken(true);
+    cloudReady.current = false;
+    setCloudClash(null);
+    setCloudStatus('checking');
+    setCloudKick((k) => k + 1);
+    showToast('GitHub token saved on this device. Checking the cloud copy.');
+  };
+  const clearGithubToken = () => {
+    writeToken('');
+    setHasToken(false);
+    setTokenDraft('');
+    cloudReady.current = false;
+    setCloudClash(null);
+    setCloudStatus('off');
+    setCloudKick((k) => k + 1);
+    showToast('GitHub token removed from this device. The cloud copy is off here.');
+  };
 
   // After edits stop for a few seconds, save. Paused while a clash waits for a choice.
   useEffect(() => {
@@ -309,12 +346,31 @@ export default function App() {
   const genModelId = getActiveModelId(state.settings.genModelPreset, state.settings.genCustomModel);
   const auditModelId = getActiveModelId(state.settings.auditModelPreset, state.settings.auditCustomModel);
   const dials = state.settings.dials || DEFAULT_DIALS;
-  const api = { apiKey: state.settings.apiKey, anthropicKey: state.settings.anthropicKey, openaiKey: state.settings.openaiKey, genModelId, auditModelId };
+  const polishModelId = getActiveModelId(state.settings.polishModelPreset, state.settings.polishCustomModel);
+  const gateCModelId = getActiveModelId(state.settings.gateCModelPreset, state.settings.gateCCustomModel);
+  const api = {
+    apiKey: state.settings.apiKey,
+    anthropicKey: state.settings.anthropicKey,
+    openaiKey: state.settings.openaiKey,
+    genModelId,
+    auditModelId,
+    // stage4pipe1: the Auto-Polish Pass (clean-room Critic) and the reasoning effort of each role
+    polishOn: state.settings.polishOn !== false,
+    polishModelId,
+    writerEffort: state.settings.writerEffort || DEFAULT_EFFORTS.writerEffort,
+    plannerEffort: state.settings.plannerEffort || DEFAULT_EFFORTS.plannerEffort,
+    polishEffort: state.settings.polishEffort || DEFAULT_EFFORTS.polishEffort,
+    // ssarch1: Checkpoint C of the refinement loop and the loop cap.
+    gateCModelId,
+    gateCEffort: state.settings.gateCEffort || DEFAULT_EFFORTS.gateCEffort,
+    maxRefinementLoops: state.settings.maxRefinementLoops || DEFAULT_REFINEMENT_LOOPS,
+  };
   const keyGaps = missingKeys(api);
 
   // What the pipeline screens read on every render (all worked out in code, nothing stored).
   const playableMaps = useMemo(() => extractPlayableMaps(state.vaultDocs), [state.vaultDocs]);
   const mech = useMemo(() => (activeChapter ? mechanicalCheck(activeChapter, activeBannedWords) : []), [activeChapter, activeBannedWords]);
+  const styleFlags = useMemo(() => (activeChapter ? styleFlagsOf(activeChapter, activeBannedWords) : []), [activeChapter, activeBannedWords]);
   const sync = useMemo(() => (activeChapter ? syncReport(activeChapter) : []), [activeChapter]);
   const status = useMemo(() => (activeChapter ? stageStatus(activeChapter, mech.length) : {}), [activeChapter, mech.length]);
 
@@ -359,6 +415,7 @@ export default function App() {
     maps: playableMaps,
     sync,
     mech,
+    styleFlags,
     status,
     dials,
     bannedWords: activeBannedWords,
@@ -375,6 +432,7 @@ export default function App() {
     apply: (fn) => updateChapter(activeChapter.id, fn),
     updateChapterFields: (patch) => updateChapter(activeChapter.id, patch),
     run,
+    setStage: (id) => goStage(id),
     setStatus: setLoadingStatus,
     toast: (m) => showToast(m),
     setError: setErrorBanner,
@@ -888,14 +946,16 @@ export default function App() {
               ))}
             </select>
           </div>
-          <span
+          <button
+            type="button"
+            onClick={() => (cloudStatus === 'off' || cloudStatus === 'error') && setSettingsOpen(true)}
             data-testid="cloud-chip"
             data-status={cloudStatus}
-            title={cloudStatus === 'off' ? 'Open ADMIN > Art Library > Setup and save the GitHub token once on this device. Script Studio then syncs by itself.' : cloudStatus === 'conflict' ? 'The cloud has progress this browser has not seen.' : 'Your script is kept in the cloud on the studio branch of the repo.'}
-            className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium border ${cloudStatus === 'conflict' ? 'text-amber-300 border-amber-500/50 bg-amber-500/10' : cloudStatus === 'error' ? 'text-rose-300 border-rose-500/40' : cloudStatus === 'saved' ? 'text-emerald-300 border-emerald-500/30' : 'text-slate-400 border-slate-800'}`}
+            title={cloudStatus === 'off' ? 'Open API Settings and paste the GitHub token once on this device. Script Studio then syncs by itself.' : cloudStatus === 'conflict' ? 'The cloud has progress this browser has not seen.' : 'Your script is kept in the cloud on the studio branch of the repo.'}
+            className={`hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium border ${cloudStatus === 'off' || cloudStatus === 'error' ? 'cursor-pointer hover:bg-slate-800/60' : 'cursor-default'} ${cloudStatus === 'conflict' ? 'text-amber-300 border-amber-500/50 bg-amber-500/10' : cloudStatus === 'error' ? 'text-rose-300 border-rose-500/40' : cloudStatus === 'saved' ? 'text-emerald-300 border-emerald-500/30' : 'text-slate-400 border-slate-800'}`}
           >
             {statusText(cloudStatus, cloudWhen) || 'Cloud: ready'}
-          </span>
+          </button>
           <nav className="flex items-center gap-0.5 shrink-0" aria-label="Utilities">
             {NAV.map((n) => {
               const Icon = n.icon;
@@ -969,11 +1029,11 @@ export default function App() {
       )}
 
       {errorBanner && (
-        <div data-testid="error-banner" className="bg-rose-950/95 border-b border-rose-500/40 px-4 py-2.5">
+        <div data-testid="error-banner" data-state="blocked" className="bg-rose-950/95 border-b border-rose-500/40 px-4 py-2.5">
           <div className="max-w-7xl mx-auto flex items-start justify-between gap-3 text-xs sm:text-sm text-rose-200">
             <div className="flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-              <span className="break-words">{errorBanner}</span>
+              <span className="break-words">{asBlocked(errorBanner)}</span>
             </div>
             <button onClick={() => setErrorBanner('')} className="text-rose-300 hover:text-white">
               <X className="w-4 h-4" />
@@ -1850,6 +1910,46 @@ export default function App() {
               ))}
               <p className="text-[11px] text-slate-500 -mt-3">Keys stay in this browser only. Each model below can use a different provider.</p>
 
+              <div data-testid="gh-token-box">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1.5">
+                  GitHub Token (cloud copy) <span className="normal-case tracking-normal text-slate-500">{hasToken ? '- saved on this device' : '- not set'}</span>
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type={showApiKey ? 'text' : 'password'}
+                    value={tokenDraft}
+                    data-testid="gh-token"
+                    onChange={(e) => setTokenDraft(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') saveGithubToken();
+                    }}
+                    placeholder={hasToken ? 'Paste a new token to replace it' : 'github_pat_... or ghp_...'}
+                    autoComplete="off"
+                    className="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={saveGithubToken}
+                    disabled={!tokenDraft.trim()}
+                    data-testid="gh-token-save"
+                    className="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 disabled:opacity-40 disabled:hover:bg-indigo-600"
+                  >
+                    Save
+                  </button>
+                  {hasToken && (
+                    <button
+                      type="button"
+                      onClick={clearGithubToken}
+                      data-testid="gh-token-clear"
+                      className="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1.5">Needs write access to the repo's contents. It stays in this browser (the Art Library uses the same one) and is never in the project export. Saving it turns the cloud copy on right away.</p>
+              </div>
+
               <div className="space-y-2">
                 <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
                   Writer Model (Stage 4 drafts, rewrites and 5C punch-up)
@@ -1930,6 +2030,105 @@ export default function App() {
                     className="w-full bg-slate-950 border border-violet-500/50 rounded-lg px-3 py-2 text-xs font-mono text-violet-200 focus:outline-none"
                   />
                 )}
+              </div>
+
+              <div className="space-y-2 rounded-lg border border-slate-800 bg-slate-950/40 p-3" data-testid="polish-settings">
+                <label className="flex items-start gap-2 text-xs text-slate-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={state.settings.polishOn !== false}
+                    data-testid="polish-toggle"
+                    onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, polishOn: e.target.checked } }))}
+                    className="mt-0.5 accent-indigo-500"
+                  />
+                  <span>
+                    <strong className="font-semibold">Stage 4 Refinement Loop</strong> (on by default). After every Draft Scene or Rewrite, each iteration runs three
+                    checkpoints: A, the code linter; B, a room-reality auditor; C, a voice and comedy judge (passes at 8 of 10). A failed iteration gets one repair
+                    pass on open lines only. Locked lines are never touched.
+                  </span>
+                </label>
+                {state.settings.polishOn !== false && (
+                  <>
+                    {[
+                      ['polishModelPreset', 'polishCustomModel', 'Checkpoint B model (Room-Reality Auditor)', 'polish-model'],
+                      ['gateCModelPreset', 'gateCCustomModel', 'Checkpoint C model (Voice and Comedy Judge)', 'gatec-model'],
+                    ].map(([field, custom, label, tid]) => (
+                      <div key={field} className="space-y-1">
+                        <span className="text-[11px] text-slate-400">{label}</span>
+                        <select
+                          value={state.settings[field]}
+                          data-testid={tid}
+                          onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [field]: e.target.value } }))}
+                          className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                        >
+                          {MODEL_GROUPS.map((g) => (
+                            <optgroup key={g.label} label={g.label}>
+                              {g.models.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                  {m.label}
+                                </option>
+                              ))}
+                            </optgroup>
+                          ))}
+                          <option value={CUSTOM_MODEL_OPTION.id}>{CUSTOM_MODEL_OPTION.label}</option>
+                        </select>
+                        {state.settings[field] === 'custom' && (
+                          <input
+                            type="text"
+                            value={state.settings[custom] || ''}
+                            onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [custom]: e.target.value } }))}
+                            placeholder="Exact model ID (Gemini, claude-..., gpt-... or o3...)"
+                            className="w-full bg-slate-950 border border-emerald-500/50 rounded-lg px-3 py-2 text-xs font-mono text-emerald-200 focus:outline-none"
+                          />
+                        )}
+                      </div>
+                    ))}
+                    <label className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
+                      <span>Most iterations per scene ({REFINEMENT_LOOPS_MIN} to {REFINEMENT_LOOPS_MAX})</span>
+                      <select
+                        value={state.settings.maxRefinementLoops || DEFAULT_REFINEMENT_LOOPS}
+                        data-testid="max-loops"
+                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, maxRefinementLoops: Number(e.target.value) } }))}
+                        className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                      >
+                        {Array.from({ length: REFINEMENT_LOOPS_MAX - REFINEMENT_LOOPS_MIN + 1 }, (_, i) => REFINEMENT_LOOPS_MIN + i).map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </>
+                )}
+              </div>
+
+              <div className="space-y-2" data-testid="effort-settings">
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Reasoning effort (Claude models only)</label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    ['writerEffort', 'Writer and Repair', 'effort-writer'],
+                    ['plannerEffort', 'Planner', 'effort-planner'],
+                    ['polishEffort', 'Checkpoint B', 'effort-polish'],
+                    ['gateCEffort', 'Checkpoint C', 'effort-gatec'],
+                  ].map(([field, label, tid]) => (
+                    <label key={field} className="text-[11px] text-slate-400 space-y-1 block">
+                      {label}
+                      <select
+                        value={state.settings[field] || DEFAULT_EFFORTS[field]}
+                        data-testid={tid}
+                        onChange={(e) => setState((prev) => ({ ...prev, settings: { ...prev.settings, [field]: e.target.value } }))}
+                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                      >
+                        {EFFORT_LEVELS.map((l) => (
+                          <option key={l} value={l}>
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+                <p className="text-[11px] text-slate-500">Defaults: Writer and Repair high, Planner medium, Checkpoint B medium, Checkpoint C high. Stage 0 always runs Claude Opus 5.5 at high.</p>
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-1">

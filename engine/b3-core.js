@@ -61,6 +61,8 @@ const B3_PLAIN_SKILLS={tom:['zone_one_blockade','suite_door_slide'],grace:['need
   deedee:['wet_floor_hazard','hand_me_my_glasses_scrub'],amy:['burpee_blitz','pace_partner_run'],boppy:['nobody_gets_past_me','cross_country_story_1970'],
   justin:['demo_day_prybar','hang_fresh_drywall'],nara:['jittery_shake_it_off','vacuum_cleaner_bolt'],olivia:['better_than_bobby_hype','criss_cross_double_under'],
   tnb:['center_the_bowl','three_am_kiln_firing']};
+// rank1pep (Tom 2026-12-11): the Pep a family member starts a fight with. 0 (the Basics build it), 4 in Rose Mode, the old 4 for the bare cfg.plain units and cfg.testPep (the sim's check suite).
+function b3StartPep(cfg) { const P=B3_RULES.pep; if(cfg&&(cfg.plain||cfg.testPep)) return P.testStart; let rose=false; try { rose=!!b7Diff().recommend; } catch(e) {} return rose?P.roseStart:P.start; }
 // cfg.plain (rule tests of stages 1 to 3): the bare unit those tests were written against. First Vibe only, its Skill 1 and
 // Skill 2, no Pocket Vibe, no Lean, no Trait, no Quirks.
 function b3PartyUnit(F,id,level,slot) {
@@ -70,7 +72,7 @@ function b3PartyUnit(F,id,level,slot) {
   if(cfg.plain) { const V=B3_VIBES[B3_PLAIN_VIBE[C.id]||C.vibes[0]]; K={main:V.id,pocket:null,basic:V.basic,skills:B3_PLAIN_SKILLS[C.id]?B3_PLAIN_SKILLS[C.id].slice():V.skills.filter(s=>B3_SKILLS[s]&&!B3_SKILLS[s].soon&&B3_SKILLS[s].slot!=='cap').slice(0,2),pocketSkills:[],trait:null,quirks:[],lean:null,row:B3_RULES.rowByLean[V.lean]||'front',counters:[],rank:2}; }
   else K=b3Kit(id,b3FixLoadout(id,(cfg.loadouts&&cfg.loadouts[id])||b3NewLoadout(id,cfg.rank)));
   Object.assign(u,{id,name:C.name,level,row:(cfg.rows&&cfg.rows[id])||K.row,vibe:K.main,pocket:K.pocket,pocket2:K.pocket2||null,lean:K.lean,rank:K.rank,overpep:K.overpep||[],stars:K.stars||[],fork:b3RoseA()?{}:K.fork||{},casual:!!K.casual,basic:K.basic,
-    skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:B3_RULES.pep.start});
+    skills:K.skills.slice(),pocketSkills:K.pocketSkills.slice(),trait:K.trait,traits:K.traits||(K.trait?[K.trait]:[]),quirks:K.quirks.slice(),pep:b3StartPep(cfg)});
   // Traits and Quirks listen on the hook bus (engine/b3-hooks.js), and so does the rule that builds a Portable Counter.
   // A Trait or Quirk may also carry mods (some with a `when`), a counter of its own, and the name of a one-off rule.
   // v12pins: the Pins this member has working (the signature items worn and the one in the Pin slot, from chapter 7; engine/b3-pins.js) add their rows to what the kit gives.
@@ -660,7 +662,8 @@ function b3CheckData() {
     if(!Array.isArray(V.skills)||V.skills.length!==slots.length) bad.push(w+': needs Skill 1 to Skill 4 and a Grand Capstone');
     else V.skills.forEach((s,i)=>{ const S=B3_SKILLS[s];
       if(!S&&!B3_SOON[s]) bad.push(w+': Skill '+s+' has neither a row nor a name in B3_SOON');
-      if(S&&(S.slot!==slots[i]||S.vibe!==id)) bad.push(w+': Skill '+s+' should be slot '+slots[i]+' of this Vibe'); });
+      if(S&&(S.slot!==slots[i]||S.vibe!==id)) bad.push(w+': Skill '+s+' should be slot '+slots[i]+' of this Vibe');
+      if(S&&S.rank!=null&&!(Number.isInteger(S.rank)&&S.rank>=1&&S.rank<=4&&slots.slice(0,4).includes(S.slot))) bad.push(w+': Skill '+s+' has a rank that is not 1 to 4 on a Core Skill'); });
     const T=B3_TRAITS[V.trait]; if(!T||T.vibe!==id) bad.push(w+': its Trait '+V.trait+' has no row for this Vibe');
     if(!Array.isArray(V.quirks)||V.quirks.length!==2) bad.push(w+': needs Quirk A and Quirk B');
     else for(const q of V.quirks) if(!B3_QUIRKS[q]||B3_QUIRKS[q].vibe!==id) bad.push(w+': its Quirk '+q+' has no row for this Vibe');

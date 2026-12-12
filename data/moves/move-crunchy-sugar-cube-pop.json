@@ -1,24 +1,262 @@
 {
  "v": 1,
  "id": "move:crunchy_sugar_cube_pop",
- "rev": 4,
+ "rev": 9,
  "live": {
-  "body": {
-   "clip": "grace_cubepop",
-   "motion": "cast"
-  },
   "timing": {
-   "impactMs": 1950,
-   "hitStop": 5
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1200,
+   "hitStop": 3
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_csp_lift",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9717,
+     "action": "Standing pose to A: the bright tangerine sugar cube comes up to her chest in both hands (bridge csp1, pictures 0 to 13 of 22; the still tail is cut)."
+    },
+    {
+     "id": "punch",
+     "clip": "grace_csp_punch",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.916,
+     "action": "A to B: she lunges, winds the cube up by her face and punches it out, crushed in her far fist; full reach on the 1.1 s crunch (bridge csp2, the approved trim, pictures 0 to 10)."
+    },
+    {
+     "id": "hit",
+     "clip": "grace_csp_hit",
+     "budget": 1.1,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.3409,
+     "action": "The punch held at full reach from the 1.1 s crunch to 2.2 s (the punch clip's last picture)."
+    },
+    {
+     "id": "pull",
+     "clip": "grace_csp_punch",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.7633,
+     "reverse": true,
+     "action": "B to A: the same clip backward, the arm pulls back and both hands hold the cube at her chest; moving from 2.2 s with no dead hold."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_csp_held",
+     "budget": 2.3,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Crunchy ones are the BEST.",
+      "sec": 1.6,
+      "hold": 2.3,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.32,
+        0.62
+       ],
+       [
+        0.72,
+        1.0
+       ],
+       [
+        1.1,
+        1.34
+       ],
+       [
+        1.44,
+        1.86
+       ]
+      ]
+     },
+     "action": "csp-C held (the face swap from A), proud smile: Crunchy ones are the BEST. from 3.1 s for 1.6 s on the csp-C / csp-Copen mouth swap, ending closed; a 0.4 s beat after it."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_csp_lower",
+     "budget": 1.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.68,
+     "action": "C to standing: the cube goes behind her hip, the arms come down and she stands (bridge csp3, pictures 8 to 38; its still start is cut so she moves from 5.1 s)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.2
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "fist": [
+      31.1,
+      56.5
+     ]
+    },
+    "objects": {
+     "grace/csp_crunch": {
+      "name": "the crunch burst of tangerine and white sugar crystals",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.5
+      },
+      "entry": "stage-grace-csp_crunch",
+      "words": "Tom's csp-prop-crunch.png: a burst of bright tangerine-orange and white sugar crystals and crumbs flying outward"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.75,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 1.05,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "fist",
+      "h": 0.45,
+      "dur": 0.15,
+      "tint": "#ffa53a"
+     },
+     {
+      "at": 1.1,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "fist",
+      "h": 0.6,
+      "dur": 0.15,
+      "tint": "#fff3e0"
+     },
+     {
+      "at": 1.05,
+      "do": "sfx",
+      "sfx": "bonk"
+     },
+     {
+      "id": "hit",
+      "at": 1.2,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.8,
+      "dur": 0.4,
+      "dy": 16
+     },
+     {
+      "at": 1.05,
+      "do": "pop",
+      "asset": "grace/csp_crunch",
+      "on": "fist",
+      "hold": 0.35,
+      "scale": 0.55
+     },
+     {
+      "id": "chunks",
+      "at": 1.05,
+      "do": "fly",
+      "asset": "grace/csp_crunch",
+      "from": "fist",
+      "to": "target",
+      "arc": 10,
+      "spin": 1,
+      "dur": 0.1499999999999999,
+      "scale": 0.3
+     },
+     {
+      "at": 1.07,
+      "do": "fly",
+      "asset": "grace/csp_crunch",
+      "from": "fist",
+      "to": "target",
+      "arc": 14,
+      "spin": -1,
+      "dur": 0.12999999999999992,
+      "scale": 0.22,
+      "dy": -18
+     },
+     {
+      "at": 1.2,
+      "do": "pop",
+      "asset": "grace/csp_crunch",
+      "on": "target",
+      "hold": 0.5,
+      "scale": 1.25
+     },
+     {
+      "at": 1.2,
+      "do": "words",
+      "text": "CRUNCH!",
+      "style": "story",
+      "where": "over:target",
+      "size": 2,
+      "color": "#ffd08a",
+      "hold": 0.7
+     },
+     {
+      "at": 1.2,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "at": 1.2,
+      "do": "foe",
+      "react": "knock",
+      "px": 26
+     },
+     {
+      "at": 1.2,
+      "do": "punch",
+      "zoom": 1.05,
+      "on": "target",
+      "in": 0.06,
+      "hold": 0.14,
+      "out": 0.3
+     },
+     {
+      "at": 2.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.1,
+      "do": "say",
+      "kind": "crunchy_sugar_cube_pop"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": {
-  "rev": 3,
-  "at": "2026-11-30T20:21:43-08:00",
+  "rev": 9,
+  "at": "2026-12-10T22:48:00-08:00",
   "by": "tom",
-  "build": "movespec-46551729507"
+  "build": "gracekf3"
  },
  "log": [
   {
@@ -44,6 +282,36 @@
    "at": "2026-12-01T04:29:30Z",
    "by": "claude",
    "what": "move:crunchy_sugar_cube_pop: video grace_cubepop from the Battle Guide"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3a (round 1 fixes: full reach lands on 1.1 s, the put-away moves from 5.4 s): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s; the crunch bursts are painted stand-ins until csp-prop-crunch.png arrives"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s; the crunch bursts are painted stand-ins until csp-prop-crunch.png arrives"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T05:20:00Z",
+   "by": "claude",
+   "what": "gracekf3b (Tom 12-10 21:32: fist burst and ring at full reach 1.05 s, chunks to the monster, contact 1.2 s with CRUNCH!, line from 3.1 s, put-away from 5.1 s); gracekf3a (round 1 fixes): assembly built from Tom's keyframe bridges csp1, csp2 (trimmed, also played backward), csp3 and the stills csp-C, csp-Copen: lift, punch with the crunch at 1.1 s (bursts at her fist and on the monster, knock-back), hold to 2.2 s, pullback, C held with Crunchy ones are the BEST. from 2.9 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T06:50:00Z",
+   "by": "claude",
+   "what": "gracekf3d (Tom 12-10 22:48 sign-off): the retired grace_cubepop body section removed; the assembly is the move"
   }
  ]
 }

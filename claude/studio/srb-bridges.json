@@ -1,0 +1,301 @@
+{
+ "move": "showstopper_ringmaster_belt",
+ "move_code": "srb",
+ "name": "Showstopper Ringmaster Belt",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "s3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "srbkf2 (2026-12-11): three bridges made once each on minimax/h3-max/image-to-video after Tom's Go (t-srbbridge-go); raw clips in art/raw/clips/; $0.2592 list ($0.25 booked). Not matted. Waits on t-srbbridge-qa (Tom's look); then c-srbkf3 mattes and wires.",
+ "blockers": [],
+ "warnings": [
+  "Bridge 1 starts from the standing idle with empty hands and must bring the hairbrush out from behind her back. The last frame (srb-A) locks the end, but the model has to invent the brush appearing. If it shows a second brush, a hand at her mouth, or the far arm sweeping above shoulder height, stop and report, no second seed on my own.",
+  "In srb-B the top of the hairbrush head sits about level with her chin line, not clearly below it as in srb-A, and the brush crosses the underside of the far arm. Not redrawn (Tom's frame). The mouth is open and nothing covers it, so the mouth-swap rule holds, but a bridge 2 that lifts the brush into her mouth is a stop.",
+  "srb-B stands 739 px tall (ponytail top 357, feet 1095) against the 752 of the standing frames, 13 px shorter, because she leans back; feet row 1095 and feet x-centre 369.5 are exactly the anchor's. Bridge 3 ends on gpf-idle at 752, so the clip must stand her back up.",
+  "Bridge 3 is the longest window (1.4 s). It is requested at 1.4 s (price $0.112) so it plays at 1.0x; the model may deliver up to 0.7 s longer, so the bake trims to the window. The alternative is the 0.92 s minimum at 0.66x (slow motion), $0.0736, which would make the three bridges $0.2208.",
+  "Bridges 1 and 2 are requested at the model's 0.92 s minimum and sped to 0.6 s and 0.5 s in the game (parts[].speed, free).",
+  "Matte rule (Tom 12-10 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. srb-A spans x 130 to 569 of 720 (margins 130 and 150 px); srb-B spans x 105 to 584 (margins 105 and 135 px), so nothing is cropped.",
+  "srb-Aopen is srb-A with only the mouth and lips replaced (1,750 px hull, 1,732 pixels changed, all inside it, 0 outside). The open picture's chin sat 2 to 4 px lower than srb-A's, and pasting it left a visible kink in the chin outline, so the chin and jaw line stay srb-A's.",
+  "No prop video: the game draws two spotlights over the monster row 3.3 to 4.9 s (Dazzled) from srb-prop-spotlight, and moves Grace up the turn bar.",
+  "srb-prop-spotlight was re-prepped 12-11 (srbkf2) with its soft outer fade kept: no hard snap, largest neighbour step 13 levels, border exactly #808080."
+ ],
+ "settings": {
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "durations_s": {
+   "srb1": 0.92,
+   "srb2": 0.92,
+   "srb3": 1.4
+  },
+  "duration_note": "0.92 s is the model's minimum. Bridge 3 is requested at 1.4 s to match its 1.4 s window; the output can run up to 0.7 s longer than requested."
+ },
+ "price": {
+  "per_bridge_usd": {
+   "srb1": 0.0736,
+   "srb2": 0.0736,
+   "srb3": 0.112
+  },
+  "total_usd": 0.2592,
+  "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 768P: 0.92 s x $0.08 = $0.0736 (bridges 1 and 2), 1.4 s x $0.08 = $0.112 (bridge 3), confidence exact, list price before account discounts",
+  "worst_case_usd": 0.4272,
+  "worst_case_basis": "if billed on delivered length (up to 0.7 s over requested: 1.62 s, 1.62 s and 2.1 s at $0.08 a second = $0.1296 + $0.1296 + $0.168)",
+  "alternative_total_usd": 0.2208,
+  "alternative_basis": "bridge 3 at 0.92 s ($0.0736), played at 0.66x",
+  "spent_on_this_move_usd": 0.2592,
+  "log_each_with": "python3 tools/polish/spend.py add showstopper_ringmaster_belt <usd> \"bridge srbN ...\" --endpoint minimax/h3-max/image-to-video --n 1",
+  "booked_in_ledger_usd": 0.25,
+  "booked_note": "spend.py rounds each row to cents: 0.07 + 0.07 + 0.11"
+ },
+ "hands": "Hands are named by position and feature, never left or right: the bangle hand (the one with the gold bangles) holds the pink paddle hairbrush in every picture of this move; the far arm is the other arm, the one that sweeps out toward the monsters. The bangle hand is the near hand to the viewer. Nothing is held in the far hand.",
+ "line": {
+  "text": "Ladies and gentlemen... and MONSTERS!",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 0.7,
+  "length_s": 2.0,
+  "second": {
+   "text": "Laaaa!",
+   "from_s": 3.3,
+   "length_s": 1.6
+  },
+  "frames": [
+   "srb-A",
+   "srb-Aopen",
+   "srb-B"
+  ],
+  "note": "The engine swaps srb-A / srb-Aopen on the syllables of the first line between 0.7 and 2.7 s and ends closed; srb-B is already open for the belted note. New entries in data/lines.js with their say steps when wired. No Ivy recording until Tom asks to batch-record Grace's lines."
+ },
+ "props": [
+  "srb-prop-spotlight"
+ ],
+ "prop_files": {
+  "srb-prop-spotlight": "art/raw/keyframes/grace-stage-performer/srb-prop-spotlight.png (720x1280, painted cone of warm golden light on exact #808080; reused later by the Capstone tte)"
+ },
+ "keyframes": {
+  "A": "art/raw/keyframes/grace-stage-performer/srb-A.png",
+  "Aopen": "art/raw/keyframes/grace-stage-performer/srb-Aopen.png",
+  "B": "art/raw/keyframes/grace-stage-performer/srb-B.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+  "prop": "art/raw/keyframes/grace-stage-performer/srb-prop-spotlight.png"
+ },
+ "standing_endpoint": "gpf-idle.png (the performer idle, pixel-identical to the attached studio-grace-performer-idle-grey.jpeg after the standard prep; reproduced again here with 0 differing pixels) is the first frame of bridge 1 and the last frame of bridge 3, as in jhc and fse. No performer idle video exists; the bridges need only the still.",
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.6
+   ],
+   "part": "bridge srb1 standing to srb-A (hairbrush out from behind her back to chest height below her chin, far arm sweeps out to shoulder height, palm up)"
+  },
+  {
+   "s": [
+    0.6,
+    0.7
+   ],
+   "part": "hold srb-A, mouth closed"
+  },
+  {
+   "s": [
+    0.7,
+    2.7
+   ],
+   "part": "hold srb-A / srb-Aopen: 'Ladies and gentlemen... and MONSTERS!' (mouth swap on the syllables, ends closed)"
+  },
+  {
+   "s": [
+    2.7,
+    2.8
+   ],
+   "part": "hold srb-A"
+  },
+  {
+   "s": [
+    2.8,
+    3.3
+   ],
+   "part": "bridge srb2 srb-A to srb-B (torso leans back, chest and chin lift, mouth opens wide, far arm flings out wide at shoulder height, bangle hand keeps the brush below her chin)"
+  },
+  {
+   "s": [
+    3.3,
+    4.9
+   ],
+   "part": "hold srb-B, mouth open: belted 'Laaaa!'; the game sweeps two srb-prop-spotlight cones over the monster row (Dazzled)"
+  },
+  {
+   "s": [
+    4.9,
+    5.6
+   ],
+   "part": "hold srb-B; the game fades the spotlights and moves Grace up the turn bar"
+  },
+  {
+   "s": [
+    5.6,
+    7.0
+   ],
+   "part": "bridge srb3 srb-B to standing (torso straightens, mouth closes, hairbrush goes behind her back, both arms lower to her sides)"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "srb1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/srb-A.png",
+   "out": "art/raw/clips/srb-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. The bangle hand brings a pink paddle hairbrush out from behind her back up to chest height below her chin, holding it by the handle with the bristle head pointing up. At the same time the far arm sweeps out to shoulder height with the palm facing up. Her feet stay planted. The motion ends in that pose.",
+   "plays": "played once at its window (0.6 s, about 1.5x).",
+   "speed_note": "0.92 s clip into 0.6 s = 1.53x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with both arms hanging at her sides and her mouth closed. The bangle hand brings a pink paddle hairbrush out from behind her back up to chest height below her chin, holding it by the handle with the bristle head pointing up. At the same time the far arm sweeps out to shoulder height with the palm facing up. Her feet stay planted. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/srb-A.png>"
+   },
+   "est_usd": 0.0736,
+   "tom_qa": "waits on t-srbbridge-qa",
+   "request_id": "01a26693-eee7-72a1-ac52-6d0221ca2bae",
+   "fal_url": "https://v3b.fal.media/files/b/0ab607e2/PyJx08cJHdPHkZSG-tGn-_minimax-h3.mp4",
+   "claude_look": "One brush, appears at the bangle hand by the hip at 0.08 s. No hand at the mouth. Far hand peaks at about chin height for about 0.2 s, settles to shoulder height. Eyes close 0.17 to 0.29 s. Feet planted."
+  },
+  {
+   "name": "srb2-A-B",
+   "window_s": [
+    2.8,
+    3.3
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/srb-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/srb-B.png",
+   "out": "art/raw/clips/srb-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with the bangle hand holding a pink paddle hairbrush at chest height below her chin, and the far arm held out at shoulder height with the palm facing up. Her torso leans back, her chest and chin lift up and her mouth opens wide. The far arm flings out wide at shoulder height. The bangle hand keeps the hairbrush at chest height below her chin. Her feet stay planted. The motion ends in that pose.",
+   "plays": "played once at its window (0.5 s, about 1.8x); the lean and the far-arm fling land at 3.3 s as the belted note starts.",
+   "speed_note": "0.92 s clip into 0.5 s = 1.84x, under 4x",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing on both feet with the bangle hand holding a pink paddle hairbrush at chest height below her chin, and the far arm held out at shoulder height with the palm facing up. Her torso leans back, her chest and chin lift up and her mouth opens wide. The far arm flings out wide at shoulder height. The bangle hand keeps the hairbrush at chest height below her chin. Her feet stay planted. The motion ends in that pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/srb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/srb-B.png>"
+   },
+   "est_usd": 0.0736,
+   "tom_qa": "waits on t-srbbridge-qa",
+   "request_id": "01a26693-eee6-7cf0-8ce6-3527f478a269",
+   "fal_url": "https://v3b.fal.media/files/b/0ab607e2/oxqffF0GgkwVhsB6f4IV7_minimax-h3.mp4",
+   "claude_look": "Never lifts the brush into her mouth. Unasked wind-up at 0.08 to 0.25 s (far arm to a raised fist beside her head), then the fling and open mouth; holds srb-B from 0.38 s. Eyes shut in a grin 0.12 to 0.25 s."
+  },
+  {
+   "name": "srb3-B-stand",
+   "window_s": [
+    5.6,
+    7.0
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/srb-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/srb-bridge3-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts leaning back with her chin lifted and her mouth open wide, the bangle hand holding a pink paddle hairbrush at chest height below her chin and the far arm held out wide at shoulder height. Her torso straightens upright, her chin lowers and her mouth closes. The bangle hand moves the hairbrush behind her back. Both arms lower to her sides. Her feet stay planted. The motion ends standing upright with both arms hanging at her sides and nothing in her hands.",
+   "plays": "played once at its window (1.4 s, about 1.0x); trimmed at the bake if the clip runs longer (the model may deliver up to 0.7 s over).",
+   "speed_note": "1.4 s clip into 1.4 s = 1.0x",
+   "input": {
+    "duration": 1.4,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts leaning back with her chin lifted and her mouth open wide, the bangle hand holding a pink paddle hairbrush at chest height below her chin and the far arm held out wide at shoulder height. Her torso straightens upright, her chin lowers and her mouth closes. The bangle hand moves the hairbrush behind her back. Both arms lower to her sides. Her feet stay planted. The motion ends standing upright with both arms hanging at her sides and nothing in her hands.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/srb-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
+   },
+   "est_usd": 0.112,
+   "tom_qa": "waits on t-srbbridge-qa",
+   "request_id": "01a26693-eee6-7163-bf33-93a79eb61cdf",
+   "fal_url": "https://v3b.fal.media/files/b/0ab607e2/9susi3MQc0seVhiTcbZod_minimax-h3.mp4",
+   "claude_look": "Holds srb-B for 0.54 s, then the brush sinks and goes behind the hip by 0.83 s, hand on hip for about 0.1 s, then stands at 751 px with empty hands. Delivered 1.625 s against the 1.4 s window; drop the leading hold at the bake. Eyes closed 0.75 to 0.96 s."
+  }
+ ],
+ "run1": {
+  "date": "2026-12-11",
+  "delivered": {
+   "srb1": {
+    "seconds": 0.917,
+    "pictures": 22,
+    "fps": 24,
+    "size": "768x1344"
+   },
+   "srb2": {
+    "seconds": 0.917,
+    "pictures": 22,
+    "fps": 24,
+    "size": "768x1344"
+   },
+   "srb3": {
+    "seconds": 1.625,
+    "pictures": 39,
+    "fps": 24,
+    "size": "768x1344"
+   }
+  },
+  "mapping_back": "scale each frame uniformly to 720x1260 and pad 10 rows top and bottom (the model scales 720 to 768 wide and centre-crops 10 rows off 1344 tall); a straight stretch to 720x1280 puts the feet 9 px low",
+  "feet": "bottom row 1096 and x-centre 369.5 to 370.0 on every frame of all three",
+  "stops_hit": []
+ },
+ "matte": {
+  "build": "srbkf3",
+  "endpoint": "bria/video/background-removal/v3",
+  "price": "$0.05 per video second",
+  "trims": {
+   "srb1-stand-A-0-14": {
+    "pictures": 15,
+    "sec": 0.625,
+    "request_id": "01a266aa-bfa4-7a10-813c-bbdf1c53530d",
+    "booked_usd": 0.0313
+   },
+   "srb2-A-B-0-11": {
+    "pictures": 12,
+    "sec": 0.5,
+    "request_id": "01a266aa-bfa2-7e41-84a2-83398df6f0fe",
+    "booked_usd": 0.025
+   },
+   "srb3-B-stand-13-38": {
+    "pictures": 26,
+    "sec": 1.083,
+    "request_id": "01a266aa-bfa3-7941-853e-aee665b09be7",
+    "booked_usd": 0.0542
+   }
+  },
+  "total_usd": 0.11,
+  "move_total_usd": 0.36,
+  "stills_matted": false
+ },
+ "bake": {
+  "build": "srbkf3",
+  "script": "tools/clip-bake/srb_bake.py",
+  "wire": "tools/polish/srb_wire.py",
+  "test": "tools/movebench/srb_test.py",
+  "clips": {
+   "grace_srb_intro": 15,
+   "grace_srb_holda": 2,
+   "grace_srb_turn": 12,
+   "grace_srb_holdb": 14,
+   "grace_srb_lower": 34
+  },
+  "prop": "grace/srb_spot (alpha light copy, 0.55 strength)",
+  "recordings": [
+   "claude/studio/srb-fight-big-951x648.mp4",
+   "claude/studio/srb-fight-trio-951x648.mp4"
+  ],
+  "status": "wired, waiting on Tom's watch (t-srbwatch)"
+ }
+}

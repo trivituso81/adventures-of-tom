@@ -11,13 +11,15 @@ B3_SKILLS.soup_dumpling_squeeze={id:'soup_dumpling_squeeze',vibe:'grace_squishy'
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'squished',to:'target'}],line:null,
   short:'Light hit. The next family member to hit it gets 1 Pep.',
   desc:'Grace squeezes a slow-rise bao-bun squishy so it bounces off the monster: a light Clobber hit. The next other family member to hit that monster gains 1 Pep.'};
-B3_SKILLS.needoh_stretch_pass={id:'needoh_stretch_pass',vibe:'grace_squishy',slot:'s1',name:'NeeDoh Stretch Pass',pep:3,flavor:['support'],power:0,hits:0,
+// rank1pep: opens at Rank 3 (a support move that pays off once the player reads the turn bar).
+B3_SKILLS.needoh_stretch_pass={id:'needoh_stretch_pass',vibe:'grace_squishy',slot:'s1',rank:3,name:'NeeDoh Stretch Pass',pep:3,flavor:['support'],power:0,hits:0,
   target:'ally',tags:[],composure:0,effects:[{op:'place',where:'next'},{op:'status',id:'stress_melted',to:'target'}],line:null,
   short:'Pulls one family member up to act right after Grace.',
   desc:'Pulls one family member up the turn bar to act right after Grace, with 20% more Speed for 2 turns. Once a round for each person.'};
 // Crunchy Sugar-Cube Pop: 4 Pep and the full 30-tick push (decision 3 in claude/battle-v11-decisions.md). Light power is my call:
 // the spec names no damage tier, and the cancel and the push are what the 4 Pep buys.
-B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squishy',slot:'s3',name:'Crunchy Sugar-Cube Pop',pep:4,flavor:['racket'],power:'light',hits:1,
+// rank1pep: opens at Rank 2 (the chapter 1 Rank 2 lock before the boss, Tom's v12.1 override 1).
+B3_SKILLS.crunchy_sugar_cube_pop={id:'crunchy_sugar_cube_pop',vibe:'grace_squishy',slot:'s3',rank:2,name:'Crunchy Sugar-Cube Pop',pep:4,flavor:['racket'],power:'light',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'interrupt',to:'target'},{op:'push',n:30,to:'target'}],line:null,
   short:'Light hit. Stops the move it’s winding up, pushes it back.',
   desc:'Light Racket hit. Cancels the attack a monster is winding up and pushes it 30 ticks back on the turn bar.'};
@@ -125,16 +127,17 @@ B3_QUIRKS.encore_poise={id:'encore_poise',vibe:'grace_stage',name:'Encore Poise'
 
 // v12.1 new moves (spec v12.1 section 4.2). Entered as SOON rows in v12kitsa; their rules are written in v12kitsb. Overpep (Stage B) is not built.
 // Sparkle-Gel Mochi Bounce: standard Razzle (it leaves Dazzled, 2 turns) and Glitter Eyes (15% more misses, 1 turn).
-B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_squishy',slot:'s2',name:'Sparkle-Gel Mochi Bounce',pep:2,flavor:['razzle'],power:'standard',hits:1,
+// rank1pep: opens at Rank 1 (Squishy Collector's Rank 1 Skill is an attack).
+B3_SKILLS.sparkle_gel_mochi_bounce={id:'sparkle_gel_mochi_bounce',vibe:'grace_squishy',slot:'s2',rank:1,name:'Sparkle-Gel Mochi Bounce',pep:2,flavor:['razzle'],power:'standard',hits:1,
   target:'foe',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'mochi_glare',to:'target'}],line:null,
   short:'Hit. Dazzles, and it misses more for a turn.',
   desc:'A glitter squishy bounces off the monster\u2019s forehead: a standard Razzle hit that leaves it Dazzled, and its attacks miss 15% of the time for 1 turn.'};
 // Mystery Blind-Box Unbox: standard Racket and Razzle on a row (Racket first, so it leaves no Prime), Holo-Card Shower (15% slower, 2 turns), and 1 Pep
-// for the family member with the least (Grace included, `lowestPepAlly`).
+// for the family member with the least (`lowestPepOther`: never Grace unless she is the only one left).
 B3_SKILLS.mystery_blind_box_unbox={id:'mystery_blind_box_unbox',vibe:'grace_squishy',slot:'s4',name:'Mystery Blind-Box Unbox',pep:3,flavor:['racket','razzle'],power:'standard',hits:1,
-  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind_box_daze',to:'target'},{op:'pep',n:1,to:'lowestPepAlly'}],line:null,
+  target:'foe_row',tags:[],composure:0,effects:[{op:'damage'},{op:'status',id:'blind_box_daze',to:'target'},{op:'pep',n:1,to:'lowestPepOther'}],line:null,
   short:'Row hit. Slows the row, gives an ally Pep.',
-  desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the family member with the least.'};
+  desc:'Grace tears open a blind box: a Racket and Razzle hit on a row that cuts Speed by 15% for 2 turns and gives 1 Pep to the teammate with the least.'};
 // Safety-Scissor Trim: the snip comes first (the biggest shield, or 1 buff with no shield: strip kind shieldOrBuff), then a standard Clobber and Razzle hit
 // and Snipped (20% less Defense, 2 turns). My call: snipping before the hit, so the hit is not soaked by the shield it cuts away.
 B3_SKILLS.safety_scissor_trim={id:'safety_scissor_trim',vibe:'grace_craft',slot:'s1',name:'Safety-Scissor Trim',pep:2,flavor:['clobber','razzle'],power:'standard',hits:1,

@@ -48,9 +48,10 @@ module.exports=function(T) {
   { // the Rank gate: Overpep opens at Rank 2, per Vibe, on Core Skills the Vibe has open
     const m1=mk('overhead_bin_bag_bash',{rank:1}),m2=mk('overhead_bin_bag_bash',{rank:2});
     ok(!m1.u.overpep.length&&m1.u.overpep!==undefined,'Rank 1: no Overpep');
-    ok(m2.u.overpep.includes('overhead_bin_bag_bash')&&m2.u.overpep.includes('suite_door_slide')&&!m2.u.overpep.includes('gate_podium_mic_change'),'Rank 2: Skills 1 to 3 have Overpep, Skill 4 (Rank 3) is not open yet: '+J(m2.u.overpep));
-    const m3=mk('overhead_bin_bag_bash',{rank:3}); ok(m3.u.overpep.includes('gate_podium_mic_change'),'Rank 3: Skill 4 has Overpep');
-    ok(![...m3.u.overpep].some(s=>SK[s].slot==='cap'||SK[s].slot==='basic'),'never the Basic or the Capstone');
+    ok(m2.u.overpep.includes('overhead_bin_bag_bash')&&m2.u.overpep.includes('zone_one_blockade')&&!m2.u.overpep.includes('suite_door_slide'),'Rank 2 (rank1pep): the two open Skills have Overpep, Skill 3 (Rank 3) is not open yet: '+J(m2.u.overpep));
+    const m3=mk('overhead_bin_bag_bash',{rank:3}); ok(m3.u.overpep.includes('suite_door_slide')&&!m3.u.overpep.includes('gate_podium_mic_change'),'Rank 3: Skill 3 has Overpep, Skill 4 (Rank 4) not yet');
+    const m4=mk('overhead_bin_bag_bash',{rank:4}); ok(m4.u.overpep.includes('gate_podium_mic_change'),'Rank 4: Skill 4 has Overpep');
+    ok(![...m4.u.overpep].some(s=>SK[s].slot==='cap'||SK[s].slot==='basic'),'never the Basic or the Capstone');
     const L=newL('tom',5); setMain('tom',L,'tom_flier'); const pk=Object.keys(VIBES).filter(v=>VIBES[v].owner==='tom'&&v!=='tom_flier')[0];
     ok(!!pk,'Tom has a Pocket Vibe to test with'); }
   { // the pocket Vibe counts at its own Rank

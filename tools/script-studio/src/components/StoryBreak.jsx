@@ -1,12 +1,13 @@
 // Stage 1: Story Break (Beat Card Board). Chronological plot sequence only: no locations, no dialogue, no formatting controls.
 import React, { useState } from 'react';
 import { Sparkles, Plus, Trash2, Lock, Unlock, ChevronDown, ChevronRight, GripVertical, ArrowUp, ArrowDown, RotateCcw, AlertTriangle, AlertCircle, BookOpen, Scissors, X, UserPlus } from 'lucide-react';
-import { Btn, ActionBar, AutoText, GateBanner, EmptyState, INPUT, Field, ExceptionNote, ExceptionPill } from './ui.jsx';
-import { RECRUITABLE, EXCEPTIONS, BEAT_BULLETS_MAX } from '../lib/constants.js';
+import { Btn, ActionBar, AutoText, GateBanner, EmptyState, INPUT, Field, ExceptionNote, ExceptionPill, WarningBanner, BlockedBanner, warningText } from './ui.jsx';
+import { RECRUITABLE, EXCEPTIONS, BEAT_BULLETS_MAX, ZONES, BUDGETS } from '../lib/constants.js';
 import {
   effectivePrior,
   setPrior,
   resetPriorToAuto,
+  setEndingCutscene,
   setBeats,
   addBeat,
   updateBeat,
@@ -21,6 +22,8 @@ import {
   validateBreak,
   beatWarnings,
   generateGate,
+  architectOf,
+  spineCheck,
 } from '../lib/pipeline.js';
 import { runBreak } from '../lib/runners.js';
 import { storyThreadFor } from '../lib/vault.js';
@@ -34,7 +37,13 @@ export default function StoryBreak({ ctx }) {
   const [dragId, setDragId] = useState(null);
   const [overId, setOverId] = useState(null);
   const check = validateBreak(chapter);
-  const gate = generateGate(chapter, 'break');
+  const gate0 = generateGate(chapter, 'break');
+  const architect = architectOf(chapter);
+  const spine = architect.spine;
+  const spineBlocked = spine.length ? spineCheck(architect, ctx.maps, ZONES).blocked : [];
+  // A spine slot with a Map Room that is not playable stops only Generate Beats (the one button that would carry it on).
+  const gate = gate0.ok && spineBlocked.length ? { ...gate0, ok: false, reason: spineBlocked[0] } : gate0;
+  const priorMissing = chapter.number > 1 && (!String(prior.location || '').trim() || !String(prior.party || '').trim());
   const linesBehind = chapter.scenes.filter((s) => (s.lines || []).length > 0).length;
 
   const editPrior = (key, value) => ctx.apply((ch) => setPrior(ch, { [key]: value }));
@@ -45,12 +54,12 @@ export default function StoryBreak({ ctx }) {
         const st = ctx.getState();
         const r = await runBreak({ api: ctx.api, vaultDocs: st.vaultDocs, chapters: st.chapters, chapter: ctx.getChapter() });
         ctx.apply((ch) => setBeats(ch, r.beats));
-        ctx.toast(`${r.beats.length} beat cards.${r.droppedTransit ? ` Removed ${r.droppedTransit} in-transit beat${r.droppedTransit === 1 ? '' : 's'}.` : ''}`);
+        ctx.toast(`${r.beats.length} beat cards${r.fromSpine ? ', one per spine slot' : ''}.${r.droppedTransit ? ` Removed ${r.droppedTransit} in-transit beat${r.droppedTransit === 1 ? '' : 's'}.` : ''}`);
       });
     if (p.beats.length) {
       ctx.confirm({
         title: 'Replace the beat cards?',
-        message: `Generate Beats replaces the ${p.beats.length} cards on this board.${linesBehind ? ` Drafted dialogue is kept: ${linesBehind} scene${linesBehind === 1 ? '' : 's'} with lines will show Out of Sync.` : ''}`,
+        message: `Generate Beats replaces the ${p.beats.length} cards on this board${spine.length ? ` with one card per Stage 0 spine slot (${spine.length})` : ''}. Rows are matched to cards by id, never by position.${linesBehind ? ` Drafted dialogue is kept: a scene with lines whose card is gone stays as an orphan row in Stage 2.` : ''}`,
         confirmLabel: 'Generate Beats',
         onConfirm: go,
       });
@@ -65,9 +74,9 @@ export default function StoryBreak({ ctx }) {
   };
 
   const approve = () => {
-    if (check.errors.length) return ctx.setError(`Cannot approve Stage 1 yet. ${check.errors.slice(0, 4).join(' ')}`);
+    if (check.errors.length) return ctx.setError(check.errors[0]);
     ctx.apply((ch) => approveStage(ch, 'break'));
-    return ctx.toast('Story Break approved and locked.');
+    return ctx.toast(check.warnings.length ? `Story Break approved and locked with ${check.warnings.length} warning${check.warnings.length === 1 ? '' : 's'} (not blocked).` : 'Story Break approved and locked.');
   };
 
   const onDrop = (targetId) => {
@@ -84,6 +93,12 @@ export default function StoryBreak({ ctx }) {
   return (
     <div className="max-w-3xl mx-auto space-y-4" data-testid="stage-break">
       <GateBanner gate={gate} approved={approved} />
+      {spine.length > 0 && !approved && (
+        <p className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 px-4 py-2.5 text-xs text-indigo-200" data-testid="spine-note">
+          Stage 0 has a {spine.length}-conversation pacing spine. Generate Beats expands it 1 to 1: one card per slot, keeping each slot's zone, Map Room, budget and joins.
+        </p>
+      )}
+      {priorMissing && <WarningBanner text="The Prior Chapter Ending State has no location or party. Stage 1 runs with it as not stated; fill it in below when you can" testId="prior-warning" />}
 
       {/* Prior Chapter Ending State (collapsible) */}
       <section className="bg-slate-900/70 border border-slate-800 rounded-xl overflow-hidden" data-testid="prior-strip">
@@ -116,6 +131,18 @@ export default function StoryBreak({ ctx }) {
             )}
           </div>
         )}
+      </section>
+
+      {/* Chapter Ending Cutscene / Outgoing State: silent, engine-played facts that feed the next chapter's prior state */}
+      <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-2" data-testid="ending-cutscene-section">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">Chapter Ending Cutscene / Outgoing State</span>
+          <span className="text-[10px] text-slate-500">Silent, no dialogue scene</span>
+        </div>
+        <p className="text-[11px] text-slate-500">
+          What the game shows after this chapter's last scene without spoken lines (a ride, a text left unread). One fact per line. The next chapter's Prior Chapter Ending State picks these lines up as already-revealed facts.
+        </p>
+        <AutoText value={p.endingCutscene || ''} onChange={(v) => ctx.apply((ch) => setEndingCutscene(ch, v))} minRows={2} data-testid="ending-cutscene" placeholder="For example: TNB texted Tom about the purple smog. Tom has not read it yet." />
       </section>
 
       {/* Chapter Arc Goal */}
@@ -157,28 +184,46 @@ export default function StoryBreak({ ctx }) {
               <li
                 key={b.id}
                 data-testid="beat-card"
-                draggable={!approved}
-                onDragStart={() => setDragId(b.id)}
                 onDragOver={(e) => {
+                  if (!dragId) return;
                   e.preventDefault();
                   setOverId(b.id);
                 }}
                 onDrop={() => onDrop(b.id)}
-                onDragEnd={() => {
-                  setDragId(null);
-                  setOverId(null);
-                }}
                 className={`group flex flex-wrap items-start gap-2 rounded-xl border p-3 transition ${
                   overId === b.id && dragId && dragId !== b.id
                     ? 'border-indigo-400 bg-indigo-950/30'
-                    : hard.length
-                    ? 'border-rose-500/40 bg-slate-900/70'
-                    : allow.length || soft.length
+                    : hard.length || allow.length || soft.length
                     ? 'border-amber-500/40 bg-slate-900/70'
                     : 'border-slate-800 bg-slate-900/60'
                 } ${dragId === b.id ? 'opacity-50' : ''}`}
               >
-                {!approved && <GripVertical className="w-4 h-4 mt-2 text-slate-600 cursor-grab shrink-0" />}
+                {/* Only the grip drags the card. A draggable card would swallow mouse selection in its text boxes (Firefox). */}
+                {!approved && (
+                  <span
+                    draggable
+                    data-testid="beat-grip"
+                    title="Drag to reorder"
+                    onDragStart={(e) => {
+                      setDragId(b.id);
+                      try {
+                        e.dataTransfer.setData('text/plain', b.id);
+                        e.dataTransfer.effectAllowed = 'move';
+                        const li = e.currentTarget.closest('li');
+                        if (li) e.dataTransfer.setDragImage(li, 14, 22);
+                      } catch {
+                        // drag still works without the custom image
+                      }
+                    }}
+                    onDragEnd={() => {
+                      setDragId(null);
+                      setOverId(null);
+                    }}
+                    className="mt-1.5 -ml-1 p-1 shrink-0 cursor-grab"
+                  >
+                    <GripVertical className="w-4 h-4 text-slate-600" />
+                  </span>
+                )}
                 <span className="mt-1.5 w-7 shrink-0 text-center font-mono text-xs font-bold text-indigo-300">{i + 1}</span>
                 <div className="flex-1 min-w-[12rem] space-y-1">
                   {/* Header (bold) and the Party Join picker */}
@@ -252,9 +297,16 @@ export default function StoryBreak({ ctx }) {
                     </button>
                   )}
 
+                  {(b.zone || b.mapId || b.targetBudget) && (
+                    <div className="flex flex-wrap gap-1 text-[10px]" data-testid="beat-spine">
+                      {b.zone && <span className="px-2 py-0.5 rounded-full border border-indigo-500/40 bg-indigo-500/10 text-indigo-200">Zone {b.zone}: {ZONES.find((z) => z.n === b.zone)?.label}</span>}
+                      {b.mapId && <span className="px-2 py-0.5 rounded-full border border-slate-700 text-slate-300 font-mono">{b.mapId}</span>}
+                      {b.targetBudget && <span className="px-2 py-0.5 rounded-full border border-slate-700 text-slate-300">{BUDGETS[b.targetBudget]?.label} lines</span>}
+                    </div>
+                  )}
                   {hard.map((w, wi) => (
-                    <p key={`h${wi}`} className="flex items-start gap-1 text-[11px] text-rose-300" data-testid="beat-error" data-code={w.code}>
-                      <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" /> {w.message}
+                    <p key={`h${wi}`} className="flex items-start gap-1 text-[11px] text-amber-300" data-testid="beat-warning" data-code={w.code}>
+                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {warningText(w.message)}
                     </p>
                   ))}
                   {allow.map((w, wi) => (
@@ -267,7 +319,7 @@ export default function StoryBreak({ ctx }) {
                   )}
                   {soft.map((w, wi) => (
                     <p key={`s${wi}`} className="flex items-start gap-1 text-[11px] text-amber-300" data-testid="beat-warning" data-code={w.code}>
-                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {w.message}
+                      <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" /> {warningText(w.message)}
                     </p>
                   ))}
                 </div>
@@ -298,15 +350,15 @@ export default function StoryBreak({ ctx }) {
 
       {check.warnings.filter((w) => !/^Beat \d+:/.test(w)).map((w, i) => (
         <p key={i} className="text-[11px] text-amber-300" data-testid="break-warning">
-          {w}
+          {warningText(w)}
         </p>
       ))}
 
       <ActionBar
         left={
           <>
-            <Btn kind="primary" icon={Sparkles} disabled={busy || !gate.ok} onClick={generate} data-testid="generate-beats">
-              Generate Beats
+            <Btn kind="primary" icon={Sparkles} disabled={busy || !gate.ok} onClick={generate} data-testid="generate-beats" title={gate.reason}>
+              {spine.length ? 'Generate Beats from Spine' : 'Generate Beats'}
             </Btn>
             <Btn icon={Plus} disabled={approved} onClick={() => ctx.apply((ch) => addBeat(ch))} data-testid="add-beat">
               Add Beat

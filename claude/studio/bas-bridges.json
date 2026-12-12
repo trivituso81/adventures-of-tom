@@ -1,0 +1,166 @@
+{
+ "move": "backup_lamby_bait_and_switch",
+ "move_code": "bas",
+ "name": "Backup-Lamby Bait & Switch (turn 1)",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-4",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "DRAFT 12-11 (rosekf9, second zip). Keyframes prepped on the Silly anchor, piccheck PASS. Four bridges quoted, NOTHING RUN and nothing spent. Waits on Tom's GO.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion words (script-checked; 'SILLY' is the printed word on the shirt, not an emotion word); hands named nose-side / ear-side (Tom's own wording for bas-C), never left or right",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 4,
+  "total_usd": 0.2944,
+  "basis": "fal estimate_cost, 4 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts). get_pricing lists $0.05 per second for this endpoint, which would be $0.046 per bridge and $0.184 in all; the spend ledger has used the $0.08 list figure for every earlier bridge, so this file does too.",
+  "suggested_cap_usd": 0.3,
+  "worst_case_usd": 0.5184,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 x 4); earlier bridges delivered 0.917 s with no overrun",
+  "log_each_with": "python3 tools/polish/spend.py add backup_lamby_bait_and_switch 0.0736 \"bridge basN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "spent_usd": 0.0,
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "anchor_note": "Silly idle (blue SILLY tee), the same anchor as snb, njb and rst. Tom's first zip was the pink hoodie and was replaced 12-11 10:08; those frames are gone from the repo.",
+ "keyframes": {
+  "bas-A": "standing, both hands hold Backup Lamby at chest height facing her, eyes down on him, lips closed",
+  "bas-Aopen": "bas-A with a small open whisper mouth (mouth-only composite)",
+  "bas-B": "lob follow-through, wide stance, both arms forward at chest height, hands open and empty, leaning forward, mouth open in a grin",
+  "bas-C": "deep crouch, nose-side index finger at closed lips, ear-side hand on knee"
+ },
+ "held_states_and_dialog": {
+  "lines": [
+   {
+    "line": "Shh, stay put, Lamby!",
+    "key": "bait_lob",
+    "start_s": 0.5,
+    "len_s": 1.4,
+    "status": "existing line in data/lines.js, Rose's own"
+   }
+  ],
+  "mouth": "alternate bas-A and bas-Aopen while the line plays, ending closed"
+ },
+ "props_reused_no_new_cutouts": {
+  "flight": "art/raw/stage/rose-backuplamby.png (exists)",
+  "sitting": "bst-prop-backuplambysit.png (NOT in the repo: Snuggle Tuck has no keyframes or props yet; Tom named it as reused)",
+  "puff": "art/raw/stage/cathy-puff.png (exists)"
+ },
+ "bridges": [
+  {
+   "name": "bas1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-A.png",
+   "out": "art/raw/clips/bas-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. Both hands go behind her back, then come forward and up together, bringing a small white fluffy plush toy lamb with a pink face and floppy ears out to chest height, held in both hands with its face toward her. Her head tips down toward the lamb. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. Nothing falls from above, and there is no glow, flash or sparks. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. Both hands go behind her back, then come forward and up together, bringing a small white fluffy plush toy lamb with a pink face and floppy ears out to chest height, held in both hands with its face toward her. Her head tips down toward the lamb. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. Nothing falls from above, and there is no glow, flash or sparks. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/bas-A.png>"
+   },
+   "plays": "Both hands bring Backup Lamby up to her chest (turn 1, 0.0 to 0.5 s). Held bas-A, with bas-Aopen swapped in for the line Shh, stay put, Lamby! (0.5 s for 1.4 s), 0.5 to 2.1 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "bas2-A-B",
+   "paid": true,
+   "window_s": [
+    2.1,
+    2.5
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-A.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-B.png",
+   "out": "art/raw/clips/bas-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands holding a small white fluffy plush toy lamb with a pink face and floppy ears in both hands at chest height with its face toward her. Both arms swing down and then forward in one smooth underhand lob, and the lamb leaves both hands and flies forward out of the picture. Both arms end stretched forward at chest height with the hands open, palms up and empty. Her feet slide apart into a wide stance, both soles flat on the ground, and her upper body leans forward. Her head lifts to face forward and her mouth opens a little at the end. Her eyes stay open with no blinking. The motion ends with her held still in that pose, both hands empty.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands holding a small white fluffy plush toy lamb with a pink face and floppy ears in both hands at chest height with its face toward her. Both arms swing down and then forward in one smooth underhand lob, and the lamb leaves both hands and flies forward out of the picture. Both arms end stretched forward at chest height with the hands open, palms up and empty. Her feet slide apart into a wide stance, both soles flat on the ground, and her upper body leans forward. Her head lifts to face forward and her mouth opens a little at the end. Her eyes stay open with no blinking. The motion ends with her held still in that pose, both hands empty.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/bas-B.png>"
+   },
+   "plays": "Underhand lob. Backup Lamby is erased from the clip at the release (2.4 s) and the game flies rose-backuplamby.png in a low arc to the monster row, landing him sitting at 3.0 s. Held bas-B 2.5 to 3.0 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "bas3-B-C",
+   "paid": true,
+   "window_s": [
+    3.0,
+    3.5
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-B.png",
+   "last": "art/raw/keyframes/rose-prankster/bas-C.png",
+   "out": "art/raw/clips/bas-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands in a wide stance leaning forward with both arms stretched forward at chest height, hands open and empty. Her body drops into a deep crouch with her knees bent deeply. The nose-side index finger rises and presses against her closed lips, and the ear-side hand settles on her knee. Her head ducks down a little. Both feet stay flat on the ground. Her eyes stay open with no blinking. The motion ends with her held still in that crouch.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands in a wide stance leaning forward with both arms stretched forward at chest height, hands open and empty. Her body drops into a deep crouch with her knees bent deeply. The nose-side index finger rises and presses against her closed lips, and the ear-side hand settles on her knee. Her head ducks down a little. Both feet stay flat on the ground. Her eyes stay open with no blinking. The motion ends with her held still in that crouch.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/bas-C.png>"
+   },
+   "plays": "She drops into the hiding crouch with a finger to her lips. Held bas-C 3.5 to 5.6 s (SHHHH... 3.6 to 4.8 s, puff of smoke cathy-puff.png at 4.8 s, drawn see-through from 5.0 s).",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  },
+  {
+   "name": "bas4-C-stand",
+   "paid": true,
+   "window_s": [
+    5.6,
+    6.2
+   ],
+   "first": "art/raw/keyframes/rose-prankster/bas-C.png",
+   "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "out": "art/raw/clips/bas-bridge4-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts in a deep crouch with her knees bent deeply, the nose-side index finger pressed against her closed lips and the ear-side hand resting on her knee. Her body rises straight up to standing. Her finger leaves her lips and both hands come together in front of her waist. Both feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her standing upright and held still, both hands together in front of her waist.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts in a deep crouch with her knees bent deeply, the nose-side index finger pressed against her closed lips and the ear-side hand resting on her knee. Her body rises straight up to standing. Her finger leaves her lips and both hands come together in front of her waist. Both feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her standing upright and held still, both hands together in front of her waist.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/bas-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
+   },
+   "plays": "She stands up and her hands come together in front of her waist, then holds to 7.0 s.",
+   "request_id": null,
+   "fal_url": null,
+   "frames_seen": null
+  }
+ ],
+ "after_bridges": {
+  "wait_for": "Tom's go; then Tom's visual QA of the 4 raw clips",
+  "not_done": "no Bria, no lines baked, no retry, no second seed without Tom"
+ }
+}

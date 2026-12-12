@@ -1,16 +1,265 @@
 {
  "v": 1,
  "id": "move:deedee_makes_it_better",
- "rev": 2,
+ "rev": 7,
  "live": {
   "body": {
-   "motion": "give"
+   "clip": "deedee_dmb_b2b",
+   "motion": "give",
+   "hand": [
+    1.3,
+    60.0
+   ]
   },
   "timing": {
+   "budget": 5.0,
    "noHit": true,
-   "impactMs": 1550
+   "contact": {
+    "step": "land"
+   },
+   "impactMs": 4250,
+   "hitStop": 0
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_dmb_b1",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.4822,
+     "first": "hero",
+     "marks": {
+      "start": {
+       "f": 0
+      }
+     },
+     "action": "Standing to A: she steps up with a bright nurse smile, one hand to her hip (bridge dmb1, pictures 0 to 15)."
+    },
+    {
+     "id": "helda",
+     "clip": "deedee_dmb_helda",
+     "budget": 2.55,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "deedee|Registered nut, reporting. Let me see that.",
+      "sec": 2.55,
+      "hold": 2.55,
+      "toggle": 0.1,
+      "skip": 0.45,
+      "trim": true,
+      "windows": [
+       [
+        0.0,
+        0.2
+       ],
+       [
+        0.3,
+        0.55
+       ],
+       [
+        0.7,
+        1.0
+       ],
+       [
+        1.15,
+        1.45
+       ],
+       [
+        1.55,
+        1.9
+       ],
+       [
+        2.05,
+        2.5
+       ]
+      ]
+     },
+     "action": "Held on A: the line \"Registered nut, reporting. Let me see that.\" with the A / Aopen mouth swap, ending closed at 2.7 s."
+    },
+    {
+     "id": "b2a",
+     "clip": "deedee_dmb_b2a",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.6667,
+     "action": "A to M: the near hand lifts to just beneath puckered lips, eyes wide open, nothing over the nose or mouth (bridge dmb2a, pictures 0 to 11)."
+    },
+    {
+     "id": "b2b",
+     "clip": "deedee_dmb_b2b",
+     "budget": 0.25,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.832,
+     "action": "M to B: the hand lowers to a flat palm up under her chin, fingers forward (bridge dmb2b, pictures 0 to 10); the game draws the bandage from the palm from 3.55 s."
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_dmb_heldb",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 2.2222,
+     "action": "Held on B: palm up, empty, watching the bandage go."
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_dmb_b3",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1364,
+     "action": "B to standing (bridge dmb3, pictures 0 to 14)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     4.25
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "palm": [
+      1.3,
+      60.0
+     ]
+    },
+    "objects": {
+     "deedee/dmb_bandage": {
+      "name": "Bandage",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.35,
+       "ar": 0.284
+      },
+      "entry": "stage-deedee-dmb_bandage",
+      "words": "Tom's dmb-prop-bandage.png: a pink polka-dot adhesive bandage, long side up, white pad in the middle, Bria cut-out"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "say",
+      "kind": "registered_nut"
+     },
+     {
+      "at": 3.55,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "toss",
+      "at": 3.55,
+      "do": "fly",
+      "asset": "deedee/dmb_bandage",
+      "from": "palm",
+      "to": "target_arm",
+      "fdx": -16,
+      "fdy": 12,
+      "dur": 0.7,
+      "arc": 150,
+      "sizes": [
+       [
+        0,
+        0.514
+       ],
+       [
+        0.5,
+        1.0
+       ],
+       [
+        1,
+        0.714
+       ]
+      ],
+      "rot0": -75,
+      "rot1": 35,
+      "wob": 14,
+      "shade": true,
+      "top": true,
+      "cap_target": 0.34
+     },
+     {
+      "id": "land",
+      "at": 4.25,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 4.25,
+      "do": "pop",
+      "asset": "deedee/dmb_bandage",
+      "on": "target_arm",
+      "scale": 0.714,
+      "rot": 35,
+      "hold": 0.7,
+      "fade": 0.15,
+      "shade": true,
+      "top": true,
+      "cap_target": 0.34
+     },
+     {
+      "at": 4.25,
+      "do": "hop",
+      "on": "target",
+      "px": 8,
+      "dur": 0.3
+     },
+     {
+      "at": 4.25,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 1.05,
+      "dur": 0.9,
+      "alpha": 0.35
+     },
+     {
+      "at": 4.25,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "target",
+      "h": 1.3,
+      "dur": 0.9,
+      "tint": "#ffc65a",
+      "alpha": 0.35,
+      "back": true
+     },
+     {
+      "at": {
+       "step": "land"
+      },
+      "do": "status",
+      "all": true
+     },
+     {
+      "at": 4.25,
+      "do": "fx",
+      "preset": "T2-strike",
+      "only": [
+       "shockwave"
+      ],
+      "flavor": "support",
+      "on": "target"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -26,6 +275,36 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T03:30:00Z",
+   "by": "claude",
+   "what": "deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T04:10:00Z",
+   "by": "claude",
+   "what": "dmbpolish1 (Tom 12-11 19:45): bandage 0.18 to 0.35 to 0.25 of her height with a tilt, flutter and soft shadow, landing on the target's shoulder over a softer glow held 0.65 s; the existing line starts at 0.0 s and ends before the palm kiss (A held 0.45 to 3.0 s, b2a 3.0 to 3.3 s, b2b to 3.55 s, bandage 3.55 to 4.25 s, b3 4.45 to 5.0 s). deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T04:50:00Z",
+   "by": "claude",
+   "what": "dmbpolish2 (Tom 12-11 20:24): the bandage launches 16 px in front of the palm, lands on a `target_arm` anchor taken from the target's live height and is drawn in a last pass over every glow, capped at 0.34 of the target's height; the glow is softer. dmbpolish1 (Tom 12-11 19:45): bandage 0.18 to 0.35 to 0.25 of her height with a tilt, flutter and soft shadow, landing on the target's shoulder over a softer glow held 0.65 s; the existing line starts at 0.0 s and ends before the palm kiss (A held 0.45 to 3.0 s, b2a 3.0 to 3.3 s, b2b to 3.55 s, bandage 3.55 to 4.25 s, b3 4.45 to 5.0 s). deedeekf1f (Tom 12-11 19:04): Deedee Makes It Better on Tom's keyframes: bridge 1 to A 0 to 0.5 s, A held with the mouth swap for the existing line 0.5 to 2.7 s, the palm kiss (2a) and the palm-up hand (2b) 2.7 to 3.35 s, the bandage flown by the game from the palm at 3.35 s to the ally's shoulder at 4.2 s with the heal glow, B held, bridge 3 back to standing 4.4 to 5.0 s."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 3 for Skill 1): painted kit layers added at the payoff (a gold ring on the ground under the one healed). Nothing else changed."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

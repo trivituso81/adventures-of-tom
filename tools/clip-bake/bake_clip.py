@@ -40,7 +40,7 @@ picture). Frame numbers count the video's own frames from 0.
   --erase         lime:F: (throwstage1) from video frame F on, a lime green thing is painted out of every kept picture before the cut. For a
                   thing the person throws or passes: the video shows it until it leaves the hand (frame F), and from there the game draws
                   it as a stage object that flies to whoever it is for (claude/move-staging-plan.md section 2: anything that leaves the
-                  hand is not in the video). lime, white (prankster2b: Backup Lamby, bright white wool; not yet run on a video) and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
+                  hand is not in the video). lime, white (prankster2b: Backup Lamby, bright white wool; not yet run on a video), pink (wctmatte2: Rose's pink rubber whoopee cushion) and lamby (cozyrosie2: Rose's worn plush Lamby) are known; a new colour is a new rule in erase_thing.
   --detach        F0:F1: (ownclips1) in video frames F0 to F1 anything that is not the person and touches the left or right edge of the picture
                   is painted out before the cut (a stray object a video model drifted in from the side).
   --blend         F:STILL.png:ALPHA[,F:STILL.png:ALPHA...] (zoneone1) after keying, video frame F is cross-faded with the keyed STILL (the same exact key; both are cut-outs,
@@ -146,16 +146,18 @@ def erase_thing(a, colour='lime'):
     colour; its dark eyes, glints and outline are whatever else lies inside its outline (the hull of the coloured part, grown a little) that is
     not the person: her browns, oranges and skin and her lilac clothes are kept, so hair that hangs in front of the thing stays."""
     if colour == 'lamby': return erase_lamby(a)
-    if colour not in ('lime', 'white'): sys.exit('--erase knows lime, white and lamby only: %s' % colour)
+    if colour not in ('lime', 'white', 'pink'): sys.exit('--erase knows lime, white, pink and lamby only: %s' % colour)
     from PIL import ImageDraw
     from scipy.spatial import ConvexHull
     r, g, b = [a[..., i].astype(int) for i in range(3)]
     if colour == 'white':   # prankster2b: Backup Lamby, bright white wool (every channel over 222, the three within 26 of each other); her cream skirt and pink clothes are never that white
         thing = ndi.binary_opening((np.minimum(np.minimum(r, g), b) > 222) & (np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b) < 26), iterations=1)
+    elif colour == 'pink':   # wctmatte2: Rose's pink rubber whoopee cushion (red well over green, blue within 30 of green; her skin and hair have green over blue, her shirt blue, her trousers tan; her pink laces are tiny)
+        thing = ndi.binary_opening((r > 170) & (r - g > 55) & (np.abs(g - b) < 30) & (np.maximum(r, np.maximum(g, b)) > 150), iterations=1)
     else: thing = (g > 110) & (g > r * 1.18) & (g > b * 1.5)
     lab, n = ndi.label(thing)
     if not n: return a
-    sizes = ndi.sum(thing, lab, range(1, n + 1)); big = np.isin(lab, 1 + np.where(sizes >= 300)[0])
+    sizes = ndi.sum(thing, lab, range(1, n + 1)); big = np.isin(lab, 1 + np.where(sizes >= (150 if colour == 'pink' else 300))[0])
     if not big.any(): return a
     ys, xs = np.where(ndi.binary_dilation(big, iterations=2) ^ ndi.binary_erosion(big)); pts = np.c_[xs, ys]
     try: hv = pts[ConvexHull(pts).vertices]
@@ -168,6 +170,10 @@ def erase_thing(a, colour='lime'):
     person = ndi.binary_opening(person, iterations=2)      # a few warm pixels on the thing itself do not save it
     m = (hull & ~person) | ndi.binary_dilation(big, iterations=3)
     out = a.copy(); out[m] = (255, 0, 255)
+    if colour == 'pink':   # wctmatte2: the cushion's own dark outline and shading are not pink: once it has left her hands it is a piece of its own, so only the biggest piece (Rose) stays
+        solid = ~((out[..., 0] > 200) & (out[..., 2] > 200) & (out[..., 1] < 90)); lab2, n2 = ndi.label(ndi.binary_dilation(solid, iterations=3))
+        if n2 > 1:
+            sz = ndi.sum(solid, lab2, range(1, n2 + 1)); keep = lab2 == (1 + int(np.argmax(sz))); out[~keep] = (255, 0, 255)
     return out
 
 def lamby_mask(a):

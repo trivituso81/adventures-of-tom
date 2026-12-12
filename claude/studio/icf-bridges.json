@@ -1,0 +1,117 @@
+{
+ "move": "double_lamby_return_cart_blitz",
+ "move_code": "icf",
+ "name": "Ice Cream Fling",
+ "who": "rose",
+ "vibe": "candy_crusher",
+ "slot": "capstone",
+ "length_s": 10.0,
+ "length_note": "10.0 s after the 1.5 s banner (the slot). The live build (icfbanner1) measures about 7.55 s; this plan does not stretch it, because the work order keeps every effect, sound and line time.",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Keyframes prepped (rosekf1i). Three paid bridges quoted at $0.2208 (fal estimate_cost, exact); nothing spent, waits for Tom's GO. Bria not quoted yet.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; each window is shorter or longer, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-11, count 3): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2208,
+  "worst_case_usd": 0.39,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, about $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add double_lamby_return_cart_blitz <usd> \"bridge icf1 ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Near hand is the one closest to the viewer (ear-side), far hand the other (nose-side). In icf-A the far hand holds the cone upright at chest height and the near hand is loose; in icf-B and icf-Bopen the far arm is out at shoulder height, palm open and up, empty (the cone has left), and the near hand is on her hip.",
+ "bridges": [
+  {
+   "name": "icf1-stand-A",
+   "paid": true,
+   "window": "the take-out: from the move's start after the banner to the live take.cone mark; the line starts at the live take.mouth mark",
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/icf-A.png",
+   "out": "art/raw/clips/icf-bridge1-stand-A-t1.mp4",
+   "plays": "forward once (sped to its window); reversed at the end of the move only if the finale needs the cone put away (free)",
+   "prompt": "Rose is standing in three-quarter view. Her nose-side (far) hand moves out from behind her back and brings an ice cream cone with three scoops and a cherry up to chest height, holding it upright. Her ear-side (near) hand remains loose at her side. Her head and torso remain steady.",
+   "prompt_note": "The work order's parenthetical (nose-side hand brings the cone out from behind her back up to chest height) written as one physical action with the Rose-bridge template (chs1). No left or right words, no feelings."
+  },
+  {
+   "name": "icf2-A-B",
+   "paid": true,
+   "window": "the fling: ends on the live release mark (fling.release); the tower launch, whip, flash, thud and jump whistle fire there",
+   "first": "art/raw/keyframes/rose-candy-crusher/icf-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/icf-B.png",
+   "out": "art/raw/clips/icf-bridge2-A-B-t1.mp4",
+   "plays": "forward once, ending on the release; played once only (the live move has one fling, the five scoops and the cone are drawn by the game)",
+   "prompt": "Rose leans forward in the direction her nose points and swings her nose-side (far) arm forward and upward in an underhand toss, releasing the ice cream cone from her hand, and her open palm finishes extended forward at shoulder height. Her ear-side (near) hand moves to rest on her hip. Her body moves smoothly.",
+   "note": "The cone must leave her hand: it is absent in icf-B. Frames after the release are never shown as video. At baking the cone is erased from the release frame on (bake_clip.py --erase), and the game draws the flying tower and cone. The erase colour rule only knows lime, so a cone-coloured rule is a new rule to write at baking (free), and the risk is listed below."
+  },
+  {
+   "name": "icf3-B-stand",
+   "paid": true,
+   "window": "the finale return: starts at c6 plus 0.58 s (the live fade) and ends at the move's end",
+   "first": "art/raw/keyframes/rose-candy-crusher/icf-B.png",
+   "last": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "out": "art/raw/clips/icf-bridge3-B-stand-t1.mp4",
+   "plays": "forward once, empty-handed (nothing is put behind her back, because the cone is gone)",
+   "prompt": "Rose straightens up from the forward lean into a standing position. Her nose-side (far) arm lowers from shoulder height and her ear-side (near) hand comes off her hip, and both hands come together in front of her waist, empty. Her head and torso move smoothly."
+  }
+ ],
+ "free_plays": [
+  "Mouth: icf-Bopen swaps with icf-B on the B hold while Rose's mouth is open (a mouth-only picture; every other pixel is icf-B's)",
+  "No repeated scoop or fling cycles exist in the live move (one take, one fling, five game-drawn scoops, one game-drawn cone), so there is nothing to reuse or play in reverse beyond holds",
+  "Bridge 1 reversed is not used: the cone is thrown, not put away"
+ ],
+ "reused_non_rose_assets_verbatim": {
+  "opening_cut_in_banner": [
+   "engine/b3-stage.js (b3gCapBanner, B3G_CAPBANNER dur 1.5, bust rose/proud)",
+   "art/raw/stage/rose-proud.png",
+   "art/stage/rose-proud.webp",
+   "data/stage/rose-proud.js",
+   "engine/audio.js (banner sfx, icfbanner1)"
+  ],
+  "sundae_stack_and_counts": [
+   "engine/b3-sundae.js",
+   "data/stage/rose-icfvanilla.js, rose-icfstrawberry.js, rose-icfchocolate.js, rose-icfmint.js, rose-icfbday.js (art/raw/stage/rose-icf*.png, art/stage/rose-icf*.webp)"
+  ],
+  "cone_cutouts": [
+   "art/raw/stage/rose-cone.png",
+   "art/stage/rose-cone.webp",
+   "data/stage/rose-cone.js",
+   "art/raw/stage/rose-icfcone.png",
+   "art/stage/rose-icfcone.webp",
+   "data/stage/rose-icfcone.js"
+  ],
+  "impact_bursts_and_splat": [
+   "art/raw/stage/rose-sugarburst.png",
+   "art/stage/rose-sugarburst.webp",
+   "data/stage/rose-sugarburst.js",
+   "art/raw/stage/rose-icfsplat.png",
+   "art/stage/rose-icfsplat.webp",
+   "data/stage/rose-icfsplat.js"
+  ],
+  "spotlight_exit_and_camera": "live stage steps in data/moves/move-double-lamby-return-cart-blitz.json (dim, spot, stepout, cam zoom 1.35 on self, tug 40, wash, fade at c6 plus 0.58), mirrored in data/move-specs.js",
+  "sfx_and_music": [
+   "music track icecream_truck",
+   "pickup",
+   "thud",
+   "jumpWhistle",
+   "splat",
+   "banner"
+  ],
+  "spoken_line": "data/lines.js ice_cream_everybody: Ice cream for EVERYBODY! (voice clip in data/voice/rose.js), words ...and the cone! and 1 to 5 scoops drawn by the game"
+ },
+ "replaced_when_the_new_one_plays": [
+  "DONE in rosekf1j: rose_ic_take, rose_ic_fling and rose-ic-tint (data/clips and art/clips files deleted, tint code and tint_scoops.py removed); the raw own videos stay in art/raw/clips"
+ ],
+ "risks": [
+  "Bridge 2: the cone is in the first frame and not in the last, so the model has to take it out of her hand; it may fly it out of frame, shrink it, or leave a ghost. Frames after the release are not used, so only the release frame and the frames before it matter.",
+  "Bridge 1 starts from the empty-handed standing picture (hands clasped in front of her waist), so the cone has to appear in 0.92 s. Earlier bridges of this shape closed her eyes for about 5 frames.",
+  "icf-A's cone has three scoops and a cherry; the live held tower is five scoops, tinted by the game per frame. The tint table is re-derived at wiring (free).",
+  "The line's live time (take.mouth) falls before the release, on the A hold, which has no mouth twin; icf-Bopen is B's. Decided at wiring: keep the line time, no swap on A; use icf-Bopen on the B hold."
+ ],
+ "inputs_note": "Each input is the settings above plus prompt, image_url (the first picture uploaded) and end_image_url (the last picture uploaded)."
+}

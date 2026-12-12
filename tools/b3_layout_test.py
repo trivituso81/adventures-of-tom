@@ -30,7 +30,9 @@ threading.Thread(target=srv.serve_forever,daemon=True).start()
 # name, width, height, rotated (the game's own quarter-turn on an upright phone), moves that must show without scrolling at the start of a turn
 # The move counts are what the mock's list shows at that size (its list box is the same, b3port5 measured both): the Duo shows every move of the sample fights, a desktop 7,
 # the packed forms 2 (Duo folded upright), 3 (the sideways screens) and 7 (iPhone upright); the game shows only the Skills the Rank has opened, so it never shows more rows than the mock.
-SIZES=[('duo-unfolded',951,648,False,5),('desktop',1440,900,False,7),('duo-folded-up',466,657,False,2),
+# oldlist1 (Tom 12-11): the list exists only on short and upright screens; the wide sizes (Duo unfolded, desktop) have the radial menu, checked by
+# tools/radial_test.py, tools/doubleteam_test.py, tools/itemspanel_test.py and tools/radialstory_test.py.
+SIZES=[('duo-folded-up',466,657,False,2),
        ('duo-folded-side',678,445,False,3),('iphone-up',393,852,False,7),('iphone-side',852,393,False,3),
        ('iphone-rotated',393,852,True,3)]
 FIGHTS=[0,5,9]   # two Mudlings (Basic and the first Vibes), The Big One, Boppy joins (long names)

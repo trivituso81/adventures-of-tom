@@ -1,17 +1,195 @@
 {
  "v": 1,
  "id": "move:glitter_brush_flick",
- "rev": 5,
+ "rev": 8,
  "live": {
-  "body": {
-   "motion": "throw",
-   "clip": "grace_glitter_brush_flick"
-  },
   "timing": {
-   "impactMs": 1000,
+   "budget": 4.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1050,
    "hitStop": 3
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 4.0,
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_gbf_reach",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5283,
+     "action": "Standing pose to A: the paintbrush comes from behind her waist up beside her far shoulder, the near hand on her hip (bridge gbf1, the retry t2, all 22 pictures)."
+    },
+    {
+     "id": "flick",
+     "clip": "grace_gbf_flick",
+     "budget": 0.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 3.0567,
+     "action": "A to B: one flick, the far arm out in front with the brush (bridge gbf2, all 22 pictures); the splat leaves the bristles at 0.85 s."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_gbf_held",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Do NOT smudge it!",
+      "sec": 2.2,
+      "hold": 2.2,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
+     },
+     "action": "gbf-B held: Do NOT smudge it! (the baked Ivy take, voiced 0.3 to 2.15 s into the line) on the gbf-B / gbf-Bopen mouth swap following the real audio envelope, ending closed."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_gbf_lower",
+     "budget": 0.9,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0189,
+     "action": "B to standing: the brush goes behind her waist, the arms come down and she stands (bridge gbf3, the retry t2, all 22 pictures)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.05
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "bristles": [
+      38.7,
+      63.1
+     ]
+    },
+    "objects": {
+     "grace/gbf_splat": {
+      "name": "the pink glitter paint splat",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.45,
+       "ar": 1.08
+      },
+      "entry": "stage-grace-gbf_splat",
+      "words": "Tom's gbf-prop-splat.png: a big splat of pink glitter paint flicked off the brush"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 0.8,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "splat",
+      "at": 0.85,
+      "do": "fly",
+      "asset": "grace/gbf_splat",
+      "from": "bristles",
+      "to": "target",
+      "arc": 24,
+      "spin": 0,
+      "dur": 0.20000000000000007,
+      "scale": 0.5,
+      "grow": [
+       0.8,
+       1.2
+      ]
+     },
+     {
+      "id": "land",
+      "at": 1.05,
+      "do": "pop",
+      "asset": "grace/gbf_splat",
+      "on": "target",
+      "hold": 0.6,
+      "scale": 1.5,
+      "fade": 0.3
+     },
+     {
+      "at": 1.05,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "id": "hit",
+      "at": 1.05,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.5,
+      "dur": 0.4,
+      "tint": "#ff8fd0"
+     },
+     {
+      "at": 1.11,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#ffe08a",
+      "dx": -26,
+      "dy": -24
+     },
+     {
+      "at": 1.1500000000000001,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#ffe08a",
+      "dx": 28,
+      "dy": -12
+     },
+     {
+      "at": 1.05,
+      "do": "glow",
+      "on": "target",
+      "color": "#ff8fd0",
+      "dur": 0.9
+     },
+     {
+      "at": 1.05,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.9,
+      "sx": 1.05,
+      "dy": 3,
+      "dur": 0.3
+     },
+     {
+      "at": 0.85,
+      "do": "say",
+      "kind": "glitter_brush_flick"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": {
@@ -50,6 +228,24 @@
    "at": "2026-12-01T04:41:21Z",
    "by": "claude",
    "what": "move:glitter_brush_flick: video grace_glitter_brush_flick from the Battle Guide"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T08:10:00Z",
+   "by": "claude",
+   "what": "gracekf4f: assembly from Tom's keyframe bridges (reach, flick, B held with Do NOT smudge it! from 1.1 s, lower; 4.0 s) and the game-drawn glitter splat from the bristles at 0.85 s landing at 1.05 s. The old grace_glitter_brush_flick body clip stays until Tom's sign-off."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T08:55:00Z",
+   "by": "claude",
+   "what": "gbfopenb: the line Do NOT smudge it! is said from 0.9 s (Tom's Ivy take r1796978388056-c17, 2.72 s, voiced 0.3 to 2.15 s into the line) and the mouth swap follows the baked audio envelope (no hand windows). Timeline otherwise as gracekf4f."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T08:55:00Z",
+   "by": "claude",
+   "what": "gbfopenb: the line Do NOT smudge it! is said from 0.85 s (Tom's Ivy take r1796978388056-c17, 2.72 s, speech 0.3 to 2.15 s into the line, then a fade; sec 2.2 is the spoken length, the engine reads the real 2.72 s and its envelope) and the mouth swap follows the baked audio envelope (no hand windows). Timeline otherwise as gracekf4f."
   }
  ]
 }

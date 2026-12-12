@@ -1,0 +1,265 @@
+{
+ "move": "giddyup_tata_launch",
+ "rounds": [
+  {
+   "round": 3,
+   "when": "2026-12-11 00:28",
+   "changed": "dead gap removed (hit 5.13 to 4.43 s), storybook POWER UP, camera punch on Rose, longer B hold",
+   "saw": "A blonde guest walks in from the left, hands a chocolate bar that flies to the girl in white (Grace) who glows with POWER UP +20% ATK, then little Rose in purple runs to the blue fish monster, a chocolate puddle splashes with 44 DAMAGE while the monster is a white blob, and Rose runs home. Rose poses: standing holding chocolate; running to monster; hidden in chocolate splat; running home.",
+   "scores": {
+    "L1": 5,
+    "L2": 4,
+    "L3": 5,
+    "L4": 0,
+    "L5": 6,
+    "L6": 5,
+    "L7": 5,
+    "L8": 4,
+    "L9": 6,
+    "L10": 5,
+    "L11": 3,
+    "L12": 5,
+    "L13": 4
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 5,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.5,
+     "why": "Story is guessable (guest, chocolate, glow, hit) but Rose, the named mover, stands idle at the family for 4 s and the bar is thrown by Ms. Cathy, so the move reads as Cathy's, not Rose's launch.",
+     "fix": "Have Rose visibly take the bar and throw/launch it in frames 2.0-2.6 s."
+    },
+    {
+     "id": "L2",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.0,
+     "why": "Setup (bar to Grace, glow) and payoff (44 DAMAGE, TOASTY) exist, but the payoff is a chocolate puddle with Rose half hidden in it and the monster a white blob; no clear punchline moment.",
+     "fix": "Show Rose's hit on the monster clearly at 4.6 s and hold the monster visible, not a white silhouette."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "Fills 6.95 s but 0.5-2.4 s is Cathy walking with nothing happening, then Rose is already running at 4.0 s; the glow ends abruptly at 4.0 s and the beats feel unevenly spaced.",
+     "fix": "Shorten Cathy's entry by ~1 s and give the hit and aftermath that time."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 0.01,
+     "why": "Rose's lines are voice-only and her mouth is not readable in any frame, so the mouth cannot be judged.",
+     "fix": "Show a mouth-open state or a speech cue in a frame if the line should be judged."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-5.jpg",
+     "second": 2.42,
+     "why": "Cathy has a warm smile and Grace/Tom faces read well; Rose's face is small and mostly not legible while running or hidden in the splat.",
+     "fix": "Make sure Rose's face is visible and acting at launch and at the hit."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.0,
+     "why": "Cathy's throw pose is a small shoulder tuck, not a throw; Rose runs with natural limbs but is the same size and consistent; she disappears into the puddle at 5.0 s.",
+     "fix": "Give a clear throw pose and keep Rose standing visible beside the puddle."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.77,
+     "why": "The chocolate bar is about 25 px, small; the chocolate splat is 134 px and reads, but the monster flash and POWER UP text are larger than the actual props.",
+     "fix": "Make the thrown bar about half Rose's height."
+    },
+    {
+     "id": "L8",
+     "score": 4,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.5,
+     "why": "The bar leaves Cathy's/Rose's hand and arrives at Grace's glow without visibly crossing; the chocolate splat sits beside the monster, not clearly on it, and Rose is half buried in it.",
+     "fix": "Fly the bar in a visible arc to Grace and place the splat on the monster's feet clear of Rose."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.77,
+     "why": "The splat covers Rose's body and the smoke overlaps her head; otherwise no obvious ordering errors with the family.",
+     "fix": "Draw the splat behind Rose."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.05,
+     "why": "Cathy is cut by the screen edge in the entry for about 3 s per the measurement, the bar is on screen only 0.46 s and the sugarburst 0.41 s, too short to read.",
+     "fix": "Hold the bar and burst at least 1 s."
+    },
+    {
+     "id": "L11",
+     "score": 3,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.77,
+     "why": "The monster becomes a flat cream-white blob with coarse pixel squares in it, a code-drawn placeholder look that breaks the painted style; POWER UP overlaps the +20% ATK pill.",
+     "fix": "Replace the white silhouette flash with a painted hit effect and separate the text from the pill."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.5,
+     "why": "Starts and ends on the standing idle with Rose back beside Tom, but Rose pops in at the left of the family at 6.5 s and Cathy vanishes between frames without an exit.",
+     "fix": "Add a run-home path and a fade/exit for Cathy."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.77,
+     "why": "The 44 DAMAGE and TOASTY pill are clean but the hit weight is a white blob flash on the monster, not a painted burst, and the hit frame is cluttered.",
+     "fix": "Use a painted burst and a camera punch on contact."
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-11 00:43",
+   "changed": "splat anchor onto the monster (44, 50) at scale 1.0, POWER UP lifted 46 px",
+   "saw": "A blonde woman pops in mid-field, tosses a red chocolate bar to a girl on the family side who glows with POWER UP! and +20% ATK, then the small girl in purple appears next to the monster and mashes a melted chocolate puddle on it for 44 DAMAGE (TOASTY), the monster howls with arms flung up, and she walks back to the family. Rose poses: standing holding bar; hand-on-hip reaching puddle; striding home.",
+   "scores": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 5,
+    "L4": 0,
+    "L5": 6,
+    "L6": 6,
+    "L7": 7,
+    "L8": 5,
+    "L9": 6,
+    "L10": 5,
+    "L11": 4,
+    "L12": 5,
+    "L13": 6
+   },
+   "lowest": 0,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L3, L4, L5, L9, L10, L12 under the bar two rounds running with no gain (L3 5 then 5, L4 0 then 0, L5 6 then 6, L9 6 then 6, L10 5 then 5, L12 5 then 5). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.49,
+     "why": "A stranger can follow bar-toss, glow, chocolate smack, big number, but the bar is thrown by the blonde woman to a different girl and Rose only appears next to the monster at 4.0 s, so who does the smacking and why is muddy.",
+     "fix": "Keep Rose on screen with the bar from the start (she is) and make Rose visibly take the glow: have the glow and bar land on Rose, or show Rose's wind-up before the dash."
+    },
+    {
+     "id": "L2",
+     "score": 6,
+     "frame": "951x648-big-sharp-10.jpg",
+     "second": 4.91,
+     "why": "Setup (toss, POWER UP) and payoff (44 DAMAGE, puddle, howling monster) are clear and the monster gets about 1.5 s of reaction room, but the payoff frame at 4.78 is a flat cream silhouette of the monster that eats the hit.",
+     "fix": "Replace the flat white hit-flash with a short tint of the real painted monster so the puddle and number are the focus."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.02,
+     "why": "The blonde woman just stands from 1.0 to 2.0 s, Rose waits at home through 3.9 s then is at the monster by 4.02 s (the run is under 0.15 s of visible travel, a pop not a run), and the monster snaps from arms-out to idle between 6.3 and 6.5 s.",
+     "fix": "Start Rose's run at about 3.55 s so the 0.45 s run is seen, shorten the woman's idle at 1.0-2.0 s, and ease the monster's recovery over 0.3 s."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-sharp-10.jpg",
+     "second": 4.91,
+     "why": "Rose's lines are voice only; in the 4.91 s still her mouth is a small closed smile, and no frame shows a mouth open for a word, so mouth timing and ending closed cannot be judged from these frames.",
+     "fix": "None possible from frames: her lines are voice-only; judge the mouth swap in the game."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-10.jpg",
+     "second": 4.91,
+     "why": "Rose has a determined little smirk with brows down at the puddle, the glowing girl has closed serene eyes, and the monster's open-mouth howl at 5.49 s reads well; Rose's face is only about 30 px wide so it is faint at 951 x 648.",
+     "fix": "Hold Rose's smirk pose a beat longer or push in the camera slightly on the smack so her face reads."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-sharp-10.jpg",
+     "second": 4.91,
+     "why": "Rose's hand-on-hip with the other arm reaching into the puddle reads as smacking it and she is the same Rose in every frame; the blonde woman's arms-out pose at 1.5 s is stiff and the run-home frame at 6.5 s is blurred pink.",
+     "fix": "Swap the woman's arms-out frame for a relaxed wave and give the run-home frame the same sharp painted pass as the other poses."
+    },
+    {
+     "id": "L7",
+     "score": 7,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.78,
+     "why": "The chocolate puddle is about 100 px tall (nearly the mover's height) and reads clearly, the thrown bar is about 50 px and readable, POWER UP! is large; the held bar in Rose's hand at home is tiny.",
+     "fix": "none needed; optionally enlarge Rose's held bar a little."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-sharp-10.jpg",
+     "second": 4.91,
+     "why": "The puddle hangs in the air at the monster's belly rather than on it or the ground, its right edge overlaps Rose's left hip and arm at 4.78-5.16 s, and Rose's hand reaches into its top edge; the thrown bar does reach the glowing girl's chest.",
+     "fix": "Move the puddle anchor 25 px left and a little up onto the monster's belly so it clears Rose's side, and let her hand end on its edge."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-11.jpg",
+     "second": 5.16,
+     "why": "The puddle is drawn in front of the monster and also across Rose's left side, so it covers part of the actor that should stand clear of it.",
+     "fix": "Draw the puddle behind Rose or shift it left so it never overlaps her."
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 5.01,
+     "why": "During the hit push the right-hand family member (Deedee) is cut by the screen edge for about a second (5.01 s, 5.16 s), the bar is on screen only 0.39 s and the sugar burst 0.45 s, and the blonde woman has no visible arrival, she is simply there at 1.02 s.",
+     "fix": "Limit the hit camera push so the family stays inside the frame, and show the woman walking or sliding in before 1.0 s."
+    },
+    {
+     "id": "L11",
+     "score": 4,
+     "frame": "951x648-big-sharp-9.jpg",
+     "second": 4.78,
+     "why": "At 4.78 s the monster is a flat cream silhouette with stair-stepped edges and loose square pixel patches, and at 4.91 s small grey squares sit on its head and belly; this is the default square burst and a placeholder-looking flash, while the puddle, POWER UP! and 44 DAMAGE are painted and clean.",
+     "fix": "Turn off the default square spark (timing.spark false) and replace the white silhouette flash with a short painted tint or a brief brightness lift of the real monster art."
+    },
+    {
+     "id": "L12",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.0,
+     "why": "It starts and ends on the standing idle with Rose back at her slot holding the bar, but Rose pops from home to the monster, the blonde woman pops in and out, and the monster jumps from arms-out to idle.",
+     "fix": "Let Rose run both ways at the normal run pace and fade the woman in and out instead of popping."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-sharp-8.jpg",
+     "second": 4.42,
+     "why": "The hit has weight: a camera push, a painted 44 DAMAGE burst on time, steam off the puddle, and a howling monster; but the blank white flash and the push that crops Deedee cheapen it, and the TOASTY pill sits on the monster's hat.",
+     "fix": "Drop the white flash, keep the push smaller, and move the TOASTY pill a little above the number."
+    }
+   ]
+  }
+ ]
+}

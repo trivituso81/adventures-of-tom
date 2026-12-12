@@ -1,0 +1,288 @@
+{
+ "version": "2.0",
+ "brief": "claude/studio/standard-animations-brief.md",
+ "quantum_s": 0.92,
+ "slow_floor": 0.55,
+ "resolution": "768P",
+ "seed": 1,
+ "prompt_expansion_mode": "disabled",
+ "tiers": {
+  "0": "Stills and Canvas, $0.00: hit, dodge, ko2, guard_out, levelup. Also $0.00: runstop, which is the runstart clip played backward by the game (Tom 2026-12-12 00:35)",
+  "1": "minimax/h3-max-turbo/image-to-video at $0.04 a second: guard, guardidle, victory, give, cast, tired, and the first pass of a custom move's bridge (Tom 2026-12-11 22:46, after the bake-off passed)",
+  "2": "minimax/h3-max/image-to-video at $0.08 a second: idle, ko1, runstart, runab, runba, and one fallback for a custom bridge whose Tier 1 clip failed QA"
+ },
+ "keyframes": [
+  {
+   "code": "grd",
+   "name": "Guard",
+   "file": "<who>/grd.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both forearms raised and crossed in an X in front of the chest at chin level, hands in loose fists, with a clear gap of grey between the hands and the face so the nose, mouth and both eyes stay fully visible, elbows tucked in, chin lowered, knees slightly bent with the feet a little wider apart, eyes open and alert looking ahead, mouth closed in a firm line."
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "file": "<who>/hit.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the upper body jolted back, leaning away from the direction the person faces, shoulders hunched up, head ducked a little toward the chest, eyes squeezed shut, teeth clenched in a grimace, both hands raised in front of the chest with the fingers spread, weight on the back foot."
+  },
+  {
+   "code": "ddg",
+   "name": "Dodge",
+   "file": "<who>/ddg.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a quick lean back, the upper body tilted far back away from the direction the person faces, weight on the back foot with the front foot up on its toes, both arms swung back behind the hips for balance, eyebrows raised, eyes open, mouth in a small round \"oh\"."
+  },
+  {
+   "code": "koa",
+   "name": "Knocked out, part 1 (kneel)",
+   "file": "<who>/koa.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the person has sunk down onto both knees, sitting back on the heels, both hands resting on the thighs, shoulders slumped, head bowed, eyes shut, mouth slightly open. The body is lower only because they kneel."
+  },
+  {
+   "code": "kob",
+   "name": "Knocked out, part 2 (down)",
+   "file": "<who>/kob.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the person sits on the ground with both legs stretched out in front toward the direction they face, leaning back on both hands planted on the ground behind the hips, head tilted to one side, eyes shut, mouth open in a sleepy sigh. The body is lower only because they sit."
+  },
+  {
+   "code": "vic",
+   "name": "Victory",
+   "file": "<who>/vic.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: standing tall with both fists planted on the hips and the elbows out, chest puffed out, chin lifted a little, eyes bright, a big closed-mouth grin."
+  },
+  {
+   "code": "lvl",
+   "name": "Level up",
+   "file": "<who>/lvl.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms thrown straight up above the head with the fists closed, chest lifted, head tipped back a little, eyes bright, mouth wide open in a happy cheer, both feet flat on the ground."
+  },
+  {
+   "code": "runa",
+   "name": "Run, stride A",
+   "file": "<who>/runa.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: running in place, mid stride, with the limbs layered by depth. The foreground arm (the arm closest to the viewer) is swung back behind the hip with the elbow bent, leaving the shirt and its graphic completely clear. The background arm (the arm farthest from the viewer) is swung forward with the elbow bent and the fist at chest height. The foreground leg strides forward with its foot flat on the ground, overlapping the front of the background leg, which is stretched back with only its toes on the ground. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed."
+  },
+  {
+   "code": "runb",
+   "name": "Run, stride B",
+   "file": "<who>/runb.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: a mid-stride run with the shoulders counter-rotated against the hips, so it reads as a different pose from the other stride. The near arm (closest to the viewer) is bent and swung across the front of the torso with the fist at the zipper or shirt-front line, covering part of the chest. The far arm (farthest from the viewer) is bent behind the torso, out of sight. The near leg is extended behind, with only its toes on the ground. The far leg is driven forward, its knee bent and its foot flat on the ground. A clear gap of grey shows between the two knees and between the two feet: the legs do not touch, overlap or cross. The body leans forward toward the direction the person faces, eyes looking ahead, mouth closed."
+  },
+  {
+   "code": "giv",
+   "name": "Give",
+   "file": "<who>/giv.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: the arm closer to the viewer reaching forward toward the direction the person faces at chest height, palm up, fingers open, the hand empty; the other arm hanging relaxed at the side; the upper body leaning forward a little; eyes on the open hand; a warm smile."
+  },
+  {
+   "code": "cst",
+   "name": "Cast",
+   "file": "<who>/cst.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: both arms stretched straight forward toward the direction the person faces at chest height, palms facing outward with the fingers spread, both hands held out in front of the body, below the jawline and clear of the face, feet set wide with the front knee bent, the upper body leaning in, eyes looking straight ahead, eyebrows lowered in concentration, mouth closed."
+  },
+  {
+   "code": "trd",
+   "name": "Tired (low health)",
+   "file": "<who>/trd.png",
+   "prompt": "Edit the attached picture of a person on a flat grey background. Keep the person exactly as they are: face, hair, head size, body proportions, clothes, painting style, scale, and the spot they stand on, facing the same way. The background stays flat solid grey #808080 to every edge. The whole body stays in frame from head to shoes, raised arms and hands included, with a clear margin. Portrait 9:16. New pose: mild, comic tiredness. The upper body bent forward a little with both hands resting on the knees, shoulders slumped, head lowered a little with the eyes still looking ahead, heavy-lidded tired eyes, a small sighing frown, natural skin tone. The face keeps its normal shape and colour: not a horror or zombie face, no hollow or dark eyes, no stretched or distorted features."
+  }
+ ],
+ "videos": [
+  {
+   "code": "idle",
+   "name": "Idle (loop)",
+   "tier": 2,
+   "first": "idle",
+   "last": "idle",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "speed": 0.55,
+   "game": "One breath in 1.67 s, then the standing picture held 2.33 s: a 4.0 s loop (tools/idle_loop.py, --seq).",
+   "prompt": "Locked camera, flat grey background. The person stands relaxed, arms hanging, and takes one slow, deep breath: chest and shoulders rise gently, then settle. One blink at the midpoint. Shoes stay planted. The clip ends exactly as it began.",
+   "words": 39
+  },
+  {
+   "code": "guard",
+   "name": "Guard (raise)",
+   "tier": 1,
+   "first": "idle",
+   "last": "grd",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.92,
+   "game": "The rise in 1.0 s. Lowering the guard is this clip played backward at 1.25x (0.73 s, Tier 0).",
+   "prompt": "Locked camera, flat grey background. Elbows stay tucked low at rib level as both forearms fold horizontally straight inward from the waist across the lower sternum, hands strictly below collarbone height throughout the entire motion. Chin tucks slightly, knees bend.",
+   "words": 40,
+   "prompt_by": "Tom 2026-12-12 00:35 (card t-guardcross): the forearms fold inward low so the mouth and nose stay in view; the grd keyframe is unchanged"
+  },
+  {
+   "code": "guardidle",
+   "name": "Guard idle (loop)",
+   "tier": 1,
+   "first": "grd",
+   "last": "grd",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.55,
+   "game": "One breath in 1.67 s, then the guard picture held 2.33 s: a 4.0 s loop while the guard is up.",
+   "prompt": "Locked camera, flat grey background. The person holds the guard, forearms crossed in front of the chest, and takes one slow breath: shoulders rise gently, then settle. One blink at the midpoint. The clip ends exactly as it began.",
+   "words": 39
+  },
+  {
+   "code": "hit",
+   "name": "Getting hit",
+   "tier": 0,
+   "first": "idle",
+   "last": "hit",
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, hit",
+   "game": "Stills and Canvas: the game moves from the standing picture to the hit keyframe in 0.12 s, holds 0.35 s and returns in 0.45 s (0.92 s in all), with the hit shake it already draws.",
+   "prompt": null
+  },
+  {
+   "code": "dodge",
+   "name": "Dodge",
+   "tier": 0,
+   "first": "idle",
+   "last": "ddg",
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, ddg",
+   "game": "Stills and Canvas: the dodge keyframe shown with the slide the game already has (b3Slide), 0.92 s in all.",
+   "prompt": null
+  },
+  {
+   "code": "ko1",
+   "name": "Knocked out, part 1",
+   "tier": 2,
+   "first": "idle",
+   "last": "koa",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "speed": 0.66,
+   "game": "The kneel in 1.4 s. Then ko2 (Tier 0).",
+   "prompt": "Locked camera, flat grey background. The knees fold and the person sinks straight down on the spot onto both knees. The head stays above the hips on one upright centre line, arms low beside the thighs, eyes closing.",
+   "words": 38
+  },
+  {
+   "code": "ko2",
+   "name": "Knocked out, part 2",
+   "tier": 0,
+   "first": "koa",
+   "last": "kob",
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "koa, kob",
+   "game": "Stills and Canvas: from the last picture of ko1 to the kob keyframe in a 0.25 s drop and cross-fade; the game holds kob and draws the stars. Getting up is the reverse, then ko1 backward.",
+   "prompt": null
+  },
+  {
+   "code": "victory",
+   "name": "Victory",
+   "tier": 1,
+   "first": "idle",
+   "last": "vic",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.76,
+   "game": "Settles in 1.2 s; the game holds the last picture for the rest of the win.",
+   "prompt": "Locked camera, flat grey background. The person plants both fists on the hips, puffs out the chest, stands tall and lifts the chin as a big grin spreads, then holds the pose still. Shoes stay planted.",
+   "words": 36
+  },
+  {
+   "code": "levelup",
+   "name": "Level up",
+   "tier": 0,
+   "first": "idle",
+   "last": "lvl",
+   "seconds": 0,
+   "endpoint": null,
+   "pictures": "idle, vic, lvl",
+   "game": "The victory clip reused, then ONE accent frame: the lvl keyframe held through the level-up jingle with the glow the game draws. Back down: the victory clip backward.",
+   "prompt": null
+  },
+  {
+   "code": "runstart",
+   "name": "Run, start",
+   "tier": 2,
+   "first": "idle",
+   "last": "runa",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. Stopping is this clip played backward (free).",
+   "prompt": "Locked camera, flat grey background. The person leans forward and breaks into a run on the spot: the leg nearer the viewer steps forward, arms swinging into a running stride. The knees and feet stay clearly apart.",
+   "words": 37
+  },
+  {
+   "code": "runab",
+   "name": "Run, stride A to B",
+   "tier": 2,
+   "first": "runa",
+   "last": "runb",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. With the next clip, loops while the game moves the body in.",
+   "prompt": "Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.",
+   "words": 37
+  },
+  {
+   "code": "runba",
+   "name": "Run, stride B to A",
+   "tier": 2,
+   "first": "runb",
+   "last": "runa",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max/image-to-video",
+   "speed": 1.0,
+   "game": "0.92 s. Escape is the same loop mirrored by the game (free).",
+   "prompt": "Locked camera, flat grey background. Running on the spot, one stride: the back leg swings forward, the front leg pushes back, and the arms swap their swing with elbows bent. The knees and feet stay clearly apart.",
+   "words": 37
+  },
+  {
+   "code": "give",
+   "name": "Give",
+   "tier": 1,
+   "first": "idle",
+   "last": "giv",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.92,
+   "game": "The reach in 1.0 s. The game draws the item. Played backward to stand again (free).",
+   "prompt": "Locked camera, flat grey background. The person leans forward a little and reaches out the arm nearer the viewer at chest height, opening the empty hand palm up, with a warm smile, then holds still. Shoes stay planted.",
+   "words": 38
+  },
+  {
+   "code": "cast",
+   "name": "Cast",
+   "tier": 1,
+   "first": "idle",
+   "last": "cst",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.92,
+   "game": "The thrust in 1.0 s. The game draws the effect. Played backward to stand again (free).",
+   "prompt": "Locked camera, flat grey background. The person steps into a wide stance, leans in and thrusts both arms straight forward at chest height, palms out, fingers spread, hands below the jawline and forward of the torso, eyes fixed ahead.",
+   "words": 39
+  },
+  {
+   "code": "tired",
+   "name": "Tired (loop, low health)",
+   "tier": 1,
+   "first": "trd",
+   "last": "trd",
+   "seconds": 0.92,
+   "endpoint": "minimax/h3-max-turbo/image-to-video",
+   "speed": 0.55,
+   "game": "One heavy breath in 1.67 s, then the tired picture held 2.33 s: a 4.0 s loop. It needs a low-health state wired.",
+   "prompt": "Locked camera, flat grey background. Bent forward with both hands resting on the knees, the person takes one heavy breath: back and shoulders rise, then fall. One blink. Hands stay on the knees. The clip ends exactly as it began.",
+   "words": 40
+  }
+ ],
+ "routing_locked": {
+  "by": "Tom",
+  "at": "2026-12-11 22:46",
+  "card": "t-pipev2-turbo-verdict",
+  "words": "Gate 5 visual audit PASSED (all 3 Turbo pairs matched or beat H3 Max on literal frames). Lock t-pipev2-turbo-verdict = YES"
+ }
+}

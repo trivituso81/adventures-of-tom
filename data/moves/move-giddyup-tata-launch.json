@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:giddyup_tata_launch",
- "rev": 11,
+ "rev": 15,
  "live": {
   "body": {
    "motion": "strike"
@@ -18,31 +18,129 @@
    "budget": 7.0,
    "parts": [
     {
-     "id": "ask",
-     "clip": "rose_share_ask",
+     "id": "in",
+     "clip": "rose_gbp_b4",
+     "budget": 0.5,
      "at": "home",
-     "budget": 1.65,
+     "pad": 0,
+     "speed": 1.334,
+     "reverse": true,
+     "action": "Standing to C: her hands go behind her back, a closed-lip smile (gbp bridge 4 played backward). No bar yet."
+    },
+    {
+     "id": "talk",
+     "clip": "rose_gbp_held",
+     "budget": 2.543,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "rose|Miss Cathy, can I have a snack?",
+      "sec": 2.4,
+      "hold": 2.543,
+      "toggle": 0.1,
+      "skip": 0.45,
+      "trim": true,
+      "windows": [
+       [
+        0.05,
+        0.3
+       ],
+       [
+        0.4,
+        0.65
+       ],
+       [
+        0.75,
+        1.0
+       ],
+       [
+        1.1,
+        1.35
+       ],
+       [
+        1.45,
+        1.7
+       ],
+       [
+        1.8,
+        2.05
+       ],
+       [
+        2.1,
+        2.35
+       ]
+      ]
+     },
+     "action": "C held, hands behind her back, empty-handed: Miss Cathy, can I have a snack? on the gbp-C / gbp-Copen mouth swap (the line starts at 0.05 s), ending closed."
+    },
+    {
+     "id": "out",
+     "clip": "rose_gbp_b4",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.334,
+     "action": "C to standing: her hands come out from behind her back and clasp at her waist (gbp bridge 4) while Ms. Cathy throws her the bar."
+    },
+    {
+     "id": "catch",
+     "clip": "rose_chs_b1",
+     "budget": 0.55,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.1364,
      "marks": {
-      "line": {
-       "f": 0.1
+      "catch": {
+       "pic": 4
       }
      },
-     "action": "Rose looks up and asks Ms. Cathy for a snack, mouth moving, one hand held out",
-     "first": "hero"
+     "action": "The catch: Ms. Cathy's bar lands at her hip on picture 4, where the bar first shows in her far hand, and she brings it up to chest height (chs bridge 1, pictures 0 to 14)."
     },
     {
      "id": "smack",
-     "clip": "rose_share_smack",
+     "clip": "rose_chs_b2",
+     "budget": 0.59,
      "at": "target",
-     "start": 3.62,
-     "budget": 1.6,
+     "start": 3.55,
+     "pad": 0,
+     "speed": 1.0593,
      "marks": {
       "hit": {
-       "f": 0.95
+       "f": 0.99
       }
      },
-     "action": "Rose holding the chocolate bar runs in and smacks it down on the monster; the part ends on the hit",
-     "first": "hero"
+     "action": "A to B: she leans forward into a lunge, her far arm swings straight forward at shoulder height with the bar, the near hand goes to her hip; the part ends on the hit (bridge chs2, pictures 0 to 14 of 22; the still tail is cut)."
+    },
+    {
+     "id": "holdb",
+     "clip": "rose_chs_holdb",
+     "budget": 1.15,
+     "at": "target",
+     "pad": 0,
+     "speed": 0.3626,
+     "action": "B held, the lunge, while the game freezes, shakes and splats the bar (bridge chs2, picture 14 held)."
+    },
+    {
+     "id": "pull",
+     "clip": "rose_chs_b2",
+     "reuse": "smack",
+     "reverse": true,
+     "budget": 0.6,
+     "at": "target",
+     "pad": 0,
+     "speed": 1.0417,
+     "action": "B to A: the lunge played backward, the arm comes back and she stands up with the bar."
+    },
+    {
+     "id": "tuck",
+     "clip": "rose_chs_b1",
+     "reuse": "ask",
+     "reverse": true,
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.3889,
+     "action": "A to standing: the bar goes behind her back (the first clip played backward)."
     }
    ],
    "plan": {
@@ -62,19 +160,21 @@
     "approach": "run",
     "approachSec": 0.3,
     "returnSec": 0.3,
+    "settle": 0,
+    "tailSec": 0,
     "hits": [
      "smack.hit"
     ]
    },
    "stage": {
     "anchors": {
-     "catch": [
-      10.0,
-      42.4
-     ],
      "bar": [
-      19.1,
-      30.0
+      52.5,
+      59.6
+     ],
+     "catch": [
+      16.3,
+      34.8
      ]
     },
     "guests": {
@@ -96,6 +196,15 @@
      }
     },
     "steps": [
+     {
+      "at": 0.6,
+      "do": "punch",
+      "zoom": 1.12,
+      "on": "self",
+      "in": 0.3,
+      "hold": 1.6,
+      "out": 0.5
+     },
      {
       "at": 0.05,
       "do": "say",
@@ -231,7 +340,9 @@
       "size": 2,
       "color": "#ffd27a",
       "hold": 1.0,
-      "if_carrier": true
+      "if_carrier": true,
+      "style": "story",
+      "dy": -46
      },
      {
       "at": {
@@ -300,9 +411,13 @@
       "asset": "cathy/bar",
       "from": "guest_hand",
       "to": "catch",
-      "dur": 0.35,
-      "arc": 24,
-      "spin": 1
+      "dur": 0.38,
+      "arc": 30,
+      "spin": 1,
+      "grow": [
+       1.0,
+       0.45
+      ]
      },
      {
       "at": {
@@ -313,30 +428,12 @@
       "sfx": "whoosh"
      },
      {
-      "at": {
-       "step": "bar2",
-       "plus": 0.35
-      },
-      "do": "pop",
-      "asset": "rose/sugarburst",
-      "on": "catch",
-      "scale": 0.5,
-      "tint": "#ffe9a8",
-      "hold": 0.3
-     },
-     {
-      "at": {
-       "step": "bar2",
-       "plus": 0.35
-      },
+      "at": "catch.catch",
       "do": "sfx",
       "sfx": "pickup"
      },
      {
-      "at": {
-       "step": "bar2",
-       "plus": 0.4
-      },
+      "at": 4.603,
       "do": "say",
       "kind": "share_smack"
      },
@@ -359,7 +456,7 @@
       "asset": "rose/chocosplat",
       "on": "bar",
       "scale": 1.0,
-      "hold": 0.9,
+      "hold": 1.2,
       "for_hit": 1
      },
      {
@@ -396,6 +493,15 @@
       "guest": "cathy",
       "op": "leave",
       "id": "leave"
+     },
+     {
+      "at": "smack.hit",
+      "do": "punch",
+      "zoom": 1.08,
+      "on": "target",
+      "in": 0.05,
+      "hold": 0.15,
+      "out": 0.35
      }
     ],
     "lasting": [
@@ -525,6 +631,30 @@
    "at": "2026-12-02T02:30:00Z",
    "by": "claude",
    "what": "Tom 12-01 18:18: Ms. Cathy stands about three yards (216 px) back from Rose, clamped so she never stands over a monster (engine b3-stage.js, guest arrive)"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T08:10:00Z",
+   "by": "claude",
+   "what": "rosekf1i: Chocolate Sharesies on Tom's keyframe bridges chs1 and chs2 and the stills chs-A, chs-Aopen (six parts, 7.0 s: ask, talk, smack, holdb, pull, tuck); Ms. Cathy, the first bar, the glows, the sounds and the lines unchanged; the second bar's flight, whoosh, catch pop and pickup dropped because Rose already holds a bar; the splat anchor re-measured on chs-B"
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-11T08:10:00Z",
+   "by": "claude",
+   "what": "rosekf1i: Chocolate Sharesies on Tom's keyframe bridges chs1 and chs2 and the stills chs-A, chs-Aopen (six parts, 7.0 s: ask, talk, smack, holdb, pull, tuck); Ms. Cathy, the first bar, the glows, the sounds and the lines unchanged; the second bar's flight, whoosh, catch pop and pickup dropped because Rose already holds a bar; the splat anchor re-measured on chs-B"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-11T08:50:00Z",
+   "by": "claude",
+   "what": "rosekf1k: splat anchor moved onto the monster (bar [44.0, 50.0], scale 1.0), POWER UP! lifted 46 px clear of the +20% ATK pill"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-11T23:30:00Z",
+   "by": "claude",
+   "what": "candyfix1: Tom 12-11 14:08 \"she shouldnt be holding the chocolate until after ms cathy throws it to her and she catches it\": she asks empty-handed (gbp C pose and mouth swap), Ms. Cathy's second toss flies a bar to her hip, landing on picture 4 of chs bridge 1 (the catch); rebaked at her idle size (99 rows, anchors x99/83); 6.88 s"
   }
  ]
 }

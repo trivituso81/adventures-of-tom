@@ -1,0 +1,193 @@
+{
+ "move": "tmb",
+ "file_map": {
+  "tmb-A": "Gemini_Generated_Image_h0kc2h0kc2h0kc2h.jpeg",
+  "tmb-Aopen": "Gemini_Generated_Image_umkx04umkx04umkx.jpeg",
+  "tmb-B": "Gemini_Generated_Image_h0kc2h0kc2h0kc2h(1).jpeg",
+  "tmb-Bopen": "Gemini_Generated_Image_umkx04umkx04umkx(1).jpeg",
+  "tmb-C": "Gemini_Generated_Image_h0kc2h0kc2h0kc2h(2).jpeg",
+  "tmb-prop-moon": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc.jpeg",
+  "tmb-prop-wave": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc(1).jpeg",
+  "tmb-prop-beam": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc(2).jpeg"
+ },
+ "flags": [
+  "tmb-A: post-scale shift dx 13, dy -109 (over 6 px)",
+  "tmb-B: post-scale shift dx 13, dy -109 (over 6 px)",
+  "tmb-C: post-scale shift dx 13, dy -109 (over 6 px)"
+ ],
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "top": 337,
+  "feet": 1097,
+  "h": 761,
+  "fx": 360.0
+ },
+ "raw_offsets_before_scale": {
+  "tmb-A": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "tmb-B": {
+   "top": 199,
+   "feet": 1207,
+   "h": 1009,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "tmb-C": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "scale": 0.755,
+ "tmb-A": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1206,
+   "h": 760,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -109
+  },
+  "after": {
+   "top": 338,
+   "feet": 1097,
+   "h": 760,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "tmb-B": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1206,
+   "h": 760,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -109
+  },
+  "after": {
+   "top": 338,
+   "feet": 1097,
+   "h": 760,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "tmb-C": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1206,
+   "h": 760,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -109
+  },
+  "after": {
+   "top": 338,
+   "feet": 1097,
+   "h": 760,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "tmb-Aopen": {
+  "source": "Gemini_Generated_Image_umkx04umkx04umkx.jpeg",
+  "registration": {
+   "extra_dx": 0,
+   "extra_dy": 0,
+   "upper_face_mean_abs_diff": 1.016
+  },
+  "face_box": [
+   250,
+   508,
+   435,
+   603
+  ],
+  "mouth_mask": {
+   "px": 5997,
+   "bbox": [
+    301,
+    522,
+    403,
+    593
+   ]
+  },
+  "outside_mask_identical_to_closed": true,
+  "outside_px": 915603,
+  "open_vs_closed_change_over_18_outside_face_box_px": 0,
+  "residual_vs_open_inside_mask_over_25_px": 0
+ },
+ "tmb-Bopen": {
+  "source": "Gemini_Generated_Image_umkx04umkx04umkx(1).jpeg",
+  "registration": {
+   "extra_dx": 0,
+   "extra_dy": 0,
+   "upper_face_mean_abs_diff": 0.546
+  },
+  "face_box": [
+   250,
+   508,
+   435,
+   603
+  ],
+  "mouth_mask": {
+   "px": 5589,
+   "bbox": [
+    303,
+    530,
+    416,
+    595
+   ]
+  },
+  "outside_mask_identical_to_closed": true,
+  "outside_px": 916011,
+  "open_vs_closed_change_over_18_outside_face_box_px": 0,
+  "residual_vs_open_inside_mask_over_25_px": 0
+ },
+ "tmb-prop-moon": {
+  "source": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc.jpeg",
+  "bbox": [
+   50,
+   328,
+   669,
+   950
+  ],
+  "resized_and_snapped_only": true
+ },
+ "tmb-prop-wave": {
+  "source": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc(1).jpeg",
+  "bbox": [
+   31,
+   485,
+   679,
+   784
+  ],
+  "resized_and_snapped_only": true
+ },
+ "tmb-prop-beam": {
+  "source": "Gemini_Generated_Image_i9dcv7i9dcv7i9dc(2).jpeg",
+  "bbox": [
+   236,
+   159,
+   482,
+   1087
+  ],
+  "resized_and_snapped_only": true
+ }
+}

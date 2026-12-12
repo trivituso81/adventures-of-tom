@@ -9,7 +9,9 @@
 #   C7  Escape opens Run away?; Keep Fighting goes back; Escape ends the fight as 'flee'; a boss fight greys Escape
 #   C8  keys: Down then Enter opens Moves; Esc goes back; the digit 3 opens Items
 #   C9  a free Skill's turn opens straight on its list, with no Back tag
-#   C10 nothing on the ribbons is cut, under 12.5 px or under 44 px tall, at 951 x 648, 1440 x 900, 852 x 393 and 393 x 852
+#   C10 nothing on the ribbons is cut, under 12.5 px or under 44 px tall, at 852 x 393 and 393 x 852
+# oldlist1 (Tom 12-11): the ribbons and the storybook list exist only on short and upright screens (a wide screen has the radial menu, tools/radial_test.py),
+# so C1 to C9 play at 852 x 393 (the iPhone held sideways).
 # Screens: tools/shots/battlecmd-<size>.png (ribbons, Items, Run away? side by side). Env: CHROMIUM (optional).
 import threading, http.server, socketserver, functools, os, sys, io
 from playwright.sync_api import sync_playwright
@@ -50,13 +52,13 @@ LOOK="""()=>{ const bad=[],bat=document.getElementById('battle').getBoundingClie
   return bad; }"""
 with sync_playwright() as p:
     br=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM']} if os.environ.get('CHROMIUM') else {}))
-    pg=br.new_page(viewport={'width':951,'height':648}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
+    pg=br.new_page(viewport={'width':852,'height':393}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.goto(f'http://127.0.0.1:{port}/index.html'); pg.wait_for_function("()=>window.__LE&&window.__LE.b3Lab",timeout=90000)
     print('C1 the ribbons')
     open_fight(pg,2); r=ev(pg,RIB)
     check('C1 a turn opens on the ribbons',r['menu']=='cmd' and r['show'] and r['rows']==0,r)
     check('C1 five ribbons in order',r['labels']==['Moves','Double Team','Items','Guard','Escape'],r['labels'])
-    check('C1 the title says whose turn',r['ttl'].endswith('turn!'),r['ttl'])
+    check('C1 the title names whose turn (short and upright screens show the name)',r['ttl']==ev(pg,"()=>B3.actor.name"),r['ttl'])
     check('C1 nothing highlighted',r['sel']==-1,r)
     print('C2 Combo')
     check('C2 Combo greyed below 50%',('combo' in r['off']) and 'Needs 50%' in r['why'],r)
@@ -87,7 +89,7 @@ with sync_playwright() as p:
     left0=ev(pg,"()=>B3.cfg.bag.filter(x=>x==='bandage').length")
     pre=ev(pg,"""()=>{ const i=B3.deck.findIndex(e=>e.item==='bandage'); b3Select(i); const o=b3AimOpt(); const t=o.units[0]; return {i,key:t.key,hp:t.hp,max:t.maxHp,turns:B3.F.turnLog.length,real:bag.filter(x=>x==='bandage').length}; }""")
     pg.wait_for_timeout(250); sh_items=shot(pg)
-    ev(pg,"()=>document.querySelector('#b3-list .dscroll .use').click()")
+    ev(pg,"()=>b3Use()")
     wait_next(pg,pre['turns'])
     post=ev(pg,"(k)=>{ const u=b3Unit(B3.F,k); return {hp:u.hp,left:B3.cfg.bag.filter(x=>x==='bandage').length,real:bag.filter(x=>x==='bandage').length}; }",pre['key'])
     heal=ev(pg,"()=>items.bandage.heal")
@@ -135,7 +137,7 @@ with sync_playwright() as p:
     check('C9 a free Skill opens on its list with no Back',r['menu']=='moves' and r['rows']>0 and not r['bk'],r)
     ev(pg,"()=>{ window.__LE.b3Set({free:false}); b3OpenDeck(); }")
     print('C10 sizes')
-    for (w,h) in [(951,648),(1440,900),(852,393),(393,852)]:
+    for (w,h) in [(852,393),(393,852)]:
         pg.set_viewport_size({'width':w,'height':h}); open_fight(pg,2)
         bad=ev(pg,LOOK); a=shot(pg)
         ev(pg,"()=>{ const F=B3.F; for(const u of F.party) u.hp=Math.round(u.maxHp*.5); b3ViewSync(); b3CmdPick('items'); b3Select(B3.deck.findIndex(e=>e.item==='bandage')); }"); pg.wait_for_timeout(350); b=shot(pg)

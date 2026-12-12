@@ -1,0 +1,622 @@
+{
+ "v": 1,
+ "id": "move:sticker_book_collage_bomb",
+ "rev": 7,
+ "live": {
+  "timing": {
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1250,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "lift",
+     "clip": "grace_scb_lift",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.18,
+     "action": "Standing pose to A: the pastel teal sticker book comes out from behind her back and opens at her chest (bridge scb1, 17 pictures)."
+    },
+    {
+     "id": "shake",
+     "clip": "grace_scb_shake",
+     "budget": 0.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.4575,
+     "action": "A to B: both arms thrust the open book toward the monsters in one hard shake (bridge scb2, 14 pictures)."
+    },
+    {
+     "id": "heldb",
+     "clip": "grace_scb_heldb",
+     "budget": 1.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "The thrust held at full reach from 1.0 s to 2.6 s (the shake clip's last picture), while the game throws the stickers."
+    },
+    {
+     "id": "snap",
+     "clip": "grace_scb_snap",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.416,
+     "action": "B to C: the book comes back to her chest and snaps shut (bridge scb3, 17 pictures)."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_scb_held",
+     "budget": 2.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Everyone gets googly eyes!",
+      "sec": 1.6,
+      "hold": 3.4,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.14,
+        0.5
+       ],
+       [
+        0.62,
+        0.82
+       ],
+       [
+        0.92,
+        1.28
+       ],
+       [
+        1.38,
+        1.66
+       ]
+      ]
+     },
+     "action": "scb-C held, the closed book flat on her chest: Everyone gets googly eyes! from 3.2 s for 1.6 s on the scb-C / scb-Copen mouth swap, ending closed.",
+     "marks": {
+      "go": {
+       "f": 0.0
+      }
+     }
+    },
+    {
+     "id": "lower",
+     "clip": "grace_scb_lower",
+     "budget": 1.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9725,
+     "action": "C to standing: the closed book goes behind her back and the arms come down (bridge scb4, 28 pictures)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.25
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "book": [
+      22.8,
+      63.4
+     ]
+    },
+    "objects": {
+     "grace/scb_googly": {
+      "name": "the puffy googly-eye sticker",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "stage-grace-scb_googly",
+      "words": "Tom's scb-prop-googly.png: a puffy white googly-eye sticker with a black pupil"
+     },
+     "grace/scb_star": {
+      "name": "the puffy pink star sticker",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.4
+      },
+      "entry": "stage-grace-scb_star",
+      "words": "Tom's scb-prop-star.png: a puffy pink star sticker"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.15,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 0.62,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 0.9,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "arc": 10,
+      "spin": 1,
+      "dur": 0.34,
+      "scale": 0.8,
+      "dy": 0
+     },
+     {
+      "at": 1.0,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "arc": 14,
+      "spin": -1,
+      "dur": 0.34,
+      "scale": 0.7,
+      "dy": -14
+     },
+     {
+      "at": 1.05,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "arc": 8,
+      "spin": 1,
+      "dur": 0.34,
+      "scale": 0.6,
+      "dy": 10
+     },
+     {
+      "at": 1.1,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "arc": 16,
+      "spin": -1,
+      "dur": 0.34,
+      "scale": 0.8,
+      "dy": -8
+     },
+     {
+      "at": 1.15,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "arc": 12,
+      "spin": 1,
+      "dur": 0.34,
+      "scale": 0.55,
+      "dy": 6
+     },
+     {
+      "at": 1.2,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "arc": 10,
+      "spin": -1,
+      "dur": 0.34,
+      "scale": 0.6,
+      "dy": -18
+     },
+     {
+      "at": 1.3,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "arc": 14,
+      "spin": -1,
+      "dur": 0.34,
+      "scale": 0.7,
+      "dy": 14
+     },
+     {
+      "at": 1.4,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "arc": 12,
+      "spin": 1,
+      "dur": 0.34,
+      "scale": 0.65,
+      "dy": -4
+     },
+     {
+      "id": "hit",
+      "at": 1.25,
+      "do": "paint",
+      "fx": "clobber-impact",
+      "on": "target",
+      "h": 0.7,
+      "dur": 0.35,
+      "dy": 16
+     },
+     {
+      "at": 1.25,
+      "do": "sfx",
+      "sfx": "splat"
+     },
+     {
+      "at": 1.25,
+      "do": "words",
+      "text": "STICKERED!",
+      "style": "story",
+      "where": "over:target",
+      "size": 2,
+      "color": "#ffd0ec",
+      "hold": 0.8
+     },
+     {
+      "at": 1.25,
+      "do": "foe",
+      "react": "knock",
+      "px": 12
+     },
+     {
+      "at": 1.25,
+      "do": "punch",
+      "zoom": 1.04,
+      "on": "targets",
+      "in": 0.06,
+      "hold": 0.14,
+      "out": 0.3
+     },
+     {
+      "at": "talk.go",
+      "do": "say",
+      "kind": "sticker_book_collage_bomb"
+     },
+     {
+      "at": 1.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -18,
+      "id": "gf_fly0"
+     },
+     {
+      "at": 1.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": -36,
+      "dy": 36,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop0"
+     },
+     {
+      "at": 1.34,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx0"
+     },
+     {
+      "at": 1.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 10,
+      "id": "gf_fly1"
+     },
+     {
+      "at": 1.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 36,
+      "dy": 40,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop1"
+     },
+     {
+      "at": 1.59,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx1"
+     },
+     {
+      "at": 1.5,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -6,
+      "id": "gf_fly2"
+     },
+     {
+      "at": 1.84,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 0,
+      "dy": 30,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop2"
+     },
+     {
+      "at": 1.84,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx2"
+     },
+     {
+      "at": 1.75,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 16,
+      "id": "gf_fly3"
+     },
+     {
+      "at": 2.09,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": -20,
+      "dy": 44,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop3"
+     },
+     {
+      "at": 2.09,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx3"
+     },
+     {
+      "at": 2.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -12,
+      "id": "gf_fly4"
+     },
+     {
+      "at": 2.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 24,
+      "dy": 34,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop4"
+     },
+     {
+      "at": 2.34,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx4"
+     },
+     {
+      "at": 2.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 6,
+      "id": "gf_fly5"
+     },
+     {
+      "at": 2.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": -36,
+      "dy": 36,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop5"
+     },
+     {
+      "at": 2.59,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx5"
+     },
+     {
+      "at": 2.5,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -18,
+      "id": "gf_fly6"
+     },
+     {
+      "at": 2.84,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": 36,
+      "dy": 40,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop6"
+     },
+     {
+      "at": 2.84,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx6"
+     },
+     {
+      "at": 2.75,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 10,
+      "id": "gf_fly7"
+     },
+     {
+      "at": 3.09,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 0,
+      "dy": 30,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop7"
+     },
+     {
+      "at": 3.09,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx7"
+     },
+     {
+      "at": 3.0,
+      "do": "fly",
+      "asset": "grace/scb_googly",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": -6,
+      "id": "gf_fly8"
+     },
+     {
+      "at": 3.34,
+      "do": "pop",
+      "asset": "grace/scb_googly",
+      "on": "each_target",
+      "dx": -20,
+      "dy": 44,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop8"
+     },
+     {
+      "at": 3.34,
+      "do": "sfx",
+      "sfx": "bump",
+      "id": "gf_sfx8"
+     },
+     {
+      "at": 3.25,
+      "do": "fly",
+      "asset": "grace/scb_star",
+      "from": "book",
+      "to": "target",
+      "dur": 0.34,
+      "dy": 16,
+      "id": "gf_fly9"
+     },
+     {
+      "at": 3.59,
+      "do": "pop",
+      "asset": "grace/scb_star",
+      "on": "each_target",
+      "dx": 24,
+      "dy": 34,
+      "hold": 0.9,
+      "fade": 0.4,
+      "id": "gf_pop9"
+     },
+     {
+      "at": 3.59,
+      "do": "sfx",
+      "sfx": "splat",
+      "id": "gf_sfx9"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
+ },
+ "draft": null,
+ "finished": {
+  "rev": 5,
+  "at": "2026-12-11T09:22:00-08:00",
+  "by": "tom",
+  "build": "scbkf3"
+ },
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf3: assembly built from Tom's keyframe bridges scb1 to scb4 (Bria mattes, trims 17, 14, 17, 28 pictures) and the stills scb-C, scb-Copen: lift, shake, B held 1.0 to 2.6 s while the game throws googly-eye and star stickers from the book, snap shut, C held with Everyone gets googly eyes! from 3.2 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf3: assembly built from Tom's keyframe bridges scb1 to scb4 (Bria mattes, trims 17, 14, 17, 28 pictures) and the stills scb-C, scb-Copen: lift, shake, B held 1.0 to 2.6 s while the game throws googly-eye and star stickers from the book, snap shut, C held with Everyone gets googly eyes! from 3.2 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf3: assembly built from Tom's keyframe bridges scb1 to scb4 (Bria mattes, trims 17, 14, 17, 28 pictures) and the stills scb-C, scb-Copen: lift, shake, B held 1.0 to 2.6 s while the game throws googly-eye and star stickers from the book, snap shut, C held with Everyone gets googly eyes! from 3.2 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf3: assembly built from Tom's keyframe bridges scb1 to scb4 (Bria mattes, trims 17, 14, 17, 28 pictures) and the stills scb-C, scb-Copen: lift, shake, B held 1.0 to 2.6 s while the game throws googly-eye and star stickers from the book, snap shut, C held with Everyone gets googly eyes! from 3.2 s, lower to standing at 7.0 s"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T17:30:00Z",
+   "by": "claude",
+   "what": "scbkf4: Tom signed off (12-11 09:22, build scbkf3); locked. The Ivy recording of the line waits for the next voice batch."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the line starts with the thrust, not after it, and stickers keep flying and landing through the whole line (Tom 12-11 QA)"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the line starts with the thrust, not after it, and stickers keep flying and landing through the whole line (Tom 12-11 QA)"
+  }
+ ]
+}

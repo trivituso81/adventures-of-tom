@@ -12,6 +12,8 @@ const PR = await lib('prompts.js');
 const L = await lib('lint.js');
 const S = await lib('storage.js');
 const RUN = await lib('runners.js');
+const S4 = await lib('stage4.js');
+const CR = await lib('critic.js');
 const C = await lib('constants.js');
 const PRV = await lib('providers.js');
 const AU = await lib('audits.js');
@@ -339,7 +341,7 @@ console.log('\n# 5. Stage 4 micro-context payload (no full-vault dump)');
   check(pay.prompt.includes('Humor density') && pay.prompt.includes('### 1.2 The Brief'), 'the global comedy dials are included');
   check(/This is the first scene of the chapter/.test(pay.prompt), 'scene 1 has no previous lines');
   check(big.prompt.includes('TNB: Second line of scene one.') && big.prompt.includes('Tom: Third line of scene one.') && !big.prompt.includes('First line of scene one.'), 'scene 2 carries exactly the last 2 spoken lines of scene 1');
-  check(/write between 2 and 4 spoken lines/.test(pay.prompt) && /Spoken dialogue lines ONLY/.test(pay.prompt) && /ONE natural conversational thought per line/.test(pay.prompt), 'the writer rules: dialogue only, line budget, one thought per line');
+  check(/write between 2 and 4 spoken lines/.test(pay.prompt) && /ONE natural conversational thought per line/.test(pay.prompt) && /Spoken dialogue only/.test(S4.WRITER_SYSTEM), 'the writer rules: line budget and one thought per line (dialogue only is a standing lock)');
   {
     const shortCh = { ...ch, scenes: ch.scenes.map((s, i) => (i === 0 ? { ...s, ledger: { ...P.ledgerOf(s), budget: 'short' } } : s)) };
     check(C.BUDGETS.short.min === 1 && C.BUDGETS.short.max === 2 && P.budgetOf(shortCh.scenes[0]).max === 2 && P.budgetOf(shortCh.scenes[1]).max === 4, 'the 1 to 2 Line Budget exists and only the scene set to it gets it');
@@ -411,13 +413,13 @@ console.log('\n# 5c. Stage 4 delivery: sentiment-to-comp routing and the per-lin
 {
   const LN = await lib('lens.js');
   const D = await lib('direction.js');
-  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Larry David|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth', 'ten archetype presets, in the briefed order');
+  check(LN.LENS_PRESETS.map((x) => x.label).join('|') === 'David Rose|Leslie Knope|Deborah Vance|Selina Meyer|Ava Coleman|April Ludgate|Ron Swanson|Phil Dunphy|Lucille Bluth|The Dude|Sophia Petrillo|Jack Geller|Norm Scully|Claire Dunphy', 'thirteen archetype presets: Jack Geller and Norm Scully replace Larry David (Boppy re-anchor)');
   check(LN.parseLens('') === null && LN.parseLens(undefined) === null && LN.lensSelectValue('') === 'auto', 'Auto is the default: no lens, no instruction');
   check(LN.parseLens('preset:rose').label === 'David Rose' && LN.parseLens('preset:nope') === null && LN.lensSelectValue('preset:ron') === 'ron', 'a preset is read back; an unknown one is Auto');
   check(LN.parseLens('custom:  tired   NY deli regular ').text === 'tired NY deli regular' && LN.parseLens('custom:   ') === null && LN.lensSelectValue('custom:') === 'custom', 'a custom type is cleaned; an empty one is Auto');
   check(LN.parseLens('custom:' + 'x'.repeat(300)).text.length === LN.LENS_CUSTOM_MAX, 'a custom type is capped');
   check(LN.CADENCE_RULE.startsWith("Adopt ONLY the reference archetype's delivery mechanics") && LN.CADENCE_RULE.includes('TNB uses zero exclamation marks and zero ALL-CAPS') && LN.CADENCE_RULE.endsWith('NEVER use the reference character\'s catchphrases or write a literal impersonation.'), 'the Cadence-Not-Impersonation Rule, word for word');
-  check(['Larry David cadence', 'David Rose cadence', 'April Ludgate or Ron Swanson cadence', 'Leslie Knope cadence', 'Deborah Vance cadence'].every((t) => LN.ROUTING_RULE.includes(t)), 'the routing rule lists the five sentiment-to-comp examples');
+  check(['David Rose cadence', 'April Ludgate or Ron Swanson cadence', 'Leslie Knope cadence', 'Deborah Vance cadence'].every((t) => LN.ROUTING_RULE.includes(t)), 'the routing rule lists the five sentiment-to-comp examples');
 
   const docs = realDocs();
   const base = fullChapter(2);
@@ -681,13 +683,15 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   const ch5 = fullChapter(3);
   const locked = ch5.scenes.reduce((c, sc) => P.setSceneLock(c, sc.id, true), ch5);
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
+  // a Writer answer: one entry per [speaker, text], every scratchpad field filled
+  const wl = (rows) => ({ lines: rows.map(([speaker, text], i) => ({ lineNumber: i + 1, speaker, beat: 'b', prevRead: 'p', knowledgeState: 'k', sceneGoalStep: 'g', relationshipFraming: 'r', concreteDetails: 'c', genericLine: 'generic', referenceQuote: 'quote', text, mood: 'none' })) });
   const stages = [
     ['Stage 1 beats', 'audit', { beats: [{ header: 'Loft', bullets: ['Tom arrives.'], joins: [] }] }, (api) => RUN.runBreak({ api, vaultDocs: docs, chapters: [ch1], chapter: ch1 }), (r) => r.beats[0].header === 'Loft'],
     ['Stage 2 outline', 'audit', { rows: rep(3, (i) => row(i)) }, (api) => RUN.runOutline({ api, vaultDocs: docs, chapters: [ch2], chapter: P.approveStage(chapterWith(3), 'break') }), (r) => r.rows.length === 3],
     ['Stage 2 one row', 'audit', row(1, { title: 'Redo' }), (api) => RUN.runRow({ api, vaultDocs: docs, chapter: ch2, sceneKey: ch2.scenes[0].id }), (r) => r.row.title === 'Redo'],
     ['Stage 3 summaries', 'audit', { summaries: rep(3, (i) => ({ sceneNumber: i, summary: `Summary ${i}.` })) }, (api) => RUN.runSummaries({ api, vaultDocs: docs, chapter: ch3 }), (r) => r.summaries.length === 3],
-    ['Stage 4 draft (text)', 'gen', 'Tom: [none] "Is the sky supposed to be purple?"\nTNB: [none] "Since Tuesday."', (api) => RUN.runDraft({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.lines.length === 2],
-    ['Stage 4 rewrite', 'gen', { patches: [{ lineNumber: 1, speaker: 'Tom', mood: 'none', text: 'Purple again?' }] }, (api) => RUN.runRewrite({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.patches.length === 1],
+    ['Stage 4 draft (10-step JSON)', 'gen', wl([['Tom', 'Is the sky supposed to be purple?'], ['TNB', 'Since Tuesday.']]), (api) => RUN.runDraft({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.lines.length === 2],
+    ['Stage 4 rewrite', 'gen', wl([['Tom', 'Purple again?']]), (api) => RUN.runRewrite({ api, vaultDocs: docs, chapter: ch5, sceneKey: ch5.scenes[0].id, dials: {}, bannedWords: [] }), (r) => r.patches.length === 1],
     ['Stage 5B audit', 'audit', { issues: [] }, (api) => RUN.runAudit({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id }), (r) => Array.isArray(r.issues)],
     ['Stage 5C punch-up', 'gen', { lines: [{ lineNumber: 1, mood: 'none', text: 'Purple again?' }, { lineNumber: 2, mood: 'none', text: 'Since Tuesday.' }] }, (api) => RUN.runPunchUp({ api, vaultDocs: docs, chapter: locked, sceneKey: locked.scenes[0].id, bannedWords: [] }), (r) => r.lines.length === 2],
   ];
@@ -788,7 +792,7 @@ console.log('\n# 12. Providers: routing by model, browser-safe calls, missing ke
   const hyd = S.hydrateState({ chapters: [], vaultDocs: [], settings: { apiKey: '', anthropicKey: '', openaiKey: '' } }, { apiKey: 'G', anthropicKey: 'A', openaiKey: 'O' });
   check(hyd.settings.apiKey === 'G' && hyd.settings.anthropicKey === 'A' && hyd.settings.openaiKey === 'O', 'importing a project keeps all three keys already in this browser');
   const fresh = S.createInitialState().settings;
-  check(fresh.anthropicKey === '' && fresh.openaiKey === '' && fresh.genModelPreset === 'gemini-4-neon' && fresh.auditModelPreset === 'gemini-4-carbon', 'new keys start empty and the defaults stay Gemini');
+  check(fresh.anthropicKey === '' && fresh.openaiKey === '' && fresh.genModelPreset === 'claude-opus-5-5' && fresh.auditModelPreset === 'claude-sonnet-5-5' && fresh.polishOn === true, 'new keys start empty; a fresh project writes with Claude Opus 5.5 and Auto-Polish is on');
   globalThis.fetch = realFetch;
 }
 
@@ -889,6 +893,92 @@ console.log('\n# 5e. Cloud copy: pull on open, push after edits, never over prog
   check(CS.isFresh({ chapters: [{ scenes: [], pipeline: { beats: [] }, purpose: '' }] }) === true && CS.isFresh({ chapters: [{ scenes: [{}], pipeline: { beats: [] } }] }) === false, 'a browser with no written work counts as fresh');
   check(CS.hashOf('a') !== CS.hashOf('b') && CS.hashOf('abc') === CS.hashOf('abc'), 'the change hash is stable and differs for different text');
   check(CS.CLOUD.branch === 'studio' && CS.CLOUD.branch !== 'main', 'the cloud copy lives on the studio branch, not main');
+}
+
+console.log('\n# Chapter Ending Cutscene hands silent facts to the next chapter');
+{
+  const mk = (n, label) => ({ id: `c${n}`, number: n, label, title: label, purpose: 'x', disabledBannedWords: [], scenes: [], pipeline: P.emptyPipeline() });
+  const CUT = "TNB texted Tom: the smog over 2nd Ave turned purple this morning.\nTom has not read the text yet.";
+  let c1 = P.setPrior(mk(1, 'Chapter 1'), { location: 'Taxi', party: 'Tom', known: 'Nobody knows about the grey grass.' });
+  c1 = P.setBeats(c1, ['One.', 'Two.']);
+  c1 = P.approveStage(c1, 'break');
+  c1 = P.applyOutline(c1, [row(1), row(2)], maps);
+  c1 = P.setEndingCutscene(c1, CUT);
+  check(P.emptyPipeline().endingCutscene === '' && P.endingCutsceneLines(c1).length === 2, 'a chapter has an ending cutscene note, one fact per line');
+  // unlocked last scene, chapter 2 prior typed by hand: the lines are added once
+  let c2 = P.setPrior(mk(2, 'Chapter 2'), { location: 'LA', hook: 'TNB texted come to the loft', party: 'Tom', known: 'Tom saw the monsters.' });
+  c2 = P.setBeats(c2, ['A.']);
+  let out = P.syncAutoPrior([c1, c2], c2);
+  check(out.pipeline.prior.known.split('\n').length === 3 && /not read the text yet/.test(out.pipeline.prior.known) && out.pipeline.prior.edited === true, 'a typed prior state gets the cutscene facts added to its known facts');
+  check(P.syncAutoPrior([c1, out], out) === out, 'the merge settles (idempotent)');
+  // user deletes one: it stays gone until the cutscene text changes
+  const trimmed = P.setPrior(out, { known: 'Tom saw the monsters.' });
+  check(P.syncAutoPrior([c1, trimmed], trimmed).pipeline.prior.known === 'Tom saw the monsters.', 'a fact the user removed is not put back');
+  const c1b = P.setEndingCutscene(c1, CUT + '\nTom left it unread on the seat.');
+  check(/unread on the seat/.test(P.syncAutoPrior([c1b, trimmed], trimmed).pipeline.prior.known), 'a changed cutscene text adds its lines again');
+  // automatic prior (last scene locked): the lines are part of the automatic known facts
+  let locked = c1;
+  for (const sc of locked.scenes) locked = P.applyDraft(locked, sc.id, [line('Tom', 'Hi.')]);
+  locked = { ...locked, scenes: locked.scenes.map((sc, i) => (i === locked.scenes.length - 1 ? { ...sc, draftLocked: true } : sc)) };
+  let blank = mk(2, 'Chapter 2');
+  const auto = P.effectivePrior([locked, blank], blank);
+  check(auto.auto === true && /smog over 2nd Ave/.test(auto.known) && /Nobody knows about the grey grass/.test(auto.known), 'an automatic prior carries the cutscene facts after the last scene state');
+  check(/CHAPTER ENDING CUTSCENE/.test(PR.buildBreakPrompt({ chapter: locked, prior: auto, facts: 'f' })) && !/CHAPTER ENDING CUTSCENE/.test(PR.buildBreakPrompt({ chapter: blank, prior: auto, facts: 'f' })), 'Stage 1 shows the chapter its own silent ending, only when there is one');
+  check(PR.formatPrior(auto).includes('Tom has not read the text yet'), 'the next chapter\'s prompts carry the facts as already-revealed facts');
+}
+
+console.log('\n# Beat isolation and the hosted vault refresh');
+{
+  const mp = [['taxi', 'Taxi Office'], ['town', 'The Square'], ['grands', 'Grandparents house'], ['row', 'Rivituso Row']].map(([id, name]) => ({ id, name, chapters: [] }));
+  const b1 = { header: 'Tom Arrives', bullets: ['Outside the Long Island Taxi Co. office (taxi), Tom stretches after his 6-hour Delta One flight.'], joins: [] };
+  const r1 = RUN.isolateRow({ mapId: 'town', who: [{ name: 'Tom' }], newFacts: ['The nieces who were waiting for Tom are Grace and Rose.', 'Tom flew Delta One.'] }, b1, mp, 'Tom (solo)');
+  check(r1.mapId === 'taxi', 'an id in the card\'s opening clause sets the Map Room (taxi, not town)');
+  check(r1.newFacts.length === 1 && r1.newFacts[0] === 'Tom flew Delta One.' && r1.droppedFacts === 1, 'a new fact naming Grace and Rose, who this card never mentions, is dropped');
+  const b3 = { header: "Grace's List", bullets: ['Grace reads her written list. #2: muffins wait. Both girls walk with Tom toward Rivituso Row (row).'], joins: [] };
+  check(RUN.isolateRow({ mapId: 'town', newFacts: [] }, b3, mp, '').mapId === 'town', 'an id later in the card is a destination, not the room');
+  const b5 = { header: 'Kitchen', bullets: ["In Deedee and Boppy's kitchen (grands, door RIVITUSO), Rose hops off."], joins: [] };
+  check(RUN.isolateRow({ mapId: 'row', newFacts: ['Rose licked a muffin.'] }, b5, mp, 'Tom, Grace').mapId === 'grands', 'an id followed by a door note still resolves');
+  check(RUN.isolateRow({ mapId: 'row', newFacts: ['Grace joins.'] }, b5, mp, 'Tom, Grace').newFacts.length === 1, 'a name already in the party or story is kept');
+  check(RUN.isolateRow({ mapId: 'x' }, { header: 'h', bullets: ['In the void (nowhere), Tom waits.'] }, mp, '').mapId === 'x', 'an id that is not a playable map is ignored');
+  check(/BEAT ISOLATION RULE/.test(PR.buildOutlinePrompt({ chapter: chapterWith(2), prior: P.priorOf(chapterWith(2)), maps: mp, facts: 'f' })), 'Stage 2 (outline) carries the Beat Isolation Rule');
+  const ch2f = P.applyOutline(P.approveStage(chapterWith(2), 'break'), [row(1), row(2)], maps);
+  check(/BEAT ISOLATION RULE/.test(PR.buildRowPrompt({ chapter: ch2f, sceneIndex: 0, beat: ch2f.pipeline.beats[0], state: P.chainStates(ch2f, P.priorOf(ch2f))[0], nextScene: ch2f.scenes[1], maps: mp, facts: 'f' })), 'Stage 2 (Regenerate Row) carries it');
+  check(/BEAT ISOLATION RULE/.test(PR.buildFunctionalPrompt({ chapter: ch2f, states: P.chainStates(ch2f, P.priorOf(ch2f)) })), 'Stage 3 carries it');
+  // hosted vault: an old browser copy with no `source` that is untouched follows the hosted file
+  const old = [{ name: 'comedy-bible.md', content: '# Comedy Bible\nold rows', uploadedContent: '# Comedy Bible\nold rows', inject: true }];
+  const merged = V.mergeHostedDefaults(old, { 'comedy-bible.md': '# Comedy Bible\nnew rows with Attitude polarity' });
+  check(/Attitude polarity/.test(merged.find((d) => d.name === 'comedy-bible.md').content), 'an untouched old copy of a straight-copy doc is refreshed from the hosted file');
+  const edited = [{ name: 'comedy-bible.md', content: '# Comedy Bible\nmy own edit', uploadedContent: '# Comedy Bible\nold rows', inject: true }];
+  check(/my own edit/.test(V.mergeHostedDefaults(edited, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an edited doc is never overwritten');
+  const other = [{ name: 'comedy-bible.md', content: '# My notes\nsomething', uploadedContent: '# My notes\nsomething', inject: true }];
+  check(/something/.test(V.mergeHostedDefaults(other, { 'comedy-bible.md': '# Comedy Bible\nnew' }).find((d) => d.name === 'comedy-bible.md').content), 'an upload with another opening line is left alone');
+}
+
+console.log('\n# Stage 3 anchors, polarity slice and the Stage 4 upstream-drift rule');
+{
+  const ch = P.applyOutline(P.approveStage(chapterWith(2), 'break'), [row(1), row(2)], maps);
+  const states = P.chainStates(ch, P.priorOf(ch));
+  const pol = V.polarityBlock(realDocs(), ['Tom', 'TNB']);
+  check(/Tom:/.test(pol) && /lie-flat|1A/i.test(pol), 'the polarity block carries Tom\'s Attitude polarity row from the comedy bible');
+  const p3 = PR.buildFunctionalPrompt({ chapter: ch, states, facts: 'FACT-X', polarity: pol });
+  check(/NO TROPE INFERENCE/.test(p3) && /NEVER translate "stretches after a 6-hour Delta One flight"/.test(p3) && /NO EDITORIAL LABELS/.test(p3) && /Sparkling Diamond Gold Soup Dumpling Squishy/.test(p3), 'Stage 3 forbids invented states and editorial labels and names the anchors to keep');
+  check(/SPEAKER ATTITUDE POLARITY/.test(p3) && /FACT-X/.test(p3), 'Stage 3 carries the polarity slice and the hard world-state facts');
+  const p2 = PR.buildOutlinePrompt({ chapter: ch, prior: P.priorOf(ch), maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
+  check(/NO TROPE INFERENCE/.test(p2) && /SPEAKER ATTITUDE POLARITY/.test(p2), 'Stage 2 (outline) carries the no-trope rule and the polarity slice');
+  const p2r = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: states[0], nextScene: ch.scenes[1], maps: [{ id: 'jpark', name: 'x', chapters: [] }], facts: 'f', polarity: pol });
+  check(/SPEAKER ATTITUDE POLARITY/.test(p2r), 'Stage 2 (Regenerate Row) carries the polarity slice');
+  check(/UPSTREAM DRIFT/.test(S4.WRITER_SYSTEM) && /absent from NEW FACTS THIS SCENE ESTABLISHES/.test(CR.CRITIC_SYSTEM) && /Precedence: HARD WORLD-STATE FACTS first/.test(CR.CRITIC_SYSTEM) && /SPEAKER PROFILES outrank NEW FACTS THIS SCENE ESTABLISHES and the FUNCTIONAL SUMMARY/.test(S4.WRITER_SYSTEM), 'Stage 4 Writer and Critic check 10 put the hard world-state facts over the beat, new facts and the summary');
+}
+
+console.log('\n# Real-world plausibility rule (ssplausible1)');
+{
+  const RULE = "REAL-WORLD PLAUSIBILITY: Outside the game's explicit supernatural mystery, all human behavior, workplaces, institutions, and character anecdotes must obey everyday real-world common sense and physical reality. Never invent cartoon slapstick props, absurd coincidences, or forced thematic segues just to connect a character's anecdote to an object in the room. If canon does not specify the exact prop of a background story, keep the beat's premise plain and believable rather than inventing bizarre micro-details.";
+  const ch = fullChapter(2);
+  const brk = PR.buildBreakPrompt({ chapter: ch, prior: null, facts: 'f' });
+  const out = PR.buildOutlinePrompt({ chapter: ch, prior: null, maps, facts: 'f' });
+  const row = PR.buildRowPrompt({ chapter: ch, sceneIndex: 0, beat: ch.pipeline.beats[0], state: { in: {} }, nextScene: null, maps, facts: 'f' });
+  check(brk.includes(RULE) && out.includes(RULE) && row.includes(RULE), 'Stage 1, Stage 2 and Regenerate Row carry the real-world plausibility rule');
+  check(!/\(|\u2014/.test(RULE), 'the rule has no parenthetical example and no em dash');
 }
 
 console.log(fails ? `\nFAILED ${fails}` : '\nALL PASS');

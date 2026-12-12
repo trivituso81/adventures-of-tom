@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-11",
  "timezone": "America/Los_Angeles",
  "about": "Every charge is taken from a receipt in email. Dates and times are Pacific time. Amounts are US dollars.",
  "services": [
@@ -2137,6 +2137,60 @@
    "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685",
    "at": "2026-12-07T07:15:11Z",
    "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/47768357685"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-08",
+   "amount": 2.86,
+   "what": "Animation Studio clips (batch batch-03: jobs 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48151659324",
+   "at": "2026-12-08T20:20:52Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48151659324"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-08",
+   "amount": 1.04,
+   "what": "Animation Studio clips (batch batch-03: jobs 38, 39, 42, 50, 51, 52, 53, 54) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
+   "at": "2026-12-08T23:15:12Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-08",
+   "amount": 2.73,
+   "what": "Animation Studio matte (batch batch-03: jobs 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183",
+   "at": "2026-12-08T23:18:40Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48184279183"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-09",
+   "amount": 0.26,
+   "what": "Animation Studio clips (batch batch-03: jobs 51, 53) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48351076757",
+   "at": "2026-12-09T16:38:24Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48351076757"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-09",
+   "amount": 1.365,
+   "what": "Animation Studio matte (batch batch-03: jobs 72, 73, 74, 75, 76, 77) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48351147125",
+   "at": "2026-12-09T16:42:56Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48351147125"
+  },
+  {
+   "service": "fal",
+   "date": "2026-12-09",
+   "amount": 0.455,
+   "what": "Animation Studio matte (batch batch-03: jobs 78, 79) made by the studio-gen Action. A booked estimate: fal reports no charge.",
+   "source": "studio-gen run https://github.com/trivituso81/adventures-of-tom/actions/runs/48353171355",
+   "at": "2026-12-09T16:47:23Z",
+   "run": "https://github.com/trivituso81/adventures-of-tom/actions/runs/48353171355"
   }
  ],
  "balances": [
@@ -2443,6 +2497,101 @@
    "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
    "date": "2026-12-06",
    "at": "2026-12-06T21:57:00Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389890,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,110 credits used).",
+   "date": "2026-12-07",
+   "at": "2026-12-08T03:38:30Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 15.4,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-07",
+   "at": "2026-12-08T03:38:30Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389890,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,110 credits used).",
+   "date": "2026-12-08",
+   "at": "2026-12-09T00:49:57Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 47.28,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-08",
+   "at": "2026-12-09T00:49:57Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389890,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,110 credits used).",
+   "date": "2026-12-09",
+   "at": "2026-12-10T05:05:15Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 41.55,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-09",
+   "at": "2026-12-10T05:05:15Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 389673,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 210,327 credits used).",
+   "date": "2026-12-10",
+   "at": "2026-12-11T07:10:53Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 21.63,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-10",
+   "at": "2026-12-11T07:10:53Z",
+   "read": true
+  },
+  {
+   "service": "elevenlabs",
+   "left": 387643,
+   "limit": 600000,
+   "unit": "credits",
+   "source": "Read from ElevenLabs by the costs-sync job (pro plan, 212,357 credits used).",
+   "date": "2026-12-11",
+   "at": "2026-12-12T07:06:59Z",
+   "read": true
+  },
+  {
+   "service": "fal",
+   "left": 32.3,
+   "unit": "usd",
+   "source": "Read from fal by the costs-sync job (FAL_ADMIN_KEY).",
+   "date": "2026-12-11",
+   "at": "2026-12-12T07:06:59Z",
    "read": true
   }
  ]

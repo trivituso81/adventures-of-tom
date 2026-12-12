@@ -1,0 +1,182 @@
+{
+ "move": "rubber_snake_toss",
+ "move_code": "rst",
+ "name": "Rubber-Snake Toss",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-3",
+ "length_s": 7.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "RAN ONCE 12-11 09:33 after Tom refilled the balance. All 4 bridges delivered (22 frames each, 0.917 s, 768x1344, no fal overrun so nothing trimmed). Raw clips in art/raw/clips/rst-bridge*-t1.mp4 wait on Tom's visual QA. No Bria, no retry, no second seed.",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "rules": "physical motion words only; zero left/right words; zero emotion words (script-checked); hands named near/far; the shirt's printed word is not an emotion word",
+  "scheduling_rule": "Tom 12-11: every bridge is ONE 0.92 s request. The scheduled action is never trimmed out of it; the engine speed-scales the whole clip to its window. Trim only fal overrun past the frame that reaches the locked last picture."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "bridges": 4,
+  "total_usd": 0.2944,
+  "cap_usd": 0.3,
+  "basis": "fal estimate_cost, exact: 0.92 s x $0.08 per second at 768P, list price before account discounts",
+  "log_each_with": "python3 tools/polish/spend.py add rubber_snake_toss 0.0736 \"bridge rstN\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "keyframes": {
+  "rst-A": "standing, far hand holds snake tail at chest height, snake hanging",
+  "rst-A2": "hand lower and nearer the body, snake in S-curl",
+  "rst-B": "low crouch, far arm forward and low, hand open and empty, near hand on knee",
+  "rst-Bopen": "rst-B with mouth open (mouth-only composite)",
+  "rst-prop-snake": "curled S snake on flat grey (game-drawn flight)"
+ },
+ "bridges": [
+  {
+   "name": "rst1-stand-A",
+   "paid": true,
+   "window_s": "0.0 to 0.6 s",
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/rst-A.png",
+   "scheduled_action": "Pull snake out, dangling down",
+   "out": "art/raw/clips/rst-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far hand comes up and forward to chest height and holds the tail of a long thin green rubber snake with yellow stripes, which hangs straight down from the hand to knee height. The near arm lowers and hangs loose at her side. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far hand comes up and forward to chest height and holds the tail of a long thin green rubber snake with yellow stripes, which hangs straight down from the hand to knee height. The near arm lowers and hangs loose at her side. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/rst-A.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.6 s (1.53x); played once"
+  },
+  {
+   "name": "rst2-A-A2",
+   "paid": true,
+   "window_s": "0.7 to 2.5 s",
+   "first": "art/raw/keyframes/rose-prankster/rst-A.png",
+   "last": "art/raw/keyframes/rose-prankster/rst-A2.png",
+   "scheduled_action": "Hand jiggles, snake wriggles forward/back 3x",
+   "out": "art/raw/clips/rst-bridge2-A-A2-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with the far hand at chest height holding the tail of a long thin green rubber snake with yellow stripes, which hangs straight down to knee height. The far hand moves down and in toward her body by a hand's width, and the snake swings and curls into an S shape hanging from the hand. The near arm hangs loose at her side. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with the far hand at chest height holding the tail of a long thin green rubber snake with yellow stripes, which hangs straight down to knee height. The far hand moves down and in toward her body by a hand's width, and the snake swings and curls into an S shape hanging from the hand. The near arm hangs loose at her side. Her feet stay flat on the ground in place. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/rst-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/rst-A2.png>"
+   },
+   "plays": "ONE 0.92 s request; the whole clip played forward then backward, 3 times (6 half-cycles of 0.3 s, speed 3.07x), ending on rst-A at 2.5 s"
+  },
+  {
+   "name": "rst3-A-B",
+   "paid": true,
+   "window_s": "2.6 to 3.0 s",
+   "first": "art/raw/keyframes/rose-prankster/rst-A.png",
+   "last": "art/raw/keyframes/rose-prankster/rst-B.png",
+   "scheduled_action": "Crouch and fling snake low",
+   "out": "art/raw/clips/rst-bridge3-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with the far hand at chest height holding the tail of a long thin green rubber snake with yellow stripes, which hangs down to knee height. Her knees bend into a low crouch and her upper body leans forward. The far arm swings forward and down to knee height, the hand opens with the fingers apart and the palm facing forward, and the snake leaves the hand and flies forward out of the picture. The near hand drops onto her near knee. Both feet stay flat on the ground. Her eyes open wide and stay open with no blinking and her mouth stays closed. The motion ends with her held still in that crouch.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with the far hand at chest height holding the tail of a long thin green rubber snake with yellow stripes, which hangs down to knee height. Her knees bend into a low crouch and her upper body leans forward. The far arm swings forward and down to knee height, the hand opens with the fingers apart and the palm facing forward, and the snake leaves the hand and flies forward out of the picture. The near hand drops onto her near knee. Both feet stay flat on the ground. Her eyes open wide and stay open with no blinking and her mouth stays closed. The motion ends with her held still in that crouch.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/rst-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/rst-B.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.4 s (2.30x); release at 2.9 s, the snake is erased from the clip from that moment (--erase) and the game flies rst-prop-snake"
+  },
+  {
+   "name": "rst4-B-stand",
+   "paid": true,
+   "window_s": "5.4 to 5.9 s",
+   "first": "art/raw/keyframes/rose-prankster/rst-B.png",
+   "last": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "scheduled_action": "Straighten up, hands to waist",
+   "out": "art/raw/clips/rst-bridge4-B-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts in a low crouch with her knees bent, the far arm stretched forward and down at knee height with the hand open, and the near hand resting on her near knee. She straightens her legs and rises upright. The far arm swings back and in, and both hands come together in front of her waist. Both feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her standing upright and held still, both hands together in front of her waist.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts in a low crouch with her knees bent, the far arm stretched forward and down at knee height with the hand open, and the near hand resting on her near knee. She straightens her legs and rises upright. The far arm swings back and in, and both hands come together in front of her waist. Both feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed. The motion ends with her standing upright and held still, both hands together in front of her waist.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/rst-B.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>"
+   },
+   "plays": "0.92 s clip, whole, speed-scaled to 0.5 s (1.84x); played once"
+  }
+ ],
+ "held_states_and_dialog": {
+  "hold": "rst-B / rst-Bopen 3.0 to 5.4 s (mouth swap on the lines)",
+  "lines": [
+   {
+    "line": "SNAAAKE!",
+    "start_s": 3.0,
+    "len_s": 0.8,
+    "status": "HELD, draft, not approved, not baked"
+   },
+   {
+    "line": "It's FAKE!",
+    "start_s": 4.4,
+    "len_s": 0.7,
+    "status": "HELD, draft, not approved, not baked"
+   }
+  ]
+ },
+ "prop": {
+  "file": "rst-prop-snake",
+  "flies_low": "2.9 to 3.6 s, flipped to its mirror every few frames so it flops",
+  "lands": "among the monsters at 3.6 s (the hit, Racket)",
+  "fades": "6.2 to 6.8 s"
+ },
+ "after_bridges": {
+  "wait_for": "Tom's visual QA of the 4 raw clips",
+  "bria": "on hold, not priced, $0.00",
+  "retries": "none until Tom says"
+ },
+ "spent": {
+  "usd": 0.368,
+  "requests": 5,
+  "logged_in": "claude/studio/fal-spend.json"
+ },
+ "delivered": {
+  "frames": 22,
+  "seconds": 0.917,
+  "engine_speed": {
+   "rst1": 1.53,
+   "rst2": 3.06,
+   "rst3": 2.29,
+   "rst4": 1.83
+  },
+  "eyes_closed_midclip": "all four show a closed-eye stretch mid-clip despite no-blink wording; open at first and last frame"
+ },
+ "retry_bridge2": {
+  "when": "2026-12-11 09:4x",
+  "seed": 2,
+  "usd": 0.0736,
+  "file": "art/raw/clips/rst-bridge2-A-A2-t2.mp4",
+  "frames": 22,
+  "prompt_changes": "removed \"no blinking\" and \"closed\"; added \"Her eyelids stay completely still with eyes wide open and fixed ahead on every frame\"; replaced the motion with \"The nose-side hand drops and shakes briskly up and down while the dangling rubber snake whips wide side to side into a pronounced S-curve\"; ear-side arm hangs loose; mouth stays shut; held-still ending sentence dropped",
+  "result": "eyes open on all 22 frames; snake whips wide in frames 4 to 10 then settles; motion is front-loaded (mean frame change about 1.0 early, 0.2 to 0.6 in the last half)"
+ },
+ "matte": {
+  "status": "DONE 2026-12-11 (Tom 09:48: all four bridges locked)",
+  "endpoint": "bria/video/background-removal/v3",
+  "usd": 0.55,
+  "files": "art/raw/keyframes/rose-prankster/bridges/rst*-matte.webm, rst-B-cut.png, rst-Bopen-cut.png",
+  "finding": "Bridge 2 pictures 6 to 8: the video itself runs the snake nose off the left edge of the frame (source clipping, matte faithful); the matte trims 6 px at picture 5, put back by rst_bake.repair. Bridge 3: the snake leaves the hand at picture 5 (0.21 s), erased from pictures 5 on."
+ }
+}

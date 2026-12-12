@@ -11,7 +11,7 @@ This is the method that got chapter 1 locked on 2026-11-16 after fixing lines on
 5. The locked story file for the chapter you are writing (claude/story-chNN.md), for STORY FACTS ONLY: what happens, the block, the coin, the boss. Its dialogue is in an older, sweeter, longer voice. Do not carry its lines over.
 6. The live game's lines for that chapter, from the repo trivituso81/adventures-of-tom (data/scenes.js, SCENES.chN...; engine/travel.js for flight and cab lines).
 
-Corrections to the Gemini brief, ruled by Tom: Boppy is a retired Rikers assistant deputy warden who fishes, not a boat fisherman. Bernadette stays the Neighborhood Watch captain who calls Tom "3468"; clothes and status digs may be added, no weight jokes. Real names (Angelo, Debi) never go in game text. Battle design is a separate thread: do not raise it.
+Corrections to the Gemini brief, ruled by Tom: Boppy is a retired Rikers assistant deputy warden who fishes the Long Island Sound from a center-console skiff (updated 2026-12-08; the old "not a boat fisherman" ruling is retired). Bernadette stays the Neighborhood Watch captain who calls Tom "3468"; clothes and status digs may be added, no weight jokes. Real names (Angelo, Debi) never go in game text. Battle design is a separate thread: do not raise it.
 
 ## The steps
 

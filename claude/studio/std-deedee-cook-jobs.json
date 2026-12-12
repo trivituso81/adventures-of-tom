@@ -1,0 +1,26 @@
+{
+ "who": "deedee-cook",
+ "endpoint": "minimax/h3-max/image-to-video",
+ "submitted": "2026-12-11 18:0x PT",
+ "jobs": {
+  "idle": "01a267f9-9c5e-7c42-93d0-f5a324fb3fab",
+  "guard": "01a267f9-9c5d-7bb2-bef3-506b34d96453",
+  "guardidle": "01a267f9-9c5f-7990-82b8-58bf5b519b7c",
+  "hit": "01a267f9-9c99-7032-bb73-edec425d77f6",
+  "dodge": "01a267f9-9c97-7d00-98ec-6bf43cb97d19",
+  "ko1": "01a267f9-9c5e-74e0-8862-a17ce76d732d",
+  "ko2": "01a267f9-9c5f-79b1-8572-462ffcecd5e4",
+  "victory": "01a267f9-9c5e-7f00-979e-f29d347aa47d",
+  "levelup": "01a267f9-a088-7dd0-85b4-0973cb7edd8a",
+  "runstart": "01a267f9-9f26-7f03-94e1-6381fe4c5b54",
+  "runab": "01a267f9-9f20-78d3-a096-6859c802e150",
+  "runba": "01a267f9-9f41-7603-8897-ad38fa337de2",
+  "give": "01a267f9-9f4d-7143-843e-69dd61389751",
+  "cast": "01a267f9-a136-74a2-945f-21b508839f0f",
+  "tired": "01a267f9-a01f-7c40-89c4-c00d70679e37"
+ },
+ "rerun_t2": {
+  "ko1": "01a267ff-eb94-71a1-aaed-70f83de5f081",
+  "cast": "01a267ff-ebcf-70a3-8f94-93dcf9adad33"
+ }
+}

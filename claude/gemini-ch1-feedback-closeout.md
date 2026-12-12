@@ -34,11 +34,11 @@ The short version: you tested an older build (`board-ch1review`) and judged its 
 | Your assumption | Current fact |
 |---|---|
 | The Big One is a bog turtle | The Big One is **Boppy's fish of twenty years**: a normal fish until a flash that morning. It asks after Boppy. Tom confirmed the turtle "was not his decision". |
-| Boppy has a boat and makes a boat promise | Boppy is a retired Rikers warden who fishes, and **"not a boat fisherman"**. |
+| Boppy has a boat and makes a boat promise | Boppy is a retired Rikers warden and a Long Island Sound center-console skiff fisherman (updated 2026-12-08, see `claude/world-state-facts.md`). The 2026-11 line "not a boat fisherman" is retired. The chapter 1 script still has no boat promise. |
 | Grace's door frame height marks should come back | Tom **cut** that beat on 2026-11-19. |
 | Rose's BOO scare opens chapter 1 | The scare was **moved to chapter 3**. Chapter 1 now opens inside the taxi office with Sal, then plays the TATA greeting, crouch and hug unchanged. |
 | Location toasts need fixing (for example "Cookies at Deedee's") | Location toasts **are no longer shown** in the game. |
-| Boppy should lose the fishing rod indoors | Tom decided the rod and creel are Boppy's look. He has them **at all times**. |
+| Boppy should lose the fishing rod indoors | Updated 2026-12-08 (Tom, world-state-facts): Boppy **never** wears fishing rods or gear indoors. The old 2026-11 rule (rod and creel at all times) is retired. |
 | Grace's fingerprints and pencil lines need fixing | That was **old dialogue**. The current script doesn't have it. |
 | Deedee's moods after the muffin theft need fixing | The muffin heist scene is **being rewritten**, so notes on the old version don't apply. |
 
@@ -55,10 +55,10 @@ The short version: you tested an older build (`board-ch1review`) and judged its 
 | CANON-03 | Rebuild The Big One as a bog turtle; cut the lure and chair | Goes against Tom's canon: the Big One stays Boppy's fish, and the folding chair at the pond is in the locked script. |
 | CANON-05 | Grace's squeeze warning, pen not pencil, fingerprints | Based on old dialogue. |
 | CANON-06 | Tom walks solo to the taxi; no Rose carry in Grump Hollow | Battle animations are outside the scope of these reviews. |
-| CANON-07 | Restore height marks, washer, Gas-X, burnt-bulb drawer, boat promise | Based on an old script version. Two items also go against Tom's decisions: the height marks were cut, and Boppy has no boat. |
+| CANON-07 | Restore height marks, washer, Gas-X, burnt-bulb drawer, boat promise | Based on an old script version. One item also goes against Tom's decisions: the height marks were cut. (The old note "Boppy has no boat" is retired: he fishes the Sound from a skiff, 2026-12-08.) |
 | CANON-09 | "Cookies at Deedee's" caption; Amy's check-in | Location toasts are no longer shown. |
 | CANON-10 | Keep TNB's smog line and the "51 years" line | You marked it a keeper. Closed because there's nothing to fix. |
-| POLISH-03 | Boppy's kitchen portrait without fishing gear | Tom decided Boppy keeps his rod and creel at all times. |
+| POLISH-03 | Boppy's kitchen portrait without fishing gear | Boppy's indoor portrait carries no fishing gear (world-state-facts, 2026-12-08); the old rod-and-creel rule is retired. |
 | POLISH-05 | Deedee's moods right after the muffin theft | The muffin heist scene is being rewritten. |
 | Battle 1.2: Win Condition and Enemy Bars | HP only, no Warmth bar | Battle 3 already wins by HP only. Chapter 1 switches at stage 15, and stage 23 removes Kindness from battle. |
 | Battle 1.2: Action Economy | Pep (starts at 4) replaces VP | Already the v11 rule and built in Battle 3: Pep 0 to 10, start 4, +2 on a Basic, refunds capped at 3 a round. The VP meter is battle 2. |

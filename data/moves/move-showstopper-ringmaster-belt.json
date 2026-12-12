@@ -1,0 +1,255 @@
+{
+ "v": 1,
+ "id": "move:showstopper_ringmaster_belt",
+ "rev": 1,
+ "live": {
+  "timing": {
+   "lift": true,
+   "budget": 7.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 3900,
+   "hitStop": 3
+  },
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "intro",
+     "clip": "grace_srb_intro",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0417,
+     "action": "Standing to A: the pink hairbrush appears at the bangle hand and the far arm sweeps out to present the room (bridge 1, pictures 0 to 14)."
+    },
+    {
+     "id": "holda",
+     "clip": "grace_srb_holda",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|Ladies and gentlemen... and MONSTERS!",
+      "sec": 2.0,
+      "hold": 2.2,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.1,
+        0.28
+       ],
+       [
+        0.3,
+        0.45
+       ],
+       [
+        0.5,
+        0.6
+       ],
+       [
+        0.64,
+        0.78
+       ],
+       [
+        0.8,
+        0.92
+       ],
+       [
+        0.94,
+        1.08
+       ],
+       [
+        1.4,
+        1.52
+       ],
+       [
+        1.56,
+        1.8
+       ],
+       [
+        1.84,
+        2.08
+       ]
+      ]
+     },
+     "action": "A held: Ladies and gentlemen... and MONSTERS! from 0.7 s on the srb-A / srb-Aopen mouth swap, ending closed (the last picture of bridge 1 and its open-mouth copy)."
+    },
+    {
+     "id": "turn",
+     "clip": "grace_srb_turn",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "A to B: the fling, the brush held up like a microphone and the mouth opens (bridge 2, all 12 pictures)."
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_srb_holdb",
+     "budget": 2.3,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.2535,
+     "action": "B held, mouth open: Laaaa! belted over the lit monsters (the last picture of bridge 2 held)."
+    },
+    {
+     "id": "lower",
+     "clip": "grace_srb_lower",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0121,
+     "action": "B to standing: the shoulders drop, the brush sinks behind her hip and the hand comes down (bridge 3 from picture 13, then the standing picture held)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.9
+    ]
+   },
+   "stage": {
+    "anchors": {},
+    "objects": {
+     "grace/srb_spot": {
+      "name": "the spotlight cone",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 2.0,
+       "ar": 0.5
+      },
+      "entry": "stage-grace-srb_spot",
+      "words": "Tom's Gemini srb-prop-spotlight.png with its soft fade, made into an additive light: a warm cone that widens downward"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.7,
+      "do": "say",
+      "kind": "showstopper_intro"
+     },
+     {
+      "at": 3.2,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 3.2,
+      "do": "dim",
+      "amount": 0.5,
+      "in": 0.3
+     },
+     {
+      "at": 3.3,
+      "do": "say",
+      "kind": "showstopper_laaa"
+     },
+     {
+      "id": "sweepa",
+      "at": 3.3,
+      "do": "fly",
+      "asset": "grace/srb_spot",
+      "from": "foe_0",
+      "to": "foe_2",
+      "dur": 0.6,
+      "blend": "add",
+      "scale": 1.1
+     },
+     {
+      "id": "sweepb",
+      "at": 3.3,
+      "do": "fly",
+      "asset": "grace/srb_spot",
+      "from": "foe_2",
+      "to": "foe_0",
+      "dur": 0.6,
+      "blend": "add",
+      "scale": 1.1
+     },
+     {
+      "id": "lit",
+      "at": 3.9,
+      "do": "pop",
+      "asset": "grace/srb_spot",
+      "on": "each_target",
+      "hold": 1.0,
+      "blend": "add",
+      "scale": "target",
+      "fade": 0.25
+     },
+     {
+      "at": 3.9,
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "id": "hit",
+      "at": 3.9,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "each_target",
+      "h": 0.5,
+      "dur": 0.5,
+      "tint": "#ffe9a8"
+     },
+     {
+      "at": 3.9,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.4
+     },
+     {
+      "at": 3.9,
+      "do": "glow",
+      "on": "each_target",
+      "color": "#ffe9a8",
+      "dur": 0.6
+     },
+     {
+      "at": 3.9,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.9,
+      "sx": 1.05,
+      "dy": 3,
+      "dur": 0.3
+     },
+     {
+      "at": 4.9,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.4
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
+ },
+ "draft": null,
+ "finished": {
+  "rev": 1,
+  "at": "2026-12-11T12:24:00-08:00",
+  "by": "tom",
+  "build": "srbkf4"
+ },
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T20:30:00Z",
+   "by": "claude",
+   "what": "srbkf3: Showstopper Ringmaster Belt on Tom's keyframe bridges srb1 to srb3 (t1) and the stills srb-A / srb-Aopen (five parts, 7.0 s: intro 0.0 to 0.6, A held with the line from 0.7, turn 2.8 to 3.3, B held with Laaaa 3.3 to 5.6, lower 5.6 to 7.0); the soft spotlight sweeps and lights every monster, hit at 3.9 s. The two lines are read by the computer voice, no recording."
+  }
+ ]
+}

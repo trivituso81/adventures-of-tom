@@ -171,11 +171,14 @@ function b3StoryFamilySpots() {
     B3SB.fam[u.key]={cx:w.x,base:w.y,fs:H?hPx/(B3SB.cv.k*H):1};
   });
 }
-// The height, in picture rows, of the standing figure as it is drawn when nobody moves: the idle video's picture when one is loaded (a video-only member is drawn from it),
+// The height, in picture rows, of the standing figure as it is drawn when nobody moves: the idle video's picture (loaded, or its size from its definition while it loads; rosesize2),
 // else the painted idle frame; the rows below the feet are not part of the figure's height.
 function b3StoryIdleVis(u) {
   const sp=BATTLE_SPRITES[u.id]; let fr=sp&&sp.idle;
-  if(typeof b3cGet==='function'&&typeof bclipLoopFrame==='function') { const I=b3cGet(u.id,'idle'); if(I&&typeof bclipReady==='function'&&bclipReady(I.id)) { const f=bclipLoopFrame(I,0); if(f&&f.length) fr=f; } }
+  if(typeof b3cGet==='function'&&typeof bclipLoopFrame==='function') { const I=b3cGet(u.id,'idle'); if(I&&typeof bclipReady==='function'&&bclipReady(I.id)) { const f=bclipLoopFrame(I,0); if(f&&f.length) fr=f; }
+    // rosesize2 (Tom 2026-12-11 21:02: "she still shrinks fown from when the battle starts to when she goes idle"): before the idle video's picture has loaded, its row count is
+    // already known from its definition (data/clips/<id>.js), so the figure is sized by the idle video from the first frame, not by the painted idle (88 rows for Rose, the video is 100).
+    else { const id=typeof b3cOf==='function'?b3cOf(u.id,'idle'):null,C=id&&typeof BCLIPS!=='undefined'&&BCLIPS[id]; if(C&&C.frames&&C.frames[0]&&C.frames[0].length) fr=C.frames[0]; } }
   return fr?fr.length-(fr._below||0):0;
 }
 // A family member's feet and centre in canvas units (null: the old spots, e.g. the Battle Guide's own stage).
@@ -243,14 +246,13 @@ function b3Set(o) {
 // ================================================================================================================================
 // The list of moves (card c-b3port2; plan "Port to the game" G2 point 4, G4 R3 to R11 and R17, I3 R18 to R23, I4 R28).
 // #b3-list is the mock's #bar: drawn from B3.deck (engine/b3-deck.js) by b3RenderList, which follows the mock's barHtml, sections, secHtml, rowHtml and
-// priceHtml, and its showBar (side note first, the pointer, the 180 ms slide). The class names are the mock's own (.ttl, .pnl, .scr,
-// .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk, .beak, .dscroll); the rules are in b3-book.css.
-// Where it lives: a wide screen puts it in the design layer #b3-bar at the mock's own place (b3StoryGeo's g.bar); a short or upright screen puts it in the
-// side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
+// priceHtml. The class names are the mock's own (.ttl, .pnl, .scr, .sec, .row, .vb, .bdg, .rl, .dsc, .pc2, .wk); the rules are in b3-book.css.
+// Where it lives: only on short and upright screens, in the side column #b3-side, absolutely placed where the mock puts it (g.sheet upright, g.bar short).
+// A wide screen never shows it: the radial menu (engine/b3-radial.js) is the only ability menu there (oldlist1, Tom 12-11).
 // A group of the deck: basic is the BASIC row, main the first Vibe, pocket the second, any (Pick-Me-Up) and ruckus (a Combo) a badge of their own; a Combo
 // shows only while it is highlighted (a Combo is chosen in the battle menu's Combo entry). A free Skill's list is one Free section.
 // ================================================================================================================================
-const BL={x:null,actor:null,key:'',shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
+const BL={actor:null,shown:false,tab:'main'};   // tab: which frame of the move list shows, 'main' or 'minor' (the pennant on its left edge, v12ledger)
 const blFR=c=>'<i class="fr '+c+'"></i>';
 const blStarArt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" fill="#fff1c2" stroke="#6b4518" stroke-width="1.3"/></svg>';
 const blHeart='<svg class="hrt" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15C2 10 1 6 1 4.5 1 2.5 2.8 1 4.8 1 6.6 1 8 2 9 3.4 10 2 11.4 1 13.2 1 15.2 1 17 2.5 17 4.5 17 6 16 10 9 15z" fill="#c8362c"/></svg>';
@@ -318,16 +320,17 @@ function blSwitchTab() {
 function b3RenderList() {
   if(typeof b3RadHide==='function'&&!(B3SB.on&&b3RadWant(B3SB.g))) b3RadHide();   // radialmenu1
   const el=$('b3-list'),app=$('b3-app'); if(!el||!B3.F||!B3.view) return;
-  const g=B3SB.on?B3SB.g:null,wide=!!g&&g.mode==='wide',up=!!g&&g.mode==='up',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
-  b3ListHome(g);
+  const g=B3SB.on?B3SB.g:null,up=!!g&&g.mode==='up',cmd=B3.active&&battle.state==='command'&&B3.ui==='deck'&&!!B3.actor;
+  b3ListHome();
   app.classList.toggle('rose',b3pOn());
   if(!cmd||B3.menu==='run') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; return; }
-  if(typeof b3RadWant==='function'&&b3RadWant(g)) { el.classList.remove('show'); el.style.display='none'; BL.shown=false; b3RenderRadial(g); return; }   // radialmenu1 and radialmenu2: the Moves list and the command menu of Battle Lab fights on a wide screen (engine/b3-radial.js)
-  if(B3.menu==='cmd') { b3PlaceCmd(el,g,wide,up); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
-  const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn(),side=wide?'rib':false;
+  // oldlist1 (Tom 12-11: "why do these assets and code even exist in the repo still? remove them all"): a wide screen always has the radial menu (engine/b3-radial.js);
+  // this list is drawn only on short and upright screens.
+  if(g&&g.mode==='wide') { el.classList.remove('show'); el.style.display='none'; BL.shown=false; if(b3RadWant(g)) b3RenderRadial(g); return; }
+  if(B3.menu==='cmd') { b3PlaceCmd(el); return; }   // battlecmd1: the command ribbons (engine/b3-command.js)
+  const u=B3.actor,v=B3.view.u[u.key],have=v?v.pep:u.pep,det=b3Details(),W=B3_FORECAST,free=b3Granted()===u,rose=b3pOn();
   const pv=B3.pvNow,os=b3AimOpt(),af=os?os.units.filter(t=>t.side==='foe'):[],rec=rose?(b3Rec()||null):null;
   const partner=blPartner(u),names={a:u.name,p:partner};
-  let rib=null;
   const price=(x,r)=>{
     if(r.free) return '<span class="pc2 free">'+W.free+'</span>';
     if(x.ruckus) return '<span class="pc2 cmb">'+x.P.cost+'%</span>';
@@ -344,22 +347,16 @@ function b3RenderList() {
     if(hi&&af.length&&pv&&pv.P) { const T=pv.P.tgts; peeve=af.some(t=>T[t.key]&&T[t.key].peeve); resist=!peeve&&af.length===1&&!!(T[af[0].key]&&T[af[0].key].resist); }
     else if(!hi&&x.S&&x.S.power) peeve=bxPeeve(x,false,u);
     const recMe=rose&&rec&&rec.skill===x.id;
-    // deckfit3: on a wide screen the highlighted row's own Weak! line is the unselected one (hidden under its scroll), so highlighting a row never changes its height;
-    // the scroll says what the aimed monster takes
-    const pvRow=side==='rib'&&hi?(x.S&&x.S.power?bxPeeve(x,false,u):false):null;
-    const wkRow=pvRow==null?null:pvRow?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const wk=peeve?'<span class="wk">'+W.weak+' '+blHeart+' '+B3_RULES.peeve+'x</span>':resist?'<span class="wk">'+btEsc(bxW(W.resist,{flavor:''}).trim())+'</span>':recMe?'<span class="tag rec">'+W.recTag+'</span>':'';
     const ic=x.item?'<span class="em it">'+b3ItemPicHtml(x.item)+'</span>':rose?'<span class="em">'+(x.ruckus?bpIcon('b3_ruckus',28):fl.map(f=>bpIcon(B3P_FLAV[f],28)).join(''))+'</span>':blFlIcon(fl[0]||'support');
     const short=x.ruckus?bxW(B3_RUCKUS[x.ruckus].short,names):(x.S.short||''),desc=x.ruckus?bxW(B3_RUCKUS[x.ruckus].desc,names):(x.S.desc||'');
     const kind=bxKind(x);
     const txt=btEsc(bxW((hi&&det?desc:short)||'',names))+(hi&&why&&(x.ruckus||x.item)?' <b class="why">'+btEsc(why[0].toUpperCase()+why.slice(1))+'.</b>':'');
-    // v12overpep: the Overpep pill (spec 2.3 and 2.7): above Use on the scroll, at the foot of the open line on the other screens. Not in Rose Mode (the entry has no `ov` there).
+    // v12overpep: the Overpep pill (spec 2.3 and 2.7), at the foot of the open line. Not in Rose Mode (the entry has no `ov` there).
     const ovp=hi&&x.ov?'<button type="button" class="ovp'+(x.over?' on':'')+(x.ov.why&&!x.over?' no':'')+'" data-over="1" aria-pressed="'+!!x.over+'" title="'+btEsc(x.over?W.ovOn:x.ov.why||W.ovHint)+'"><b>'+btEsc(W.ovName)+'</b><span>'+btEsc(bxW(W.ovCost,{n:B3_RULES.overpep.pep}))+'</span></button>':'';
-    if(hi) rib={ovp,top:price(x,r)+wk,id:i,poor:!!why,use:x.item&&x.S.target==='all_family'?W.itUseAll:W.use,
-      plq:x.item?'<span class="rp it"><b>'+btEsc(W.itCat[x.cat])+'</b></span>':'<span class="rp">'+blFlIcon(fl[0]||'support')+'<b>'+btEsc(x.ruckus?(x.P.partner?bxW(W.withP,{p:x.P.partner.name}):W.badge.combo):x.S.flavor.map(f=>B3_FLAVORS[f].name).join(' and '))+'</b></span>',txt};
-    const line=side!=='rib'&&(hi||det)?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt+ovp:btEsc(bxW(short,names)))+'</div>':side==='rib'&&det&&!hi?'<div class="dsc" data-i="'+i+'">'+btEsc(bxW(short,names))+'</div>':'';
+    const line=hi||det?'<div class="dsc'+(hi?' open':'')+'" data-i="'+i+'">'+(hi?txt+ovp:btEsc(bxW(short,names)))+'</div>':'';
     return '<div class="row'+(hi?' hi':'')+(why?' poor':'')+(basic?' basic':'')+(x.ruckus?' combo':'')+(r.free?' free':'')+(wk?' haswk':'')+'" data-i="'+i+'" data-id="'+btEsc(x.id)+'" role="button" aria-pressed="'+hi+'">'
-      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+(wkRow==null?wk:wkRow)+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
+      +blFR(hi?'f-band':'f-row')+'<span class="ic">'+ic+'</span><span class="nm">'+price(x,r)+wk+btEsc(x.name)+'</span>'+(det?'<span class="kd">'+btEsc(kind)+'</span>':'')+'</div>'+line;
   };
   const sec=s=>{
     const spine=s.vibe?(()=>{ const art=blVibeArt(s.vid),rk=s.vibe&&!b3IsFree(s.vid)?blVibeRank(u,s.vid):0;
@@ -373,62 +370,30 @@ function b3RenderList() {
   const hasMin=!free&&B3.menu==='moves'&&blHasMinor(u),he=B3.deck[B3.sel]; if(!hasMin) BL.tab='main'; else if(he&&(!he.menu||he.menu==='moves')) BL.tab=blTabOf(he);
   const secs=blSections(u,free,BL.tab),otherTab=BL.tab==='minor'?'main':'minor',
     pen=hasMin?'<button type="button" class="pen '+otherTab+'" data-pen="'+otherTab+'" aria-label="'+btEsc(W.penTip[otherTab])+'" title="'+btEsc(W.penTip[otherTab])+'"><i></i><b>'+btEsc(W.pen[otherTab])+'</b></button>':'';
-  const ttl=wide?bxW(W.turnOf,{n:u.name}):u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+pen+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
+  const ttl=u.name,frame='<div class="ttl" data-t="'+btEsc(ttl)+'">'+btEsc(ttl)+'</div>'+(free?'':'<button type="button" class="bk" data-back="1" aria-label="'+btEsc(W.back)+'"><i class="fr f-tag"></i><b>‹ '+btEsc(W.back)+'</b></button>')+'<div class="pnl">'+blFR('f-wood')+pen+'<div class="scr">'+secs.map(sec).join('<i class="rl">'+blFR('f-rail')+'</i>')+'</div></div>'
     +(B3.keys&&!up?'<div class="keys">'+W.keysHint+'</div>':'');
-  const wasShown=BL.shown,slide=BL.actor&&BL.actor!==u.key&&BL.x!=null?'slide':wasShown?null:'in';   // the mock slides from where the list stood (it stays where it was while a move plays)
-  const r=up||g&&g.mode==='short'?null:g.bar;
+  const slide=BL.shown?null:'in';
   const enter=slide==='in'&&B3.enterList; B3.enterList=false;   // the first list of a fight comes in with the turn bar (deckfit2, b3IntroIn)
-  el.innerHTML=frame; el.className=(side?'rib':'')+(free?'':' hasbk')+(det?' det':'')+(r&&r.w<300?' nw':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
+  el.innerHTML=frame; el.className=(free?'':'hasbk')+(det?' det':'')+(enter?' enter':''); el.dataset.actor=u.key; BL.actor=u.key;
   el.style.display='flex'; el.style.visibility='hidden';
   const scr=el.querySelector('.scr');
-  // a render that comes while the 180 ms slide is still running (the screen draws several times per turn) must not cut it short: it leaves the left edge alone
-  const sliding=wide&&BL.slideAt&&performance.now()-BL.slideAt<260&&BL.x===r.x;
-  if(wide) { Object.assign(el.style,{width:r.w+'px',top:r.top+'px',maxHeight:(r.bottom-r.top)+'px',height:'auto'}); if(!sliding) el.style.left=r.x+'px'; }   // (b3port5: the else belonged to the first if, so a render during the slide wiped the width and the top and the list jumped to the corner)
-  else { el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height=''; }
+  el.style.left=el.style.top=el.style.width=el.style.maxHeight=el.style.height='';
   // rows sit inside sections, so the highlighted row is measured against the scroll box
   const hiEl=scr.querySelector('.row.hi'),ds=scr.querySelector('.dsc.open');
   if(hiEl) { const abs=e=>{ let y=0; for(let n=e;n;n=n.offsetParent) y+=n.offsetTop; return y; },inS=e=>abs(e)-abs(scr)-scr.clientTop,   // layout positions, not screen rectangles: the rotated iPhone turns the screen's axes
-      top=inS(hiEl)-6,bt=ds&&!side?ds:hiEl,bot=inS(bt)+bt.offsetHeight+8;
+      top=inS(hiEl)-6,bt=ds||hiEl,bot=inS(bt)+bt.offsetHeight+8;
     if(bot>scr.scrollTop+scr.clientHeight) scr.scrollTop=bot-scr.clientHeight; if(top<scr.scrollTop) scr.scrollTop=top; }
   const upd=()=>{ const m=el.querySelector('.more'),left=scr.scrollHeight-scr.clientHeight-scr.scrollTop>6;
     if(left&&!m) { const e=document.createElement('span'); e.className='more'; e.textContent=W.moreBelow; el.querySelector('.pnl').appendChild(e); } else if(!left&&m) m.remove(); };
   upd(); scr.onscroll=upd;
-  // the pointer on the frame's right edge, at the acting member's shoulder height (wide screens)
-  const pn=el.querySelector('.pnl');
-  if(wide&&g.act&&pn) { const bk=document.createElement('i'); bk.className='beak'; const y=g.act.y-r.top-pn.offsetTop; bk.style.top=Math.max(16,Math.min(pn.offsetHeight-30,y))+'px'; pn.appendChild(bk); }
-  BL.rib=rib; b3PlaceScroll(el,scr,g,r,rib,det);
-  const so=scr.onscroll; scr.onscroll=()=>{ so&&so(); b3PlaceScroll(el,scr,g,r,BL.rib,det,true); };
-  // a turn change slides the list from where it stood to the new member (180 ms)
-  const ox=BL.x,nx=wide?r.x:null; BL.x=nx;
-  el.style.visibility='';
-  if(wide&&slide==='slide'&&ox!=null&&Math.abs(ox-nx)>1) { el.style.transition='none'; el.style.left=ox+'px'; void el.offsetWidth; el.style.transition='left .18s ease-out'; el.style.left=nx+'px'; BL.slideAt=performance.now(); }
-  else if(!sliding) el.style.transition='none';
-  el.classList.add('show'); if(side) el.classList.add('rib'); if(det) el.classList.add('det');
-  el.style.animation=slide==='in'||slide==='slide'?'':'none'; BL.shown=true;
+  el.style.visibility=''; el.style.transition='none';
+  el.classList.add('show'); if(det) el.classList.add('det');
+  el.style.animation=slide==='in'?'':'none'; BL.shown=true;
 }
-// The detail scroll of the highlighted move (wide screens; Tom 12-01, comp-1201-select, R29 to R35; the mock's placeScroll). The gold row stays in the list; a
-// parchment scroll hangs from its right end, 7 px inside the frame's right edge: the price and Weak! line, the flavor pill, the move's line (the full rules with
-// Details on) and the Use button. It may hang below the frame, never onto a party card or off the screen: it slides up along the frame's edge instead.
-function b3PlaceScroll(bar,scr,g,r,rib,det,moved) {
-  const old=bar.querySelector('.dscroll'); if(old) old.remove(); const hi=scr.querySelector('.row.hi');
-  if(!g||g.mode!=='wide'||!hi||!rib) return;
-  const z=g.z||1,B=bar.getBoundingClientRect(),H=hi.getBoundingClientRect(),SR=scr.getBoundingClientRect(),P=bar.querySelector('.pnl').getBoundingClientRect();
-  if(H.bottom<SR.top+6||H.top>SR.bottom-6) return;   // the row is scrolled out of the list's window
-  const d=document.createElement('div'); d.className='dscroll'+(rib.poor?' poor':'');
-  d.innerHTML='<i class="dbg"></i><i class="curl ctop"></i><div class="dtop">'+rib.top+'</div>'+rib.plq+'<p class="tx">'+rib.txt+'</p>'+(rib.ovp||'')+'<button type="button" class="use" data-i="'+rib.id+'"'+(rib.poor?' disabled':'')+'>'+btEsc(rib.use||B3_FORECAST.use)+'</button><i class="curl"></i>';
-  bar.appendChild(d);
-  const w=det&&r.w>=300?132:108,right=(P.right-B.left)/z-7; let top=(H.top-B.top)/z-2;
-  Object.assign(d.style,{left:(right-w)+'px',width:w+'px',top:top+'px'});
-  // measured from its laid-out size: the drop-down animation starts squashed
-  const d0=d.getBoundingClientRect(),dr={left:d0.left,right:d0.left+d.offsetWidth*z,top:d0.top,bottom:d0.top+d.offsetHeight*z}; let lim=innerHeight-6;
-  for(const e of document.querySelectorAll('#b3-cards .pc')) { const c=e.getBoundingClientRect(); if(c.width&&dr.right>c.left+2&&dr.left<c.right-2) lim=Math.min(lim,c.top-6); }
-  if(dr.bottom>lim) { top=Math.max(4-B.top/z,top-(dr.bottom-lim)/z); d.style.top=top+'px'; }
-  const key=B3.actor.key+':'+B3.sel+':'+B3.F.turnLog.length+':'+det; if(moved||BL.key===key) d.classList.add('still'); BL.key=key;
-}
-// Where the list lives: a wide screen puts it in the design layer; a short or upright screen puts it in #b3-side, which is placed at the mock's own spot.
-function b3ListHome(g) {
+// Where the list lives: in #b3-lw, which a short or upright screen places at the mock's own spot (a wide screen hides it, oldlist1).
+function b3ListHome() {
   const el=$('b3-list'); if(!el) return;
-  const want=g&&g.mode==='wide'?$('b3-bar'):$('b3-lw'); if(want&&el.parentNode!==want) { want.appendChild(el); BL.x=null; }
+  const want=$('b3-lw'); if(want&&el.parentNode!==want) want.appendChild(el);
 }
 
 // ================================================================================================================================
@@ -490,11 +455,12 @@ function b3RenderCards() {
   const el=$('b3-cards'),g=B3SB.g; if(!el||!g||!B3.F||!B3.view) return;
   const W=B3_FORECAST,det=b3Details(),wide=g.mode==='wide',over=!!B3.F.over,cmd=B3.active&&battle.state==='command'&&B3.ui==='deck';
   const e=cmd?b3Entry():null,P=cmd&&B3.pvNow?B3.pvNow.P:null,aimed=b3AimUnits(),act=B3.actor;
-  let spend=0,gain=0; if(e&&e.can.ok) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
+  const IT=typeof b3itCards==='function'?b3itCards():null,itq=typeof b3itOn==='function'&&b3itOn();   // itemspanel1: the Items panel's targets and previews (null on every other screen); itq: the panel is open (no aim glow or forecast chips on the cards)
+  let spend=0,gain=0; if(e&&e.can.ok&&!IT) { if(e.S&&e.S.slot==='basic') gain=B3_RULES.pep.basic; else if(e.S) spend=e.cost; }
   el.style.display=''; el.classList.toggle('two',!!g.two); const app=$('b3-app'); if(app) app.classList.toggle('sb-two',!!g.two&&g.mode==='up');
   let h='';
   B3.F.party.forEach((u,i)=>{
-    const v=B3.view.u[u.key],ko=!!v.ko,now=u===act&&!over,aim=aimed.includes(u.key),pep=v.pep,max=B3_RULES.pep.max;
+    const v=B3.view.u[u.key],ko=!!v.ko,now=u===act&&!over,aim=aimed.includes(u.key)&&!itq,pep=v.pep,max=B3_RULES.pep.max;
     const sp=now?spend:0,gn=now?gain:0,after=Math.max(0,Math.min(max,pep-sp+gn));
     let p='',pf='';
     if((now||wide)&&!ko) { let pp='<span class="pp2">'; for(let k=0;k<max;k++) pp+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>'; pp+='</span>';
@@ -507,17 +473,18 @@ function b3RenderCards() {
     const sts=ko?'':b3ViewIcons(u.key).slice(0,mk||nx?2:3).map(id=>bcStChip(id,'st')).join('');   // a Mark or a Next target takes the third icon's place: a card never shows more than 3
     // herocards1 (Tom 12-05 18:03, his hero card kit): on the wide screen each member is the kit's card (plate, HP fill clipped to the HP share, the face in its ring
     // over the top-left corner, name, HP, Pep pips); the one who is up gets the glowing plate. No Pep tab (the kit: "No Pep tab: removed by design").
-    if(wide) { const r=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0,st=now?'selected':'normal';
-      let pips=''; if(!ko) for(let k=0;k<max;k++) pips+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+'"></i>';
-      h+='<div class="pc hc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'
-        +'<i class="hcp '+st+'"></i><span class="hpw'+(r<=B3_RULES.lowHp?' low':'')+'" style="width:'+(94.78*r).toFixed(2)+'px"><i></i></span>'
+    if(wide) { const r=v.maxHp?Math.max(0,Math.min(1,v.hp/v.maxHp)):0,st=now?'selected':'normal',ix=typeof b3itCardFx==='function'?b3itCardFx(IT,u):null;
+      let pips=''; if(!ko||(ix&&ix.pep1!=null)) for(let k=0;k<max;k++) pips+='<i class="'+(k<pep-sp?'on':k<pep?'spend':k<after?'gain':'')+(ix&&ix.pep1!=null&&k>=pep&&k<ix.pep1?' gh':'')+'"></i>';   // itemspanel1: the Items panel's preview adds ghost dots
+      const gr=ix&&ix.hp1!=null&&ix.hp1>ix.hp0&&v.maxHp?'<span class="hpg" style="left:'+(7.65+94.78*r).toFixed(2)+'px;width:'+(94.78*(Math.min(1,ix.hp1/v.maxHp)-r)).toFixed(2)+'px"></span>':'';
+      h+='<div class="pc hc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+(ix?ix.cls:'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'
+        +(ix&&ix.ring||'')+'<i class="hcp '+st+'"></i><span class="hpw'+(r<=B3_RULES.lowHp?' low':'')+'" style="width:'+(94.78*r).toFixed(2)+'px"><i></i></span>'+gr+(ix&&ix.tag||'')
         +'<div class="f">'+bxFace(u)+'</div><i class="hcr '+st+'"></i>'+ctr
         +(mk?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
         +'<div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
-        +'<div class="ht">'+(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':'')+'</div>'
-        +(ko?'':'<div class="p"><b>'+W.pepWord+'</b><span class="pp2">'+pips+'</span></div>')
-        +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')
-        +(fc.length?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+'</div>';
+        +'<div class="ht">'+(ix&&ix.ht?ix.ht:(det?Math.max(0,v.hp)+'/'+v.maxHp:Math.max(0,v.hp)+' HP')+(v.sh&&!ko?'<span class="sh"> +'+v.sh+'</span>':''))+'</div>'
+        +(ko&&!(ix&&ix.pep1!=null)?'':'<div class="p"><b>'+W.pepWord+'</b><span class="pp2">'+pips+'</span></div>')
+        +(sts?'<div class="sts dx">'+sts+'</div>':'')+(chips.length?'<div class="ch">'+chips.join('')+'</div>':'')+(ix&&ix.badges||'')
+        +(fc.length&&!itq?'<div class="fc2">'+fc.slice(0,2).map(t=>'<span class="sc '+t[0]+'">'+btEsc(t[1])+'</span>').join(' ')+'</div>':'')+'</div>';
       return; }
     h+='<div class="pc'+(now?' now':'')+(aim?' aim':'')+(ko?' ko':'')+'" data-i="'+i+'" data-key="'+u.key+'" data-mem="'+u.id+'" role="button">'+(mk&&wide?'<span class="seal" title="Marked"><i></i><b class="sr-only st mk">'+W.marked+'</b></span>':'')
       +'<div class="f">'+bxFace(u)+ctr+'</div><div class="n">'+btEsc(u.name)+(back?'<em>'+W.back+'</em>':'')+'</div>'
@@ -646,9 +613,11 @@ function b3HudRows(g,live,pos,af,lookF) {
     for(const l0 of [p.cx-r.w/2,p.cx+p.w*.36-r.w/2,p.x+p.w-r.w]) { const l=Math.max(g.x0+4,Math.min(g.W-4-r.w,l0)); if(!bodyHit(l,r.t,r.w,r.h,r.x)) { r.l=l; break; } } }
   const cb=g.combo; for(const r of rows) if(cb&&r.l<cb.x+cb.w&&cb.x<r.l+r.w&&r.t+r.h>cb.y-2) r.t=cb.y-2-r.h;   // never over the Combo bar
   let h='';
-  for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key);
-    h+='<div class="eh'+(tgt?' aimd':'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
-      +'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+'</div>'
+  const IT=typeof b3itCards==='function'?b3itCards():null,itq=typeof b3itOn==='function'&&b3itOn();   // itemspanel1: a thrown item's targets, damage preview and ghost HP segment
+  for(const r of rows) { const tgt=af.includes(r.x)||(lookF&&lookF.key===r.x.key),ix=IT?b3itFoeFx(IT,r.x):null;
+    let gh=''; if(ix&&ix.dmg&&r.x.max&&IT.foes[r.x.key]&&IT.foes[r.x.key].dmg>0) { const fr=Math.max(0,Math.min(1,r.x.hp/r.x.max)),lo=Math.max(0,(r.x.hp-IT.foes[r.x.key].dmg)/r.x.max); gh='<span class="ehg" style="left:'+(EH.fill[0]-8+EH.fill[1]*lo).toFixed(2)+'px;top:-8px;width:'+(EH.fill[1]*(fr-lo)).toFixed(2)+'px;height:72px"></span>'; }
+    h+='<div class="eh'+(tgt&&!itq?' aimd':'')+(ix?ix.cls:'')+'" data-foe="'+r.x.key+'" style="left:'+r.l.toFixed(1)+'px;top:'+r.t.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px">'
+      +(ix&&ix.ring||'')+'<div class="ehs" style="width:'+r.w1+'px;height:'+r.h1+'px;transform:scale('+r.s+')">'+r.html+gh+'</div>'+(ix&&ix.tag||'')+(ix&&ix.dmg||'')
       +(r.x.wind?'<span class="pen">!! CHARGING: <b>'+btEsc(r.x.wind.name)+'</b></span>':'')+'</div>'; }
   const I=B3.hudInfo&&rows.find(r=>r.x.key===B3.hudInfo); if(I) h+=ehPanel(I,g);
   return h;
@@ -719,7 +688,8 @@ function b3RenderFx() {
   const pos=bcFoePos(g),placed=[]; let h='';
   for(const f of B3.F.foes.slice().sort((x,y)=>((BF.hits[x.key]||{}).c0||0)-((BF.hits[y.key]||{}).c0||0))) { const c=BF.hits[f.key],p=pos[f.key]; if(!c||!p) continue;
     const big=bcOnBody(p),kk=(big?1:Math.max(.5,Math.min(1,p.w/230)))*(c.k||1),id=(f.D&&f.D.art)||f.id,b=big&&BF_BURST_AT[id]||[.8,.05],ca=big&&BF_CHIPS_AT[id]||[.62,.62],tags=big?c.tags:c.tags.slice(0,1);
-    let bx=p.w*b[0],by=p.h*b[1]; if((c.k||1)>1) { const W=110*kk,H=84*kk; for(let n=0;n<6&&placed.some(r=>Math.abs(r.x-(p.x+bx))<W&&Math.abs(r.y-(p.y+by))<H);n++) by+=H*.55; placed.push({x:p.x+bx,y:p.y+by}); }   // lambyhug1: a big burst (BF.big) moves down clear of an earlier one
+    let bx=p.w*b[0],by=p.h*b[1]; by=Math.max(by,g.y0+g.TB+10-p.y+56*kk);   /* lghfinish1: a burst's starburst (56 px each way at size 1) stays under the turn bar; wctpolish1: for every damage burst, not only a big one */
+    if((c.k||1)>1) { const W=110*kk,H=84*kk; for(let n=0;n<6&&placed.some(r=>Math.abs(r.x-(p.x+bx))<W&&Math.abs(r.y-(p.y+by))<H);n++) by+=H*.55; placed.push({x:p.x+bx,y:p.y+by}); }   // lambyhug1: a big burst (BF.big) moves down clear of an earlier one
     h+='<div class="fcx land" data-foe="'+f.key+'" style="left:'+p.x+'px;top:'+p.y+'px">'+(c.dmg?'<div class="burst" style="--k:'+kk+';left:'+bx+'px;top:'+by+'px">'+BF_BURST+'<b>'+c.dmg+'</b><span>Damage</span></div>':'')
       +(tags.length?'<div class="chs" style="--k:'+kk+';left:'+(p.w*ca[0])+'px;top:'+(p.h*ca[1])+'px">'+tags.map(t=>'<span class="cp '+t[0]+'">'+BF_STAR+'<b>'+btEsc(t[1])+'!</b></span>').join('')+'</div>':'')+'</div>'; }
   box.innerHTML=h;
@@ -813,7 +783,9 @@ function coSafe(e) {
 // where a unit stands, in design px
 function coUnit(key) { const g=B3SB.g,c=B3SB.cv; if(!g||!c||!B3.F||!B3.view) return null;
   if(key[0]==='f') { const p=bcFoePos(g)[key]; return p?{cx:p.cx,top:p.y,mid:p.y+p.h*.5,w:p.w,h:p.h,foe:true}:null; }
-  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null; const z=g.z,A=coCam(s.x,s.top),B=coCam(s.x,s.base),top=(c.top+A.y*c.k)/z,base=(c.top+B.y*c.k)/z;
+  let s; try { s=b3Spot(key); } catch(e) { return null; } if(!s) return null;
+  if(typeof B3G!=='undefined'&&B3G.at&&B3G.at.key===key&&B3P.body&&B3P.body[key]) s=Object.assign({},s,{x:B3G.at.cx,top:B3G.at.base-(s.base-s.top),base:B3G.at.base});   // jhckf4 (Tom 12-11 11:34): a member who ran to the monster is over where he or she stands now, so a status pill (Airborne on Grace) shows over the mover, not over the empty home slot
+  const z=g.z,A=coCam(s.x,s.top),B=coCam(s.x,s.base),top=(c.top+A.y*c.k)/z,base=(c.top+B.y*c.k)/z;
   return {cx:(c.left+A.x*c.k)/z,top,mid:top+(base-top)*.46,w:90,h:base-top,foe:false}; }
 // lambyhug1: a point of the field as a move's camera shows it (engine/b3-sundae.js b3sdCam, a zoom about a point), so callouts and damage chips stay on their unit while the field is zoomed. z is the zoom.
 function coCam(x,y) { let c=null; try { c=typeof b3sdCam==='function'&&typeof B3P!=='undefined'?b3sdCam(B3P.t):null; } catch(e) {} return c?{x:c.fx+(x-c.fx)*c.z,y:c.fy+c.dy+(y-c.fy)*c.z,z:c.z}:{x,y,z:1}; }

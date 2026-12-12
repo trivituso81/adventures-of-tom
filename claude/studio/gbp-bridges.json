@@ -1,0 +1,121 @@
+{
+ "move": "giant_bubble_gum_pop",
+ "move_code": "gbp",
+ "name": "Giant Bubble-Gum POP!",
+ "who": "rose",
+ "vibe": "candy_crusher",
+ "slot": "skill1",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "PLANNED, QUOTED, NOT RUN. Waits for Tom's GO and for the standing picture art/raw/stage/studio-rose-candy-idle-grey.png (not on main, not in the zip; see blockers). Nothing spent.",
+ "blockers": [
+  "art/raw/stage/studio-rose-candy-idle-grey.png does not exist on main and was not in Tom's zip. Bridges 1 and 4 start and end on it. The only Rose standing picture in the repo, studio-rose-idle-grey.png, is a different outfit (pink floral hoodie, skirt, headband, long hair, pink shoes); gbp-A, B, C wear a lavender lollipop t-shirt, rainbow leggings, lavender sneakers and a ponytail with a candy hair tie. Using it would change her clothes on screen in bridges 1 and 4."
+ ],
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; every window here is 0.4 to 0.6 s, so each clip is sped to its window in the game (parts[].speed, free)."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, confidence exact (2026-12-10): 0.92 s x $0.08 per second at 768P",
+  "total_usd": 0.2944,
+  "worst_case_usd": 0.52,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13); earlier rows were logged this way",
+  "log_each_with": "python3 tools/polish/spend.py add giant_bubble_gum_pop <usd> \"bridge gbpN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Hands are named by position as in Tom's work order: the nose-side hand is the one that pops the gumball and rests on her lips in gbp-A; the ear-side hand is the other. No left or right word in any prompt.",
+ "bridges": [
+  {
+   "name": "gbp1-stand-A",
+   "window_s": [
+    0.0,
+    0.6
+   ],
+   "first": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/gbp-A.png",
+   "out": "art/raw/clips/gbp-bridge1-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with both hands behind her back. Her nose-side hand comes out from behind her back and lifts to her mouth, popping a big pink gumball between her lips, and her fingertips come to rest on her closed lips. Her ear-side hand hangs loose at her side. Her chin lifts a little and her eyes stay open facing forward. The motion ends with the fingertips held on her closed lips.",
+   "plays": "played once at its window (0.6 s, sped about 1.5x); the game holds gbp-A until 0.9 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing with both hands behind her back. Her nose-side hand comes out from behind her back and lifts to her mouth, popping a big pink gumball between her lips, and her fingertips come to rest on her closed lips. Her ear-side hand hangs loose at her side. Her chin lifts a little and her eyes stay open facing forward. The motion ends with the fingertips held on her closed lips.",
+    "image_url": "<upload of art/raw/stage/studio-rose-candy-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-A.png>"
+   }
+  },
+  {
+   "name": "gbp2-A-B",
+   "window_s": [
+    0.9,
+    1.3
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/gbp-A.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/gbp-B.png",
+   "out": "art/raw/clips/gbp-bridge2-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She stands with her nose-side fingertips on her closed lips and her ear-side hand loose at her side. Her nose-side hand drops to her side in a loose fist as she leans slightly forward with her chin extended. Her feet shift a little apart as she leans. Her eyes close gently and her lips push out into a small round O. The motion ends with the lean held and both hands in loose fists at her sides.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x); gbp-B holds while the game grows the bubble at her lips 1.3 to 2.5 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She stands with her nose-side fingertips on her closed lips and her ear-side hand loose at her side. Her nose-side hand drops to her side in a loose fist as she leans slightly forward with her chin extended. Her feet shift a little apart as she leans. Her eyes close gently and her lips push out into a small round O. The motion ends with the lean held and both hands in loose fists at her sides.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-B.png>"
+   }
+  },
+  {
+   "name": "gbp3-B-C",
+   "window_s": [
+    3.0,
+    3.4
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/gbp-B.png",
+   "last": "art/raw/keyframes/rose-candy-crusher/gbp-C.png",
+   "out": "art/raw/clips/gbp-bridge3-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts leaning slightly forward with her eyes closed, her lips in a small round O and both hands in loose fists at her sides. She straightens upright and her feet slide back together. Her eyes open toward the camera and her lips close into a small smile. Both hands move behind her back. The motion ends with her standing upright and both hands behind her back.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x); gbp-C and gbp-Copen hold 3.4 to 4.5 s, the line \"It was just ONE piece!\" from 3.5 s for 1.0 s (pending Tom approval)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts leaning slightly forward with her eyes closed, her lips in a small round O and both hands in loose fists at her sides. She straightens upright and her feet slide back together. Her eyes open toward the camera and her lips close into a small smile. Both hands move behind her back. The motion ends with her standing upright and both hands behind her back.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-C.png>"
+   }
+  },
+  {
+   "name": "gbp4-C-stand",
+   "window_s": [
+    4.5,
+    5.0
+   ],
+   "first": "art/raw/keyframes/rose-candy-crusher/gbp-C.png",
+   "last": "art/raw/stage/studio-rose-candy-idle-grey.png",
+   "out": "art/raw/clips/gbp-bridge4-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands behind her back, her eyes open toward the camera and a small closed-lip smile. Both hands come out from behind her back and clasp together in front of her waist. Her head stays level and her feet stay planted. The motion ends with both hands clasped in front of her waist.",
+   "plays": "played once at its window (0.5 s, sped about 1.8x)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted in place. A girl with light-brown hair in a high ponytail with a pink striped candy hair tie, a lavender t-shirt with a lollipop picture, rainbow-striped leggings and lavender sneakers. She starts standing upright with both hands behind her back, her eyes open toward the camera and a small closed-lip smile. Both hands come out from behind her back and clasp together in front of her waist. Her head stays level and her feet stay planted. The motion ends with both hands clasped in front of her waist.",
+    "image_url": "<upload of art/raw/keyframes/rose-candy-crusher/gbp-C.png>",
+    "end_image_url": "<upload of art/raw/stage/studio-rose-candy-idle-grey.png>"
+   }
+  }
+ ]
+}

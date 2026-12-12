@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         while time.time()-t0<max_s:
             p=pg.evaluate(PAGE)
             if p and p['k']!=last:
-                last=p['k']; p['withClip']=pg.evaluate("()=>{ const d=DV.page; DV.page=dialog.index; const w=daWait(); DV.page=d; return w; }"); seen.append(p)
+                last=p['k']; p['noClip']=pg.evaluate("()=>{ const d=DV.page; DV.page=-1; const w=daWait(); DV.page=d; return w; }"); p['withClip']=pg.evaluate("()=>{ const d=DV.page; DV.page=dialog.index; const w=daWait(); DV.page=d; return w; }"); seen.append(p)
                 if on_page: on_page(len(seen),p)
             if not p and seen and not pg.evaluate("()=>cutsceneOn()"): break
             pg.wait_for_timeout(120)
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     ok(all(p['on'] and p['cut'] for p in seen),'AUTO was ON on every page of the scene')
     ok(all(abs(p['gap']-want[p['k']][1])<1e-9 for p in seen if p['k'] in want),'every page has the gap of its tsv row: '+' '.join('%.2f'%p['gap'] for p in seen))
     ok(all(abs(p['withClip']-p['gap'])<1e-9 for p in seen),'with a clip the hold is exactly the gap')
-    ok(all(p['wait']>=1.4 for p in seen),'with no clip the read time is kept (a snap never shortens reading)')
+    ok(all(p['noClip']>=1.4 for p in seen),'with no clip the read time is kept (a snap never shortens reading)')
     # turn AUTO off on the first page: the next line must open with it still off, and only the scene setting is saved
     def off(n,p):
         if n==1: pg.evaluate("()=>setDialogAuto(false,true)")

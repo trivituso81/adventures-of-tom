@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "id": "body:tom:victory",
+ "rev": 1,
+ "live": {
+  "body": {
+   "clip": "tom_victory"
+  }
+ },
+ "draft": null,
+ "finished": null,
+ "log": [
+  {
+   "rev": 1,
+   "at": "2026-12-11T04:40:00Z",
+   "by": "claude",
+   "what": "vicbake1: Tom's new Arms Folded victory (card c-victory-pilot): H3 Max bridge from the grey anchor to vic-A (3 pictures a frame skipped none, 39 pictures 1.63 s), Bria cut-out baked with --key exact; he comes off the waiting list"
+  }
+ ]
+}

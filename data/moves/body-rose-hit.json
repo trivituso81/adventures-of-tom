@@ -1,10 +1,10 @@
 {
  "v": 1,
  "id": "body:rose:hit",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
-   "clip": "rose_hit"
+   "clip": "rose_std_hit"
   }
  },
  "draft": null,
@@ -50,6 +50,12 @@
    "at": "2026-12-05T05:17:55Z",
    "by": "claude",
    "what": "body:rose:hit: video rose_hit from the Battle Guide"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T09:30:00Z",
+   "by": "claude",
+   "what": "stdanim2c (card c-stdanim2): Rose's new standard clip rose_std_hit (hit reaction), H3 Max from her keyframes, Bria cut-out"
   }
  ]
 }

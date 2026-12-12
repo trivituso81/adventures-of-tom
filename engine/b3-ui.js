@@ -114,6 +114,8 @@ function b3FirstSet() {
 }
 function b3FirstTurn(u) {
   const f=B3.cfg.first; if(!f||f.kind!=='move'||u.id!==f.owner) return false;
+  // lpspolish1 (Tom 12-11: Deedee ran in wearing her default outfit): a preview's first move waits (up to 20 s) until the mover's idle and run videos of her main Vibe are loaded, so the Vibe's outfit shows from the first picture to the last
+  { const ids=['idle','run'].map(k=>b3cOf(u.id,k)).filter(Boolean); if(ids.some(id=>!bclipReady(id))&&(B3.cfg.firstWait=(B3.cfg.firstWait||0)+1)<=80) { setTimeout(()=>{ if(B3.active&&B3.cfg.first) b3Flow(); },250); return true; } }
   B3.cfg.first=null;
   const F=B3.F,S=B3_SKILLS[f.move]; if(!S||!(u.basic===S.id||u.skills.includes(S.id)||(S.common&&!S.vibe))) return false;   // pickmeup1: a shared move is on every family member's list
   const O=b3Options(F,u,S).find(o=>!o.no); if(!O) return false;
@@ -127,6 +129,8 @@ function b3FirstTurn(u) {
 // a move that cannot be used this turn leaves the turn to the player and the list goes on at the next one. When the list is empty the fight is the player's.
 function b3ReelTurn(u) {
   const L=B3.cfg.reel; if(!L||!L.length) { B3.cfg.reel=null; return false; } if(u.standIn) return false;
+  // reellink1: a standard kit's reel opens with the Vibe's standard states (engine/b3-lab.js b3StdShow), then plays its moves
+  if(B3.cfg.reelStd&&typeof b3StdShow==='function') { B3.cfg.reelStd=false; b3StdShow(u,()=>{ if(!(B3.cfg.reel&&b3ReelTurn(u))) b3OpenDeck(); }); return true; }
   const F=B3.F,S=B3_SKILLS[L.shift()]; if(!L.length) B3.cfg.reel=null;
   if(!S||!(u.basic===S.id||u.skills.includes(S.id))) return false;
   const O=b3Options(F,u,S).find(o=>!o.no); if(!O) return false;
@@ -152,6 +156,7 @@ function b3Flow() {
     if(B3.cfg.solo) b3SoloTurn();   // Battle Lab SOLO (engine/b3-lab.js): every move ready at every turn
     if(B3.cfg.first&&b3FirstTurn(u)) return;   // the Battle Guide's "See it in a fight": this member opens with the move asked for, then the fight is the player's
     if(B3.cfg.reel&&b3ReelTurn(u)) return;   // polishloop1: the Solo reel plays the Vibe's moves in order
+    if(!B3.cfg.reel&&B3.cfg.reelMore&&!u.standIn&&typeof b3LabReelNext==='function') { B3.cfg.reelMore=false; if(b3LabReelNext()) return; }   // reellink1: a reel of several Vibes or groups goes on in the next fight
     if(B3.cfg.auto) { const rk=B3.cfg.autoRuckus?b3AutoRuckus(B3.F,u):null; if(rk) { b3Commit('ruckus:'+rk.kind,rk.target); return; } const p=b3Auto(B3.F,u); b3Commit(p.skill,p.target); return; }
     b3OpenDeck();
     if(B3.cfg.onTurn) B3.cfg.onTurn(u);   // story fights: the tip for this turn (engine/b3-story.js)

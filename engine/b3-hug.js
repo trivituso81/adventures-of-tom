@@ -1,6 +1,6 @@
 'use strict';
 // engine/b3-hug.js (lambyhug1, Tom's work order of 2026-12-01): the show of Rose's Lamby Group Hug, a 6.8 s three-act finisher.
-// Every prop and effect is a PICTURE from the Art Library (stage objects rose/lambylunge, rose/backuplunge, rose/fleeceburst, rose/quiltbadge and the cut-in bust
+// Every prop and effect is a PICTURE from the Art Library (stage objects rose/lghlamby (lghmatte2: the standing giant Lamby), rose/backuplunge, rose/fleeceburst, rose/quiltbadge and the cut-in bust
 // rose/proud, baked to art/stage/): nothing here draws confetti, hearts, glows or a white flash in code. The only shapes drawn in code are the cut-in ribbon Tom
 // asked for (warm dark-parchment band with a gold trim) and the dark-ink contact shadow under each Lamby. A picture that is not baked yet shows as the pink
 // NOT FINAL box in the Battle Lab and the Workbench, like every stage object. Rose's videos and voice line are played as they are, at 1.0x.
@@ -18,11 +18,11 @@
 //                                      the monsters squeeze then pancake at their feet; a 12 px side to side shake; the resting family leans away (skewX -3deg)
 //   exit     {dur}                     both Lambies hop back out along the ground (120 px, a 30 px hop) and fade
 // The damage itself is the move's hit (timing.hits) and is shown by the stage player (staggered by timing.stagger, the damage burst at timing.pop size).
-const B3HG={on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false};
-const B3HG_PIC={lamby:'rose/lambylunge',backup:'rose/backuplunge',burst:'rose/fleeceburst',badge:'rose/quiltbadge'};
+const B3HG={on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false,hearts:[]};
+const B3HG_PIC={lamby:'rose/lghlamby',backup:'rose/backuplunge',burst:'rose/fleeceburst',badge:'rose/quiltbadge'};
 const B3HG_FLIP={lamby:false,backup:false};   // set true if a picture comes back facing the other way (Lamby must face right, Backup Lamby left)
 const B3HG_INK='rgba(35,24,16,.40)';   // the crisp dark-brown ink oval under each Lamby
-function b3hgReset() { Object.assign(B3HG,{on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false}); if(typeof BF!=='undefined') BF.big=1; }
+function b3hgReset() { Object.assign(B3HG,{on:false,src:null,cut:null,lambs:null,burst:null,badges:[],pills:[],mtf:{},noSpark:false,hearts:[]}); if(typeof BF!=='undefined') BF.big=1; }
 const b3hgEase=q=>{ q=Math.max(0,Math.min(1,q)); return q*q*(3-2*q); };
 const b3hgOut=q=>{ q=Math.max(0,Math.min(1,q)); return 1-(1-q)*(1-q); };
 const b3hgIn=q=>{ q=Math.max(0,Math.min(1,q)); return q*q; };
@@ -78,8 +78,10 @@ function b3hgGeo(now) {
   const bl=gy,br=gy;   // both stand on the front ground line (the front-most monster's feet): dry land, never the water behind a back-row monster
   const V=b3hgView(now),h=b3hgClamp(H*.69,42,116),wl=h*b3hgAspect(B3HG_PIC.lamby,.85),wr=h*b3hgAspect(B3HG_PIC.backup,.85);   // .69 = 60 percent of the old 1.15 times the tallest monster (about 70 percent of it)
   let px=576; try { for(const u of B3.F.party) px=Math.min(px,b3PartyHome0(u).cx); } catch(e) {}
-  const lx=b3hgClamp(L-wl*.42,Math.max(wl/2+2,V.l+Math.max(80,wl/2+14)),576-wl/2),rx=b3hgClamp(Rr+wr*.42,wr/2+2,Math.max(wr/2+2,Math.min(V.r-wr/2-10,px-wr*.55)));   // the left one stands at least 80 px inside the left edge of the picture the screen shows
-  return {h,wl,wr,lx,rx,ly:Math.min(318,bl+2),ry:Math.min(318,br+2),pl:Math.max(lx+wl*.18,Math.min(lx+wl*.55,L-wl*.2)),pr:Math.min(rx-wr*.18,Math.max(rx-wr*.55,Rr+wr*.2)),cx:(L+Rr)/2,mid:Math.min(bl,br)-H*.5,span:Rr-L,H,keys:ks};
+  // lghhug2 (Tom 12-11: "they should start on either side of the enemy barely overlapping even if the left one is slightly off screen"): Lamby stands just outside the monsters' left edge and Backup Lamby just outside the right edge, each overlapping the monsters by about a twelfth of its width; the left one may be partly off the screen (at most 30 percent of it: it never stands further out than 0.2 of its width inside the picture's left edge)
+  const lx=b3hgClamp(Math.max(L-wl*.42,V.l+wl*.2),-wl*.3,576-wl/2),rx=b3hgClamp(Rr+wr*.42,wr/2+2,Math.min(576-wr*.3,Math.max(wr/2+2,px-wr*.55)));
+  const cxm=(L+Rr)/2,pl=Math.min(Math.max(L+wl*.3,lx+wl*.15),cxm-wl*.1),pr=Math.max(Rr-wr*.3,cxm+wr*.1);   // the squeeze: each pushes in about a third of its width onto the monsters (a hug), never past the middle
+  return {h,wl,wr,lx,rx,ly:Math.min(318,bl+2),ry:Math.min(318,br+2),pl,pr,cx:(L+Rr)/2,mid:Math.min(bl,br)-H*.5,span:Rr-L,H,keys:ks};
 }
 
 // ---------- the steps (engine/b3-stage.js b3gDo hands these over) ----------
@@ -104,7 +106,8 @@ function b3hgDo(a,ctx,now) {
     case 'smash': {
       const Lb=B3HG.lambs,stop=(a.stop!=null?a.stop:2.8)/24; B3HG.noSpark=true; if(typeof BF!=='undefined') BF.big=a.pop||1.5;
       if(Lb) { Lb.smash=now; Lb.stop=stop;
-        B3HG.burst={t0:now,x:(Lb.pl+Lb.pr)/2,y:Lb.mid,w:b3hgClamp(Math.max(Lb.span*1.35,Lb.H*1.4,(Lb.pr-Lb.pl)*1.6),120,430)}; }   // ONE burst, centred on the squeeze point (between the two Lambies), behind the monsters
+        B3HG.burst={t0:now,x:Lb.cx,y:Lb.mid,w:b3hgClamp(Math.max(Lb.span*1.35,Lb.H*1.4,(Lb.pr-Lb.pl)*1.6),120,430)}; }   // ONE burst, centred on the squeeze point (between the two Lambies), behind the monsters
+      B3HG.hearts=[]; if(Lb) for(let i=0;i<9;i++) { const an=-Math.PI*(.08+.84*i/8),sp=70+((i*37)%5)*22; B3HG.hearts.push({t0:now+.07,x:Lb.cx,y:Lb.mid,vx:Math.cos(an)*sp*1.25,vy:Math.sin(an)*sp,w:Lb.H*(.2+((i*13)%4)*.045)}); }   // lghhug2: the hug comes out of the monster as the hit: quilt hearts pop out of it and fly off
       b3Sfx('thud');
       try { if(ctx.head&&typeof b3vHold==='function') b3vHold(Object.assign({},ctx.head,{tgts:b3hgFoes()}),now,{hitStop:a.stop!=null?a.stop:2.8}); } catch(e) {}
       for(const k of b3hgFoes()) b3hgFoeKeys(k,[[0,.68,1.28],[stop,.68,1.28],[stop+.17,1.30,.66],[stop+.42,.95,1.05],[stop+.66,1,1]],now);
@@ -163,6 +166,9 @@ function b3hgDrawFront(t) {
   if(!B3HG.on) return;
   const Lb=B3HG.lambs;
   if(Lb) b3hgDrawLambs(Lb,t);
+  B3HG.hearts=B3HG.hearts.filter(h=>t-h.t0<1.1);
+  for(const h of B3HG.hearts) { const e=t-h.t0; if(e<0) continue; const k=e<.12?.3+.7*b3hgOut(e/.12):1,al=e>.7?Math.max(0,(1.1-e)/.4):1;
+    b3hgPicMid(B3HG_PIC.badge,h.x+h.vx*e,h.y+h.vy*e+90*e*e,h.w*k,{alpha:al}); }
   B3HG.badges=B3HG.badges.filter(b=>t-b.t0<1);
   for(const b of B3HG.badges) { const e=t-b.t0; if(e<0) continue; const k=e<.14?.4+.6*b3hgOut(e/.14):1,al=e<.1?e/.1:e>.75?Math.max(0,(1-e)/.25):1;
     b3hgPicMid(B3HG_PIC.badge,b.x,b.y-18*b3hgOut(e/1),b.w*k,{alpha:al}); }
@@ -170,14 +176,14 @@ function b3hgDrawFront(t) {
 }
 // lambyhug3: the Lambies stay on the ground line the whole time. They hop in along the ground from 120 px outside their flank (a 30 px hop), stand still, freeze for the coyote hold, slam
 // sideways onto the monsters (y never changes) and hop back out the same low way. Nothing arrives from or leaves through the top of the screen.
-const B3HG_HOP={run:120,arc:30};
+const B3HG_HOP={run:60,arc:30,out:60};
 function b3hgDrawLambs(Lb,t) {
   const e=t-Lb.t0; if(e<0) return;
   const side=(which)=>{
-    const L=which==='lamby',x0=L?Lb.lx:Lb.rx,y0=L?Lb.ly:Lb.ry,w=L?Lb.wl:Lb.wr,dir=L?1:-1,pin=L?Lb.pl:Lb.pr,key=L?B3HG_PIC.lamby:B3HG_PIC.backup;
+    const L=which==='lamby',x0=L?Lb.lx:Lb.rx,y0=L?Lb.ly:Lb.ry,w=L?Lb.wl:Lb.wr,dir=L?1:-1,hd=dir,pin=L?Lb.pl:Lb.pr,key=L?B3HG_PIC.lamby:B3HG_PIC.backup;
     let x=x0,lift=0,sx=1,sy=1,al=1,shadow=1;
     // the hop in: an arc along the ground from outside the flank, a little squash on landing
-    if(e<.35) { const q=e/.35; x=x0-dir*B3HG_HOP.run*(1-b3hgOut(q)); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=Math.min(1,q*4); shadow=Math.min(1,q*2); }
+    if(e<.35) { const q=e/.35; x=x0-hd*B3HG_HOP.run*(1-b3hgOut(q)); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=Math.min(1,q*4); shadow=Math.min(1,q*2); }
     else if(e<.47) { const q=(e-.35)/.12; sy=1-.1*Math.sin(Math.PI*q); sx=1+.06*Math.sin(Math.PI*q); }
     // the coyote hold (brace to smash): exactly where they stand, nothing moves
     // the smash: sideways onto the monsters (x only), held through the hit stop, then pressing in until they leave
@@ -185,7 +191,7 @@ function b3hgDrawLambs(Lb,t) {
       if(es<.07) { x=x0+(pin-x0)*b3hgIn(q); sx=1.05; }
       else if(es<.07+stop) { x=pin; sx=.9; sy=1.08; }
       else { const p=Math.min(1,(es-.07-stop)/.3); x=pin+(dir*-4)*Math.sin(es*16)*(1-p); sx=.9+.05*b3hgEase(p); sy=1.08-.04*b3hgEase(p); }
-      if(Lb.exit&&t>=Lb.exit.t0) { const q=Math.min(1,(t-Lb.exit.t0)/Lb.exit.dur); x=pin-dir*B3HG_HOP.run*b3hgOut(q); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=1-q; shadow=1-q; sx=1; sy=1; } }
+      if(Lb.exit&&t>=Lb.exit.t0) { const q=Math.min(1,(t-Lb.exit.t0)/Lb.exit.dur); x=pin-hd*B3HG_HOP.out*b3hgOut(q); lift=Math.sin(Math.PI*q)*B3HG_HOP.arc; al=1-q; shadow=1-q; sx=1; sy=1; } }
     if(al<=.01) return;
     gfx.save(); gfx.globalAlpha=Math.max(0,Math.min(1,shadow))*al; ellipse(x,y0-1,w*.34,Math.max(3,Lb.h*.035),B3HG_INK); gfx.restore();
     b3hgPicFeet(key,x,y0-lift,Lb.h,{sx,sy,alpha:al,flip:B3HG_FLIP[which]});

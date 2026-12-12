@@ -7,7 +7,7 @@
 // loops loaded for the whole fight (b3cWanted). Every other clip is asked for the moment it is about to be needed (b3cWant) and is
 // released a few seconds after its last picture (engine/painted.js paintedTick). A move waits up to 2.5 s for its clip, then plays its
 // default animation instead; a body state with no loaded clip shows the painted frame.
-const B3C={need:new Map(),peak:0,waitMax:2.5,over:null,gs:{}};
+const B3C={need:new Map(),peak:0,waitMax:2.5,waitAsm:8,over:null,gs:{}};   // polishloop6e: waitAsm, the most a move made of parts waits for its clips (Konami Code loads seven at once; at 2.5 s the test fight played it without them)
 const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 
 // wanproof: a fight may carry its own clips on top of the body specs (msStateClip) (B3C.over={F, map:{owner:{state:id}}}, set by the Lab row
@@ -15,7 +15,10 @@ const B3C_KEEP=4500;   // ms a clip stays wanted after it was last asked for
 function b3cOver(owner) { const O=B3C.over; return O&&typeof B3!=='undefined'&&B3.active&&B3.F===O.F?O.map[owner]||null:null; }
 // The clip id for an owner (a family member's or a monster's id) in a state, or null.
 // levelup1: `levelup` is a standard state beside victory (B3_STD_STATES, data/b3-clips.js); body:<owner>:levelup has no spec until that person's video is made, so this answers null and the level-up turn keeps the idle loop and the glow.
-function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||msStateClip(owner,state)||b3cVictoryFallback(owner,state); return id&&BCLIPS[id]?id:null; }
+// gbfopenc, stdanim3: a fighter whose main Vibe has its own clip for a state (B3C_VIBE_STATE, data/b3-clips.js, Vibe id to {state: clip id}) plays it in place of the owner's body spec clip for that state.
+// A state the Vibe has no clip for (and every other Vibe of the same person) stays as the owner's body specs say.
+function b3cVibeState(owner,state) { if(typeof B3==='undefined'||!B3.active||!B3.F||typeof B3C_VIBE_STATE==='undefined') return null; const u=B3.F.units.find(x=>x.id===owner&&x.side==='party'); const V=u&&B3C_VIBE_STATE[u.vibe]; const id=V&&V[state]; return id&&BCLIPS[id]?id:null; }
+function b3cOf(owner,state) { const V=b3cOver(owner),id=(V&&V[state])||b3cVibeState(owner,state)||msStateClip(owner,state)||b3cVictoryFallback(owner,state); return id&&BCLIPS[id]?id:null; }
 // levelupswap1 (Tom 2026-12-05 23:05: "move all the current victory animations into the level up animations ... then we should just redo all the victory animations to be generic proud stances"): the nine old
 // victory videos are the levelup clips now. Until a person's new proud stance is baked (their id is in B3_VICTORY_WAITING, data/b3-clips.js) their victory state, and so the Capstone banner picture (capvictory1), shows their levelup clip.
 // The session that bakes the ninth new victory deletes this function, the list, the b3cStateCut line and the test's fallback check.
@@ -54,19 +57,21 @@ function b3cCut(C,K) {
   for(let i=0;i<C.n;i++) { if(kept[i]!=null) { pmap.push(kept[i]); continue; }
     if(i>have[have.length-1]) { pmap.push(seq.length-1); continue; }
     let best=have[0]; for(const h of have) if(Math.abs(h-i)<Math.abs(best-i)) best=h; pmap.push(kept[best]); }
-  const V=Object.assign({},C,{n:seq.length,ms,frames:seq.map(i=>C.frames[i]),dur:ms[ms.length-1]+dLast,cut:K,seq,pmap,_tr:null});
+  const V=Object.assign({},C,{n:seq.length,ms,frames:seq.map(i=>C.frames[i]),dur:ms[ms.length-1]+dLast,cut:K,seq,pmap,_tr:null,_sp:null,_rev:null});
   V.impact=K.hit!=null&&seq.includes(K.hit)?seq.indexOf(K.hit):C.impact==null?null:pmap[Math.max(0,Math.min(C.n-1,C.impact))];
   if(C.rise!=null) V.rise=pmap[Math.max(0,Math.min(C.n-1,C.rise))]; if(C.lower!=null) V.lower=pmap[Math.max(0,Math.min(C.n-1,C.lower))];
   return cache[key]=V;
 }
 // ownclips1: a clip played backward (a part with reverse:true: the lollipop going back into the pocket is the pocket clip run in reverse). Same pictures, last to first,
 // each held as long as it was held going forward; no hit and no rise or lower of its own. The same object comes back for the same clip.
+// revbug1 (2026-12-11, card c-revbug1): every view (backward, cut) starts with empty caches of its own (_sp, _tr, _rev). A view that kept its clip's speed cache answered b3cSpeed with the
+// FORWARD, uncut view whenever a forward part of the same clip had already run at exactly that speed, so a backward part at its forward part's speed played forward.
 function b3cRev(C) {
   if(!C||C.standIn) return C; if(C._rev) return C._rev;
   const n=C.n,d=[]; for(let i=0;i<n;i++) d.push(i+1<n?C.ms[i+1]-C.ms[i]:Math.max(1,C.dur-C.ms[i]));
   const ms=[0],seq=[]; for(let k=0;k<n;k++) seq.push(n-1-k);
   for(let k=1;k<n;k++) ms.push(ms[k-1]+d[seq[k-1]]);
-  const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,rev:true});
+  const V=Object.assign({},C,{frames:seq.map(i=>C.frames[i]),ms,dur:ms[n-1]+d[seq[n-1]],impact:null,rise:null,lower:null,seq,pmap:seq.slice().reverse(),_tr:null,_rev:null,_sp:null,rev:true});
   return C._rev=V;
 }
 // partsflow4: a part's play speed (parts[].speed of an assembly, 0.25 to 13, 1 is the clip as baked). A view of the clip with every picture held 1/speed as long (the same pictures, so no new
@@ -92,7 +97,7 @@ function b3cLipWin(W) {
   return {seq,ms,sec:ms[ms.length-1]/1000};
 }
 function b3cLipSeq(spec,line) {
-  if(!(line&&Array.isArray(line.env))&&Array.isArray(spec.windows)&&spec.windows.length) return b3cLipWin(spec.windows);
+  if((spec.force===true||!(line&&Array.isArray(line.env)))&&Array.isArray(spec.windows)&&spec.windows.length) return b3cLipWin(spec.windows);   // bbfix1: `force` makes the windows win over a baked line's envelope (a long steady open mouth on a computer voice's envelope reads as one open mouth, not words)
   const T=Math.max(.04,spec.toggle||.1),sec=Math.max(T,line&&line.sec||spec.sec||.5),env=line&&Array.isArray(line.env)?line.env:null,step=line&&line.step||.05;
   const seq=[],ms=[]; let open=false,t=0;
   const n=Math.ceil(sec/T-1e-6);
@@ -224,8 +229,10 @@ function b3cGuarding(u) {
 // held again. Going up in the middle of a lowering (or down in the middle of a rise) starts from the picture of the same height.
 function b3cGuardFrame(C,key,on,t,I) {
   const G=B3C.gs[key]||(B3C.gs[key]={on:false,t0:-99,from:0}),up=C.ms[C.rise],dn=C.ms[C.lower];
-  if(on!==G.on) { const was=b3cGuardMs(C,G,t); G.on=on; G.t0=t;
-    G.from=on?(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
+  if(on!==G.on) { const was=b3cGuardMs(C,G,t),wasOut=!!G.t0out; G.on=on; G.t0=t;
+    // tier0std1 (guard_out): for a Vibe whose row in B3C_TIER0 has it, lowering is the RISE played backward, eased (b3cGuardMs), not the clip's own lowering pictures.
+    G.t0out=!on&&typeof b3t0GuardOut==='function'&&b3t0GuardOut(key); G.t0up=was<up?was:up;
+    G.from=on?(wasOut?Math.max(0,Math.min(up,was)):(was>=dn&&was<C.dur?Math.max(0,up*(1-(was-dn)/Math.max(1,C.dur-dn))):0)):(was<up?dn+(C.dur-dn)*(1-was/Math.max(1,up)):dn); }
   const ms=b3cGuardMs(C,G,t);
   // guardidle1 (Tom 2026-12-05): once the rise is done and while the guard stays up, the guard idle video (I, the owner's 'guardidle' state) loops
   // from its first picture, which is the pose the rise ends on; when the guard ends, the lowering plays from the pose as before.
@@ -237,12 +244,13 @@ function b3cGuardFrame(C,key,on,t,I) {
 const B3C_GUARD_SPEED=2;
 function b3cGuardMs(C,G,t) {
   const e=(t-G.t0)*1000,up=C.ms[C.rise],dn=C.ms[C.lower],K=B3C_GUARD_SPEED;
-  if(G.on) { const r=G.from+e*K; if(r<up) return r; const len=dn-up,q=(e-Math.max(0,up-G.from)/K)%(2*len); return up+(q<len?q:2*len-q-1); }
+  if(G.on) { const r=G.from+e*K; if(r<up) return r; const len=dn-up,q=(e-Math.max(0,up-G.from)/K)%(2*len); return up+Math.max(0,q<len?q:2*len-q-1); }   // stdanim3: the turn of the hold's back-and-forth can land a fraction of a millisecond under `up` (2*len-q-1 with q just under 2*len), which showed one picture of the rise between two guard idle pictures; never below `up`
   if(G.t0<-90) return 0;
+  if(G.t0out) { const q=e*K*B3T0.guard_out.speed/Math.max(1,up); return q>=1?0:Math.max(0,G.t0up*(1-b3t0E(q))); }   // tier0std1: back down the rise, 1.25 times as fast as it rose, eased at both ends
   const r=G.from+e*K; return r<C.dur?r:0;
 }
 // Is the guard clip showing anything right now (up, holding, or still lowering)? When not, the idle loop shows (wanch1).
-function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; return (t-G.t0)*1000*B3C_GUARD_SPEED+G.from<C.dur; }
+function b3cGuardActive(C,key,on,t) { const G=B3C.gs[key]; if(on||(G&&G.on)) return true; if(!G||G.t0<-90) return false; if(G.t0out) return (t-G.t0)*1000*B3C_GUARD_SPEED*B3T0.guard_out.speed<C.ms[C.rise]; return (t-G.t0)*1000*B3C_GUARD_SPEED+G.from<C.dur; }
 // idea-tomgrace: a family member in B3_VIDEO_ONLY (data/b3-clips.js) is drawn from videos only, never a painted frame.
 function b3cVideoOnly(u) { return !!u&&typeof B3_VIDEO_ONLY!=='undefined'&&B3_VIDEO_ONLY.includes(u.id); }
 // The video picture that stands in for a painted one (video-only members). reach: a reaching move began at t0, so their give video plays

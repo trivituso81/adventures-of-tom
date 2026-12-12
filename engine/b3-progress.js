@@ -62,12 +62,14 @@ function b3MinorList(id,L) {
 const b3Basic2=(id,L)=>{ const ok=b3MinorVibes(id,L).map(v=>B3_VIBES[v].basic); return L.basic&&ok.includes(L.basic)?L.basic:null; };
 // Put the picks and the second Basic back in order after anything that changed the Vibes or their Ranks.
 function b3Tidy(id,L) { L.minor=Array.isArray(L.minor)?b3MinorList(id,L):null; L.basic=b3Basic2(id,L); if(!b3InCasual(L)) L.pocket2=null; return L; }   // `minor` stays null (the default picks) until the player picks
+// The Rank that opens a Skill (rank1pep): its own `rank` when the row has one (a Core Skill only), else its slot's Rank in B3_RULES.rankUnlock.
+function b3SkillRank(S,slot) { const U=B3_RULES.rankUnlock,k=slot||(S&&S.slot); return S&&S.rank>0&&k!=='basic'&&k!=='cap'?S.rank:(U[k]||1); }
 // What a Vibe holds, Rank by Rank. `open` is true once `rank` reaches the Rank that unlocks it; `built` is false for a Skill
 // whose own row is not written yet (its name comes from B3_SOON) and for a Trait or Quirk whose rule is not written yet.
 function b3Ladder(V,rank) {
   const U=B3_RULES.rankUnlock,slots=B3_RULES.skillSlots,T=B3_TRAITS[V.trait];
   // A row marked soon:true (the v12.1 moves whose rules are not written yet) is not built: it shows as SOON and cannot be used.
-  const skill=(id,slot)=>{ const S=B3_SKILLS[id]; return {kind:slot==='basic'?'basic':slot==='cap'?'cap':'skill',id,slot,rank:U[slot],open:rank>=U[slot],built:!!S&&!S.soon,soon:!!(S&&S.soon),name:S?S.name:B3_SOON[id]||id}; };
+  const skill=(id,slot)=>{ const S=B3_SKILLS[id],need=b3SkillRank(S,slot); return {kind:slot==='basic'?'basic':slot==='cap'?'cap':'skill',id,slot,rank:need,open:rank>=need,built:!!S&&!S.soon,soon:!!(S&&S.soon),name:S?S.name:B3_SOON[id]||id}; };
   const quirk=(id,k)=>{ const Q=B3_QUIRKS[id],need=U[k?'quirkB':'quirkA']; return {kind:'quirk',id,slot:k?'b':'a',rank:need,open:rank>=need,built:!!(Q&&!Q.soon),name:Q?Q.name:id}; };
   return [{kind:'trait',id:V.trait,slot:'trait',rank:U.trait,open:rank>=U.trait,built:!!(T&&!T.soon),name:T?T.name:V.trait},
     skill(V.basic,'basic'),...V.skills.map((id,i)=>skill(id,slots[i])),...V.quirks.map(quirk)].sort((a,b)=>a.rank-b.rank);

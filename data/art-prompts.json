@@ -30653,86 +30653,6 @@
    "promptRev": 1
   },
   {
-   "status": "rejected",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/clips/clip-grace-cubepop-v1.mp4",
-     "date": "2026-11-19",
-     "from": "clipgen",
-     "at": 1795104509807,
-     "marks": {
-      "first": 0,
-      "hit": 1.5,
-      "last": 2.7
-     }
-    },
-    {
-     "n": 1,
-     "file": "art/raw/clips/clip-grace-cubepop-v2.mp4",
-     "date": "2026-11-20",
-     "from": "clipgen",
-     "at": 1795137580063,
-     "marks": {
-      "first": 0,
-      "hit": 0.867,
-      "last": 3
-     }
-    }
-   ],
-   "rejects": [
-    {
-     "date": "2026-11-19",
-     "note": "feet sink into ground, size cahnges",
-     "from": "review",
-     "at": 1795126025063,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-19",
-     "note": "feet sink into ground, size cahnges",
-     "from": "review",
-     "at": 1795126029550,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-19",
-     "note": "feet sink into ground, size cahnges",
-     "from": "review",
-     "at": 1795126036269,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-20",
-     "note": "clipreset: never reviewed by Tom",
-     "from": "clipposes",
-     "at": 1795147430433,
-     "rev": 1
-    }
-   ],
-   "id": "clip-grace-cubepop",
-   "tab": "Clips",
-   "group": "Chapter 1",
-   "title": "Grace: Crunchy Sugar-Cube Pop (crushes a squishy cube) video clip",
-   "ar": "4:3",
-   "refs": [
-    "art/clips/start/grace.png"
-   ],
-   "clip": {
-    "id": "grace-cubepop",
-    "owner": "grace",
-    "start": "art/clips/start/grace.png",
-    "model": "grok-imagine-video-1.5-lite",
-    "res": "480p",
-    "dur": 3,
-    "figRows": 90,
-    "step": 3,
-    "speed": 1.5
-   },
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: SQUISHY CRUNCH\nFrom her starting relaxed stance, she brings a small clear cube-shaped squishy toy out from behind her back, holds it out forward in one hand at chest height, and crushes it in her fist once. Without repeating the crush, she tucks the toy behind her back again. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
-   "promptRev": 1
-  },
-  {
    "status": "approved",
    "versions": [
     {
@@ -30865,124 +30785,6 @@
     "kind": "state"
    },
    "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: VICTORY\nFrom her starting relaxed stance, she giggles and jumps straight up once with both arms raised high, landing back on the exact same spot. Without jumping again, she holds both arms raised high with a big silly grin and remains completely still in that pose for the rest of the clip."
-  },
-  {
-   "status": "rejected",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/clips/clip-rose-give-v1.mp4",
-     "date": "2026-11-19",
-     "from": "clipgen",
-     "at": 1795104557737,
-     "marks": {
-      "first": 0,
-      "last": 3
-     }
-    }
-   ],
-   "rejects": [
-    {
-     "date": "2026-11-21",
-     "note": "Tom: \"Remake with wan\". Replaced by the Wan 3.0 video (wan-gen rose-give rev 1, art/raw/clips/wan-rose-give-v1.mp4)",
-     "from": "anim-rose-give",
-     "at": 1795282710743,
-     "rev": 0
-    }
-   ],
-   "id": "clip-rose-give",
-   "tab": "Clips",
-   "group": "Chapter 1",
-   "title": "Rose: give (hands something to an ally) video clip",
-   "ar": "4:3",
-   "refs": [
-    "art/clips/start/rose.png"
-   ],
-   "clip": {
-    "id": "rose-give",
-    "owner": "rose",
-    "start": "art/clips/start/rose.png",
-    "model": "grok-imagine-video-1.5-lite",
-    "res": "480p",
-    "dur": 3,
-    "figRows": 83,
-    "step": 2,
-    "speed": 1.5,
-    "kind": "state"
-   },
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: HAND SOMETHING OVER\nFrom her starting relaxed stance, she reaches one open hand out forward at chest height, palm up, once, as if handing something to a friend. Without repeating the gesture, she pulls her arm back. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip."
-  },
-  {
-   "status": "rejected",
-   "versions": [
-    {
-     "n": 0,
-     "file": "art/raw/clips/clip-rose-cast-v1.mp4",
-     "date": "2026-11-19",
-     "from": "clipgen",
-     "at": 1795104561886,
-     "marks": {
-      "first": 0,
-      "last": 2.9
-     }
-    },
-    {
-     "n": 1,
-     "file": "art/raw/clips/clip-rose-cast-v2.mp4",
-     "date": "2026-11-20",
-     "from": "clipgen",
-     "at": 1795137641199,
-     "marks": {
-      "first": 0,
-      "last": 2.9
-     }
-    }
-   ],
-   "rejects": [
-    {
-     "date": "2026-11-19",
-     "note": "same comment as Grace",
-     "from": "review",
-     "at": 1795126450060,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-19",
-     "note": "same comment as Grace",
-     "from": "review",
-     "at": 1795126455151,
-     "rev": 0
-    },
-    {
-     "date": "2026-11-20",
-     "note": "clipreset: never reviewed by Tom",
-     "from": "clipposes",
-     "at": 1795147430433,
-     "rev": 1
-    }
-   ],
-   "id": "clip-rose-cast",
-   "tab": "Clips",
-   "group": "Chapter 1",
-   "title": "Rose: cast (big two-arm call) video clip",
-   "ar": "4:3",
-   "refs": [
-    "art/clips/start/rose.png"
-   ],
-   "clip": {
-    "id": "rose-cast",
-    "owner": "rose",
-    "start": "art/clips/start/rose.png",
-    "model": "grok-imagine-video-1.5-lite",
-    "res": "480p",
-    "dur": 3,
-    "figRows": 83,
-    "step": 2,
-    "speed": 1,
-    "kind": "state"
-   },
-   "prompt": "IMAGE TO VIDEO REQUEST: ONE SHORT ANIMATION CLIP.\n\nWHAT THIS IS\nA 2D sprite animation of the exact character in the attached first-frame image, preserving her exact face, proportions, hair, outfit, accessories, and hand-drawn colored pencil and ink caricature style throughout every frame.\n\nCAMERA AND BACKGROUND\nLocked static camera with zero movement. The character stays facing left with her feet planted on the exact same spot on a flat, solid pure magenta background with no shadows, lighting changes, or visual effects. Silent clip.\n\nMOTION: BIG TWO-ARM CALL\nFrom her starting relaxed stance, she draws both open hands in to her chest and then thrusts both palms forward once, as if casting a spell, holding them out for a moment. Without repeating the gesture, she lowers her arms. She returns to her starting relaxed stance and remains completely still in that pose for the rest of the clip.",
-   "promptRev": 1
   },
   {
    "status": "rejected",
@@ -35285,7 +35087,7 @@
    "id": "stage-cathy-puff",
    "tab": "Props",
    "group": "Battle stage",
-   "title": "Battle stage object: Puff of smoke (cathy, giddyup tata launch)",
+   "title": "Battle stage object: Puff of smoke (cathy, backup lamby bait and switch)",
    "ar": "1:1",
    "refs": [],
    "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant, round puff of cartoon smoke: a big billowing cloud made of many rounded, overlapping lobes in cream white and light warm grey, with soft shading inside and a few small curls at the edges, as if someone just appeared or vanished in a magic poof. The cloud is solid and opaque with clean, crisp edges (no thin wisps, no see-through parts). Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the front. The whole puff is centered and fills about two thirds of the picture, with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture. The cloud has no pink or purple shades, because they would be cut away with the background.\n\nNo people, no hands, no sparkles, no logos or badges, no text.",
@@ -35798,6 +35600,317 @@
     "kind": "prop",
     "bg": "flatkey",
     "px": 768
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-floorpad",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Floor controller (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant retro game controller lying flat on the floor, with a D-pad, B and A buttons. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/floorpad",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   },
+   "promptRev": 1
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-staticwave",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Rainbow wave (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA wide wave of rainbow game static. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/staticwave",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamiup",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Arrow up icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: arrow up. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamiup",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamidown",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Arrow down icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: arrow down. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamidown",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamileft",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Arrow left icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: arrow left. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamileft",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamiright",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Arrow right icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: arrow right. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamiright",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamib",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: B button icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: b button. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamib",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-konamia",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: A button icon (tom, konami code)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA painted round game button icon: a button. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/konamia",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-dustcloud",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Dust cloud (tom, cartridge blow)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA big billowing cloud of grey game dust. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/dustcloud",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-joycon",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Red Joy-Con (tom, controller toss)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nThe red Joy-Con of the clip, painted (studio-prop-joycon.png), leaves the hand at the clip size and grows in flight. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/joycon",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-couch",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Leather couch (tom, four player couch co op)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA long modern brown leather couch with clean mid-century lines. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/couch",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-partystar",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Party Star (tom, four player couch co op)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA giant shining gold star. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/partystar",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-sparkle",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: magic sparkle (tom, pick me up)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nOne small magic sparkle: a four-pointed twinkling star of soft gold and warm white, with a bright white centre, long thin points and three tiny gold sparkle dots clustered at its upper right. A hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art. Painted as solid crisp shapes with clean edges, no glow haze, no halo, no lens flare and no motion trail.\n\nSeen straight on from the front. The whole sparkle is centered and fills about half of the picture, with a wide empty margin on every side. Flat, solid mid-grey background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/sparkle",
+    "kind": "prop",
+    "bg": "flat",
+    "px": 384
+   }
+  },
+  {
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-caramelshards-v1.png",
+     "date": "2026-12-10",
+     "from": "v1",
+     "at": 1796965210418,
+     "srv": "stage-tom-caramelshards@20261210T210000",
+     "svc": "fal",
+     "try": 1
+    }
+   ],
+   "rejects": [],
+   "id": "stage-tom-caramelshards",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Caramel sugar-glass shards (tom, five hundred degree boule)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA small burst of amber caramelized sugar-glass shards flying apart from one point: eight to ten jagged, translucent amber pieces of different sizes, glossy and glassy with bright highlights and a few tiny sugar crystals, spread out like a ring of broken candy glass. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen straight on. The whole burst is centered with a wide empty margin on every side. Flat, solid pure gray background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/caramelshards",
+    "kind": "prop",
+    "bg": "flatkey",
+    "px": 384
+   }
+  },
+  {
+   "status": "approved",
+   "versions": [
+    {
+     "n": 0,
+     "file": "art/raw/props/stage-tom-sparklerburst-v1.png",
+     "date": "2026-12-10",
+     "from": "v1",
+     "at": 1796965210418,
+     "srv": "stage-tom-sparklerburst@20261210T210000",
+     "svc": "fal",
+     "try": 1
+    }
+   ],
+   "rejects": [],
+   "id": "stage-tom-sparklerburst",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: Sparkler starburst (tom, three tier showstopper)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA golden birthday sparkler starburst: one bright white-gold center with a dozen thin, crisp, crackling gold sparks shooting out in every direction, each spark a short bright line with a tiny glowing tip, a few small round gold dots floating between them. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading, no thick outlines, not pixel art.\n\nSeen straight on. The whole starburst is centered with a wide empty margin on every side. Flat, solid pure gray background (#808080) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no candles, no cake, no logos or badges, no text, letters or numbers anywhere.\n",
+   "stage": {
+    "key": "tom/sparklerburst",
+    "kind": "prop",
+    "bg": "flatkey",
+    "px": 384
+   }
+  },
+  {
+   "status": "draft",
+   "versions": [],
+   "rejects": [],
+   "id": "stage-tom-pausedsign",
+   "tab": "Props",
+   "group": "Battle stage",
+   "title": "Battle stage object: PAUSED sign (tom, winged shell lock on)",
+   "ar": "1:1",
+   "refs": [],
+   "prompt": "ONE PICTURE OF ONE OBJECT FOR A GAME.\n\nA classic grey game pause banner reading PAUSED. Drawn in a hand-drawn colored pencil and ink illustration style with soft shading and warm golden light from the upper left, no thick outlines, not pixel art.\n\nSeen from the side, facing left, standing on its own. The whole object is centered with a wide empty margin on every side. Flat, solid pure magenta background (#FF00FF) with no shadow, no floor and nothing else in the picture.\n\nNo people, no hands, no logos or badges, no other words. The lettering reads exactly: PAUSED. It is painted by you, spelled exactly as given, big, clear and easy to read.\n",
+   "stage": {
+    "key": "tom/pausedsign",
+    "kind": "prop",
+    "bg": "magenta",
+    "px": 384
    }
   }
  ]

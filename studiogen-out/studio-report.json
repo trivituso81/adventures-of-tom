@@ -1,0 +1,38 @@
+{
+ "card": "t-polish6-cut2",
+ "batch": "batch-03",
+ "step": "matte",
+ "state": "done",
+ "made": [
+  78,
+  79
+ ],
+ "failed": [],
+ "skipped": [],
+ "held": [],
+ "pending": [],
+ "already": [
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77
+ ],
+ "spent": 0.455,
+ "cap": 0.7,
+ "estimate": 0.46,
+ "dry_run": false
+}

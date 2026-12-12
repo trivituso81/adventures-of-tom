@@ -50,6 +50,8 @@ START = """([move,foes,party,spec,later])=>{
   if(later) {   // polishloop2: after the move, one monster turn that sets off the move's later moment (b3AfterAct is looked up when the move commits, so this takes its place once)
     const oa=window.b3AfterAct,ob=window.b3gBeat;
     window.b3gBeat=function(b){ if(!P.trig&&b&&(b.t==='react'||b.t==='intercept')) P.trig={clock:B3P.t,real:Date.now()/1000,kind:b.t}; return ob.apply(this,arguments); };
+    if(typeof b3PlayMove==='function'&&!window.__pmL) { window.__pmL=1; const opm=window.b3PlayMove; window.b3PlayMove=function(beats){ try { if(!P.trig&&(beats||[]).some(b=>b&&b.t==='act'&&b.later)) P.trig={clock:B3P.t,real:Date.now()/1000,kind:'turnstart'}; } catch(e) {} return opm.apply(this,arguments); }; }   // bas2kf4: a move whose later part plays when the mover's own next turn begins (Backup-Lamby Bait & Switch): the later part's `act` beat is the trigger
+    const oans=window.b3AnswerPlay; if(oans) window.b3AnswerPlay=function(g){ const b=g&&g[0]; if(!P.trig&&b&&b.t==='react') P.trig={clock:B3P.t,real:Date.now()/1000,kind:'react'}; return oans.apply(this,arguments); };   // tomanswers1: a staged answer (assembly.on) plays through b3AnswerPlay, not b3gBeat
     window.b3AfterAct=function(){ window.b3AfterAct=oa;
       try { const F=B3.F,e=F.foes.find(f=>!f.ko),A=e&&e.D.acts.find(a=>a.hits==='one'&&(a.tags||[]).includes('melee')&&!a.then&&!(a.tags||[]).includes('charge_up'));
         const ids=(S.effects||[]).map(x=>x&&x.id).filter(Boolean),mv=F.party.find(u=>u.id===owner);
@@ -60,13 +62,18 @@ START = """([move,foes,party,spec,later])=>{
         b3After(.4,()=>b3Play(b3FoeTurn(F,e),()=>{ P.laterDone={clock:B3P.t,real:Date.now()/1000}; oa(); }));
       } catch(err) { P.err.push('later: '+err.message); oa(); } };
   }
-  const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
+  const tick=()=>{ try { const r=B3G.run,mine=r&&r.id===move; if(mine) P.lastRun={id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}; if(mine&&P.stopAt!=null&&!P.stopped&&B3P.t-r.t0>=P.stopAt) { B3X.rate={k:0,left:60}; P.stopped=true; } P.tr.push([Date.now()/1000,B3P.t,mine?r.t0:null,mine&&r.end!=null?1:0,B3G.banner?B3G.banner.t0:null,B3X.wall]); } catch(e) {} requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
+  const lo=JSON.parse(JSON.stringify(b3LabBook())); lo[owner]=b3SoloLoadout(owner,S.vibe||B3_CAST[owner].vibes[0]); if(window.__QUIRKS) lo[owner].quirks=window.__QUIRKS.slice(); P.loadout=JSON.parse(JSON.stringify(lo[owner]));   // polishloop3b (rule E48): the owner plays with the reel's loadout (every Vibe mastered, so the reel's Ranks and Forks), as BATTLE LAB > SOLO > REEL does
   b3LabGo(0,Object.assign({party,formation:null,foes,level:2,bg:'pond',award:null,loadouts:lo,keepLoadout:[owner]},b3LabFirstOpt({move})));
+  if(window.__GUARD) { for(const f of B3.F.foes) if(!f.ko&&!f.st.guard_stance) b3AddStatus(B3.F,f,'guard_stance',{n:3}); window.__gb=[]; const ob=window.b3gBeat; window.b3gBeat=function(b){ if(b&&/status/.test(b.t)) window.__gb.push([b.t,b.tgt,b.id,+B3P.t.toFixed(2)]); return ob.apply(this,arguments); }; if(typeof b3ViewSync==='function') b3ViewSync(); }   // rosekf10: KC_GUARD=1 puts Guard Stance on every monster first (the strip beat of a move that drops it)
+  if(window.__PEP) for(const [id,n] of Object.entries(window.__PEP)) { const u=B3.F.party.find(x=>x.id===id); if(u) { u.pep=n; if(B3.view.u[u.key]) B3.view.u[u.key].pep=n; } }   // bbu3: KC_PEP="grace:3,tom:0,rose:0,deedee:0" sets each one's Pep before the cast (a tie test)
+  if(window.__FOEBUFF&&typeof b3PlayMove==='function'&&!window.__pmw) { window.__pmw=1; const op=b3PlayMove; window.b3PlayMove=function(beats){ try { P.err.push('beats '+(beats||[]).filter(b=>b.t==='status'||b.t==='statusEnd').map(b=>b.t+':'+b.g+':'+b.tgt+':'+b.id).join(',')); } catch(e) {} return op.apply(this,arguments); }; }
+  if(window.__FOEBUFF&&typeof b3gPlay==='function'&&!window.__gpw) { window.__gpw=1; const og=b3gPlay; window.b3gPlay=function(SR,env){ try { P.err.push('held '+((env&&env.held)||[]).map(b=>b.t+':'+b.tgt+':'+b.id).join(',')); } catch(e) {} return og.apply(this,arguments); }; }
+  if(window.__FOEBUFF) { for(const f of B3.F.foes) { b3AddStatus(B3.F,f,window.__FOEBUFF,{src:f,n:2}); } P.err.push('foebuff '+B3.F.foes.map(f=>Object.keys(f.st).join('+')).join(',')); try { if(typeof b3Render==='function') b3Render(); } catch(e) {} }   // njbfx1: KC_FOEBUFF=bd_crit gives every monster that buff before the move (Nana's Joy-Buzzer steals one for a random family member)
   return {owner};
 }"""
-FACTS = """()=>{ const P=window.__pol,r=B3G.run,cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
+FACTS = """()=>{ const P=window.__pol,r=(B3G.run&&B3G.run.id===window.__pol.move)?B3G.run:(window.__pol.lastRun||B3G.run),cv=document.getElementById('battle-canvas').getBoundingClientRect(),st=document.querySelector('#b3-app .battle-stage').getBoundingClientRect();
   const u=B3.F.party.find(p=>p.id===P.owner),R=msStageRow('move:'+P.move),rect=id=>{ const e=document.getElementById(id); if(!e) return null; const b=e.getBoundingClientRect(),cs=getComputedStyle(e); return cs.display==='none'||b.width<2||b.height<2?null:[b.x,b.y,b.width,b.height]; };
   const panels={}; for(const id of %s) { const b=rect(id); if(b) panels[id]=b; }
   return {tr:P.tr,boxes:P.boxes,run:r?{id:r.id,t0:r.t0,end:r.end,len:r.len,hitAt:r.hitAt,hitReal:r.hitReal,extra:r.extra||0,ids:r.ids,marks:r.marks}:null,banner:B3G.banner||null,
@@ -85,11 +92,18 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
     await pg.goto(base + '/index.html')
     await pg.wait_for_function("()=>typeof B3_LAB!=='undefined'&&typeof b3LabGo==='function'&&typeof msSet==='function'&&typeof B3X!=='undefined'", timeout=120000)
     await pg.wait_for_timeout(1200)
+    if os.environ.get('KC_TALKLOG'): await pg.evaluate("()=>{window.__tl=[];const o=window.b3cTalk;window.b3cTalk=function(C,T,sp,line,off){const r=o(C,T,sp,line,off);window.__tl.push({off:off,talk:!!(r&&r.talk),line:!!line,n:C&&C.n,tn:T&&T.n,open:r&&r.frames?r.frames.filter((f,k)=>f!==C.frames[k]).length:-1,len:C&&C.frames&&C.frames.length});return r;}}")
+    if os.environ.get('KC_ANSLOG'): await pg.evaluate("()=>{window.__al=[];const o=window.b3gAnswer;window.b3gAnswer=function(m,b,a){const A=msAnswer('move:'+m);window.__al.push({m:m,t:B3P.t,clip:A&&A.clip,ready:A&&A.clip?b3cReady(A.clip):null,have:A&&A.clip?!!BCLIPS[A.clip]:null,owner:b3gOwnerKey(m,b.src)});const r=o(m,b,a);const t0=B3P.t;const iv=setInterval(()=>{const bd=B3P.body[window.__al[0].owner];window.__al.push({d:+(B3P.t-t0).toFixed(2),kind:bd&&bd.kind,cn:bd&&bd.C&&bd.C.n,lip:bd&&bd.C&&bd.C.lip});if(B3P.t-t0>3)clearInterval(iv)},150);return r;}}")
     cdp = await ctx.new_cdp_session(pg); frames = []
     def on_frame(ev):
         frames.append((ev['metadata']['timestamp'], base64.b64decode(ev['data'])))
         asyncio.ensure_future(cdp.send('Page.screencastFrameAck', {'sessionId': ev['sessionId']}))
     cdp.on('Page.screencastFrame', on_frame)
+    if os.environ.get('KC_GUARD'): await pg.evaluate('()=>{window.__GUARD=true}')
+    if os.environ.get('KC_PEP'): await pg.evaluate('(q)=>{window.__PEP=Object.fromEntries(q.split(",").map(x=>{const [a,b]=x.split(":");return [a,+b];}))}', os.environ['KC_PEP'])
+    if os.environ.get('KC_FOEBUFF'): await pg.evaluate('(q)=>{window.__FOEBUFF=q}', os.environ['KC_FOEBUFF'])
+    if os.environ.get('KC_OVERPEP'): await pg.evaluate("() => { window.b3FirstTurn = function(u) { const f = B3.cfg.first; if (!f || f.kind !== 'move' || u.id !== f.owner) return false; B3.cfg.first = null; const F = B3.F, S = B3_SKILLS[f.move]; if (!S || !S.overpep) return false; if (!(u.overpep || []).includes(S.id)) u.overpep = (u.overpep || []).concat([S.id]); const D = b3OverDerive(S), O = b3Options(F, u, D).find(o => !o.no); if (!O) return false; const c = b3Cost(F, u, D, O); if (u.pep < c) u.pep = Math.min(B3_RULES.pep.max, c); b3Say(u.name + ' opens with ' + S.name + ' (Overpep).'); return b3Commit(S.id + '~op', O.key); }; }")   # filfix1: KC_OVERPEP=1 plays the Skill Overpepped (a row move widens to every monster), as the game's Overpep button does
+    if os.environ.get('KC_QUIRKS'): await pg.evaluate('(q)=>{window.__QUIRKS=q}', os.environ['KC_QUIRKS'].split(','))
     st = await pg.evaluate(START, [move, FIGHTS[fight], PARTY, spec, bool(later)])
     if st.get('error'): await ctx.close(); return {'error': st['error']}
     try:
@@ -98,21 +112,31 @@ async def capture(br, base, move, size, fight, spec, dsf=2, later=None):
         pass
     await cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 82, 'everyNthFrame': 1, 'maxWidth': W * dsf, 'maxHeight': H * dsf})
     try:
-        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=30000)
+        await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move", timeout=90000)   # polishloop6e: 90 s (a fight that loads several new clips first took over 30 s to start the move on the test machine)
         await pg.wait_for_function("()=>B3G.run&&B3G.run.id===window.__pol.move&&B3G.run.end!=null", timeout=40000)
         await pg.wait_for_timeout(700)
     except Exception as e:
         errs.append('the move did not play to its end: ' + str(e)[:120])
     if later:   # the monster's turn that sets off the later moment, filmed until the moment has played (its seconds after the trigger, and a little more)
         try:
-            await pg.wait_for_function("()=>window.__pol.trig||window.__pol.laterDone", timeout=30000)
-            await pg.wait_for_function("(s)=>window.__pol.laterDone||(window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s)", arg=later + .8, timeout=30000)
+            if os.environ.get('KC_TURNSTART'):   # bas2kf4: the later part starts at the mover's next turn, after the monster's turn: film until it has played
+                await pg.evaluate("()=>{ if(window.__pAuto) return; window.__pAuto=setInterval(()=>{ try { const a=B3.actor; if(!window.__pol.trig&&B3.ui==='deck'&&a&&a.id!==window.__pol.owner) { const r=b3Auto(B3.F,a); if(r) b3Commit(r.skill,r.target); } } catch(e) { window.__pol.err.push('auto: '+e.message); } },400); }")   # the others' turns before hers are played by the game's own auto player
+                await pg.wait_for_function("()=>window.__pol.trig", timeout=120000)
+                await pg.wait_for_function("(s)=>window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s", arg=later + .8, timeout=60000)
+            else:
+                await pg.wait_for_function("()=>window.__pol.trig||window.__pol.laterDone", timeout=30000)
+                await pg.wait_for_function("(s)=>window.__pol.laterDone||(window.__pol.trig&&B3P.t-window.__pol.trig.clock>=s)", arg=later + .8, timeout=30000)
             await pg.wait_for_timeout(500)
         except Exception as e:
             errs.append('the later moment did not play: ' + str(e)[:120])
+            if os.environ.get('KC_TURNSTART'): print('TURNSTART debug:', await pg.evaluate("()=>JSON.stringify({actor:B3.actor&&B3.actor.key,ui:B3.ui,state:battle.state,later:(B3.F.later||[]).map(l=>l.key),party:B3.F.party.map(u=>[u.key,u.ko,Object.keys(u.st||{})]),trig:window.__pol.trig,done:window.__pol.laterDone})"))
+    if os.environ.get('KC_ASSET'): print('ASSET', await pg.evaluate("(k)=>{const A=B3G.A[k];return JSON.stringify({have:!!A,ready:A&&A.atlas.ready,img:A&&!!A.atlas.img,pink:b3gPink(),run:B3G.run&&Object.keys(B3G.run.R&&B3G.run.R.assets||{})})}", os.environ['KC_ASSET']))
     await cdp.send('Page.stopScreencast')
     facts = await pg.evaluate(FACTS)
+    if os.environ.get('KC_GUARD'): print('status beats (t, target, id, clock):', await pg.evaluate('()=>window.__gb'), await pg.evaluate('()=>B3.F.foes.map(f=>[f.key,Object.keys(f.st),Object.keys(f.stripped)])'))
     if later and not facts.get('trig'): errs.append('the later moment was never set off (no react or intercept beat after the monster\'s hit)%s' % ((': ' + '; '.join(facts.get('perr') or [])) if facts.get('perr') else ''))
+    if os.environ.get("KC_ANSLOG"): print("ANSLOG", await pg.evaluate("()=>JSON.stringify(window.__al)"))
+    if os.environ.get("KC_TALKLOG"): print("TALKLOG", await pg.evaluate("()=>JSON.stringify(window.__tl)"))
     await ctx.close()
     return {'frames': frames, 'facts': facts, 'errs': errs, 'dsf': dsf}
 
@@ -155,7 +179,7 @@ def beat_marks(F, beats):
     return marks
 
 def build(cap, tag, out, beats, step, animatic, log):
-    F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6]}
+    F = cap['facts']; run = F['run']; tr = F['tr']; frames = cap['frames']; res = {'tag': tag, 'errors': cap['errs'][:6], 'perr': F.get('perr'), 'st': F.get('statuses')}
     if not run or run.get('end') is None or not frames:
         res['played'] = False; return res
     t0 = run['t0']; B_ = F.get('banner'); lead = (float(B_.get('dur', 1.5)) if isinstance(B_, dict) else 1.5) if B_ else 0.25; tail = .45   # fix-capbanner-look: lead is the Capstone banner's own length (1.5 s)
@@ -249,6 +273,13 @@ def build_later(cap, tag, out, sheet):
     w0 = T['real']; pics = [(ts, ts - w0, jpg) for ts, jpg in frames]; pics = [p for p in pics if -.45 <= p[1] <= secs + .45]
     if len(pics) < 8: res['played'] = False; return res
     span = pics[-1][0] - pics[0][0]; fps = len(pics) / max(.01, span)
+    tmp2 = tempfile.mkdtemp(prefix='polrec-'); lst2 = []   # bas2kf4: the later moment as a film of its own (<size>-<fight>-later.mp4), from the trigger's -0.45 s
+    for i, (ts, mt, jpg) in enumerate(pics):
+        fn = os.path.join(tmp2, '%05d.jpg' % i); open(fn, 'wb').write(jpg); d = (pics[i + 1][0] - ts) if i + 1 < len(pics) else 1 / 30; lst2.append("file '%s'\nduration %.5f\n" % (fn, max(.001, d)))
+    lst2.append("file '%s'\n" % os.path.join(tmp2, '%05d.jpg' % (len(pics) - 1))); open(os.path.join(tmp2, 'list.txt'), 'w').write(''.join(lst2))
+    mp4l = os.path.join(out, tag + '.mp4'); r2 = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp2, 'list.txt'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-fps_mode', 'vfr', '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '20', mp4l], capture_output=True, text=True)
+    shutil.rmtree(tmp2, ignore_errors=True)
+    if not r2.returncode: res['film'] = os.path.relpath(mp4l, ROOT)
     res.update(played=True, trigger=T['kind'], on_screen_seconds=round(secs, 3), frames_a_second=round(fps, 1), filmed_frames=len(pics), real_time=fps >= 24, kit=[k for k in F['kit'] if k.get('t', 0) >= T['clock'] - .05])
     def near(mt): return min(pics, key=lambda p: abs(p[1] - mt))
     def img(p): return Image.open(io.BytesIO(p[2])).convert('RGB')

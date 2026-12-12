@@ -1,0 +1,253 @@
+{
+ "bar": 7,
+ "saw": "With the sound off: a banner reads ULTRA-RARE GOLDEN SQUISHY SHARE, the screen dims, Grace stands still holding a small gold dumpling, a second glowing dumpling pops up over her, rises off the top of the screen, drops back onto Tom, glows and fades, and the monster never reacts. Grace poses: standing holding dumpling; eyes-closed smile cuddle; standing hands empty.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 5.49,
+   "why": "A stranger sees a banner, a dim, and a gold dumpling bobbing over Tom; nothing shows it being shared with anyone or doing anything to the monster. The big idea is not readable.",
+   "fix": "Make the dumpling fly to the monster or party and show a result on them."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 5.95,
+   "why": "At 5.95 s the dumpling sits glowing in front of Tom's chest and just fades; there is no hit, number or reaction on anyone, so there is no payoff and no room after it.",
+   "fix": "Have the dumpling land on the target at a named second with a burst and a visible reaction."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 7.49,
+   "why": "The dumpling action is over by 6.45 s; from 6.5 to 9.5 s Grace hugs a small dumpling and nothing happens. Large dead stretch in a 10 s move.",
+   "fix": "Spread beats across 1.5-9.5 s or cut the idle hold and add action."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-strip-2.jpg",
+   "second": 0.99,
+   "why": "No visible mouth movement on a spoken line can be judged from the frames; Grace's mouth is closed or tiny smile throughout.",
+   "fix": "Show the line and its mouth swap."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 3.95,
+   "why": "Grace has a warm closed-lip smile with eyes looking down at the dumpling; readable and in style, but little changes across the move.",
+   "fix": "Add a clear change of expression at the payoff."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-3.jpg",
+   "second": 2.49,
+   "why": "Grace holds the same cradle pose from 0.5 s to 9 s; no throw, lift or sharing action reads, and the arms never move.",
+   "fix": "Add a clip of a lift or offer pose timed to the release."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 5.95,
+   "why": "The 'colossal' dumpling is about 68 px, around 0.4 of Grace's height, no bigger than a large bun; size is the named joke and does not show.",
+   "fix": "Scale the dumpling to several times Grace's height at the payoff."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-3.jpg",
+   "second": 3.95,
+   "why": "The second dumpling pops from her hands, flies off the top of the screen, and falls onto Tom's chest; it never travels toward the monster or the family it is meant to share with.",
+   "fix": "Fly it from her hands to the target and land it on them."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 5.95,
+   "why": "The big dumpling is drawn in front of Tom's torso, which is plausible, but it covers Tom rather than being held by Grace.",
+   "fix": "Draw it clearly held in front of Grace or on the receiving target."
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 6,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 4.99,
+   "why": "The dumpling leaves the top of the frame at 4.99 s (near the turn bar) and is only on screen 2.5 s; no panel overlap measured.",
+   "fix": "Keep its arc inside the frame and hold it longer on arrival."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 5.95,
+   "why": "The dumpling is a painted cute face-bun with a glow, which suits the look; the yellow light cone and flat glow edge look slightly pasted.",
+   "fix": "Soften the glow and spotlight edges."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-5.jpg",
+   "second": 9.55,
+   "why": "Grace ends standing in the idle pose and the dimmer lifts cleanly; but the first dumpling in her hands appears with the pose change and vanishes at 9.5 s abruptly.",
+   "fix": "Fade the held dumpling in and out with her pose."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 2,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 5.95,
+   "why": "There is no camera push, shake, number or words on contact; the glow just blooms and fades.",
+   "fix": "Add a push or shake, a painted burst and a damage or heal number."
+  },
+  {
+   "id": "L14",
+   "name": "Capstone: epic and full screen",
+   "asks": "Capstones only. Banner, then the fight's panels gone, a big beat that really happens on screen, music, and a clean return?",
+   "rules": [
+    "E25",
+    "E26",
+    "E46"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-1.jpg",
+   "second": -1.01,
+   "why": "The 1.5 s banner reads clearly and the battle dims with a spotlight, but the big beat is a small dumpling bobbing, not epic, and the fight panels stay visible.",
+   "fix": "Hide the panels and make the payoff fill the screen."
+  }
+ ]
+}

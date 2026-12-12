@@ -12,8 +12,6 @@
 //   conehat  {for_hit, dur}                     the giant upside-down cone picture drops straight down over that monster's stack and jams onto its head
 //   detonate {shout}                            the jammed cone and every stack burst outward; the words pop beside the cone
 // The stack of each monster is B3SD.stacks[key] (the work order's sundaeStack); it lives only while the move plays.
-// Held scoops: b3sdTint colours the five white scoops Rose holds in her own videos, picture by picture, on the offscreen copy the game draws from (engine/painted.js
-// paintedCanvas). The video files and the baked clip pictures are not changed. Its numbers are data/clips/rose-ic-tint.js, written by tools/clip-bake/tint_scoops.py.
 const B3SD={cam:{from:1,to:1,t0:0,dur:0,on:'self',key:null,keys:[],f0:null},tug:null,step:null,wash:null,shadows:[],fall:[],stacks:{},fx:[],labels:[],hat:null,log:[]};
 const B3SD_INK='#3A2618';
 const B3SD_PIC={vanilla:'rose/icfvanilla',strawberry:'rose/icfstrawberry',chocolate:'rose/icfchocolate',mint:'rose/icfmint',birthday:'rose/icfbday',cone:'rose/icfcone',splat:'rose/icfsplat'};
@@ -60,6 +58,7 @@ function b3sdCam(t) {
 }
 // ---------- the mover's step out of the line ----------
 function b3sdStepDx(key,t) { const s=B3SD.step; if(!s||s.key!==key) return 0; if(t==null) t=B3P.t; return s.from+(s.to-s.from)*b3sdEase((t-s.t0)/s.dur); }
+function b3sdStepDy(key,t) { const s=B3SD.step; if(!s||s.key!==key||!(s.fy||s.ty)) return 0; if(t==null) t=B3P.t; return (s.fy||0)+((s.ty||0)-(s.fy||0))*b3sdEase((t-s.t0)/s.dur); }   // polishloop6f: `py` on a step-out moves the mover down (plus) or up (minus) the field too, so his feet land on a spot of a thing lying on the floor (Konami Code's floor controller)
 
 // ---------- where a monster's stack stands, and how big its sundae is ----------
 // The scoops are 35% and the cone 55% of the monster's width (with a floor and a ceiling in pixels, so a tiny monster still gets a scoop that reads and a huge one does not
@@ -94,7 +93,7 @@ function b3sdDo(a,ctx,now) {
     case 'stepout': { const cur=b3sdStepDx(ctx.src,now); let px=a.px||0;
       // lambyhug3: `clear: N` steps the mover out far enough that she stands at least N px from every family member (the slots of a small party can sit 20 px apart), never more than 200 px
       if(px&&a.clear) try { const me=B3.F.party.find(u=>u.key===ctx.src),h0=b3PartyHome0(me).cx; for(const u of B3.F.party) if(u.key!==ctx.src) { const x=b3PartyHome0(u).cx; if(x<=h0) px=Math.max(px,h0-x+a.clear); } px=Math.min(200,px); } catch(e) {}
-      B3SD.step={key:ctx.src,from:cur,to:-px,t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px}); return true; }
+      B3SD.step={key:ctx.src,from:cur,to:-px,fy:b3sdStepDy(ctx.src,now),ty:a.py||0,t0:now,dur:Math.max(.01,a.in||.3)}; B3SD.log.push({do:'stepout',t:now,px,py:a.py||0}); return true; }
     case 'wash': { const w=B3SD.wash,cur=w?w.from+(w.to-w.from)*b3sdEase((now-w.t0)/w.dur):0; B3SD.wash={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||.3),rgb:a.rgb||(w&&w.rgb)||'255,196,214'}; return true; }
     case 'launch': { const p=b3gPt(a.from||'above_self',ctx),h=b3gHomeOf(ctx.src),w=8*h.sc+10;
       B3SD_ORDER.forEach((fl,i)=>B3SD.fx.push({kind:'launch',key:B3SD_PIC[fl],x:p.x,y:p.y+(2-i)*w*.62,w,t0:now+(4-i)*.018,dur:a.dur||.3}));
@@ -157,7 +156,7 @@ function b3sdDamage(key,text,scale,k) { let x=200,y=120; try { const s=b3Spot(ke
 // the move is over (or was cut short): nothing of it stays on screen
 function b3sdEnd() { const t=B3P.t; B3SD.stacks={}; B3SD.fall=[]; B3SD.hat=null; B3SD.labels=B3SD.labels.filter(l=>l.kind!=='count'); for(const s of B3SD.shadows) if(s.end==null) s.end=t;
   if(Math.abs(b3sdZoomAt(t)-1)>.001) { const cur=b3sdCam(t); B3SD.cam=Object.assign({},B3SD.cam,{from:cur?cur.z:1,to:1,t0:t,dur:.2,f0:cur?{fx:cur.fx,fy:cur.fy}:null}); }
-  if(B3SD.step&&b3sdStepDx(B3SD.step.key,t)) B3SD.step={key:B3SD.step.key,from:b3sdStepDx(B3SD.step.key,t),to:0,t0:t,dur:.2};
+  if(B3SD.step&&(b3sdStepDx(B3SD.step.key,t)||b3sdStepDy(B3SD.step.key,t))) B3SD.step={key:B3SD.step.key,from:b3sdStepDx(B3SD.step.key,t),to:0,fy:b3sdStepDy(B3SD.step.key,t),ty:0,t0:t,dur:.2};
   if(B3SD.wash&&B3SD.wash.to) B3SD.wash=Object.assign({},B3SD.wash,{from:B3SD.wash.to,to:0,t0:t,dur:.2}); }
 
 // ---------- drawing ----------
@@ -217,23 +216,3 @@ function b3sdDrawLabels(t) {
 function b3sdDrawFront(t) { b3sdDrawStacks(t); b3sdDrawHat(t); b3sdDrawFalling(t); b3sdDrawFx(t); b3sdDrawLabels(t); }
 // what a test reads: the stacks as they stand, the camera, and the log of what happened
 function b3sdState() { const st={}; for(const k of Object.keys(B3SD.stacks)) st[k]=B3SD.stacks[k].scoops.map(s=>s.flavor); const c=b3sdCam(B3P.t); return {stacks:st,zoom:c?c.z:1,step:B3SD.step?b3sdStepDx(B3SD.step.key,B3P.t):0,falling:B3SD.fall.length,hat:B3SD.hat?{key:B3SD.hat.key,landed:B3SD.hat.landed!=null}:null,shadows:B3SD.shadows.filter(s=>s.end==null).map(s=>s.key),labels:B3SD.labels.map(l=>l.text),log:B3SD.log.slice()}; }
-
-// ---------- the held scoops: a colour for each of the five white scoops in Rose's own videos ----------
-// paintedCanvas (engine/painted.js) calls this on the offscreen copy of one clip picture, once, before it is cached. T (data/clips/rose-ic-tint.js) has, per picture, the stack's foot on
-// the cone, its top and its half width; the seams between the scoops; and the five colours. Only bright, unsaturated (cream) pixels inside that strip are multiplied by their scoop's
-// colour, so the ink lines, the pencil shading and the sprinkles keep their own, and nothing of Rose or the cone is touched.
-function b3sdTint(aid,f,g,R) {
-  const T=typeof B3SD_TINT!=='undefined'?B3SD_TINT:null; if(!T||!T.enableHeldScoopTint||aid.slice(0,5)!=='clip_') return;
-  const C=T.clips[aid.slice(5)],F=C&&C[f]; if(!F) return;
-  const ox=R[4]||0,oy=R[5]||0,bx=F[0]+ox,by=F[1]+oy,tx=F[2]+ox,ty=F[3]+oy,hw=F[4],wt=F[5]==null?1:F[5],L=Math.hypot(tx-bx,ty-by); if(!(L>4)||!(wt>0)) return;
-  const ux=(tx-bx)/L,uy=(ty-by)/L,x0=Math.max(0,Math.floor(Math.min(bx,tx)-hw-2)),y0=Math.max(0,Math.floor(Math.min(by,ty)-hw-2)),x1=Math.min(g.canvas.width,Math.ceil(Math.max(bx,tx)+hw+2)),y1=Math.min(g.canvas.height,Math.ceil(Math.max(by,ty)+hw+2));
-  if(x1<=x0||y1<=y0) return; let im; try { im=g.getImageData(x0,y0,x1-x0,y1-y0); } catch(e) { return; }
-  const d=im.data,W=x1-x0,E=[0].concat(T.seams,[1.0001]),FE=.022,col=T.colors;
-  for(let y=0;y<y1-y0;y++) for(let x=0;x<W;x++) { const i=(y*W+x)*4; if(!d[i+3]) continue;
-    const px=x+x0-bx,py=y+y0-by,al0=(px*ux+py*uy)/L,sd=Math.abs(-px*uy+py*ux); if(al0<-.04||al0>1.05||sd>=hw) continue;
-    const r=d[i],gg=d[i+1],b=d[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),w=Math.max(0,Math.min(1,(mn-95)/45))*Math.max(0,Math.min(1,(85-(mx-mn))/30))*wt; if(w<=0) continue;
-    const al=al0+.03*Math.min(1,sd/hw)*Math.min(1,sd/hw); let cr=0,cg=0,cb=0,tw=0;   // a scoop's skirt sags over the one below at its sides, so a seam bows toward the cone away from the middle
-    for(let k=0;k<5;k++) { const wb=(k?Math.max(0,Math.min(1,(al-E[k])/FE+.5)):1)*(k<4?Math.max(0,Math.min(1,(E[k+1]-al)/FE+.5)):1); if(wb>0) { cr+=wb*col[k][0]; cg+=wb*col[k][1]; cb+=wb*col[k][2]; tw+=wb; } }
-    if(!tw) continue; d[i]=r+(r*cr/tw/255-r)*w; d[i+1]=gg+(gg*cg/tw/255-gg)*w; d[i+2]=b+(b*cb/tw/255-b)*w; }
-  g.putImageData(im,x0,y0);
-}

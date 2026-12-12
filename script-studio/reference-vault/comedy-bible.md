@@ -108,17 +108,18 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 
 | Item | Detail |
 |---|---|
-| Workshop note | Dry, calm, video-game themed. Exclamation: "That was UNCALLED for!" |
-| Comedy engine | Dry competence in a ridiculous situation. Pedant of small systems (SkyMiles, sourdough hydration, Japanese flashcards, skincare steps). Gamer metaphors. |
-| Real-life lore | Product director. Delta SkyMiles obsession ("2,475 miles" pedantry). Sourdough starter Bready Mercury. Eleven-step skincare. Lie-flat seat 1A. Owns a house. Final Fantasy IV beaten "eleven times" (Lucky Controller). |
-| Blind spots | Process over people. Thinks a spreadsheet solves a family. Wants to be in two places at once (the foil theme, 6.x). |
+| Workshop note | Warm, upbeat, earnest, video-game themed. Dry underreaction only when real chaos hits him: "That was UNCALLED for!" |
+| Comedy engine | Warm, earnest enthusiast of small systems (SkyMiles, sourdough hydration, Japanese flashcards, skincare steps, classic RPGs), genuinely happy when a routine works and when he is with his family. Dry underreaction and calm competence when real chaos hits. Gamer metaphors. |
+| Real-life lore | Product director. Delta SkyMiles devotee (he knows his count exactly: "2,475 miles"). Sourdough starter Bready Mercury. Eleven-step skincare. Delta One lie-flat seat 1A is his prized comfort: six hours go by fast and he arrives rested. Owns a house (a quiet point of pride). Final Fantasy IV beaten "eleven times" (Lucky Controller). |
+| Attitude polarity | Tom is quietly delighted by his systems and upgrades (lie-flat seat 1A, SkyMiles optimization, eleven-step skincare, sourdough) and treats them as working right. |
+| Blind spots | Wants to be in two places at once (the foil theme, 6.x). Sometimes reaches for a plan when a hug would do. |
 | Cadence | Calm declaratives. Short. Trails with "..." on unease. ALL CAPS on exactly one word when truly outraged ("UNCALLED"). Special DEFEND line: "No touching, please." |
 | Stress | Gets quieter and more precise. Over-polite to bystanders who might overhear. |
 | Mundane | Louder about little things (a seat, a lanyard, a loaf). Thrilled by a visitor lanyard (Tom confirmed). |
 | Signature lines | "That was UNCALLED for!" / "No touching, please." / "I own a house." / "Six years he's waved at me. I've never once come up these steps." |
 | Moves (comedy DNA) | Disconnected Controller, Starter Splash, Sourdough Snob, Retail Therapy, Seat 1A Peasants, 10-Step Skincare, Konami Code, Know-It-All, Cartridge Tilt |
 | Rules | Never condescending, never the judge, never "I'm so annoyed" or repeating back disbelief. Never sarcastic straight man. Never announces a trait. Girls call him "Tata" in speech and on screen (never "Ta-Ta"; hyphenated spellings are TTS-only), "Tom" in every interface. |
-| Items | Lucky Controller; Lie-Flat Slippers ("Delta One amenity kit. Tom has kept them since 2019."); Mechanical Keyboard (starter) |
+| Items | Lucky Controller; Lie-Flat Slippers ("Delta One amenity kit. Tom has kept them since 2019.", a prized keepsake); Mechanical Keyboard (starter) |
 
 ### 2.2 Grace (9, 4'2)
 
@@ -172,13 +173,13 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Strong and clear, kind, loving, firm. Not a sitcom grandma. |
 | Comedy engine | Retired nurse of forty years: unflappable, triage voice. Cooking as love language. Cannot find her reading glasses. |
-| Real-life lore | Retired registered nurse; Tom calls her a "registered nut". Bakes (rhubarb crisp), gardens, makes dinners, walks, cleans, a glass of wine now and then. Says "to the moon and back" (full phrase). Married to Boppy 51 years. Boppy calls her "Deary" (once in a while). `[REAL-LIFE ONLY]` real name Debi. |
+| Real-life lore | Retired registered nurse; Tom calls her a "registered nut". Bakes (apple muffins), gardens, makes dinners, walks, cleans, a glass of wine now and then. Says "to the moon and back" (full phrase). Married to Boppy 51 years. Boppy calls her "Deary" (once in a while). `[REAL-LIFE ONLY]` real name Debi. |
 | Blind spots | Will feed you into submission. Overrules everyone. |
-| Cadence | Clear, complete sentences. Short imperatives. "Sit down." "Robert." (see invented note 4.9) |
+| Cadence | Clear, complete sentences. Short imperatives. "Sit down." |
 | Stress | Triage voice: "I was a nurse for forty years. Sit down, you're the wrong color." |
 | Mundane | Mild, exact annoyance with Boppy. |
-| Signature lines | "My favorite son!" (greeting, never "There's my Tommy!") / "You must be starving!" (never a skin-and-bones line) / "Robert. Fifty-one years. I know what your scared laugh sounds like." / "Found my glasses. They were in the fridge." |
-| Running gag: glasses | Always somewhere silly: on her head, in her apron pocket, on the butter, in the fridge, in the oven mitt, down the side of Boppy's recliner. A family member points it out; Boppy notices most, dryly. Roughly once per chapter she is in. Never twice in one scene. |
+| Signature lines | "My favorite son!" (greeting, never "There's my Tommy!") / "You must be starving!" (never a skin-and-bones line) / "Found my glasses. They were in the fridge." |
+| Running gag: glasses | Always somewhere silly: on her head, in her apron pocket, on the butter, in the fridge, in the oven mitt, down the side of Boppy's recliner. A family member points it out; Boppy notices most. Roughly once per chapter she is in. Never twice in one scene. |
 | Moves | Registered Nut Reporting, Corner-Piece Privilege, Wine O'Clock, Beanie Master, Rhubarb Crisp, Sunday Dinner, Power Walk, To the Moon & Back |
 | Items | Rolling Pin ("Fifty years of pie crust") |
 | Rules | Calls Tom "Tom", never "Tommy" in new text. Calls the girls "girls", never "babies", never "my two angels". Never says anyone is skin and bones. |
@@ -189,7 +190,8 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Sweet, fun-loving jokester and complainer. NOT gruff. Voice not deep. |
 | Comedy engine | Retired Rikers warden's habits applied to family life (headcounts, lining up, "nobody got past me"). Fish exaggeration that shrinks under questioning. Stomach complaints. People walking too fast. |
-| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Fishes. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth"). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
+| Real-life lore | Assistant Deputy Warden at Rikers. College cross country champion (entered college 1970). Long Island Sound center-console skiff fisherman (his boat, not a pond hobbyist). Never wears fishing rods or fishing gear indoors. Loves spicy peppers (homegrown, pickled 1989). Gold fillings ("gold like my teeth", a point of pride). Calls Deedee "Deary" once in a while. `[REAL-LIFE ONLY]` real name Angelo. |
+| Attitude polarity | Fun-loving blue-collar guy, a former life-of-the-party joker and storyteller. In his 70s he is direct, warm and literal ("what you see is what you get"), never dry, sarcastic or witty. Deedee owns the dry sharpness in their marriage. Delivery comps: Jack Geller and Norm Scully. |
 | Blind spots | Cannot hear the same story twice as old. Refuses to slow his stories, demands everyone else slow down. |
 | Cadence | Warm run-ons that wind to a point. Self-correcting numbers. "Did I ever tell you..." |
 | Stress | Protective headcount mode: "At Rikers we did headcounts." "Nobody gets past me." |
@@ -208,10 +210,10 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 | Comedy engine | Super chill, go-with-the-flow, an unspoken stoner vibe (never said aloud in the game). Pun humor, dry asides, calm in a crisis. Horror-movie logic. |
 | Real-life lore | Wardrobe runner on film sets; part-time server at a Michelin-star restaurant (highly rated); training to become a project manager; potter; longboarder; horror fan; loves mass transit; hikes; likes sweet drinks (grape soda), not a tea person. Sister Jojo (frisbee golf). Spring Street loft in downtown LA. |
 | Blind spots | Underreacts. Will calmly walk toward the monster. |
-| Cadence | Low, even, deadpan. Short. "Well, well, well..." greeting, spoken and shown as the first dialogue page. |
+| Cadence | Low, even, deadpan. Short. |
 | Stress | Gets drier. "In a horror movie, this is where we split up. So we're not doing that." |
 | Mundane | Almost nothing moves him. |
-| Signature lines | "Warm, hard, not lemon. That's three facts." / "Rule one: we do NOT split up. Rule two: see rule one." / "Fresh look! Nobody tell continuity!" (the one battle bark that shouts; it is a move bark) / "Well, well, well..." |
+| Signature lines | "Warm, hard, not lemon. That's three facts." / "Rule one: we do NOT split up. Rule two: see rule one." / "Fresh look! Nobody tell continuity!" (the one battle bark that shouts; it is a move bark) |
 | Moves | Mug Toss, Foraged at Dawn, Don't Split Up, Scope Creep, Tasting Menu, Frisbee Golf (for Jojo), Baxter Street Bomb, Quick Change, Next Stop, Jump Scare, That's a Wrap |
 | Items | Transit Cap, Glaze Apron, Skate Shoes ("says he never brakes"), Lint Roller, Pottery Rib (starter) |
 | Rules | A few puns, yes. NEVER counted. Never banter implying one matters less than the other or less than the sourdough (Tom finds it hurtful and not funny). He and Tom do not say "I love you". Not a fixer or handyman. Tom is never dismissive of him. |
@@ -236,7 +238,7 @@ Format for each: Workshop note (the one-liner in the packet), Comedy engine, bli
 |---|---|
 | Workshop note | Direct and serious, not warm, but laughs out loud when the moment is right. Thick NY accent on every line. |
 | Comedy engine | Electrician practicality. Yells at sports like a man at a courtroom. Always at work. Designer clothes. |
-| Real-life lore | Electrician. Refinishing the basement (hallway light "almost done since June"). Watches sports and yells at the screen. Designer clothes. Extremely ticklish feet (screams if tapped). Giant sneeze. Long Island born, country music raised ("Don't ask me how. Nobody knows."). Note: Tom has said both 6'4" and 6'5"; current is 6'4". |
+| Real-life lore | Electrician. Refinishing the basement (hallway light "almost done since June"). Watches sports and yells at the screen. Designer clothes (he likes dressing well). Extremely ticklish feet (screams if tapped). Giant sneeze. Long Island born, country music raised ("Don't ask me how. Nobody knows."). Note: Tom has said both 6'4" and 6'5"; current is 6'4". |
 | Cadence | Flat, clipped, then a sudden shout. "I've got twenty minutes. What do you need lifted?" |
 | Stress | Practical: "Tell the basement I loved it." |
 | Mundane | Screams at a bad call. "ARE YOU KIDDING ME WITH THAT CALL?" |
@@ -334,8 +336,8 @@ Rule for every pair: the jab is buffered by care. Never derogatory. Funny, then 
 | Pair | Dynamic | Friction source | What works | What never works |
 |---|---|---|---|---|
 | Tom & Amy | Siblings. She prosecutes, he pleads. Light competition only, occasionally. | Childhood crimes; Mom's favorite; his planning versus her stopwatch | "...Of course you did. And what did we learn?" The VCR in 1994 and blaming Chester. Singing the end of act one together loudly. Reality-show talk (the pen is "the mean judge"). "I called it" once in a while. | Watch contests, due-date contests, conference-time contests, "Did you get a gold star?" (all removed). Tom as sarcastic straight man. |
-| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | "Robert. Fifty-one years. I know what your scared laugh sounds like." Boppy dryly pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
-| Tom & Deedee | Mother and favorite son. She feeds, he accepts. | Feeding versus his cooking pride; "registered nut" | "My favorite son!" / "You must be starving!" / Tom's loaf with her rhubarb crisp. | "Tommy". Skin-and-bones lines. Her being a pushover. |
+| Deedee & Boppy | 51 years. She is the clear-eyed one; he is the sweet complainer who jokes. | He sometimes frustrated with her; he is the one who notices her glasses; she knows his tells | Boppy pointing out the glasses. | Mean or gruff Boppy. Doubting his stomach complaints. Doctor jokes. |
+| Tom & Deedee | Mother and favorite son. She feeds, he accepts. | Feeding versus his cooking pride; "registered nut" | "My favorite son!" / "You must be starving!" / Tom's loaf with her apple muffins. | "Tommy". Skin-and-bones lines. Her being a pushover. |
 | Tom & Boppy | Son lets father tell the story again. | Boppy's stories; Tom's pedantry | Tom: "Boppy speed, everybody." Tom accepting the fish number each time. | Tom correcting Boppy's health. |
 | Tom & TNB | Caring and supportive; gentle teasing only when buffered by care. | Different speeds; TNB is chill, Tom is precise | TNB: "Look who flew in for my big day." TNB's pun landing with a dry delivery. The kiss with a heart when they greet. TNB hanging a visitor lanyard on a thrilled Tom. | Anything implying one matters less than the sourdough starter or anything else. Counting puns. They do not say "I love you". Tom dismissive. |
 | Grace & Rose | Sisters. Grace corrects, Rose derails. | Bossiness versus chaos | Grace: facts. Rose: one blunt line that wins. | Anyone saying "older" or "younger" sibling. Rose sounding adult. |
@@ -440,7 +442,6 @@ Chester is Tom and Amy's childhood cat. Only appearance in comedy so far: the 19
 | Paris trips | Eleven. "Eleven trips to Paris and I never lost a bag." Book on Paris: "Eleven trips, and she is still on the introduction." |
 | Coat | Purple velvet, 1971, claim ticket 7, left at the last dance (Moon Club). Item: Velvet Coat. |
 | Bets | One per chapter (data/ellie-quests.js): 1983 church raffle pin, eleventh-trip Paris pearls, "Eisenhower years", hall pass "signed since 1961", silver fan. |
-| `[INVENTED, UNCONFIRMED]` | Deedee calling Boppy "Robert" in "Robert. Fifty-one years." Boppy's real name is `[REAL-LIFE ONLY]` Angelo. Confirm the line's name against current canon before reuse. |
 
 ### 4.10 Los Angeles versus Long Island
 
@@ -471,14 +472,14 @@ Other lore:
 
 | Bit | Phrase / shape | Rules |
 |---|---|---|
-| Deedee's reading glasses | In the fridge, on her head, on the butter, in the oven mitt | Once per chapter she is in, never twice in a scene. Boppy points it out dryly. |
+| Deedee's reading glasses | In the fridge, on her head, on the butter, in the oven mitt | Once per chapter she is in, never twice in a scene. Boppy points it out. |
 | Boppy's fish | "twelve pounder... nine... a big six." / BOPPY 1994 bench / STILL NOTHING 2006 | Bench text is fixed. The joke is exaggeration, not failure. |
 | Boppy's gold teeth | "gold like my teeth" | Recur, especially around gold armor. |
 | "My favorite son!" | Deedee's greeting. | Never "There's my Tommy!". |
 | "You must be starving!" | Deedee's feeding line. | Never a skin-and-bones line. |
 | "Girls" | Deedee and family call Grace and Rose "girls". | Never "babies". |
 | "EVERYTHING gives you gas" | Three-beat gag, finished in Part 1. | Do not restart. |
-| TNB's "Well, well, well..." | Greeting, first dialogue page. | He drops "Well, well..." in battle and revisit chat. |
+| TNB's "Well, well, well..." | Retired: it was his first-ever greeting, already built in Chapter 1. | Never written in new dialogue (the Writer bans it as an AI crutch, stage4pipe2). |
 | Tom's "UNCALLED for!" | His outrage line. | One word capitalized. |
 | "No touching, please." | DEFEND line. | |
 | 3468 | Bernadette's name for Tom. | Read like a case number. |

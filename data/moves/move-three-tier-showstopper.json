@@ -1,20 +1,676 @@
 {
  "v": 1,
  "id": "move:three_tier_showstopper",
- "rev": 2,
+ "rev": 18,
  "live": {
   "body": {
    "motion": "cast"
   },
   "timing": {
+   "budget": 10.0,
    "noHit": true,
-   "impactMs": 3150
+   "impactMs": 5350
   },
-  "effects": [
-   {
-    "fx": "setpiece_3tier_sparkler_cake"
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 10.0,
+   "parts": [
+    {
+     "id": "stand",
+     "clip": "tom_tts_reveal",
+     "budget": 2.2,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9927,
+     "cut": {
+      "n": 20,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 51
+       }
+      ]
+     },
+     "action": "His standing pose held (breathing, see sway) while he steps into the open lane and the cake rises into the spotlight."
+    },
+    {
+     "id": "reveal",
+     "clip": "tom_tts_reveal",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.833,
+     "action": "Standing to A: both arms swing wide, palms up, as the cake stops (bridge 1)."
+    },
+    {
+     "id": "show",
+     "clip": "tom_tts_present",
+     "budget": 1.85,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.9989,
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 43
+       }
+      ]
+     },
+     "action": "A held, the showman grin, breathing and bouncing through the golden eruption and the slow motion."
+    },
+    {
+     "id": "talk",
+     "clip": "tom_tts_present",
+     "budget": 1.3,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "tom|Three tiers of your favorite flavor!",
+      "sec": 1.3,
+      "hold": 1.3,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true
+     },
+     "action": "A held; Three tiers of your favorite flavor! on the mouth swap from 5.05 s, ending closed, while the slices fly."
+    },
+    {
+     "id": "show2",
+     "clip": "tom_tts_present",
+     "budget": 0.45,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0267,
+     "cut": {
+      "n": 2,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 10
+       }
+      ]
+     },
+     "action": "A held, the grin, as the last slice lands."
+    },
+    {
+     "id": "bow",
+     "clip": "tom_tts_bow",
+     "budget": 1.4,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.6843,
+     "action": "A to B: the deep happy bow under STAR BAKER! (bridge 2) with a lean of 5 degrees about the feet."
+    },
+    {
+     "id": "rise",
+     "clip": "tom_tts_bow",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5967,
+     "reverse": true,
+     "action": "B to A: bridge 2 played backward."
+    },
+    {
+     "id": "down",
+     "clip": "tom_tts_reveal",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.3883,
+     "reverse": true,
+     "action": "A to standing: bridge 1 played backward; he is on the standing pose by 9.4 s."
+    },
+    {
+     "id": "home",
+     "clip": "tom_tts_reveal",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 0.98,
+     "cut": {
+      "n": 20,
+      "lo": 0,
+      "hi": 0,
+      "parts": [
+       {
+        "from": 0,
+        "to": 0,
+        "speed": 1,
+        "hold": 13
+       }
+      ]
+     },
+     "action": "The standing pose held, 0.25 s or more before the lights come back."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false
+   },
+   "stage": {
+    "anchors": {
+     "cake_top": [
+      69,
+      118
+     ],
+     "cake_mid": [
+      69,
+      76
+     ],
+     "grace_mid": [
+      -61,
+      32
+     ],
+     "rose_mid": [
+      -74,
+      -12
+     ],
+     "deedee_mid": [
+      -130,
+      8
+     ],
+     "fw_l": [
+      90,
+      122
+     ],
+     "fw_r": [
+      48,
+      108
+     ],
+     "fw_hi": [
+      69,
+      145
+     ]
+    },
+    "objects": {
+     "tom/cake_slice": {
+      "name": "the cake slices",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.3,
+       "ar": 1.2
+      },
+      "entry": "stage-tom-cake-slice",
+      "words": "a fat slice of pink, cream and blue layer cake"
+     },
+     "tom/cake_cart": {
+      "name": "the three-tier cak",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 1.4,
+       "ar": 0.9
+      },
+      "entry": "stage-tom-cake_cart",
+      "words": "a towering three-tier cake on a brass cart, pink, cream and blue, sugar flowers, three sparklers fizzing"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.0,
+      "do": "takeover",
+      "bars": 0.12,
+      "in": 0.5
+     },
+     {
+      "at": 0.0,
+      "do": "dim",
+      "amount": 0.5,
+      "in": 0.4
+     },
+     {
+      "at": 0.0,
+      "do": "spot",
+      "radial": true,
+      "amount": 0.95,
+      "rgb": "255,226,150",
+      "cx": 330,
+      "cy": 175,
+      "r": 205,
+      "in": 0.8
+     },
+     {
+      "at": 0.0,
+      "do": "stepout",
+      "px": 110,
+      "in": 0.5
+     },
+     {
+      "at": 0.0,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 2.2,
+      "amp": 0.9,
+      "hz": 0.7
+     },
+     {
+      "at": 3.2,
+      "do": "sway",
+      "kind": "bob",
+      "dur": 3.15,
+      "amp": 1.3,
+      "hz": 0.9
+     },
+     {
+      "at": 7.3,
+      "do": "sway",
+      "kind": "pitch",
+      "dur": 1.2,
+      "deg": 5,
+      "in": 0.4,
+      "out": 0.5
+     },
+     {
+      "at": 0.6,
+      "do": "roll",
+      "asset": "tom/cake_cart",
+      "on": "floor",
+      "rest": [
+       24,
+       30
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": 0,
+        "y": -55,
+        "a": 0,
+        "sx": 0.89,
+        "sy": 0.89
+       },
+       {
+        "t": 0.6,
+        "x": 0,
+        "y": -45,
+        "a": 1,
+        "sx": 0.89,
+        "sy": 0.89
+       },
+       {
+        "t": 2.4,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 0.89,
+        "sy": 0.89,
+        "ease": "out"
+       },
+       {
+        "t": 7.6,
+        "x": 0,
+        "y": 0,
+        "a": 1,
+        "sx": 0.89,
+        "sy": 0.89
+       },
+       {
+        "t": 8.3,
+        "x": 0,
+        "y": 0,
+        "a": 0,
+        "sx": 0.89,
+        "sy": 0.89
+       }
+      ]
+     },
+     {
+      "at": 3.0,
+      "do": "shake",
+      "dur": 0.4,
+      "amp": 4,
+      "curve": "rumble"
+     },
+     {
+      "at": 3.0,
+      "do": "sfx",
+      "sfx": "bump"
+     },
+     {
+      "at": 3.2,
+      "do": "punch",
+      "zoom": 1.1,
+      "on": "cake_mid",
+      "hold": 0.5,
+      "out": 0.6,
+      "in": 0.1
+     },
+     {
+      "at": 3.2,
+      "do": "sfx",
+      "sfx": "fanfare"
+     },
+     {
+      "at": 3.2,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "cake_top",
+      "h": 1.4,
+      "dur": 1.1,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.4,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "fw_l",
+      "h": 1.2,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.6,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "fw_r",
+      "h": 1.2,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.8,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "fw_hi",
+      "h": 1.3,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 4.3,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "cake_top",
+      "h": 1.6,
+      "dur": 1.2,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 3.3,
+      "do": "slow",
+      "rate": 0.4,
+      "sec": 0.5
+     },
+     {
+      "at": 5.05,
+      "do": "say",
+      "kind": "three_tier_showstopper"
+     },
+     {
+      "at": 5.05,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "grace_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.05,
+      "do": "hop",
+      "on": "self",
+      "px": 8,
+      "dur": 0.3
+     },
+     {
+      "at": 5.35,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "grace_mid",
+      "h": 0.9,
+      "dur": 0.9,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 5.35,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "rose_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.35,
+      "do": "hop",
+      "on": "self",
+      "px": 8,
+      "dur": 0.3
+     },
+     {
+      "at": 5.65,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "rose_mid",
+      "h": 0.9,
+      "dur": 0.9,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 5.65,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "deedee_mid",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.65,
+      "do": "hop",
+      "on": "self",
+      "px": 8,
+      "dur": 0.3
+     },
+     {
+      "at": 5.95,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "deedee_mid",
+      "h": 0.9,
+      "dur": 0.9,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 5.95,
+      "do": "fly",
+      "asset": "tom/cake_slice",
+      "from": "cake_mid",
+      "to": "self",
+      "arc": 50,
+      "spin": 0.5,
+      "dur": 0.3
+     },
+     {
+      "at": 5.95,
+      "do": "hop",
+      "on": "self",
+      "px": 8,
+      "dur": 0.3
+     },
+     {
+      "at": 6.4,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "self",
+      "h": 0.6,
+      "dur": 0.9,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 5.35,
+      "do": "sfx",
+      "sfx": "heal",
+      "id": "hit"
+     },
+     {
+      "at": 5.4,
+      "do": "status"
+     },
+     {
+      "at": 6.8,
+      "do": "words",
+      "text": "STAR BAKER!",
+      "where": "over:self",
+      "size": 2.4,
+      "hold": 2.2,
+      "style": "story",
+      "color": "#ffd84a"
+     },
+     {
+      "at": 8.0,
+      "do": "paint",
+      "fx": "gym-pyro",
+      "on": "cake_mid",
+      "h": 1.3,
+      "dur": 1.0,
+      "tint": "#ffd34a"
+     },
+     {
+      "at": 8.8,
+      "do": "stepout",
+      "px": 0,
+      "in": 0.6
+     },
+     {
+      "at": 9.65,
+      "do": "takeover",
+      "end": true,
+      "out": 0.35
+     },
+     {
+      "at": 9.65,
+      "do": "dim",
+      "amount": 0,
+      "out": 0.35
+     },
+     {
+      "at": 9.65,
+      "do": "spot",
+      "amount": 0,
+      "in": 0.35
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "preset": "T5-limit",
+      "only": [
+       "shockwave",
+       "emitter"
+      ],
+      "flavor": "shield",
+      "on": "family",
+      "scale": 0.6
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "light",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.5
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "cam",
+      "on": "self",
+      "flavor": "shield",
+      "zoom": 1.06,
+      "in": 0.12,
+      "hold": 0.3,
+      "out": 0.5
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "aura",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.9
+     }
+    ]
+   },
+   "on": {
+    "via:sparklers": {
+     "nobody": true,
+     "name": "Sparklers",
+     "budget": 1.4,
+     "timing": {
+      "approach": "stay",
+      "settle": 0,
+      "tailSec": 0,
+      "spark": false,
+      "hits": [
+       0.1
+      ]
+     },
+     "stage": {
+      "steps": [
+       {
+        "at": 0.0,
+        "do": "pop",
+        "asset": "tom/sparklerburst",
+        "on": "target",
+        "hold": 1.2,
+        "grow": [
+         0.5,
+         1.2
+        ]
+       },
+       {
+        "at": 0.0,
+        "do": "sfx",
+        "sfx": "ding"
+       }
+      ],
+      "objects": {
+       "tom/sparklerburst": {
+        "name": "Sparkler starburst",
+        "kind": "prop",
+        "bg": "flatkey",
+        "size": {
+         "h": 1.5
+        },
+        "words": "a golden birthday sparkler starburst",
+        "entry": "stage-tom-sparklerburst",
+        "prompt": "tools/art-library/prompts/stage-tom-sparklerburst-v1.txt"
+       }
+      }
+     }
+    }
    }
-  ]
+  },
+  "stage": {
+   "steps": [
+    {
+     "at": 3.0,
+     "do": "sfx",
+     "sfx": "bump"
+    }
+   ]
+  }
  },
  "draft": null,
  "finished": null,
@@ -30,6 +686,102 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 16,
+   "at": "2026-12-10T18:00:00Z",
+   "by": "claude",
+   "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 17,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 6 for a Capstone): painted kit layers added at the payoff (as the buff lands on the family: a ring, gold sparks, a soft light, a small camera push and a short aura on each). Nothing else changed."
+  },
+  {
+   "rev": 18,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

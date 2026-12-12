@@ -141,7 +141,7 @@ function b3Listen(F,u,L,ev,beats,useKey,statusId,name) {
   // Composure they shave is written into the ledger of the action that set them off, inside its 3-pip cap (spec 2.7).
   // `dealt` is what the action has taken off the event's target so far, soaked or not (Creative Mess splashes a share of it).
   const dealt=ev.c&&ev.tgt&&ev.c.lost?(ev.c.lost[ev.tgt.key]||0)+((ev.c.soak&&ev.c.soak[ev.tgt.key])||0):0;
-  b3RunEffects(F,{F,actor:statusId?(ev.src||u):u,src:ev.src||null,tgt:ev.tgt||u,carrier:u,targets:[ev.tgt||u],hit:[],beats,g:ev.g,detonated:{},dealt,hitDmg:ev.dmg,act:ev.c,
+  b3RunEffects(F,{F,actor:statusId?(ev.src||u):u,src:ev.src||null,tgt:ev.tgt||u,carrier:u,targets:[ev.tgt||u],hit:[],beats,g:ev.g,detonated:{},dealt,hitDmg:ev.dmg,act:ev.c,via:statusId||L.pid||null,
     reacted:(ev.c&&ev.c.reacted)||{},ledger:(ev.c&&ev.c.ledger)||{},scale:relay?relay.scale:1,mixHot:ev.hot?1:0},L.effects);
   if(L.consume&&statusId&&!relay&&b3EndStatus(F,u,statusId,'used')) beats.push({t:'statusEnd',tgt:u.key,id:statusId,g:ev.g});
 }
@@ -165,7 +165,7 @@ function b3RunReactions(F,beats) {
     const R=F.reactions.shift(),u=R.u,a=R.src;
     if(!u||!b3Alive(u)||!a||!b3Alive(a)||(R.status&&!R.used&&!(R.holder||u).st[R.status])||(R.act&&u.broken)) continue;
     const g='r'+(F.reactSeq++);
-    beats.push({t:'react',src:u.key,tgt:a.key,id:R.status,name:R.name,g});
+    beats.push({t:'react',src:u.key,tgt:a.key,id:R.status,pid:R.L&&R.L.pid||undefined,name:R.name,g});   // tomanswers1: pid names the Quirk whose listener this is, so a staged answer is found for a Quirk's answer too (engine/b3-spec.js msOnRow)
     const c={F,actor:u,src:a,tgt:a,carrier:u,targets:[a],hit:[],beats,g,detonated:{},reacted:R.root||{},tags:R.tags||['counter'],ledger:{}};
     b3RunEffects(F,c,u.custom&&u.custom.mailbox?b3MailboxEffects(u,R.L.effects):R.L.effects);
     b3SpendCounters(F,c);

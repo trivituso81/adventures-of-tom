@@ -2,9 +2,9 @@
 """radialstory1: the radial battle menu in every regular-game (story) fight, not only in the Battle Lab.
 Checks, on a map-monster fight started the way the game starts it (startBattle) and a scene fight (playScene {battle}), at the Duo unfolded
 sideways (951x648) and the desktop (1440x900), then upright on a phone (430x860):
- S1 wide: cfg.radial is on, the radial menu shows, the storybook list is hidden, the first menu is five pills (Moves, Combo, Items, Guard, Escape)
+ S1 wide: the radial menu shows, the storybook list is hidden, the first menu is five pills (Moves, Combo, Items, Guard, Escape)
  S2 wide: Moves opens the radial Abilities columns (pills, headers, every picture loaded)
- S3 wide: Items opens the radial Items screen from the real Family Bag (the bag is not the Lab's test bag)
+ S3 wide: Items opens the glass Items panel (itemspanel1) from the real Family Bag (the bag is not the Lab's test bag)
  S4 wide: Escape is allowed on a map monster and is greyed in a scene fight (canRun)
  S5 wide: a move used from the radial menu plays and the turn passes on; the fight can be played to its end with no page error
  S6 upright phone: the storybook ribbons and list stay (the radial menu is for wide screens)
@@ -27,7 +27,7 @@ def check(ok, what):
     if not ok: fails.append(what)
 
 STATE = """()=>{ const rad=document.getElementById('b3-rad'),list=document.getElementById('b3-list');
-  return {radial:!!(B3.cfg&&B3.cfg.radial),lab:!!(B3.cfg&&B3.cfg.lab),story:!!(B3.cfg&&B3.cfg.story),menu:B3.menu,on:!!rad&&rad.classList.contains('on'),
+  return {lab:!!(B3.cfg&&B3.cfg.lab),story:!!(B3.cfg&&B3.cfg.story),menu:B3.menu,on:!!rad&&rad.classList.contains('on'),
     list:!!list&&getComputedStyle(list).display!=='none'&&list.classList.contains('show'),
     cmds:[...document.querySelectorAll('#b3-rad .rp.cmd')].map(p=>p.dataset.cmd+(p.classList.contains('off')?':off':'')),
     pills:document.querySelectorAll('#b3-rad .rpw').length,heads:document.querySelectorAll('#b3-rad .hdw').length,
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         if pg.evaluate("()=>!!layout.rotated"): pg.evaluate("()=>toggleLayout()")
         pg.evaluate("()=>{ for(const m of ALL_MEMBERS()) m.hp=Math.round(m.maxHp*.5); bag.push('juice','juice','bandage'); window.__m=findMonster('mudling'); startBattle(window.__m); }")   # hurt, so Items has something to use
         wait_turn(pg); s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-first.png'))
-        check(s['story'] and not s['lab'] and s['radial'], f'{name} S1: a map-monster fight is a story fight (not Lab) and carries cfg.radial {s}')
+        check(s['story'] and not s['lab'], f'{name} S1: a map-monster fight is a story fight (not Lab) {s}')
         check(s['on'] and not s['list'] and [c.split(':')[0] for c in s['cmds']] == ['moves', 'combo', 'items', 'guard', 'run'], f'{name} S1: the first menu is the five radial pills and the storybook list is hidden {s}')
         check('run' in s['cmds'] and 'run:off' not in s['cmds'], f'{name} S4: Escape is allowed on a map monster {s["cmds"]}')
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(600)
@@ -67,8 +67,9 @@ with sync_playwright() as p:
         pg.click('#b3-rad .rp.cmd[data-cmd=items]'); pg.wait_for_timeout(700)
         s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, f'radialstory-{name}-items.png'))
         real_bag = pg.evaluate("()=>!B3.cfg.bag&&b3Bag()===bag&&b3BagIds().includes('juice')")
-        check(s['menu'] == 'items' and s['on'] and s['pills'] >= 1 and s['imgs'] == 0 and not s['list'] and real_bag, f'{name} S3: Items is the radial screen over the real Family Bag {s} real_bag={real_bag}')
-        pg.click('#b3-rad .ctl .bk'); pg.wait_for_timeout(500)
+        pan = pg.evaluate("()=>({on:document.getElementById('b3-itp').classList.contains('on'),rows:document.querySelectorAll('#b3-itp .itw').length})")
+        check(s['menu'] == 'items' and pan['on'] and pan['rows'] >= 1 and not s['list'] and real_bag, f'{name} S3: Items is the glass panel over the real Family Bag {s} {pan} real_bag={real_bag}')
+        pg.click('#b3-itp .itbk'); pg.wait_for_timeout(500)
         # S5: use a move from the radial menu, then play the fight out
         pg.click('#b3-rad .rp.cmd[data-cmd=moves]'); pg.wait_for_timeout(500)
         who0 = pg.evaluate("()=>B3.actor.id")
@@ -101,7 +102,7 @@ with sync_playwright() as p:
     pg, errs = boot(br, 430, 860); fresh(pg)
     pg.evaluate("()=>{ window.__m=findMonster('mudling'); startBattle(window.__m); }")
     wait_turn(pg); s = pg.evaluate(STATE); pg.screenshot(path=os.path.join(OUT, 'radialstory-phone-first.png'))
-    check(s['radial'] and not s['on'], f'phone S6: upright keeps the storybook menu, the radial layer stays off {s}')
+    check(not s['on'] and s['list'], f'phone S6: upright keeps the storybook menu, the radial layer stays off {s}')
     br.close()
 print('FAILS:', fails)
 sys.exit(1 if fails else 0)

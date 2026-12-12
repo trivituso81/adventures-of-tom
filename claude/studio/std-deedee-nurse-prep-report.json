@@ -1,0 +1,640 @@
+{
+ "anchor": {
+  "top": 336,
+  "feet": 1097,
+  "h": 762,
+  "fx": 359.5,
+  "shoe_span": [
+   248,
+   471
+  ]
+ },
+ "fit_scale": 0.7552,
+ "kob": {
+  "file": "Gemini_Generated_Image_10nkhj10nkhj10nk(1).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1113,
+   "h": 650,
+   "fx": 259.0,
+   "shoe_span": [
+    169,
+    349
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -16
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 330,
+  "after": {
+   "top": 448,
+   "feet": 1097,
+   "h": 650,
+   "fx": 259.0,
+   "shoe_span": [
+    169,
+    349
+   ]
+  }
+ },
+ "koa": {
+  "file": "Gemini_Generated_Image_10nkhj10nkhj10nk.jpeg",
+  "before": {
+   "top": 505,
+   "feet": 1151,
+   "h": 647,
+   "fx": 366.0,
+   "shoe_span": [
+    203,
+    529
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -54
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 1159,
+  "after": {
+   "top": 451,
+   "feet": 1097,
+   "h": 647,
+   "fx": 366.0,
+   "shoe_span": [
+    203,
+    529
+   ]
+  }
+ },
+ "hit": {
+  "file": "Gemini_Generated_Image_g3y3g5g3y3g5g3y3(1).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1225,
+   "h": 762,
+   "fx": 349.5,
+   "shoe_span": [
+    248,
+    451
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -128
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 349.5,
+   "shoe_span": [
+    248,
+    451
+   ]
+  }
+ },
+ "ddg": {
+  "file": "Gemini_Generated_Image_g3y3g5g3y3g5g3y3(2).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1224,
+   "h": 761,
+   "fx": 355.0,
+   "shoe_span": [
+    249,
+    461
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -127
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 605,
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 355.0,
+   "shoe_span": [
+    249,
+    461
+   ]
+  }
+ },
+ "grd": {
+  "file": "Gemini_Generated_Image_g3y3g5g3y3g5g3y3.jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1225,
+   "h": 762,
+   "fx": 356.5,
+   "shoe_span": [
+    192,
+    521
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -128
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 356.5,
+   "shoe_span": [
+    192,
+    521
+   ]
+  }
+ },
+ "vic": {
+  "file": "Gemini_Generated_Image_jfo449jfo449jfo4.jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1225,
+   "h": 762,
+   "fx": 349.5,
+   "shoe_span": [
+    248,
+    451
+   ]
+  },
+  "mode": "row+x",
+  "need": {
+   "dx": 10,
+   "dy": -128
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 359.5,
+   "shoe_span": [
+    258,
+    461
+   ]
+  }
+ },
+ "cst": {
+  "file": "Gemini_Generated_Image_ki8j07ki8j07ki8j(1).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1224,
+   "h": 761,
+   "fx": 350.0,
+   "shoe_span": [
+    249,
+    451
+   ]
+  },
+  "mode": "row+x",
+  "need": {
+   "dx": 10,
+   "dy": -127
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0,
+   "shoe_span": [
+    259,
+    461
+   ]
+  }
+ },
+ "trd": {
+  "file": "Gemini_Generated_Image_ki8j07ki8j07ki8j(2).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1225,
+   "h": 762,
+   "fx": 350.0,
+   "shoe_span": [
+    249,
+    451
+   ]
+  },
+  "mode": "row+x",
+  "need": {
+   "dx": 10,
+   "dy": -128
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 360.0,
+   "shoe_span": [
+    259,
+    461
+   ]
+  }
+ },
+ "giv": {
+  "file": "Gemini_Generated_Image_ki8j07ki8j07ki8j.jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1224,
+   "h": 761,
+   "fx": 350.0,
+   "shoe_span": [
+    249,
+    451
+   ]
+  },
+  "mode": "row+x",
+  "need": {
+   "dx": 10,
+   "dy": -127
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0,
+   "shoe_span": [
+    259,
+    461
+   ]
+  }
+ },
+ "runa": {
+  "file": "Gemini_Generated_Image_ml41jaml41jaml41(1).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1215,
+   "h": 752,
+   "fx": 272.5,
+   "shoe_span": [
+    223,
+    322
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -118
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 346,
+   "feet": 1097,
+   "h": 752,
+   "fx": 272.5,
+   "shoe_span": [
+    223,
+    322
+   ]
+  }
+ },
+ "runb": {
+  "file": "Gemini_Generated_Image_ml41jaml41jaml41(2).jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1204,
+   "h": 741,
+   "fx": 253.0,
+   "shoe_span": [
+    200,
+    306
+   ]
+  },
+  "mode": "row",
+  "need": {
+   "dx": 0,
+   "dy": -107
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 431,
+  "after": {
+   "top": 357,
+   "feet": 1097,
+   "h": 741,
+   "fx": 253.0,
+   "shoe_span": [
+    200,
+    306
+   ]
+  }
+ },
+ "lvl": {
+  "file": "Gemini_Generated_Image_ml41jaml41jaml41.jpeg",
+  "before": {
+   "top": 464,
+   "feet": 1225,
+   "h": 762,
+   "fx": 349.5,
+   "shoe_span": [
+    248,
+    451
+   ]
+  },
+  "mode": "row+x",
+  "need": {
+   "dx": 10,
+   "dy": -128
+  },
+  "corners": [
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ],
+   [
+    128,
+    128,
+    128
+   ]
+  ],
+  "enclosed_snapped_px": 0,
+  "after": {
+   "top": 336,
+   "feet": 1097,
+   "h": 762,
+   "fx": 359.5,
+   "shoe_span": [
+    258,
+    461
+   ]
+  }
+ },
+ "over_6px_not_shifted": [],
+ "forced": [
+  "cst",
+  "ddg",
+  "giv",
+  "grd",
+  "hit",
+  "koa",
+  "kob",
+  "lvl",
+  "runa",
+  "runb",
+  "trd",
+  "vic"
+ ]
+}

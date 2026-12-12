@@ -55,9 +55,9 @@ try:
     p = subprocess.run(gen + ['--cap-secs', '1'], capture_output=True, text=True, env=env)
     check('S7 over the cap of seconds: nothing is sent', p.returncode == 2 and not H.seen)
     p = subprocess.run(gen + ['--no-push'], capture_output=True, text=True, env=env)
-    check('S8 a run makes both files, asks for the registry\'s length and influence, and commits', p.returncode == 0 and len(H.seen) == 2
+    check('S8 a run makes both files, asks for the registry\'s length and influence, and commits', p.returncode == 0 and len(H.seen) == len(reg)
           and all(x[0].startswith('/v1/sound-generation') and x[1] == 'k-test' and x[2]['model_id'] == 'eleven_text_to_sound_v2' for x in H.seen)
-          and {x[2]['duration_seconds'] for x in H.seen} == {reg['whoopeeFart']['secs'], reg['raspberry']['secs']}, p.stdout[-200:])
+          and {x[2]['duration_seconds'] for x in H.seen} == {v['secs'] for v in reg.values()}, p.stdout[-200:])
     man = json.load(open(os.path.join(tmp, 'sfx', 'manifest.json')))
     check('S9 the manifest holds each rev and the files exist', all(man['sounds'][k]['rev'] == reg[k]['v'] and os.path.getsize(os.path.join(tmp, 'sfx', k + '.mp3')) > 0 for k in reg))
     check('S10 CHANGES.md got the entry for build sfx-7', open(os.path.join(tmp, 'docs', 'CHANGES.md')).read().startswith('## sfx-7 '))

@@ -35,7 +35,7 @@ function b3RepickRender(seats) {
   seats=seats||F.party.length;
   const W=B3_FORECAST,L=b3RepickList(F),full=B3R.pick.length===seats;
   box.className='pn on';
-  box.innerHTML=blFR('f-panel')+'<h3>'+W.repickTitle+'</h3><p class="rps">'+bxW(W.repickSub,{n:F.repick.phase})+'<br>'+W.repickNew+'</p><div class="rpg">'+L.map(r=>{
+  box.innerHTML=blFR('f-panel')+'<h3>'+W.repickTitle+'</h3><p class="rps">'+bxW(W.repickSub,{n:F.repick.phase})+'<br>'+bxW(W.repickNew,{pep:b3StartPep(F.cfg)})+'</p><div class="rpg">'+L.map(r=>{
     const on=B3R.pick.includes(r.id),tag=r.fresh?W.repickFresh:r.here?W.repickIn:W.repickBench;
     const hpt=r.ko?W.knockedOut:r.fresh?W.fullHp2:r.hp+'/'+r.maxHp+' HP',im=btPortrait(r.id);
     return '<button type="button" class="rpt rp-m'+(on?' on':'')+(!on&&full?' dim':'')+(r.ko?' ko':'')+'" data-id="'+btEsc(r.id)+'" aria-pressed="'+on+'"><span class="f">'+(im?'<img alt="" src="'+im+'">':'')+'</span><b>'+btEsc(r.name)+'</b>'

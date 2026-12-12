@@ -1,0 +1,143 @@
+{
+ "move": "asw",
+ "file_map": {
+  "asw-A": "Gemini_Generated_Image_dimdeodimdeodimd.jpeg",
+  "asw-Aopen": "Gemini_Generated_Image_beu1l7beu1l7beu1.jpeg",
+  "asw-B": "Gemini_Generated_Image_dimdeodimdeodimd(1).jpeg",
+  "asw-B2": "Gemini_Generated_Image_dimdeodimdeodimd(2).jpeg",
+  "asw-prop-swipe": "Gemini_Generated_Image_beu1l7beu1l7beu1(1).jpeg"
+ },
+ "flags": [
+  "asw-A: post-scale shift dx 13, dy -110 (over 6 px)",
+  "asw-B: post-scale shift dx 13, dy -110 (over 6 px)",
+  "asw-B2: post-scale shift dx 13, dy -110 (over 6 px)"
+ ],
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "top": 337,
+  "feet": 1097,
+  "h": 761,
+  "fx": 360.0
+ },
+ "raw_offsets_before_scale": {
+  "asw-A": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "asw-B": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  },
+  "asw-B2": {
+   "top": 201,
+   "feet": 1207,
+   "h": 1007,
+   "fx": 346.5,
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "scale": 0.755,
+ "asw-A": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1207,
+   "h": 761,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "aligned": "feet row and feet x-centre"
+ },
+ "asw-B": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1207,
+   "h": 761,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "aligned": "feet row only (first frame dx)"
+ },
+ "asw-B2": {
+  "after_scale_before_shift": {
+   "top": 447,
+   "feet": 1207,
+   "h": 761,
+   "fx": 347.0
+  },
+  "shift_after_scale": {
+   "dx": 13,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "aligned": "feet row only (first frame dx)"
+ },
+ "asw-Aopen": {
+  "source": "Gemini_Generated_Image_beu1l7beu1l7beu1.jpeg",
+  "registration": {
+   "extra_dx": 0,
+   "extra_dy": 0,
+   "upper_face_mean_abs_diff": 2.289
+  },
+  "face_box": [
+   250,
+   507,
+   435,
+   602
+  ],
+  "mouth_mask": {
+   "px": 8609,
+   "bbox": [
+    262,
+    516,
+    410,
+    593
+   ]
+  },
+  "outside_mask_identical_to_closed": true,
+  "outside_px": 912991,
+  "open_vs_closed_change_over_18_outside_face_box_px": 2451,
+  "residual_vs_open_inside_mask_over_25_px": 2
+ },
+ "asw-prop-swipe": {
+  "source": "Gemini_Generated_Image_beu1l7beu1l7beu1(1).jpeg",
+  "bbox": [
+   229,
+   190,
+   485,
+   1102
+  ],
+  "resized_and_snapped_only": true
+ }
+}

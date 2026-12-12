@@ -1,0 +1,253 @@
+{
+ "bar": 7,
+ "saw": "A banner reads Triple-Threat Encore Finale, the curtains open on a spotlit girl who leaps and lunges at a fish monster that flashes the number 41, then she holds a bouquet of roses while the curtains close and the family is back in its line.",
+ "lines": [
+  {
+   "id": "L1",
+   "name": "Reads at a glance",
+   "asks": "With the sound off, can a stranger say in one sentence what happened, and is that the idea on the beat sheet?",
+   "rules": [
+    "E19",
+    "E62",
+    "E67"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-7.jpg",
+   "second": 4.41,
+   "why": "At 4.41 s Grace is in a lunge with both hands empty, and the only sign of a hit is a swirl and the number 41 on the monster's eye. The banner, the curtains and the roses read clearly, so a stranger gets the setup but not what struck the blow; no beat sheet exists, so the match to it cannot be judged.",
+   "fix": "Put a visible object in Grace's near hand from about 3.8 s until the hit at 4.4 s, so the cause of the 41 is on screen."
+  },
+  {
+   "id": "L2",
+   "name": "The joke or the epic beat lands",
+   "asks": "Is there one clear setup and one payoff, does the payoff land on a word or a hit, and does the screen give it room after?",
+   "rules": [
+    "E18",
+    "E52"
+   ],
+   "score": 3,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 5.00,
+   "why": "At 5.00 s the monster's mouth is open and the 41 sits on its eye, but the reaction is gone by 6.00 s and Grace is still mid-lunge with nothing near the monster. The payoff is a small flash, not a hit the screen stays with.",
+   "fix": "Make the hit the payoff: hold Grace's landing for half a second, push the camera toward the monster and knock it back across the screen with a shake at 4.4 s."
+  },
+  {
+   "id": "L3",
+   "name": "Timing",
+   "asks": "Does every beat start on its second, does a thing move only when the body drives it, and does the move fill its length?",
+   "rules": [
+    "E06",
+    "E24",
+    "E33",
+    "E34",
+    "E41",
+    "E44",
+    "E63",
+    "E64"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 7.50,
+   "why": "At 7.00 s Grace holds no roses and none are in the air, and by 7.50 s roses are falling in from the top edge while a bouquet is already in her hands. The move fills its 10.02 s, but the roses start moving without her hand driving them.",
+   "fix": "Start the roses from Grace's hand at 6.8 s, with her arm making the throw, instead of letting them fall in from the top edge."
+  },
+  {
+   "id": "L4",
+   "name": "The line and the mouth",
+   "asks": "Is the line said in the pose that fits it, from the first beat, with the mouth moving from the first word to the last and ending closed?",
+   "rules": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E43",
+    "E56",
+    "E61"
+   ],
+   "score": 0,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 3.76,
+   "why": "No spoken line appears as text in any frame, and at this size Grace's mouth cannot be seen moving across the 10 seconds, so the line cannot be judged from the pictures. Sound is not in the frames.",
+   "fix": "Add a sharp still of the spoken moment with the mouth open, named by its second, so the mouth and the pose can be judged."
+  },
+  {
+   "id": "L5",
+   "name": "The face",
+   "asks": "Does the face act at every pose, and does it read at 951 x 648?",
+   "rules": [
+    "E20",
+    "E32",
+    "E54",
+    "E55",
+    "E65"
+   ],
+   "score": 5,
+   "frame": "951x648-big-sharp-6.jpg",
+   "second": 4.37,
+   "why": "At 4.37 s, during the strike, Grace's face is a closed-eye smile that matches her standing face at 0.00 s, with no effort or aim in it. The face is about 20 pixels tall and reads only as happy.",
+   "fix": "Give the strike face a clear effort, with eyes open on the monster and a set mouth, drawn large enough to read at this size."
+  },
+  {
+   "id": "L6",
+   "name": "The body",
+   "asks": "Does each pose read as its action at once, with natural limbs, and is it the same Tom (or the same family member) in every frame?",
+   "rules": [
+    "E21",
+    "E22",
+    "E42",
+    "E53",
+    "E60"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-4.jpg",
+   "second": 3.76,
+   "why": "The leap at 3.76 s is a clean split with both arms out, and the same ponytail and purple leotard appear in every frame. The standing hold at 6.80 s has one leg crossed in front, which reads as a stance rather than an action.",
+   "fix": "Give the 6.80 to 8.30 s hold a clear pose, a bent knee and arms set wide, that matches the silhouette of the lunge."
+  },
+  {
+   "id": "L7",
+   "name": "Size of what the game draws",
+   "asks": "Is every prop and set piece big enough to read at 951 x 648, and comically big where size is the joke?",
+   "rules": [
+    "E04",
+    "E66"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-7.jpg",
+   "second": 4.41,
+   "why": "The swirl on the monster's eye and the number 41 read at 951 x 648, and the curtains are big and clear. The roses are small, held in one hand, and no prop is drawn large enough to be the joke.",
+   "fix": "Make the finale bouquet at least twice as large and hold it in both hands."
+  },
+  {
+   "id": "L8",
+   "name": "Placement and contact",
+   "asks": "Do hands touch what they act on, does each thing stand where it makes sense, and does it travel to what it hits?",
+   "rules": [
+    "E03",
+    "E05",
+    "E07",
+    "E10",
+    "E49",
+    "E51",
+    "E59",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79"
+   ],
+   "score": 3,
+   "frame": "951x648-big-sharp-6.jpg",
+   "second": 4.37,
+   "why": "At 4.37 s Grace is in a lunge more than 400 pixels from the monster with nothing in her hands, and the impact ring appears on the monster's eye without anything travelling to it. The roses reach her hands only at about 7.5 s, after falling in from the top edge.",
+   "fix": "Draw a visible object that leaves Grace's near hand at about 4.0 s and reaches the monster's eye at 4.4 s."
+  },
+  {
+   "id": "L9",
+   "name": "In front and behind",
+   "asks": "Is each thing drawn on the right side of the body, covering the hand that holds or pushes it?",
+   "rules": [
+    "E01",
+    "E02",
+    "E39"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 7.50,
+   "why": "At 7.50 s a rose sits over Grace's head and cheek, so the flower hides her face. The curtain correctly covers Deedee behind it.",
+   "fix": "Hold the bouquet below head height, or draw the roses that pass her head behind her."
+  },
+  {
+   "id": "L10",
+   "name": "Stays in view",
+   "asks": "Is every thing on screen long enough to read, whole, never cut by the screen edge or hidden behind a panel, at 951 x 648?",
+   "rules": [
+    "E08",
+    "E11",
+    "E27",
+    "E28",
+    "E29",
+    "E40",
+    "E48"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-6.jpg",
+   "second": 8.50,
+   "why": "At 8.50 s the top rose is cut off by the upper edge of the stage. The facts flag the spotlight behind the party panel for 0.68 s; in the frames the spotlight is not hidden, but the bottom panel is faded at 0.50 s.",
+   "fix": "Start the roses lower, at about 6.8 s, so none reaches the top edge of the stage."
+  },
+  {
+   "id": "L11",
+   "name": "Painted, finished look",
+   "asks": "Is everything painted art in one look, with no shape or pixel text drawn in code, no placeholder, no stray shadow, halo or box?",
+   "rules": [
+    "E09",
+    "E12",
+    "E13",
+    "E35",
+    "E38",
+    "E45",
+    "E50"
+   ],
+   "score": 6,
+   "frame": "951x648-big-sharp-2.jpg",
+   "second": 0.59,
+   "why": "The curtains, backdrop, monster and family are painted in one look at 0.59 s. The spotlight is a flat yellow cone and the banner is a flat navy band with drawn lettering, so those two read as code, not paint.",
+   "fix": "Paint the spotlight cone with a soft painted falloff so it sits in the same art as the stage."
+  },
+  {
+   "id": "L12",
+   "name": "Motion and joins",
+   "asks": "Does it start and end on the standing idle with no jump, do the parts join cleanly, and does the run look like a run?",
+   "rules": [
+    "E23",
+    "E30",
+    "E37",
+    "E47",
+    "E57",
+    "E58"
+   ],
+   "score": 5,
+   "frame": "951x648-big-strip-5.jpg",
+   "second": 7.00,
+   "why": "At 7.00 s Grace holds no roses and none are in the air, and by 7.50 s a bouquet is in her hands with no grab shown. She starts at 0.05 s and ends at 10.00 s on the same standing spot, so the outer joins are clean.",
+   "fix": "Show her hand reaching for the bouquet between 7.0 and 7.5 s, or start the roses in her hands at 7.0 s."
+  },
+  {
+   "id": "L13",
+   "name": "Impact and feel",
+   "asks": "Does the hit have weight (a camera push, a stop, a shake, a painted burst), and are the number and words clean and on time?",
+   "rules": [
+    "E31",
+    "E36"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-4.jpg",
+   "second": 5.00,
+   "why": "At 5.00 s the 41 is clean and the monster's mouth opens, but no camera push, stop or shake shows in the frames before or after the hit. The weight is carried by the number alone.",
+   "fix": "Hold the contact frame for two or three frames, add a short camera push and a shake, then ease the view back by 4.8 s."
+  },
+  {
+   "id": "L14",
+   "name": "Capstone: epic and full screen",
+   "asks": "Capstones only. Banner, then the fight's panels gone, a big beat that really happens on screen, music, and a clean return?",
+   "rules": [
+    "E25",
+    "E26",
+    "E46"
+   ],
+   "score": 4,
+   "frame": "951x648-big-strip-6.jpg",
+   "second": 9.00,
+   "why": "The banner runs about 1.5 s and the fight panels fade for the whole move, which is the takeover. The big beat is a small number on an eye, and at 9.00 s Deedee shows ghosted through the fading curtain, so the return is not clean. Music cannot be judged from frames.",
+   "fix": "Make the 4.4 s hit the full-screen beat: dim the stage, push the camera, knock the monster across the screen, then close the curtains by 9.5 s with nothing showing through them."
+  }
+ ]
+}

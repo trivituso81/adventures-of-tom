@@ -32,7 +32,7 @@ def run(br,land,near,tag):
       const bench=ALL_MEMBERS().find(m=>!['tom','grace','rose'].includes(m.id)&&b3MemberLoadout(m,true));
       for(const m of [memberById('grace'),bench].filter(Boolean)) { const L=b3MemberLoadout(m,true);
         for(const v in L.vp) L.vp[v]=0;
-        if(near) { L.vp[L.main]=B3_RULES.rankVp[1]-1; const V=B3_VIBES[L.main]; out[m.id]={name:m.name,skill:B3_SKILLS[V.skills[1]]?B3_SKILLS[V.skills[1]].name:null}; } }
+        if(near) { L.vp[L.main]=B3_RULES.rankVp[1]-1; const V=B3_VIBES[L.main]; const id2=V.skills.slice(0,4).find((id,i)=>b3SkillRank(B3_SKILLS[id],B3_RULES.skillSlots[i])===2); out[m.id]={name:m.name,skill:B3_SKILLS[id2]?B3_SKILLS[id2].name:null}; } }
       out.bench=bench?bench.id:null;
       playScene([{battle:'mudling'}]); return out; }""",[land,near])
     pg.wait_for_function("()=>battle.v3&&B3.active&&B3.F",timeout=30000); pg.wait_for_timeout(2500)

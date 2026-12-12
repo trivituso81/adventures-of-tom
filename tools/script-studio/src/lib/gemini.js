@@ -5,7 +5,7 @@ export function getActiveModelId(preset, custom) {
   return preset;
 }
 
-export async function callGeminiJSON({ apiKey, modelId, prompt, schema, temperature = 0.7 }) {
+export async function callGeminiJSON({ apiKey, modelId, prompt, schema, temperature = 0.7, onUsage }) {
   if (!apiKey || !apiKey.trim()) {
     throw new Error('Missing Gemini API Key. Click API Settings in the top right to add your key.');
   }
@@ -41,6 +41,7 @@ export async function callGeminiJSON({ apiKey, modelId, prompt, schema, temperat
     throw new Error(`Gemini API Error (${modelId}): ${apiMsg}`);
   }
 
+  if (onUsage && data?.usageMetadata) onUsage({ input: data.usageMetadata.promptTokenCount || 0, output: data.usageMetadata.candidatesTokenCount || 0, cacheWrite: 0, cacheRead: data.usageMetadata.cachedContentTokenCount || 0 });
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawText) {
     const reason = data?.candidates?.[0]?.finishReason || 'Empty response';
@@ -59,7 +60,7 @@ export async function callGeminiJSON({ apiKey, modelId, prompt, schema, temperat
   }
 }
 
-export async function callGeminiText({ apiKey, modelId, prompt, temperature }) {
+export async function callGeminiText({ apiKey, modelId, prompt, temperature, onUsage }) {
   if (!apiKey || !apiKey.trim()) {
     throw new Error('Missing Gemini API Key. Click API Settings in the top right to add your key.');
   }
@@ -81,6 +82,7 @@ export async function callGeminiText({ apiKey, modelId, prompt, temperature }) {
   if (!res.ok) {
     throw new Error(`Gemini API Error (${modelId}): ${data?.error?.message || `HTTP ${res.status} ${res.statusText}`}`);
   }
+  if (onUsage && data?.usageMetadata) onUsage({ input: data.usageMetadata.promptTokenCount || 0, output: data.usageMetadata.candidatesTokenCount || 0, cacheWrite: 0, cacheRead: data.usageMetadata.cachedContentTokenCount || 0 });
   const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
   if (!text) {
     throw new Error(`Gemini returned no text (finishReason: ${data?.candidates?.[0]?.finishReason || 'Empty response'}).`);
@@ -91,6 +93,9 @@ export async function callGeminiText({ apiKey, modelId, prompt, temperature }) {
 // Migrate legacy model presets and ensure Writer defaults to Gemini 4 Neon (saving Carbon strictly for macro audits).
 export function migrateModelSettings(settings) {
   const s = { ...(settings || {}) };
+  // stage4pipe1: a save with no Planner model was made when Gemini 4 Carbon was the default; it keeps it (only a brand-new
+  // project starts on the Claude defaults).
+  if (!s.auditModelPreset) s.auditModelPreset = 'gemini-4-carbon';
   if (s.genModelPreset === 'gemini-2.5-pro') s.genModelPreset = 'gemini-4-neon';
   if (!s.genNeonLeanMigrated) {
     if (!s.genModelPreset || s.genModelPreset === 'gemini-4-carbon') {
@@ -99,5 +104,10 @@ export function migrateModelSettings(settings) {
     s.genNeonLeanMigrated = true;
   }
   if (s.auditModelPreset === 'gemini-2.5-pro') s.auditModelPreset = 'gemini-4-carbon';
+  // An older save has no Auto-Polish model: its Critic uses the model it already uses for planning (so it needs no new key).
+  if (!s.polishModelPreset) {
+    s.polishModelPreset = s.auditModelPreset;
+    if (s.auditModelPreset === 'custom') s.polishCustomModel = s.auditCustomModel || '';
+  }
   return s;
 }

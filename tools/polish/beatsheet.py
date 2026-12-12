@@ -27,10 +27,35 @@ The fields (all required unless marked):
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BEATS = os.path.join(ROOT, 'claude', 'studio', 'beats')
 LENGTH = {'basic': 4.0, 's1': 5.0, 's2': 5.0, 's3': 7.0, 's4': 7.0, 'cap': 10.0}   # claude/animation-studio.md section 4 (battle spec v12.1 section 2.8); a Capstone's 1.5 s banner comes before its 10 s
+# animpace1 (Tom's override of 2026-12-11 21:45; claude/animation-studio.md section 4): the motion minimums inside the length. PACING[slot] = (least share of the move that is character animation,
+# least seconds of it, least effect layers at the payoff). A static talking hold is TALK_HOLD seconds at most. tools/movebench/pacing_test.py measures the same on the wired move.
+PACING = {'basic': (.60, 0, 2), 's1': (.65, 0, 3), 's2': (.65, 0, 3), 's3': (.65, 0, 4), 's4': (.65, 0, 4), 'cap': (.65, 6.5, 6)}
+TALK_HOLD = 0.30
+def check_pacing(B, L, E, W):
+    """The sheet's own numbers against the minimums: seconds of beats whose body is a clip or game-moved, a held beat under the line, the polish at the payoff. A sheet Tom approved before the rule
+    (status approved, no `pacing`), and the sheet of a move that is already wired (it is in tools/movebench/pacing_baseline.json, where the pacing test holds the wired move itself), get warnings;
+    the sheet of a move not built yet gets errors."""
+    try: wired = ('move:' + str(B.get('move'))) in json.load(open(os.path.join(ROOT, 'tools', 'movebench', 'pacing_baseline.json'), encoding='utf-8'))['moves']
+    except (OSError, ValueError, KeyError): wired = False
+    slot = B['slot']; share, secs, layers = PACING[slot]; out = W if ((B.get('status') == 'approved' or wired) and not B.get('pacing')) else E
+    bs = [b for b in B['beats'] if num(b.get('at')) and num(b.get('to'))]
+    act = sum(b['to'] - b['at'] for b in bs if b.get('body') in ('clip', 'game'))
+    if act + 1e-6 < share * L: out.append('pacing: %.2f s of %.1f s is character animation (%d%%); a %s needs %d%% (rule E82): turn a held beat into a bridge, or shorten it' % (act, L, round(100 * act / L), SLOT[slot], share * 100))
+    if secs and act + 1e-6 < secs: out.append('pacing: %.2f s of character animation; a Capstone needs %.1f s (rule E82)' % (act, secs))
+    Ln = B.get('line') or {}
+    if num(Ln.get('at')) and num(Ln.get('seconds')):
+        a, z = Ln['at'], Ln['at'] + Ln['seconds']
+        for b in bs:
+            ov = min(z, b['to']) - max(a, b['at'])
+            if b.get('body') == 'hold' and ov > TALK_HOLD + .011: out.append('pacing: beat %s is a held picture for %.2f s of the spoken line; a static talking hold is %.2f s at most, the line is said over a bridge or a moving part (rule E83)' % (b.get('n'), ov, TALK_HOLD))
+    J = B.get('beat') or {}
+    if num(J.get('payoff_at')):
+        n = sum(1 for p in B.get('polish') or [] if num(p.get('at')) and abs(p['at'] - J['payoff_at']) <= .15 + .011) + sum(1 for T in B.get('things') or [] if T.get('made') == 'paint' and num(T.get('from')) and abs(T['from'] - J['payoff_at']) <= .15 + .011)
+        if n < layers: out.append('pacing: %d effect layer%s at the payoff (%.2f s); a %s needs %d, all painted (rule E85): add painted layers or an fx preset there' % (n, '' if n == 1 else 's', J['payoff_at'], SLOT[slot], layers))
 SLOT = {'victory': 'Victory', 'basic': 'Basic', 's1': 'Skill 1', 's2': 'Skill 2', 's3': 'Skill 3', 's4': 'Skill 4', 'cap': 'Capstone'}
 LATER_MAX = 2.0   # seconds; a counter or redirect plays inside the monster's turn, so it stays short (my call, polishloop2r)
 LATER_MAX_LINE = 3.5   # with a spoken line (Tom 12-05 14:36 gave Baggage Blockade's counter one; 8 syllables at 0.3 s plus the hit; my call, polishloop2s)
-KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music')
+KIT = ('punch', 'impact', 'beat', 'slow', 'shake', 'takeover', 'paint', 'flash', 'dim', 'music', 'fx')   # animpace1: fx is a painted effects preset (engine/b3-fxkit.js: T1-tap, T2-strike, T3-slam, T4-burst, T5-limit)
 DASH = chr(0x2014)
 def path_of(x): return x if os.path.exists(x) else os.path.join(BEATS, x.replace('move:', '') + '.json')
 def num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -140,6 +165,7 @@ def check(B):
     # the things the game draws, and the polish
     check_things(B['things'], L, B, 'things', E)
     check_polish(B['polish'], L, 'polish', E)
+    check_pacing(B, L, E, W)   # animpace1: Tom's motion minimums (60% or 65% character animation, a talking hold of 0.30 s at most, the payoff's layers)
     dos = [p.get('do') for p in B['polish']]
     if slot == 'cap':
         if 'takeover' not in dos: E.append('polish: a Capstone has a takeover (the fight\'s panels gone, the field alone on the dark screen; rule E25)')

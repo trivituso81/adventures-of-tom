@@ -30,6 +30,7 @@ function b3Who(F,c,to) {
   if(to==='lowestAlly') return b3Live(F,c.actor.side).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   // The family member with the least Pep (the first in line on a tie): a Pep Bone from Sandbox Clue Digger.
   if(to==='lowestPepAlly') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1);
+  if(to==='lowestPepOther') { const L=b3Live(F,c.actor.side).filter(o=>o.pep!=null),O=L.filter(o=>o!==c.actor); return (O.length?O:L).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1); }   // bbu3 (Tom 12-10 22:49): the living family member with the least Pep, never the mover unless she is the only one left
   // One monster picked by the fight's own dice (a Squeaky Toy).
   if(to==='randomFoe') { const L=b3Live(F,b3Other(c.actor.side)); return L.length?[L[Math.floor(b3Rand(F)*L.length)]]:[]; }
   // The next unit of the actor's own side due on the turn bar, not counting the actor.
@@ -48,6 +49,7 @@ function b3Who(F,c,to) {
   if(to==='linked') return b3Live(F,b3Other(c.actor.side)).filter(o=>o!==c.tgt&&o.st.copper_link);
   // Stage 19. lowestPepAlly: the family member (the actor included) with the least Pep, the first in line on a tie (Wine O'Clock).  lowestHpAlly: the lowest share of HP.
   if(to==='lowestPepAlly') return b3Live(F,c.actor.side).filter(o=>o.pep!=null).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1);
+  if(to==='lowestPepOther') { const L=b3Live(F,c.actor.side).filter(o=>o.pep!=null),O=L.filter(o=>o!==c.actor); return (O.length?O:L).sort((x,y)=>x.pep-y.pep||x.slot-y.slot).slice(0,1); }   // bbu3 (Tom 12-10 22:49): the living family member with the least Pep, never the mover unless she is the only one left
   if(to==='lowestHpAlly') return b3Live(F,c.actor.side).sort((x,y)=>x.hp/x.maxHp-y.hp/y.maxHp||x.slot-y.slot).slice(0,1);
   // Stage 19. bossTargets: only the Bosses among the monsters this act reached (Mega Whoopee-Cushion Trap).
   if(to==='bossTargets') return (c.didDamage?c.hit:c.targets).filter(t=>b3Alive(t)&&t.D&&t.D.role==='boss');
@@ -448,7 +450,7 @@ const B3_OPS={
       const own=e.of==='standard'?b3Stat(c.actor,'atk')*B3_RULES.power.standard*100/(100+b3Stat(t,'def')):base;
       const pv=b3Peeves(t).includes(e.flavor),rs=t.resists.includes(e.flavor);
       const dmg=Math.max(1,Math.round(own*e.share*b3Sc(c,F)*(pv?B3_RULES.peeve:1)*(rs?B3_RULES.resist:1)*b3TakenMult(t)));
-      b3Hurt(F,c,t,dmg,{src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true});
+      b3Hurt(F,c,t,dmg,Object.assign({src:c.actor.key,flavor:e.flavor,peeve:pv,resist:rs,splash:true},c.via?{via:c.via}:null));   // tomanswers1: via names the status or Quirk whose listener set the splash off (a staged splash, engine/b3-spec.js msOnRow)
       if(pv&&c.actor.side==='party') b3Pips(c,t,0,true); }
   }
 };

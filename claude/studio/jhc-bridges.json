@@ -1,0 +1,334 @@
+{
+ "move": "jazz_hands_cartwheel",
+ "move_code": "jhc",
+ "name": "Jazz-Hands Cartwheel",
+ "who": "grace",
+ "vibe": "stage_performer",
+ "slot": "basic",
+ "length_s": 4.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Revised-B2 re-run: 2a and 2b made once each on Tom's Go (12-11 10:59), seed 1, $0.1472 list, second try of each. 1a, 1b, 3 PASS and untouched. Raw only: no matte, no bake, no wiring. Waits on Tom's QA (t-jhcb2-qa).",
+ "blockers": [],
+ "warnings": [
+  "Bridge 1 is a real cartwheel: the model must plant both hands and swing the legs up into the V while staying side-on. If it rotates the wrong way, turns her to face the camera, drops a hand off the floor or adds a limb, stop and report, no second seed on my own.",
+  "Bridge 2 must turn her from side-on and upside down to facing the camera, landing on both feet. Same stop rule.",
+  "Matte rule (Tom 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure. jhc-B's feet reach row 217 from the top and its width runs x 113 to 618.",
+  "Line overlap: none. The line runs 1.0 to 2.6 s inside the jhc-C hold (0.9 to 2.9 s); the engine swaps jhc-C / jhc-Copen and ends closed.",
+  "No prop video: the game draws the hit burst and Airborne."
+ ],
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; windows are 0.5, 0.4 and 0.4 s, so each clip is sped to its window in the game (parts[].speed, free). Fastest is about 2.3x, under 4x."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.2208,
+  "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 3 requests, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2208 total, list price before account discounts",
+  "worst_case_usd": 0.3888,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, $0.1296)",
+  "log_each_with": "python3 tools/polish/spend.py add jazz_hands_cartwheel <usd> \"bridge jhcN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "hands": "Hands are named by position, never left or right: both hands act together in this move, so no prompt names one hand.",
+ "line": {
+  "text": "Ta-Ta, are you WATCHING?",
+  "voice": "ElevenLabs Ivy",
+  "from_s": 1.0,
+  "length_s": 1.6,
+  "frames": [
+   "jhc-C",
+   "jhc-Copen"
+  ],
+  "note": "new entry in data/lines.js with its say step when wired; pending Tom's approval of the wording; the engine alternates jhc-C / jhc-Copen while it plays and ends closed"
+ },
+ "props": [],
+ "keyframes": {
+  "B": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
+  "C": "art/raw/keyframes/grace-stage-performer/jhc-C.png",
+  "Copen": "art/raw/keyframes/grace-stage-performer/jhc-Copen.png",
+  "standing": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+  "A": "art/raw/keyframes/grace-stage-performer/jhc-A.png",
+  "B2": "art/raw/keyframes/grace-stage-performer/jhc-B2.png (revised 12-11 10:57)"
+ },
+ "timeline": [
+  {
+   "s": [
+    0.0,
+    0.5
+   ],
+   "part": "bridge jhc1 standing to jhc-B (travel to the monster)"
+  },
+  {
+   "s": [
+    0.5,
+    0.5
+   ],
+   "part": "HIT: her feet pass over the monster head; game draws the painted hit burst and the Airborne status"
+  },
+  {
+   "s": [
+    0.5,
+    0.9
+   ],
+   "part": "bridge jhc2 jhc-B to jhc-C (the landing)"
+  },
+  {
+   "s": [
+    0.9,
+    2.9
+   ],
+   "part": "hold jhc-C; line 1.0 to 2.6 s with jhc-C / jhc-Copen swapped by the engine, ending closed"
+  },
+  {
+   "s": [
+    2.9,
+    3.3
+   ],
+   "part": "bridge jhc3 jhc-C to standing"
+  },
+  {
+   "s": [
+    3.3,
+    3.7
+   ],
+   "part": "existing run video takes her home"
+  },
+  {
+   "s": [
+    3.7,
+    4.0
+   ],
+   "part": "standing at home (gpf-idle), free"
+  }
+ ],
+ "bridges": [
+  {
+   "name": "jhc1-stand-B",
+   "window_s": [
+    0.0,
+    0.5
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
+   "out": "art/raw/clips/jhc-bridge1-stand-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing upright with both arms relaxed at her sides. In one smooth motion she kicks into a cartwheel: both hands reach down and plant flat on the floor with straight arms while her legs swing up and apart into a wide V straight above her, her body upside down and side-on to the camera, her ponytail hanging down. The motion ends in that upside-down pose.",
+   "plays": "played once at its window (0.5 s, sped about 1.8x). The game carries her to the monster; her feet pass over its head at 0.5 s, the hit.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing upright with both arms relaxed at her sides. In one smooth motion she kicks into a cartwheel: both hands reach down and plant flat on the floor with straight arms while her legs swing up and apart into a wide V straight above her, her body upside down and side-on to the camera, her ponytail hanging down. The motion ends in that upside-down pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-B.png>"
+   },
+   "request_id": "01a2664a-137c-7b71-a2b3-6ac06fe1a15a",
+   "tom_qa": "FAIL (replaced by 1a/1b or 2a/2b)",
+   "url": "https://v3b.fal.media/files/b/0ab605fe/KHLbJJ1HzCIN9S_cYe_bg_minimax-h3.mp4",
+   "claude_look": "22 frames, ends on jhc-B and holds it from frame 16. The cartwheel goes the right way: both hands plant on the floor and the legs swing up into the V by frame 16. POSSIBLE FAIL: at frame 8 the head turns into a smeared egg shape with no clear face, and frames 9 to 11 show a loose hair swirl; eyes are shut frames 6 to 9 (not asked). Zoom: jhc-bridges-t1-zoom-mid.jpg."
+  },
+  {
+   "name": "jhc2-B-C",
+   "window_s": [
+    0.5,
+    0.9
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-C.png",
+   "out": "art/raw/clips/jhc-bridge2-B-C-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts upside down on both hands with straight arms, her legs in a wide V straight up and her ponytail hanging down. Her legs swing over and down and she lands on both feet, feet apart and knees slightly bent, as her body rises upright and both hands spring up beside her face at shoulder height with fingers spread wide and palms toward the camera. She faces the camera with a big smile. The motion ends in that landing pose.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x, under the 4x limit)",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts upside down on both hands with straight arms, her legs in a wide V straight up and her ponytail hanging down. Her legs swing over and down and she lands on both feet, feet apart and knees slightly bent, as her body rises upright and both hands spring up beside her face at shoulder height with fingers spread wide and palms toward the camera. She faces the camera with a big smile. The motion ends in that landing pose.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-B.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-C.png>"
+   },
+   "request_id": "01a2664a-137c-7a92-afaa-60ccc32f0cba",
+   "tom_qa": "FAIL (replaced by 1a/1b or 2a/2b)",
+   "url": "https://v3b.fal.media/files/b/0ab605fe/HwpBYkC90cLsk4jNxWG8A_minimax-h3.mp4",
+   "claude_look": "22 frames, ends on jhc-C. Starts on the V, her legs come down and she rises with both hands on the floor until frame 10. POSSIBLE FAIL: at frames 9 to 12 a large mass of hair hangs over her body and hides her face and most of her torso, with smeared edges (frame 12); she is upright by frame 13, arms out at 15 and 16, jazz hands by frame 17. Feet are together-ish when she lands, not clearly apart."
+  },
+  {
+   "name": "jhc3-C-stand",
+   "window_s": [
+    2.9,
+    3.3
+   ],
+   "first": "art/raw/keyframes/grace-stage-performer/jhc-C.png",
+   "last": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "out": "art/raw/clips/jhc-bridge3-C-stand-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with her feet apart, both hands up beside her face at shoulder height with fingers spread wide and palms toward the camera, a big smile. Her hands lower smoothly down to her sides as her feet come together and her knees straighten, and her mouth closes into a small closed smile. The motion ends standing upright with both arms relaxed at her sides.",
+   "plays": "played once at its window (0.4 s, sped about 2.3x, under the 4x limit); the run-home video plays 3.3 to 3.7 s",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She starts standing with her feet apart, both hands up beside her face at shoulder height with fingers spread wide and palms toward the camera, a big smile. Her hands lower smoothly down to her sides as her feet come together and her knees straighten, and her mouth closes into a small closed smile. The motion ends standing upright with both arms relaxed at her sides.",
+    "image_url": "<upload of art/raw/keyframes/grace-stage-performer/jhc-C.png>",
+    "end_image_url": "<upload of art/raw/keyframes/grace-stage-performer/gpf-idle.png>"
+   },
+   "request_id": "01a2664a-137d-7401-9de0-8fd5320c9921",
+   "tom_qa": "PASS (keep as is)",
+   "url": "https://v3b.fal.media/files/b/0ab605fe/IwWvvq-bU8CW15cxGG2Ue_minimax-h3.mp4",
+   "claude_look": "22 frames, ends on gpf-idle. Clean: hands lower smoothly (out and down) frames 5 to 12, feet stay put, no warp, no extra limb. Eyes are shut frames 6 to 13 (not asked); she looks a little to the side at the end, as gpf-idle does."
+  }
+ ],
+ "replacement_bridges": [
+  {
+   "id": "jhc1a",
+   "name": "bridge jhc1a standing to jhc-A (sideways wheel launch)",
+   "first": "art/raw/keyframes/grace-stage-performer/gpf-idle.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-A.png",
+   "out": "art/raw/clips/jhc-bridge1a-stand-A-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. She tilts sideways at the hips and one hand plants flat on the floor under her shoulder while both legs lift off the floor into a wide open scissor, torso sideways and low, a quarter turn of a sideways cartwheel.",
+   "seed": 1,
+   "request_id": "01a26662-3528-76d3-b74d-c95aea570e89",
+   "status": "made once",
+   "tom_qa": "PASS (keep as is)",
+   "url": "https://v3b.fal.media/files/b/0ab6069c/i_MKRC54qHznoCJW52Ez9_minimax-h3.mp4",
+   "claude_look": "22 frames. Frames 1 to 6 she turns side-on and crouches; 7 to 14 eyes shut, head tipped down, hair streams flat (a little smear of hair at frames 12 to 14), one hand reaches the floor; 15 onward she matches jhc-A and the far leg rises slowly into the scissor, ending on jhc-A. No fused limb, no extra limb seen. Eyes shut frames 7 to 14 (not asked)."
+  },
+  {
+   "id": "jhc1b",
+   "name": "bridge jhc1b jhc-A to jhc-B (into the inverted V)",
+   "first": "art/raw/keyframes/grace-stage-performer/jhc-A.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
+   "out": "art/raw/clips/jhc-bridge1b-A-B-t1.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The second hand plants flat on the floor beside the first as both legs swing up and together into a straight upside-down wide V, the body turning another quarter turn sideways, ending in a handstand with both hands flat on the floor.",
+   "seed": 1,
+   "request_id": "01a26662-34f0-76b1-b0c7-f2338c504e3e",
+   "status": "made once",
+   "tom_qa": "PASS (keep as is)",
+   "url": "https://v3b.fal.media/files/b/0ab6069c/JAgTBH_P_WrpK5z8YtfpX_minimax-h3.mp4",
+   "claude_look": "22 frames. Clean. Frames 1 to 8 she turns over through the sideways wheel, handstand by frame 9, then holds the inverted V frames 12 to 22 (half the clip is a hold). Face stays readable, no smear, no fused limb. Ends on jhc-B."
+  },
+  {
+   "id": "jhc2a",
+   "name": "bridge jhc2a jhc-B to jhc-B2 (sideways wheel exit)",
+   "first": "art/raw/keyframes/grace-stage-performer/jhc-B.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-B2.png",
+   "out": "art/raw/clips/jhc-bridge2a-B-B2-t2.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. From the upside-down V, both hands stay on the floor and both legs rotate down sideways together in a compact open V, the legs staying close to the body and clear of both arms, the body turning a quarter turn sideways.",
+   "seed": 1,
+   "request_id": "01a2667a-1ce3-7621-b293-69c81ac24d66",
+   "status": "made once (try 2)",
+   "tom_qa": "waiting",
+   "url": "https://v3b.fal.media/files/b/0ab60739/PwUeB8DjYTMyo00FSTNCA_minimax-h3.mp4",
+   "claude_look": "22 frames at 24 fps, ends close to the revised jhc-B2. Frames 1 to 13 are a still hold of the inverted V (more than half the clip); the turn happens in frames 14 to 22. No flat split, both hands stay planted, no arm crosses a leg, no extra limb, face readable. **Possible edge issue:** in frames 16 to 20 the far foot touches the left frame edge (x 0 of 768, slightly clipped at frame 16 to 18), a much smaller version of the first try's split. Zoom: jhc-bridges-t2-zoom.jpg.",
+   "prior_try": {
+    "request_id": "01a26662-352c-75d1-bcd1-dfde48f8005f",
+    "url": "https://v3b.fal.media/files/b/0ab6069c/A4mQlDi9oB4wG090zHqZx_minimax-h3.mp4",
+    "tom_qa": "FAIL: flat split clips both feet off both frame edges 0.3 to 0.6 s, wrong arm lifts (bangles vanish 0.5 to 0.7 s), hand crosses ankle 0.7 s, arms swap at 0.8 s",
+    "file": "art/raw/clips/jhc-bridge2a-B-B2-t1.mp4"
+   }
+  },
+  {
+   "id": "jhc2b",
+   "name": "bridge jhc2b jhc-B2 to jhc-C (spring upright, jazz hands)",
+   "first": "art/raw/keyframes/grace-stage-performer/jhc-B2.png",
+   "last": "art/raw/keyframes/grace-stage-performer/jhc-C.png",
+   "out": "art/raw/clips/jhc-bridge2b-B2-C-t2.mp4",
+   "prompt": "Locked camera, flat grey background. A girl in a purple leotard and black shorts with a high ponytail. The planted hand pushes off the floor, the trailing foot lands beside the leading foot, the torso rises upright, and both hands lift to shoulder height with fingers spread, ending standing. The legs stay clear of both arms and both feet stay well inside the frame.",
+   "seed": 1,
+   "request_id": "01a2667a-1ce3-7691-baf5-621baac2965c",
+   "status": "made once (try 2)",
+   "tom_qa": "waiting",
+   "url": "https://v3b.fal.media/files/b/0ab60739/o4nzdddHCi8pZFQEBwpY2_minimax-h3.mp4",
+   "claude_look": "22 frames at 24 fps, ends on jhc-C from frame 17. Frames 1 to 6 the trailing leg lowers to the floor beside the planted hands; no leg fuses onto the raised arm and no limb vanishes (the first try's fault at 0.1 s is gone). Closest to an edge is frame 5 to 6 (foot at x 21 of 768, not clipped). Frames 7 to 12 deep crouch and rise, hands to shoulder height from frame 15. Eyes are shut frames 5 to 16 (not asked), as in the first try.",
+   "prior_try": {
+    "request_id": "01a26662-34f0-7450-b915-4ab71717e101",
+    "url": "https://v3b.fal.media/files/b/0ab6069c/mGGboPntb2itvcRdCmqMO_minimax-h3.mp4",
+    "tom_qa": "FAIL: at 0.1 s trailing leg vanishes and fuses onto the raised bare arm, then squat with eyes closed to 0.6 s",
+    "file": "art/raw/clips/jhc-bridge2b-B2-C-t1.mp4"
+   }
+  }
+ ],
+ "replacement_price": {
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.2944,
+  "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 4 requests, exact, 0.92 s x $0.08 each, list price",
+  "worst_case_usd": 0.5184,
+  "worst_case_basis": "if billed at delivered length up to 1.62 s ($0.1296 each)",
+  "settings": "768P, seed 1, prompt_expansion_mode disabled, first and last frame locked, 0.92 s (model minimum)"
+ },
+ "requote": {
+  "bridges": [
+   "jhc2a",
+   "jhc2b"
+  ],
+  "per_bridge_usd": 0.0736,
+  "total_usd": 0.1472,
+  "basis": "fal estimate_cost 2026-12-11, minimax/h3-max/image-to-video, 2 requests, exact, 0.92 s x $0.08 each, list price",
+  "worst_case_usd": 0.2592,
+  "worst_case_basis": "if billed at up to 1.62 s each ($0.1296)",
+  "settings": "768P, seed 1, prompt_expansion_mode disabled, first and last frame locked, 0.92 s",
+  "spent_so_far_usd": 0.49,
+  "total_if_run_usd": 0.64
+ },
+ "built": {
+  "tag": "jhckf3",
+  "matte_usd_list": 0.2654,
+  "move_total_usd": 0.92,
+  "trims_1based": {
+   "1a": "6-22",
+   "1b": "2-12",
+   "2a": "11-22",
+   "2b": "2-17",
+   "3": "2-14"
+  },
+  "clips": [
+   "grace_jhc_launch",
+   "grace_jhc_apex",
+   "grace_jhc_exit",
+   "grace_jhc_land",
+   "grace_jhc_held",
+   "grace_jhc_lower"
+  ],
+  "timeline_s": {
+   "runup": [
+    0,
+    0.17
+   ],
+   "launch": [
+    0.17,
+    0.37
+   ],
+   "apex_hit": 0.5,
+   "exit": [
+    0.5,
+    0.67
+   ],
+   "land": [
+    0.67,
+    0.9
+   ],
+   "talk": [
+    0.9,
+    2.9
+   ],
+   "lower": [
+    2.9,
+    3.3
+   ],
+   "run_home": [
+    3.3,
+    3.7
+   ],
+   "tail": [
+    3.7,
+    4.0
+   ]
+  }
+ }
+}

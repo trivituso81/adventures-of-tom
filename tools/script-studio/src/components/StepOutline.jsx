@@ -3,7 +3,7 @@
 // full-width beat bullets, wayfinding footer); clicking a card opens the State Drawer.
 import React, { useState } from 'react';
 import { Sparkles, Lock, Unlock, RefreshCw, Plus, Trash2, ArrowRight, Check, Star, MapPin, Users, UserPlus } from 'lucide-react';
-import { Btn, ActionBar, Drawer, Field, AutoText, GateBanner, EmptyState, INPUT, ExceptionNote, ExceptionPill } from './ui.jsx';
+import { Btn, ActionBar, Drawer, Field, AutoText, GateBanner, EmptyState, INPUT, ExceptionNote, ExceptionPill, BlockedBanner, warningText } from './ui.jsx';
 import { BUDGETS, EXCEPTIONS } from '../lib/constants.js';
 import {
   ledgerOf,
@@ -28,6 +28,7 @@ import {
   unlockStage,
 } from '../lib/pipeline.js';
 import { runOutline, runRow } from '../lib/runners.js';
+import MapPicker from './MapPicker.jsx';
 
 function StateBox({ title, st, testId }) {
   return (
@@ -129,9 +130,9 @@ export default function StepOutline({ ctx }) {
     });
 
   const approve = () => {
-    if (check.errors.length) return ctx.setError(`Cannot approve Stage 2 yet. ${check.errors.slice(0, 4).join(' ')}${check.errors.length > 4 ? ` (and ${check.errors.length - 4} more)` : ''}`);
+    if (check.errors.length) return ctx.setError(`${check.errors[0]}${check.errors.length > 1 ? ` (and ${check.errors.length - 1} more BLOCKED item${check.errors.length === 2 ? '' : 's'})` : ''}`);
     ctx.apply((ch) => approveStage(ch, 'outline'));
-    return ctx.toast('Step Outline approved and locked.');
+    return ctx.toast(check.warnings.length ? `Step Outline approved and locked with ${check.warnings.length} warning${check.warnings.length === 1 ? '' : 's'} (not blocked).` : 'Step Outline approved and locked.');
   };
 
   const edit = (patch) => ctx.apply((ch) => editRow(ch, open.id, patch, maps));
@@ -157,7 +158,8 @@ export default function StepOutline({ ctx }) {
             const beat = beatById.get(sc.beatId);
             const stale = rep.ledger === 'stale' || rep.ledger === 'orphan';
             const errs = check.byScene[sc.id] || [];
-            const hard = errs.filter((e) => !e.ex).length;
+            const hard = errs.filter((e) => e.level === 'blocked').length;
+            const warns = errs.filter((e) => !e.ex && e.level !== 'blocked').length;
             const needAllow = errs.filter((e) => e.ex).length;
             const turning = Boolean(sc.turningPoint) && row.budget === 'turning';
             const way = flat(row.wayfinding);
@@ -187,7 +189,9 @@ export default function StepOutline({ ctx }) {
                     {stale ? (
                       <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-outofsync">Out of Sync</span>
                     ) : hard ? (
-                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300" data-testid="row-error">{hard} to fix</span>
+                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300" data-testid="row-error" data-state="blocked">BLOCKED: {hard}</span>
+                    ) : warns ? (
+                      <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-warning" data-state="warning">WARNING (Not Blocked): {warns}</span>
                     ) : needAllow ? (
                       <span className="shrink-0 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300" data-testid="row-needs-exception">Needs a decision</span>
                     ) : approvedEx ? (
@@ -291,7 +295,7 @@ export default function StepOutline({ ctx }) {
             Generate Outline
           </Btn>
         }
-        note={`${chapter.scenes.length} row${chapter.scenes.length === 1 ? '' : 's'} for ${p.beats.length} beat card${p.beats.length === 1 ? '' : 's'}${check.errors.length && chapter.scenes.length ? ` · ${check.errors.length} to fix before approval` : ''}`}
+        note={`${chapter.scenes.length} row${chapter.scenes.length === 1 ? '' : 's'} for ${p.beats.length} beat card${p.beats.length === 1 ? '' : 's'}${check.errors.length && chapter.scenes.length ? ` · BLOCKED: ${check.errors.length} map room${check.errors.length === 1 ? '' : 's'} to fix before approval` : ''}${check.warnings.length ? ` · ${check.warnings.length} warning${check.warnings.length === 1 ? '' : 's'} (not blocked)` : ''}`}
         right={
           approved ? (
             <Btn icon={Unlock} onClick={() => ctx.apply((ch) => unlockStage(ch, 'outline'))} data-testid="unlock-outline">
@@ -346,16 +350,7 @@ export default function StepOutline({ ctx }) {
                 <input className={INPUT} value={open.title || ''} disabled={!canEdit} onChange={(e) => edit({ title: e.target.value })} data-testid="edit-title" />
               </Field>
               <Field label="Map Room">
-                <select className={INPUT} value={open.mapId || ''} disabled={!canEdit} onChange={(e) => edit({ mapId: e.target.value })} data-testid="edit-map">
-                  <option value="">Choose a playable map</option>
-                  {open.mapId && !maps.some((m) => m.id === open.mapId) && <option value={open.mapId}>{open.mapId} (not a playable map)</option>}
-                  {maps.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.id} · {m.name}
-                      {m.region ? ` (${m.region})` : ''}
-                    </option>
-                  ))}
-                </select>
+                <MapPicker value={open.mapId || ''} maps={maps} disabled={!canEdit} onChange={(id) => edit({ mapId: id })} />
               </Field>
             </div>
 
@@ -426,7 +421,7 @@ export default function StepOutline({ ctx }) {
                 data-testid="turning-point"
               />
               <span>
-                <strong className="text-amber-300">Chapter Turning Point</strong>: this scene may run 7 to 8 lines. One scene per chapter; a second one needs Allow Exception.
+                <strong className="text-amber-300">Chapter Turning Point</strong>: this scene may run 7 to 8 lines. One scene per chapter; a second one needs Approve Exception.
               </span>
             </label>
 
@@ -442,12 +437,15 @@ export default function StepOutline({ ctx }) {
               <input className={INPUT} value={(open.ledger?.leaves || []).join(', ')} disabled={!canEdit} onChange={(e) => edit({ leaves: e.target.value.split(',').map((x) => x.replace(/^\s+/, '')) })} data-testid="edit-leaves" />
             </Field>
 
-            {(check.byScene[open.id] || []).filter((e) => !e.ex).length > 0 && (
-              <ul className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200 list-disc pl-6 space-y-0.5" data-testid="row-errors">
+            {(check.byScene[open.id] || []).filter((e) => e.level === 'blocked').map((e, i) => (
+              <BlockedBanner key={`b${i}`} text={e.msg} testId="row-errors" />
+            ))}
+            {(check.byScene[open.id] || []).filter((e) => !e.ex && e.level !== 'blocked').length > 0 && (
+              <ul className="rounded-lg border border-amber-500/30 bg-amber-950/20 p-3 text-xs text-amber-200 list-disc pl-6 space-y-0.5" data-testid="row-warnings">
                 {check.byScene[open.id]
-                  .filter((e) => !e.ex)
+                  .filter((e) => !e.ex && e.level !== 'blocked')
                   .map((e, i) => (
-                    <li key={i}>{e.msg}</li>
+                    <li key={i}>{warningText(e.msg)}</li>
                   ))}
               </ul>
             )}

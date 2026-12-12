@@ -431,8 +431,8 @@ ok(not wan_runfail.mark(bd2, 'c2', 'U', why, '2026-11-22T06:00:00Z'), 'B14 a car
 
 import wanbulk as _wb
 hl = _wb.history_line('R1', [{'what': 'tom-blockade', 'state': 'error', 'why': 'fal refused the key (403): {"detail":"User is locked. Reason: Exhausted balance."}'},
-                             {'what': 'grace-cubepop', 'state': 'already'}, {'what': 'deedee-wetfloor', 'state': 'already'}])
-ok(hl.startswith('wan-gen bulk run R1: 0 made;') and 'already made, nothing sent: grace-cubepop, deedee-wetfloor' in hl and 'tom-blockade not made: fal.ai (the video service) is out of money' in hl and 'made and checked' not in hl,
+                             {'what': 'grace-squeeze', 'state': 'already'}, {'what': 'deedee-wetfloor', 'state': 'already'}])
+ok(hl.startswith('wan-gen bulk run R1: 0 made;') and 'already made, nothing sent: grace-squeeze, deedee-wetfloor' in hl and 'tom-blockade not made: fal.ai (the video service) is out of money' in hl and 'made and checked' not in hl,
    'B15 a run that sent nothing says 0 made, names the already made videos and the fal error in plain words', hl)
 hl2 = _wb.history_line('R2', [{'what': 'a', 'state': 'passed'}, {'what': 'b', 'state': 'stopped'}, {'what': 'c', 'state': 'gaveup'}], 'wanbulk-x-R2')
 ok(hl2 == 'wan-gen bulk run R2: 2 made (1 passed and in the game, build wanbulk-x-R2, 1 stopped); out of tries: c.', 'B15 made, passed, stopped and out of tries are each counted once', hl2)
@@ -510,7 +510,7 @@ else: print('SKIP B8: the stored r4 videos are not in /tmp/wb')
 
 # ------------------------------------------------------------------ B21 partsflow1: a family move is made once per tap, never re-rolled, and no Claude card starts a try
 fam = wanbulk.family_jobs(ROOT)
-ok('grace-cubepop' in fam and 'deedee-wetfloor' in fam and 'tom-idle' not in fam and 'rose-idle' not in fam and 'skeeter-bite' not in fam,
+ok('grace-squeeze' in fam and 'deedee-wetfloor' in fam and 'tom-idle' not in fam and 'rose-idle' not in fam and 'skeeter-bite' not in fam,
    'B21 family_jobs holds the jobs of the family moves (animations move: and answer:, and their parts) and no standard pose or monster', sorted(fam)[:6])
 ok(wanbulk.is_family_move('deedee-wetfloor', {}, ROOT) and not wanbulk.is_family_move('tom-idle', {}, ROOT) and not wanbulk.is_family_move('t-feet', {}, ROOT),
    'B21 is_family_move: Deedee Wet Floor yes, a standard pose and a test job no')

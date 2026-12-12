@@ -1,6 +1,137 @@
 {
  "move": "five_hundred_degree_boule",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "when": "2026-12-10 17:07",
+   "changed": "first round",
+   "saw": "Tom, in an apron, brings out a red pot lid and a red Dutch oven with a loaf in it, lifts the lid up beside his head, a small flame and a white flash hit the blue fish monster (TOASTY, 17), and then yellow bubbles surround the family before he puts the lid back and stands again. Poses: standing hands-down; lid held out; lid held up beside head.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 6,
+    "L4": 2,
+    "L5": 4,
+    "L6": 6,
+    "L7": 5,
+    "L8": 5,
+    "L9": 6,
+    "L10": 4,
+    "L11": 5,
+    "L12": 6,
+    "L13": 5
+   },
+   "lowest": 2,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L7, L10 under the bar two rounds running with no gain (L7 5 then 5, L10 4 then 4). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.4,
+     "why": "Lid-up Tom with a bread-filled red pot and a monster flung back with 17 and a TOASTY pill reads as a cooking blast, but the heat wave itself is only a small flame patch mid-field (1.20 s) so the cause is weak.",
+     "fix": "Make the heat wave a big orange wall that visibly travels from the pot to the monsters."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.4,
+     "why": "Setup (lid off) and a monster hit exist, but at 2.4-3.0 s Tom just smiles with the lid up; there is no visible tearful gaze at the loaf and the monster's reaction is gone by 3.0 s, so the payoff is muddy.",
+     "fix": "Hold Tom's gaze and glow on the loaf at 2.4 s and let the monster stay flattened through the line."
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.51,
+     "why": "The 2.4 to 4.0 s span shows almost no change on Tom (same pose from 1.99 to 4.0 s) and the move ends with 0.5 s of plain standing; the pot is visible with bread by 0.51 s while the lid is still held out, so beats do not line up with the sheet.",
+     "fix": "Give the line section a visible pose change or loaf glow and start the pot only under the lid."
+    },
+    {
+     "id": "L4",
+     "score": 2,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 2.99,
+     "why": "No mouth-open oval is visible on Tom at 2.49-3.49 s; he shows the same closed grin and no mouth movement, so the line is not seen being said.",
+     "fix": "Swap the mouth-open oval on the lid-up picture on the syllables from 2.45 s and end closed."
+    },
+    {
+     "id": "L5",
+     "score": 4,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "Tom's face is a small mild smile with raised brows; there are no large sparkling tear-sheen eyes or big emotional grin and the face is small at this size, so misty-eyed pride does not read.",
+     "fix": "Repaint the lid-up face with larger glistening eyes and a wider grin."
+    },
+    {
+     "id": "L6",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.4,
+     "why": "Tom holds the lid up near his ear with a natural arm and is the same Tom in every frame; the pose reads as showing off a lid, but the arm/hand barely touches the lid edge and the loaf is hidden behind his legs.",
+     "fix": "Move the pot so the bread reads beside him and hold the lid with both hands."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.4,
+     "why": "The pot is about 84 px tall (0.36 of Tom), smaller than the 0.50 on the sheet and partly behind his legs; the heat wave at 1.2 s is a small flame about 120 px wide, not 1.0 of Tom across the field.",
+     "fix": "Enlarge the pot to 0.50 of Tom and the wave to fill the field."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 1.2,
+     "why": "At 1.2 s the flame sits mid-field, not at the pot, and the wave does not visibly travel to the monster; the hit appears on the monster at 1.99 s without a seen path.",
+     "fix": "Start the wave at the pot's opening and sweep it to the monster."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 2.4,
+     "why": "The pot is drawn behind Tom's legs and Rose/Grace overlap it only slightly; the lid is in front of his hand. Mostly right, but Tom's body covers the pot's right side.",
+     "fix": "Shift the pot left so Tom does not cover its rim."
+    },
+    {
+     "id": "L10",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 4.51,
+     "why": "At 4.51 s the yellow shields are huge washed-out blobs running off the right edge that hide Tom and the others, and the facts show the pot cut by the edge for 0.45 s; the shield effect is not readable as separate crusts.",
+     "fix": "Make each shield smaller, translucent and kept inside the frame."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 5.4,
+     "why": "The shields are plain glassy yellow bubbles, overlapping each other and drawing over Tom's lid and the pot; they do not look like golden crusts. A full white frame at 1.57 s hides the whole field.",
+     "fix": "Paint the shields as golden crust domes and shorten the white flash."
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 6.51,
+     "why": "Start and end are standing with no visible jump, and the lid return and pot slide-out play, but the pot slides in already open with bread at 0.51 s and the final 0.5 s is just standing.",
+     "fix": "Slide the pot in under the lid before the bread shows."
+    },
+    {
+     "id": "L13",
+     "score": 5,
+     "frame": "951x648-big-strip-1.jpg",
+     "second": 1.57,
+     "why": "The impact is two white full-field frames at 1.57 s plus a camera shift; the damage numbers 17 and TOASTY are clean, but the monster only recoils with no visible wave arriving, so weight is thin.",
+     "fix": "Show the wave striking the monster at the moment of the white frames."
+    }
+   ]
+  }
+ ],
  "animatic": [
   {
    "round": 1,

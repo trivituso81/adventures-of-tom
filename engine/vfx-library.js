@@ -110,27 +110,8 @@ P1_VFX_SELF.vfx_core_heal_cleanse=true;
 // at the clip's contact moment: P1_VFX_LEAD says how long before the contact each one starts (the other effects start at the contact).
 const vlH=(p,z)=>p&&p._h>0?p._h:90*z;
 const vlFrom=(p,x,y,z)=>p&&p._from&&isFinite(p._from.x)&&isFinite(p._from.y)?p._from:{x:x+240*z,y:y-8*z};   // no caster known: start off to the right of the target
-// A small painted-in-code prop for a projectile (spriteId picks it; an id it does not know is a round ball). Drawn at x,y, about r wide, turned by rot.
-function vlProp(g,id,x,y,r,rot,col){ id=String(id||'').toLowerCase(); g.save(); g.translate(x,y); g.rotate(rot||0); g.lineWidth=Math.max(1,r*.16); g.strokeStyle=VL_INK; g.lineJoin='round';
-  const el=(rx,ry,f,dx,dy)=>{ g.fillStyle=f; g.beginPath(); g.ellipse(dx||0,dy||0,rx,ry,0,0,VL_TAU); g.fill(); g.stroke(); }, rc=(w,h,f,dx,dy)=>{ g.fillStyle=f; g.beginPath(); g.rect((dx||0)-w/2,(dy||0)-h/2,w,h); g.fill(); g.stroke(); };
-  if(/clay/.test(id)){ el(r*.9,r*.62,'#8b8478'); g.fillStyle='rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(-r*.25,-r*.2,r*.32,r*.16,0,0,VL_TAU); g.fill(); }
-  else if(/chili|seed/.test(id)){ for(let k=0;k<3;k++) el(r*.3,r*.16,k%2?'#ef4444':'#f97316',(k-1)*r*.55,((k*37)%5-2)*r*.14); }
-  else if(/jar|mason/.test(id)){ rc(r*1.1,r*1.4,'#bfe3ee'); rc(r*1.2,r*.3,'#9ca3af',0,-r*.78); g.fillStyle='rgba(255,255,255,.6)'; g.fillRect(-r*.34,-r*.5,r*.16,r*.8); }
-  else if(/flag|penalty/.test(id)){ rc(r*.14,r*1.7,'#78716c'); g.fillStyle='#facc15'; g.beginPath(); g.moveTo(r*.07,-r*.8); g.lineTo(r*1.1,-r*.55); g.lineTo(r*.07,-r*.2); g.closePath(); g.fill(); g.stroke(); }
-  else if(/popcorn/.test(id)){ for(let k=0;k<4;k++) el(r*.36,r*.34,k%2?'#fff7d6':'#fde68a',((k%2)-.5)*r*.8,(k>1?.35:-.3)*r); }
-  else if(/tool/.test(id)){ rc(r*1.6,r*.9,'#dc2626',0,r*.12); g.lineWidth=r*.16; g.beginPath(); g.moveTo(-r*.5,-r*.32); g.lineTo(-r*.5,-r*.62); g.lineTo(r*.5,-r*.62); g.lineTo(r*.5,-r*.32); g.stroke(); }
-  else if(/dumpling|soup/.test(id)){ el(r*.8,r*.6,'#fafafa'); g.lineWidth=r*.1; for(let k=-1;k<=1;k++){ g.beginPath(); g.moveTo(k*r*.26,-r*.5); g.lineTo(k*r*.12,-r*.12); g.stroke(); } }
-  else if(/controller|strap/.test(id)){ rc(r*1.5,r*.8,'#334155'); g.fillStyle='#e2e8f0'; g.beginPath(); g.arc(-r*.4,0,r*.12,0,VL_TAU); g.arc(r*.4,0,r*.12,0,VL_TAU); g.fill(); }
-  else if(/lamb/.test(id)){ el(r*.7,r*.6,'#f5efe2'); el(r*.2,r*.3,'#e7d9c3',-r*.5,-r*.5); el(r*.2,r*.3,'#e7d9c3',r*.5,-r*.5); g.fillStyle=VL_INK; g.beginPath(); g.arc(-r*.2,0,r*.07,0,VL_TAU); g.arc(r*.2,0,r*.07,0,VL_TAU); g.fill(); }
-  else if(/lure|fish/.test(id)){ el(r*.8,r*.3,'#cbd5e1'); g.fillStyle='#ef4444'; g.beginPath(); g.arc(r*.5,0,r*.16,0,VL_TAU); g.fill(); g.beginPath(); g.arc(-r*.9,r*.15,r*.28,-.3,Math.PI*.9); g.stroke(); }
-  else if(/doh|ball/.test(id)){ el(r*.7,r*.7,'#84cc16'); g.fillStyle='#d9f99d'; g.beginPath(); g.arc(-r*.2,-r*.2,r*.2,0,VL_TAU); g.fill(); }
-  else if(/cinnamon|roll/.test(id)){ el(r*.8,r*.8,'#d6a063'); g.strokeStyle='#92400e'; g.lineWidth=r*.12; g.beginPath(); g.arc(0,0,r*.4,0,Math.PI*1.7); g.arc(0,0,r*.2,0,Math.PI*1.5); g.stroke(); g.fillStyle='rgba(255,255,255,.7)'; g.beginPath(); g.arc(r*.1,-r*.3,r*.2,0,VL_TAU); g.fill(); }
-  else if(/muffin/.test(id)){ g.fillStyle='#e5e7eb'; g.beginPath(); g.moveTo(-r*.5,r*.1); g.lineTo(r*.5,r*.1); g.lineTo(r*.38,r*.7); g.lineTo(-r*.38,r*.7); g.closePath(); g.fill(); g.stroke(); el(r*.62,r*.46,'#b4763a',0,-r*.12); }
-  else if(/snack|diaper|pack|bag/.test(id)){ rc(r*1.1,r*1.2,'#fbbf24'); g.fillStyle='#fff'; g.fillRect(-r*.3,-r*.2,r*.6,r*.4); }
-  else if(/bike|chirp/.test(id)){ g.fillStyle='rgba(0,0,0,0)'; g.beginPath(); g.arc(-r*.5,r*.2,r*.4,0,VL_TAU); g.arc(r*.5,r*.2,r*.4,0,VL_TAU); g.stroke(); g.beginPath(); g.moveTo(-r*.5,r*.2); g.lineTo(0,-r*.4); g.lineTo(r*.5,r*.2); g.stroke(); }
-  else el(r*.7,r*.7,col||'#b45309');
-  g.restore(); }
-
+// The thing a projectile engine throws, at x,y, about r wide: a painted light (animpace1b; it was a small prop drawn in code).
+function vlProp(g,id,x,y,r,rot,col){ if(typeof b3fPropCell==='function') b3fPropCell(g,x,y,r,rot,col); }   // animpace1b (Tom's override O3): the three projectile engines no longer paint a prop in code (a clay ball, seeds, a ball): the thing in flight is a painted light of the effect's colour (engine/b3-fxkit.js)
 // 9. Ally Shield, Carapace, Drywall & Ward Shell: { targetIds, skin: 'clay'|'glaze'|'drywall'|'jacket'|'crust'|'seatbelt'|'velvet'|'plush', shieldPct }
 // Draws on the member playing the clip (P1_VFX_SELF); targetIds are not read, the shell goes on that member. p._h is the member's height.
 const VL_SHIELD={clay:['#c2764a','#7c3f1d'],glaze:['#2dd4bf','#0f766e'],drywall:['#f1f5f9','#94a3b8'],jacket:['#fb923c','#9a3412'],crust:['#f6c453','#92400e'],seatbelt:['#64748b','#1e293b'],velvet:['#be123c','#fbbf24'],plush:['#f9a8d4','#be185d']};

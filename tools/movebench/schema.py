@@ -7,16 +7,19 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB=os.path.join(ROOT,'data','stage2','vfx-library-v11.json')
 EXTRA_FX=['vfx_red_stud_led_ping']
 MOTIONS=['strike','cast','throw','give']
-STAGE_DO=['fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll','punch','impact','beat','slow','takeover','paint']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
+STAGE_DO=['bodyclip','fly','hover','drop','cross','rain','surround','place','pop','words','foe','shake','flash','dim','glow','sfx','freeze','pause','cutin','say','status','guest','spot','sprinkles','music','cam','stepout','hop','wash','launch','shadow','scoop','conehat','detonate','heart','hug','whoopee','ribbon','rings','poof','roll','punch','impact','beat','slow','takeover','paint','sway','ghost','fx']   # whoopee1: whoopee (Mega Whoopee-Cushion Trap's beats, engine/b3-whoopee.js: cutin, launch, callout, sit, blast, exit);   # lambyhug1: hug (Lamby Group Hug's beats, engine/b3-hug.js: cutin, widen, care, lambs, callout, brace, smash, exit); sundaestack1: the drawn show of Ice Cream Fling (engine/b3-sundae.js): cam (a zoom about the mover, a tug), streak, shadow, scoop (a drawn scoop that stacks on its monster), conehat, detonate; candystageb: spot (a spotlight on the mover), sprinkles (a rain of them over the whole screen), music (a Music Library track plays as a jingle); candystagea: status (the move shows its held status beat now) and guest (another person stands beside the mover and plays her own videos); movefile1; nerdstoss1: say (the mover speaks one of their lines): freeze (a hold on one hit) and cutin (the close-up banner)
 ON_WORDS=['auto','target','each_target','self','each_ally','field','most_hurt','family']
 APPROACH=['auto','stay','run']
 SECTIONS=['start','body','timing','stage','effects','answer','note','assembly']
 WHO_PARAMS={'chainTargets','dualFlavor','targetIds','targetId','allyIds','targetAllyIds','targetAllyId','startPos','endPos','targetEnemyId','rewindAllyId','offenderEnemyId'}
 # the ranges of plan section b.2 for a stage step's numbers
 STEP_RANGE={'dur':(0.03,6),
-  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,120),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
+  'hold':(0.1,8),'ms':(20,500),'in':(0.05,4),'out':(0.05,4),'arc':(0,200),'amp':(0,16),'amount':(0,0.95),'size':(1,4),'px':(0,200),'n':(1,120)}
 LASTING_DO=['place','hover','surround','glow']
 EM_DASH=chr(0x2014)
+# animpace1: the stage steps the game draws in code instead of from a painted sheet (rule E12)
+def CODE_DRAWN(s): return s.get('do') in ('rings','poof','ribbon','heart') or (s.get('do')=='words' and s.get('style') not in ('story','pill'))
+
 def split_top(s):
     out=[];cur='';d=0;q=False
     for ch in s:
@@ -113,7 +116,7 @@ def check_stage(st,path,C,E,W):
     for k in st:
         if k not in ('steps','lasting','setpiece','objects','anchors','guests'): E.append('%s: unknown field %s'%(path,k))
     an=st.get('anchors')   # nerdstoss1: named points on the body, [rows left of the middle, rows above the feet], that a step can name in `on` or `from` like `hand`
-    if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -20<=x<=200 for x in v) for k,v in an.items())): E.append(path+".anchors: up to 8 names, each [rows left of the middle, rows above the feet], -20 to 200 (polishloop2: a set piece such as a wall of bags stands up to 200 rows away)")
+    if an is not None and not(isinstance(an,dict) and len(an)<=8 and all(isinstance(k,str) and re.match(r'^[a-z][a-z_]*$',k) and isinstance(v,list) and len(v)==2 and all(isnum(x) and -200<=x<=200 for x in v) for k,v in an.items())): E.append(path+".anchors: up to 8 names, each [rows left of the middle, rows above the feet], -20 to 200 (polishloop2: a set piece such as a wall of bags stands up to 200 rows away)")
     gs=st.get('guests')   # candystagea: a guest of the move (Ms. Cathy): where she stands beside the mover, how big her baked clips are, where her hand is, and the sparkle she comes and goes in
     if gs is not None:
         if not(isinstance(gs,dict) and len(gs)<=2): E.append(path+'.guests: up to 2 guests')
@@ -140,18 +143,47 @@ def check_stage(st,path,C,E,W):
             q='%s[%d]'%(p,i)
             if not isinstance(s,dict): E.append(q+': must be an object'); continue
             if s.get('do') not in STAGE_DO: E.append('%s.do: %r is not one of the stage actions'%(q,s.get('do')))
-            if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop')): E.append(q+'.under: true on a fly, drop, cross or pop step draws the thing behind the people (polishloop7c)')
+            # animpace1 (eye rule E12, Tom's override O3 of 2026-12-11): effects are painted sheets (data/vfx-paint.js), words are storybook lettering. A ring, puff, ribbon, heart or pixel word drawn in code is flagged;
+            # the one exception is a Gamer Geek retro step marked retro: true (Konami Code glyphs, CHEAT ACCEPTED, +30 LIVES, Cartridge Blow PFFFFT).
+            if 'retro' in s and s['retro'] is not True: E.append(q+'.retro: true or absent (a Gamer Geek pixel-word step that stays drawn in code)')
+            if s.get('do')=='words' and s.get('style') not in ('story','pill') and s.get('retro') is not True: E.append('%s: pixel words are drawn in code (rule E12, Tom 2026-12-11): use style story, or mark a Gamer Geek retro step retro: true'%q)
+            elif CODE_DRAWN(s) and s.get('do')!='words': W.append('%s: %s is an old step name; the game draws it with painted cells now (engine/b3-fxkit.js). In a new move use an `fx` preset or `paint`'%(q,s.get('do')))
+            # animpace1b: the painted effects kit (engine/b3-fxkit.js): a preset by tier, or one primitive
+            if s.get('do')=='fx':
+                if ('preset' in s)==('prim' in s): E.append(q+': an fx step names a preset (T1-tap, T2-strike, T3-slam, T4-burst, T5-limit) or a prim (aura, trail, light, cam, shockwave, emitter, hitstop, burst), not both')
+                if 'preset' in s and s['preset'] not in ('T1-tap','T2-strike','T3-slam','T4-burst','T5-limit'): E.append(q+'.preset: T1-tap, T2-strike, T3-slam, T4-burst or T5-limit')
+                if 'prim' in s and s['prim'] not in ('aura','trail','light','cam','shockwave','emitter','hitstop','burst'): E.append(q+'.prim: aura, trail, light, cam, shockwave, emitter, hitstop or burst')
+                if 'only' in s and not(isinstance(s['only'],list) and 1<=len(s['only'])<=6 and all(x in ('burst','hitstop','shockwave','emitter','light','cam') for x in s['only'])): E.append(q+'.only: the layers of the preset to play: burst, hitstop, shockwave, emitter, light, cam')
+                if 'flavor' in s and s['flavor'] not in ('clobber','racket','sizzle','drench','razzle','detonation','support','shield','clobber-impact','racket-rings','sizzle-wave','drench-splash','razzle-arc','detonation-pops','heal-cleanse','shield-ward'): E.append(q+'.flavor: clobber, racket, sizzle, drench, razzle, detonation, support or shield (or the painted sheet\'s own name)')
+                if 'scale' in s and not(isnum(s['scale']) and .3<=s['scale']<=2): E.append(q+'.scale: 0.3 to 2')
+                if 'zoom' in s and not(isnum(s['zoom']) and 1.01<=s['zoom']<=1.5): E.append(q+'.zoom: 1.01 to 1.5')
+                if 'frames' in s and not(isint(s['frames']) and 1<=s['frames']<=8): E.append(q+'.frames: 1 to 8 pictures of hit-stop')
+                if 'n' in s and not(isint(s['n']) and 1<=s['n']<=40): E.append(q+'.n: 1 to 40')
+                for kk in ('under','reveal','impact'):
+                    if kk in s and not isinstance(s[kk],bool): E.append('%s.%s: true or false'%(q,kk))
+            if 'sit' in s and not (s['sit'] is True and s.get('do') in ('fly','pop')): E.append(q+'.sit: true on a fly or pop step stands the picture on its end point by its foot (bait2)')
+            if 'while_ghost' in s and not (s['while_ghost'] is True and s.get('do')=='pop'): E.append(q+'.while_ghost: true on a pop step keeps it up while the mover is see-through (bait2)')
+            if 'under' in s and not (s['under'] is True and s.get('do') in ('fly','drop','cross','pop','glow')): E.append(q+'.under: true on a fly, drop, cross, pop or glow step draws the thing behind the people (polishloop7c, filfix1)')
+            if s.get('do')=='glow' and 'alpha' in s and not (s.get('under') is True and isnum(s['alpha']) and .05<=s['alpha']<=.55): E.append(q+'.alpha: 0.05 to 0.55, on a glow step with under: true (filfix1)')
+            if s.get('do')=='pop' and 'tboost' in s and not (s.get('scale')=='target' and isnum(s['tboost']) and 1<=s['tboost']<=3): E.append(q+'.tboost: 1 to 3, on a pop step with scale target (filfix1)')
             if 'at' in s and not at_ok(s['at']): E.append(q+'.at: seconds, a mark name, {pic}, {mark, plus} or {step, plus}')
             for k,(lo,hi) in STEP_RANGE.items():
                 if k=='ms' and s.get('do') in ('hug','whoopee'): continue   # whoopee1: the ms of a hug or whoopee callout is how long the pill stays (checked below)
                 if k=='px' and s.get('do')=='stepout': continue   # milertransfer1: a stepout's px is checked below (it may be negative)
                 if s.get('do') in ('punch','takeover','paint') and k in ('hold','in','out','dur'): continue   # polishloop1: the polish kit's own ranges are checked below
+                if k=='hold' and s.get('while_ghost') is True and s.get('do')=='pop': hi=60   # bait2: a pop that waits for the see-through to end may stay up to a minute
                 if k in s and isnum(s[k]): _rng(s[k],lo,hi,q+'.'+k,E)
             if s.get('do') in ('hug','whoopee') and 'ms' in s and not(isnum(s['ms']) and 200<=s['ms']<=2000): E.append(q+'.ms: how long the callout stays, 200 to 2000 ms')
+            if s.get('do')=='bodyclip' and not(isinstance(s.get('clip'),str) and s['clip']): E.append(q+'.clip: the id of a video of the move (tomanswers1: bodyclip puts the mover on it)')
+            if 'unless_react' in s and not(s.get('do')=='bodyclip' and s['unless_react'] is True): E.append(q+'.unless_react: true, on a bodyclip step')
+            if 'as' in s and not(s.get('do')=='roll' and s['as']=='carrier'): E.append(q+'.as: carrier, on a roll step (tomanswers1)')
             if 'for_hit' in s and not(isint(s['for_hit']) and 1<=s['for_hit']<=12): E.append(q+'.for_hit: a whole number from 1 to 12 (the hit this step is aimed at)')
             # nerdstoss1: a step may be drawn in a colour (tint), at a share of its object's size (scale), and run only on a monster that has, or has not, one of some statuses
             if 'tint' in s and not(isinstance(s['tint'],str) and re.match(r'^#[0-9a-fA-F]{6}$',s['tint'])): E.append(q+'.tint: a colour like #9b5de5')
-            if 'scale' in s and not(isnum(s['scale']) and 0.1<=s['scale']<=4): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
+            if 'fade' in s and not(s.get('do')=='pop' and isnum(s['fade']) and .05<=s['fade']<=1): E.append(q+'.fade: seconds (0.05 to 1) a pop picture takes to fade out at the end of its stay (gracekf2e)')
+            if 'squish' in s and not(s['squish'] is True and s.get('do')=='pop'): E.append(q+'.squish: true on a pop step squashes the picture flat on its foot, springs it tall and settles (nspfix1)')
+            if 'squishAt' in s and not(s.get('do')=='pop' and isinstance(s['squishAt'],list) and 1<=len(s['squishAt'])<=8 and all(isnum(x) and 0<=x<=10 for x in s['squishAt'])): E.append(q+'.squishAt: a list of 1 to 8 moments (seconds after the picture appears) at which a pop picture squashes a little on its foot (filbig1)')
+            if 'scale' in s and not((s['scale']=='target' and s.get('do')=='pop') or (isnum(s['scale']) and 0.1<=s['scale']<=4)): E.append(q+'.scale: a number from 0.1 to 4 (the share of the object size)')
             for kk in ('if_target_has','unless_target_has'):
                 if kk in s and not(isinstance(s[kk],list) and s[kk] and all(isinstance(x,str) and x for x in s[kk])): E.append('%s.%s: a list of status ids'%(q,kk))
             # sundaestack1
@@ -194,8 +226,15 @@ def check_stage(st,path,C,E,W):
             if 'curve' in s and not(s.get('do')=='shake' and s['curve'] in ('jolt','rumble','even')): E.append(q+'.curve: jolt, rumble or even, on a shake')
             if 'freq' in s and not(s.get('do')=='shake' and isnum(s['freq']) and 4<=s['freq']<=40): E.append(q+'.freq: 4 to 40 shakes a second, on a shake')
             if 'style' in s and s.get('do')=='words' and s['style'] not in ('story','pill'): E.append(q+'.style: story (storybook lettering) or pill (the status pill over a head, polishloop3a), on a words step')
+            if 'hard' in s and not(s.get('do')=='ghost' and isinstance(s['hard'],bool)): E.append(q+'.hard: true or false, on a ghost step (bas2kf4: the see-through ends at dur even while the hiding status is on)')
+            if s.get('do')=='ghost' and not((s.get('a') is None or (isnum(s['a']) and .1<=s['a']<=.9)) and (s.get('in') is None or (isnum(s['in']) and .05<=s['in']<=2)) and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=30))): E.append(q+': a ghost step takes a (0.1 to 0.9, how solid), in (0.05 to 2 s) and dur (0.1 to 30 s)')
+            if s.get('do')=='sway':   # kfttsx4: a transform of the mover about his feet: bob (amp percent, hz) or pitch (deg toward the monsters)
+                if s.get('kind') not in ('bob','pitch'): E.append(q+'.kind: bob or pitch')
+                if 'hz' in s and not(isnum(s['hz']) and .2<=s['hz']<=3): E.append(q+'.hz: 0.2 to 3 times a second')
+                if 'deg' in s and not(isnum(s['deg']) and 0<=s['deg']<=8): E.append(q+'.deg: 0 to 8 degrees')
             if s.get('do')=='hop' and not(s.get('on') in ('carrier','self','target') and isnum(s.get('px')) and 4<=s['px']<=24 and (s.get('dur') is None or (isnum(s['dur']) and .1<=s['dur']<=1))): E.append(q+': a hop names who (carrier, self or target), px (4 to 24) and dur (0.1 to 1 second)')
             if s.get('do')=='stepout' and not(isnum(s.get('px')) and -320<=s['px']<=200): E.append(q+'.px: -320 to 200 pixels out of the line (a negative px backs away, milertransfer1)')   # lambyhug3: a Capstone steps its mover well out (150), 60 was the old top
+            if 'py' in s and not(s.get('do')=='stepout' and isnum(s['py']) and -60<=s['py']<=60): E.append(q+'.py: -60 to 60 pixels up (minus) or down (plus) the field, on a stepout step (polishloop6f)')
             if 'clear' in s and not(s.get('do')=='stepout' and isnum(s['clear']) and 0<s['clear']<=300): E.append(q+'.clear: up to 300 pixels, on a stepout step (the least space kept between the mover and each family member)')
             if s.get('do')=='wash' and 'rgb' in s and not(isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the wash colour as r,g,b')
             if 'big' in s and not(s.get('do')=='shadow' and s['big'] is True): E.append(q+'.big: true, on a shadow step')
@@ -206,7 +245,8 @@ def check_stage(st,path,C,E,W):
                 if s.get('do') in ('fly','pop'):
                     if not(isinstance(s['grow'],list) and len(s['grow'])==2 and all(isnum(x) and .05<=x<=12 for x in s['grow'])): E.append(q+'.grow: [from, to], each from 0.05 to 12, on a fly or pop step')
                 elif not(s.get('do')=='shadow' and isnum(s['grow']) and .05<=s['grow']<=2): E.append(q+'.grow: seconds, on a shadow step')
-            for kk in ('dx','dy'):
+            if 'turns' in s and not(s.get('do')=='fly' and isnum(s['turns']) and 1<=s['turns']<=12): E.append(q+'.turns: 1 to 12 half turns, on a fly step (a card flipping on its way, bbu1)')
+            for kk in ('dx','dy','fdx','fdy'):
                 if kk in s and s.get('do') in ('fly','pop') and not(isnum(s[kk]) and -300<=s[kk]<=300): E.append('%s.%s: pixels off the point, on a fly or pop step (-300 to 300)'%(q,kk))
             if 'solo' in s and not(s.get('do')=='dim' and s['solo'] is True): E.append(q+'.solo: true, on a dim step (the dim covers the other family members)')
             if 'rgb' in s and s.get('do')!='wash' and not(s.get('do')=='spot' and isinstance(s['rgb'],str) and re.match(r'^\d{1,3},\d{1,3},\d{1,3}$',s['rgb'])): E.append(q+'.rgb: the spotlight colour as r,g,b')
@@ -214,6 +254,8 @@ def check_stage(st,path,C,E,W):
             if s.get('do')=='music' and not(s.get('stop') is True or (isinstance(s.get('track'),str) and re.match(r'^[a-z0-9_]+$',s['track']))): E.append(q+'.track: a music step names a Music Library track id, or has stop: true')
             if s.get('do')=='say' and not(isinstance(s.get('kind'),str) and s['kind']): E.append(q+'.kind: a say step names the line kind (a key of the mover in data/lines.js)')
             if 'all' in s and not(s.get('do')=='status' and s['all'] is True): E.append(q+'.all: true, on a status step (it also shows the shields, heals and cleanses of the move)')
+            if 'pull' in s and not(s.get('do')=='status' and s['pull'] is True): E.append(q+'.pull: true, on a status step (it shows the turn-bar jump of the move at this step and the other status beats at no step)')
+            if 'strip' in s and not(s.get('do')=='status' and s['strip'] is True): E.append(q+'.strip: true, on a status step (it also holds back the strip beat, the monster losing a shield or buff, until this step)')
             if 'who' in s and not(s.get('do') in ('hug','whoopee') and s.get('beat')=='cutin' and isinstance(s['who'],str)) and not(s.get('do')=='say' and isinstance(s['who'],str) and re.match(r'^[a-z][a-z_]*$',s['who'])): E.append(q+'.who: only a say step has it, the id of another speaker of data/lines.js')
             if 'if_carrier' in s and s['if_carrier'] is not True: E.append(q+'.if_carrier: true (the step runs only when a family member got the buff)')
             if s.get('do')=='guest':   # candystagea
@@ -225,15 +267,15 @@ def check_stage(st,path,C,E,W):
                 if 'cut' in s and not isinstance(s['cut'],dict): E.append(q+'.cut: a cut like a part has')
             if s.get('do')=='roll':   # zoneone1
                 kk=s.get('keys'); rs=s.get('rest')
-                if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease','sx','sy','cw','ms'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
-                elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('y','rot','a','sx','sy') if f in x) and ('x' not in x or isnum(x['x']) or (isinstance(x['x'],str) and re.match(r'^-?[0-9.]+%$',x['x']))) and (not('a' in x) or 0<=x['a']<=1) and all(0.2<=x[f]<=3 for f in ('sx','sy') if f in x) and (not('cw' in x) or (isnum(x['cw']) and 0<=x['cw']<=1)) and (not('ms' in x) or (isnum(x['ms']) and x['ms']>=0)) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; y and rot are numbers; x is a number or a share of the slide like "100%" (studiowire1); sx and sy (a squash about the foot) are 0.2 to 3')
+                if not(isinstance(kk,list) and 2<=len(kk)<=24 and all(isinstance(x,dict) and isnum(x.get('t')) and set(x)<={'t','x','y','rot','a','ease','sx','sy','cw','ms','xo','yo'} for x in kk) and all(kk[i]['t']<kk[i+1]['t'] for i in range(len(kk)-1))): E.append(q+'.keys: 2 to 24 moments {t, x, y, rot, a, ease} with t rising (seconds after this step)')
+                elif not all((x.get('ease') in (None,'out','in','smooth','lin')) and all(isnum(x[f]) for f in ('rot','a','sx','sy','xo','yo') if f in x) and ('y' not in x or isnum(x['y']) or (x['y']=='face' and s.get('on')=='target_feet')) and ('x' not in x or isnum(x['x']) or (isinstance(x['x'],str) and re.match(r'^-?[0-9.]+%$',x['x'])) or (x['x']=='near' and s.get('on')=='target_feet')) and (not('a' in x) or 0<=x['a']<=1) and all(0.2<=x[f]<=3 for f in ('sx','sy') if f in x) and (not('cw' in x) or (isnum(x['cw']) and 0<=x['cw']<=1)) and (not('ms' in x) or (isnum(x['ms']) and x['ms']>=0)) for x in kk): E.append(q+'.keys: ease is out, in, smooth or lin; a is 0 to 1; y and rot are numbers; x is a number or a share of the slide like "100%" (studiowire1); sx and sy (a squash about the foot) are 0.2 to 3')
                 if 'to' in s and not(isinstance(s['to'],str) and re.match(r'^[a-z][a-z_]*$',s['to'])): E.append(q+'.to: an anchor name (target_near: where the monster\'s body ends) that a key x in percent slides toward')
-                if 'front' in s and not (isinstance(s['front'],bool) or s['front']=='mover'): E.append(q+'.front: true draws the thing over the people (studiowire1); mover draws it right after the mover, so family standing in front of him cover it (polishloop3d)')
+                if 'front' in s and not (isinstance(s['front'],bool) or s['front'] in ('mover','top')): E.append(q+'.front: true draws the thing over the people (studiowire1); top draws it over the lasting things too (tomanswers1); mover draws it right after the mover, so family standing in front of him cover it (polishloop3d)')
                 if 'on' in s and not(isinstance(s['on'],str) and re.match(r'^[a-z][a-z_]*$',s['on'])): E.append(q+'.on: an anchor name the thing stands at (foes_back: the monsters\' back edge; milertransfer1)')
                 if 'home' in s and not isinstance(s['home'],bool): E.append(q+'.home: true stands the thing at the mover\'s home spot even while he has stepped out (milertransfer1)')
                 if 'pivot' in s and s['pivot']!='front': E.append(q+'.pivot: front turns the picture about its bottom front corner (studiowire1)')
                 if 'flip' in s and s['flip'] is not True: E.append(q+'.flip: true draws the picture mirrored (polishloop5)')
-                if any(isinstance(x.get('x'),str) for x in (kk if isinstance(kk,list) else [])) and not s.get('to'): E.append(q+'.to: a key x in percent needs the anchor it is a share of')
+                if any(isinstance(x.get('x'),str) and x.get('x')!='near' for x in (kk if isinstance(kk,list) else [])) and not s.get('to'): E.append(q+'.to: a key x in percent needs the anchor it is a share of')
                 if not(isinstance(rs,list) and len(rs)==2 and all(isnum(x) and -60<=x<=120 for x in rs) or (s.get('on') or s.get('home')) and isinstance(rs,list) and len(rs)==2 and all(isnum(x) and -320<=x<=320 for x in rs)): E.append(q+'.rest: [rows left of the middle, rows above the feet] of where the thing stands (-60 to 120; -320 to 320 for a thing that stands at an anchor or the home spot, milertransfer1)')
                 if not s.get('asset'): E.append(q+'.asset: a roll step needs the object that rolls')
             if s.get('do')=='sfx' and s.get('sfx') not in C['sounds']: E.append('%s.sfx: no sound named %r'%(q,s.get('sfx')))
@@ -307,13 +349,14 @@ def check_stage(st,path,C,E,W):
         if a not in objs: E.append('%s: the object %r is not in objects'%(q,a))
 def check_parts(parts,path,C,E,W):
     """movefile1: body.parts, the clips of a move in the order they play. Each is ONE action of one video."""
-    if not isinstance(parts,list) or not 1<=len(parts)<=6: E.append(path+': a list of 1 to 6 parts'); return
+    if not isinstance(parts,list) or not 1<=len(parts)<=24: E.append(path+': a list of 1 to 24 parts'); return   # polishloop6e: 24 (was 6): Konami Code is 18 parts, ten of them one hop each
     seen=set(); lastAt='home'
     for i,p in enumerate(parts):
         q='%s[%d]'%(path,i)
         if not isinstance(p,dict): E.append(q+': must be an object'); continue
         for k in p:
-            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk'): E.append('%s: unknown field %s'%(q,k))
+            if k not in ('id','clip','until','marks','budget','at','plays','start','cut','reverse','action','first','last','make','reuse','edited','settings','join','speed','smooth','pad','lipsync','talk','dx','dx0','life'): E.append('%s: unknown field %s'%(q,k))
+        if 'life' in p and p['life'] is not False: E.append(q+'.life: false or absent (animpace1: false keeps the engine\'s automatic life off this held part, for a still Tom approved)')
         if not(isinstance(p.get('id'),str) and re.match(r'^[a-z0-9]+$',p['id'])): E.append(q+'.id: letters and numbers, no dots (a mark is named part.mark)')
         elif p['id'] in seen: E.append(q+'.id: used twice')
         else: seen.add(p['id'])
@@ -321,8 +364,8 @@ def check_parts(parts,path,C,E,W):
         if c is not None:
             if not isinstance(c,str): E.append(q+'.clip: a clip id or null')
             elif c not in C['clips']: W.append('%s.clip: %s is not baked in data/clips/ (the part plays as a stand-in)'%(q,c))
-        if 'budget' in p: _rng(p['budget'],0.2,4,q+'.budget',E)
-        else: E.append(q+'.budget: the seconds its stand-in lasts (0.2 to 4)')
+        if 'budget' in p: _rng(p['budget'],0.1,6,q+'.budget',E)   # kfhoh3: 0.1 to 6 (Hold On: a 0.15 s slam and a 4.45 s guard hold)
+        else: E.append(q+'.budget: the seconds its stand-in lasts (0.1 to 6)')
         if p.get('at','home') not in ('home','target'): E.append(q+'.at: home or target')
         if 'reverse' in p and not isinstance(p['reverse'],bool): E.append(q+'.reverse: true or false (the clip played backward)')
         # partsflow4: how fast the part plays (1 is the clip as baked) and whether Tom asked for the free recut (every picture of the video kept: smoother when slowed)
@@ -330,21 +373,31 @@ def check_parts(parts,path,C,E,W):
         # lipsync turns a part of two still pictures (0 mouth closed, 1 open) into a mouth that follows a spoken line: {line: "<voice>|<text>", sec: seconds of the line by speech synthesis, hold: the least the part lasts, toggle: the least between two changes of the mouth}
         if 'speed' in p: _rng(p['speed'],0.25,13,q+'.speed',E)
         if 'pad' in p: _rng(p['pad'],0,0.5,q+'.pad',E)
+        for dk in ('dx','dx0'):
+            if dk in p:
+                if isinstance(p[dk],str):   # gracefix1: a share of the way to the monster, "60%" (engine/b3-stage.js pctPx)
+                    if not re.match(r'^-?[0-9.]+%$',p[dk]) or not(0<=float(p[dk][:-1])<=100): E.append(q+'.'+dk+': a percent from 0% to 100% of the way to the monster, or pixels')
+                else: _rng(p[dk],-60,60,q+'.'+dk,E)   # lpspolish1: pixels the mover has stepped by the part's end (minus = toward the monsters)
         if 'lipsync' in p:
             lp=p['lipsync']
-            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
+            if not(isinstance(lp,dict) and set(lp)<={'line','sec','hold','toggle','windows','skip','trim','force'} and isinstance(lp.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',lp['line'])): E.append(q+'.lipsync: {line: "<voice>|<text>", sec, hold, toggle}')
             else:
-                for k,lo,hi in (('sec',0.1,4),('hold',0.1,4),('toggle',0.04,0.5),('skip',0,4)):
+                for k,lo,hi in (('sec',0.1,4),('hold',0.1,6),('toggle',0.04,0.5),('skip',0,4)):
                     if k in lp: _rng(lp[k],lo,hi,q+'.lipsync.'+k,E)
+                # animpace1 (Tom 2026-12-11 21:45, eye rules E15 and E83): the line is spoken over action; a static lip-sync hold lasts 0.30 s at most. A longer one is flagged unless the part itself moves (dx) or carries a talk copy.
+                if isnum(lp.get('hold')) and lp['hold']>0.30+1e-9 and 'talk' not in p and 'dx' not in p: W.append('%s.lipsync: a static talking hold of %.2f s (0.30 s at most): start the line on a bridge or a moving part with a `talk` copy and cut this hold (tools/clip-bake/mouthpaste.py; python3 -I tools/movebench/pacing_test.py --report)'%(q,lp['hold']))
                 w=lp.get('windows')   # zoneone1: seconds from the part's start the mouth is open, for a line that is not baked yet
                 if 'windows' in lp and not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=4 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.lipsync.windows: up to 12 [from, to] pairs in seconds, in order, not overlapping')
         # studiowire1: talk swaps each picture of the part for the same picture of a mouth-open copy while the line's mouth timeline says open: {clip: the copy's clip id (same number of pictures), line: "<voice>|<text>", at: the second the line starts, sec, toggle}
         if 'talk' in p:
             tk=p['talk']
-            if not(isinstance(tk,dict) and set(tk)<={'clip','line','at','sec','toggle'} and isinstance(tk.get('clip'),str) and re.match(r'^[a-z][a-z0-9_]*$',tk['clip']) and isinstance(tk.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',tk['line']) and isnum(tk.get('at'))): E.append(q+'.talk: {clip, line: "<voice>|<text>", at: seconds the line starts, sec, toggle}')
+            if not(isinstance(tk,dict) and set(tk)<={'clip','line','at','sec','toggle','windows'} and isinstance(tk.get('clip'),str) and re.match(r'^[a-z][a-z0-9_]*$',tk['clip']) and isinstance(tk.get('line'),str) and re.match(r'^[a-z][a-z0-9_]*\|.+$',tk['line']) and isnum(tk.get('at'))): E.append(q+'.talk: {clip, line: "<voice>|<text>", at: seconds the line starts, sec, toggle}')
             else:
                 for k,lo,hi in (('at',0,10),('sec',0.1,10),('toggle',0.04,0.5)):
                     if k in tk: _rng(tk[k],lo,hi,q+'.talk.'+k,E)
+                if 'windows' in tk:   # polishloop6e: a line not baked yet may name the windows the mouth is open, seconds from the line's start (b3cLipSeq; Konami Code: one per word)
+                    w=tk['windows']
+                    if not(isinstance(w,list) and 1<=len(w)<=12 and all(isinstance(x,list) and len(x)==2 and isnum(x[0]) and isnum(x[1]) and 0<=x[0]<x[1]<=6 for x in w) and all(w[i][1]<=w[i+1][0] for i in range(len(w)-1))): E.append(q+'.talk.windows: up to 12 [from, to] pairs in seconds from the line start, in order, not overlapping')
         if 'smooth' in p and not isinstance(p['smooth'],bool): E.append(q+'.smooth: true or false (a free recut of the part\'s clip at every picture)')
         # partsflow1 (claude/parts-flow-plan.md section 4): the plan's words for the part, the pictures it starts and ends on and what to ask the video model for
         if 'action' in p and not(isinstance(p['action'],str) and 3<=len(p['action'])<=200): E.append(q+'.action: ONE action in plain words, 3 to 200 letters')
@@ -395,10 +448,18 @@ def check_assembly(A,path,C,E,W):
     stage: steps, set piece and objects exactly as the move's own stage section. assembling: true plays stand-ins for the clips and pictures that are not made yet (Workbench and Battle Lab)."""
     if not isinstance(A,dict): E.append(path+': must be an object'); return
     for k in A:
-        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later'): E.append('%s: unknown field %s'%(path,k))
+        if k not in ('assembling','budget','parts','timing','stage','plan','pictures','settings','later','on','nobody','name','pacing','pacing_why','life'): E.append('%s: unknown field %s'%(path,k))
+    # animpace1 (Tom's motion minimums, tools/movebench/pacing_test.py): pacing "target" = this move must meet them; "fix4" = it needs a paid bridge and waits for card Fix 4 (say what is missing in pacing_why); life false = no automatic life on its held parts
+    if 'pacing' in A and A['pacing'] not in ('target','fix4'): E.append(path+'.pacing: "target" (must meet the pacing minimums) or "fix4" (waits for a paid bridge)')
+    if A.get('pacing')=='fix4' and not(isinstance(A.get('pacing_why'),str) and len(A['pacing_why'])>=12): E.append(path+'.pacing_why: say in a few words which bridge or picture is missing (a move marked fix4 is not held to the minimums)')
+    if 'pacing_why' in A and not isinstance(A['pacing_why'],str): E.append(path+'.pacing_why: words')
+    if 'life' in A and A['life'] is not False: E.append(path+'.life: false or absent (false keeps the automatic life off every held part of the move, for stills Tom approved)')
     if 'assembling' in A and not isinstance(A['assembling'],bool): E.append(path+'.assembling: true or false')
     if 'budget' in A: _rng(A['budget'],1,12,path+'.budget',E)
-    if 'parts' not in A: E.append(path+'.parts: the clips of the move, in the order they play'); 
+    if 'nobody' in A and A['nobody'] is not True: E.append(path+'.nobody: true or absent (tomanswers1: a staged moment with no body video, only stage steps)')
+    if 'name' in A and not(isinstance(A['name'],str) and 1<=len(A['name'])<=40): E.append(path+'.name: the name shown for the moment, 1 to 40 characters')
+    if 'parts' not in A:
+        if A.get('nobody') is not True: E.append(path+'.parts: the clips of the move, in the order they play')
     else: check_parts(A['parts'],path+'.parts',C,E,W)
     t=A.get('timing')
     if t is not None:
@@ -406,9 +467,11 @@ def check_assembly(A,path,C,E,W):
         if not isinstance(t,dict): E.append(p+': must be an object')
         else:
             for k in t:
-                if k not in ('approach','approachSec','returnSec','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle'): E.append('%s: unknown field %s'%(p,k))
+                if k not in ('approach','approachSec','returnSec','standoff','gap','hits','spark','popScale','stagger','wrap','pills','forward','tailSec','settle','blendSec','reachTall','plant','late'): E.append('%s: unknown field %s'%(p,k))
+            if 'late' in t and not(isinstance(t['late'],str) and t['late']): E.append(p+'.late: the id of a step (deedeekf7): a move whose hit is not a swing (a Capstone wave) shows its effects at that step')
             if 'forward' in t and not(isnum(t['forward']) and 4<=t['forward']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.forward: 4 to 120 pixels, only with approach run or slide (how far toward the monsters a move with no monster to run to goes)')   # zoneone1; polishloop3b slide
             if 'settle' in t and not(isnum(t['settle']) and 0<=t['settle']<=.15): E.append(p+'.settle: 0 to 0.15 seconds kept after the move before it hands over (zoneone1)')
+            if 'blendSec' in t and not(isnum(t['blendSec']) and 0<=t['blendSec']<=.5): E.append(p+'.blendSec: 0 to 0.5 seconds: the last picture dissolves into the idle video over that long (bbfix1)')
             if 'tailSec' in t and not(isnum(t['tailSec']) and 0<=t['tailSec']<=.5): E.append(p+'.tailSec: 0 to 0.5 seconds on the idle video after the run home')
             # lambyhug1 and whoopee1: stagger (seconds between monsters' shows of a hit), wrap (seconds held after the move before the next turn), pills ([after, each]: the status pills after the damage)
             if 'stagger' in t and not(isnum(t['stagger']) and 0<=t['stagger']<=.5): E.append(p+'.stagger: 0 to 0.5 seconds')
@@ -416,6 +479,7 @@ def check_assembly(A,path,C,E,W):
             if 'pills' in t and not(isinstance(t['pills'],list) and len(t['pills'])==2 and all(isnum(x) and 0<=x<=1 for x in t['pills'])): E.append(p+'.pills: [after, each], seconds from 0 to 1')
             if 'spark' in t and t['spark'] is not False: E.append(p+'.spark: false (the move draws its own splat: no orange damage burst, no white flash) or absent')   # sundaestack1
             if 'popScale' in t and not(isinstance(t['popScale'],list) and 2<=len(t['popScale'])<=12 and all(isnum(x) and .5<=x<=2 for x in t['popScale'])): E.append(p+'.popScale: [first, last], or one size per hit, the size of the damage number, 0.5 to 2')
+            if 'standoff' in t and not(isnum(t['standoff']) and -60<=t['standoff']<=120 and t.get('approach') in ('run','slide')): E.append(p+'.standoff: -60 to 120 pixels (plus = away from the monsters), only with approach run or slide (bas2fix1: where she stops beside the monster)')
             if 'approach' in t and t['approach'] not in APPROACH+['slide']: E.append(p+'.approach: auto, stay, run or slide')   # polishloop3b (rule E37): slide glides on the part's first picture, no run video
             for k,lo,hi in (('approachSec',.15,1.2),('returnSec',.15,1.2),('gap',.15,.8)):
                 if k in t: _rng(t[k],lo,hi,p+'.'+k,E)
@@ -426,6 +490,13 @@ def check_assembly(A,path,C,E,W):
     if A.get('later') is not None:   # cozyrosie2: the part of a move that waits for the next turn (the `later` op) is an assembly of its own, one level deep
         if isinstance(A['later'],dict) and 'later' in A['later']: E.append(path+'.later: no later inside a later')
         else: check_assembly(A['later'],path+'.later',C,E,W)
+    if A.get('on') is not None:   # tomanswers1: the moments a move's effects set off on their own, each an assembly of its own (docs/MOVE_FILES.md "assembly.on")
+        if not isinstance(A['on'],dict): E.append(path+'.on: an object of moments')
+        else:
+            for k,v in A['on'].items():
+                if not re.match(r'^(react|passive|via):[a-z0-9_]+$',k): E.append('%s.on.%s: the key is react:, passive: or via: and a status or Quirk id'%(path,k)); continue
+                if isinstance(v,dict) and ('later' in v or 'on' in v): E.append('%s.on.%s: no later or on inside a moment'%(path,k))
+                else: check_assembly(v,'%s.on.%s'%(path,k),C,E,W)
     if 'plan' in A: check_plan(A['plan'],path+'.plan',E)
     if 'pictures' in A: check_pictures(A['pictures'],path+'.pictures',E)
     if 'settings' in A: check_move_settings(A['settings'],path+'.settings',E)

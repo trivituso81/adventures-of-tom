@@ -1,0 +1,34 @@
+{
+ "batch_id": "pipev2-bakeoff",
+ "clip_code": "deedee-nurse-idle-grd-max",
+ "job_key": "450b5c33c0469ccbb8d64de0e4f42d114c2cced12bcf4721ba97a586c6ba8484",
+ "locked_at": "2026-12-12T06:19:04Z",
+ "move": "pipev2_bakeoff",
+ "pair": {
+  "end": "art/raw/keyframes/standard/deedee-nurse/grd.png",
+  "end_sha256": "cf3efd76449467d729ca3a7431ace57f047c219cb1ca6a18fe015bb57e2cefe8",
+  "endpoint_id": "minimax/h3-max/image-to-video",
+  "start": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "start_sha256": "2f405abf37b898b1d44452afadb7b0aa1fadfd05152463a767d93c913dbb1f64"
+ },
+ "quote_usd": 0.0736,
+ "request": {
+  "duration_s": 0.92,
+  "prompt_sha256": "f3947c0d9f390c6b798e2b3d3588d41fda266483ec390d89b609ac448532ccbd",
+  "resolution": "768P",
+  "seed": 1
+ },
+ "request_id": "01a268e8-94e1-7e33-b4a8-1959109fa47e",
+ "result": {
+  "completed_at": "2026-12-12T06:21:44Z",
+  "cost_usd": 0.0736,
+  "out_path": "art/raw/clips/pipev2-bakeoff/pair3-deedee-max.mp4",
+  "out_sha256": "b91e4a46e64b12f26436dc08692f189c91890fd292efae0d125976f32947e590",
+  "video_url": "https://v3b.fal.media/files/b/0ab61728/hdYsHBAIv88W1aVXpIW_X_minimax-h3.mp4"
+ },
+ "runs": 1,
+ "sent_at": "2026-12-12T06:20:22Z",
+ "session_id": "bake-20261211-2215",
+ "state": "COMPLETED",
+ "tier": 2
+}

@@ -1,0 +1,261 @@
+{
+ "move": "nanas_joy_buzzer_high_five",
+ "move_code": "njb",
+ "name": "Nana's Joy-Buzzer High-Five",
+ "who": "rose",
+ "vibe": "prankster",
+ "slot": "skill-2",
+ "length_s": 5.0,
+ "endpoint": "minimax/h3-max/image-to-video",
+ "status": "Split plan t1 ran (4 short bridges, $0.2944). Waits on Tom QA t-njb-qa2. Old whole bridges failed twice (try1, t2).",
+ "settings": {
+  "duration": 0.92,
+  "resolution": "768P",
+  "prompt_expansion_mode": "disabled",
+  "seed": 1,
+  "enable_safety_checker": true,
+  "duration_note": "0.92 s is the model's minimum; both windows (0.5 s and 0.35 s) are shorter, so each clip is sped to its window in the game (parts[].speed, free). Output can run up to about 0.7 s longer than asked."
+ },
+ "price": {
+  "per_bridge_usd": 0.0736,
+  "basis": "fal estimate_cost, 2 requests, confidence exact: 0.92 s x $0.08 per second at 768P (list price before account discounts)",
+  "total_usd": 0.1472,
+  "worst_case_usd": 0.26,
+  "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.13)",
+  "log_each_with": "python3 tools/polish/spend.py add nanas_joy_buzzer_high_five 0.0736 \"bridge njb1\" --endpoint minimax/h3-max/image-to-video --n 1"
+ },
+ "anchor": "art/raw/stage/studio-rose-silly-idle-grey.png",
+ "bridges": [
+  {
+   "name": "njb1-stand-A",
+   "paid": true,
+   "window_s": [
+    0.45,
+    0.95
+   ],
+   "first": "art/raw/stage/studio-rose-silly-idle-grey.png",
+   "last": "art/raw/keyframes/rose-prankster/njb-A.png",
+   "out": "art/raw/clips/njb-bridge1-stand-A-t2.mp4",
+   "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. Her head stays still and her eyes stay wide open continuously, with no blinking. She starts standing with both hands together in front of her waist. The hands unclasp. The nose-side arm dips smoothly down toward her hip, then lifts forward to chest height with the hand already holding a small round silver buzzer with a red button on top in its upturned palm. The ear-side hand rises smoothly to cup beside it. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her mouth stays closed in a smile. Nothing falls from above, and there is no glow, flash, light or sparks. The motion ends with her held still in that pose.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. Her head stays still and her eyes stay wide open continuously, with no blinking. She starts standing with both hands together in front of her waist. The hands unclasp. The nose-side arm dips smoothly down toward her hip, then lifts forward to chest height with the hand already holding a small round silver buzzer with a red button on top in its upturned palm. The ear-side hand rises smoothly to cup beside it. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her mouth stays closed in a smile. Nothing falls from above, and there is no glow, flash, light or sparks. The motion ends with her held still in that pose.",
+    "image_url": "<upload of art/raw/stage/studio-rose-silly-idle-grey.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-A.png>"
+   },
+   "plays": "played once at 0.45 to 0.95 s, after Rose's existing run video brings her to the monster 0.0 to 0.45 s; the game then holds njb-A (and njb-Aopen while she says Up top!) 0.95 to 1.5 s",
+   "reversed_free": "bridge 4: this clip played backward at 3.6 to 4.1 s, then her run video takes her home 4.1 to 4.5 s",
+   "request_id": "01a26632-8387-7653-b188-8777d8233e5a",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60563/QsB4mLhOk83bTT9yRT3ov_minimax-h3.mp4",
+   "frames_seen": "FAIL (Claude's read, 22 frames): the buzzer still drops in from above her head (frames 3 to 8), eyes closed frames 9 to 14, and a large yellow starburst and rays cover her hands and face (frames 11 to 17), worse than try 1. Ends held, buzzer in cupped hands, closed smile, feet flat on row 1159. First/last overlap 0.948 / 0.946.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ]
+   },
+   "first_last_outline_overlap_vs_pictures": {
+    "first": 0.948,
+    "last": 0.946
+   },
+   "try1": {
+    "prompt": "Locked camera, flat grey background, feet planted flat in place. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She starts standing with both hands together in front of her waist. The far arm lifts and bends at the elbow until the hand is in front of her chest, palm up, holding a small round silver buzzer with a red button on top. The near hand rises and cups beside it. Her knees bend a little and her upper body leans a little forward. Her feet stay flat on the ground. Her eyes stay open with no blinking and her mouth stays closed in a smile. The motion ends with her held still in that pose.",
+    "request_id": "01a26629-a023-76a3-b632-4b0ba6e63d52",
+    "fal_url": "https://v3b.fal.media/files/b/0ab60529/pg4EKOVV_vCN6uLajIje7_minimax-h3.mp4",
+    "out": "art/raw/clips/njb-bridge1-stand-A-t1.mp4",
+    "frames_seen": "22 frames, 24 fps, 768x1344. Frames 0 to 2: hands together at her waist. Frames 3 to 5: a red buzzer enters from above her head and drops toward her hands while her hands open. Frames 5 (half) to 10: eyes closed. Frames 9 to 13: a yellow glow and sparks on the buzzer. Frames 12 to 21: held, buzzer in the cupped hands at chest height, closed smile, eyes open. Feet on one row (1159) and the same x all frames, both soles flat.",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ]
+    },
+    "first_last_outline_overlap_vs_pictures": {
+     "first": 0.948,
+     "last": 0.946
+    },
+    "qa": "FAIL (Tom 12-11 09:41)"
+   },
+   "sheet_t2": "claude/studio/njb-bridge1-sheet-t2.jpg"
+  },
+  {
+   "name": "njb2-A-B",
+   "paid": true,
+   "window_s": [
+    1.5,
+    1.85
+   ],
+   "first": "art/raw/keyframes/rose-prankster/njb-A.png",
+   "last": "art/raw/keyframes/rose-prankster/njb-B.png",
+   "out": "art/raw/clips/njb-bridge2-A-B-t2.mp4",
+   "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, holding a small round silver buzzer palm up in front of her chest in the nose-side hand, the ear-side hand cupped beside it. Her eyes stay wide open continuously, with no blinking. The nose-side hand stays at chest-to-shoulder height the whole time and never rises near her chin, cheek or hair. It sweeps directly forward in a straight horizontal arc into a flat open palm facing forward, the buzzer pressed into the palm and hidden. The ear-side hand drops straight down to her hip. The front foot steps forward into a bent-knee lunge with both soles flat on the ground. Her mouth stays closed in a smile. The motion ends with the arm held straight out.",
+   "input": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, holding a small round silver buzzer palm up in front of her chest in the nose-side hand, the ear-side hand cupped beside it. Her eyes stay wide open continuously, with no blinking. The nose-side hand stays at chest-to-shoulder height the whole time and never rises near her chin, cheek or hair. It sweeps directly forward in a straight horizontal arc into a flat open palm facing forward, the buzzer pressed into the palm and hidden. The ear-side hand drops straight down to her hip. The front foot steps forward into a bent-knee lunge with both soles flat on the ground. Her mouth stays closed in a smile. The motion ends with the arm held straight out.",
+    "image_url": "<upload of art/raw/keyframes/rose-prankster/njb-A.png>",
+    "end_image_url": "<upload of art/raw/keyframes/rose-prankster/njb-B.png>"
+   },
+   "plays": "played once at 1.5 to 1.85 s; palm contact at 1.85 s (zap prop, short stop, shake)",
+   "reversed_free": "bridge 3: this clip played backward at 2.0 to 2.4 s, the arm comes back from njb-B to njb-A",
+   "request_id": "01a26632-8387-74e0-8053-bdd00f8c9be9",
+   "fal_url": "https://v3b.fal.media/files/b/0ab60563/veT5jTbxB9EYtaTHnwVYA_minimax-h3.mp4",
+   "frames_seen": "FAIL (Claude's read, 22 frames): eyes closed frames 2 to 6, and the buzzer hand rises to her cheek and ear (frames 6 to 12, like holding a phone) before it sweeps out and the buzzer is gone (frame 13), worse than try 1. Ends held in njb-B pose, feet flat on rows 1159 to 1160. First/last overlap 0.945 / 0.946.",
+   "delivered": {
+    "seconds": 0.917,
+    "frames": 22,
+    "fps": 24,
+    "size": [
+     768,
+     1344
+    ]
+   },
+   "first_last_outline_overlap_vs_pictures": {
+    "first": 0.945,
+    "last": 0.946
+   },
+   "try1": {
+    "prompt": "Locked camera, flat grey background. A girl with shoulder-length wavy light-brown hair, a blue t-shirt with a blue monster face and the word SILLY, tan corduroy trousers and teal sneakers with pink laces. She stands with her knees a little bent, holding a small round silver buzzer palm up in front of her chest with the far hand, the near hand cupped beside it. The far arm swings forward along a level line at shoulder height until the elbow is straight, the palm open, flat and facing forward with the fingers together, the buzzer pressed into the palm and hidden. The near hand moves down to rest on her hip. The front foot steps forward and the back leg stretches behind her, both feet flat on the ground. Her upper body leans forward. Her eyes remain wide open throughout with no blinking and her mouth stays closed in a smile. The motion ends with the arm held straight out.",
+    "request_id": "01a26629-9f87-7140-98c1-89632a53caee",
+    "fal_url": "https://v3b.fal.media/files/b/0ab60529/r2JEXVIlWwYmgbc2UJTCQ_minimax-h3.mp4",
+    "out": "art/raw/clips/njb-bridge2-A-B-t1.mp4",
+    "frames_seen": "22 frames. Frames 0 to 1: A pose, eyes open. Frames 2 to 5: eyes closed or winking while the stance widens. Frames 5 to 7: the hand with the buzzer rises to her cheek and ear, a grey blur at the ear. Frame 8: the buzzer is gone, the arm lifts and swings out. Frames 9 to 21: held, arm out with open palm, other hand on hip, rear leg stretched back, closed smile, eyes open. Feet row 1159 to 1160 all frames, both soles flat.",
+    "delivered": {
+     "seconds": 0.917,
+     "frames": 22,
+     "fps": 24,
+     "size": [
+      768,
+      1344
+     ]
+    },
+    "first_last_outline_overlap_vs_pictures": {
+     "first": 0.945,
+     "last": 0.946
+    },
+    "qa": "FAIL (Tom 12-11 09:41)"
+   },
+   "sheet_t2": "claude/studio/njb-bridge2-sheet-t2.jpg"
+  }
+ ],
+ "free_bridges": [
+  {
+   "name": "njb3-B-A-reversed",
+   "paid": false,
+   "source": "njb2-A-B played backward",
+   "window_s": [
+    2.0,
+    2.4
+   ]
+  },
+  {
+   "name": "njb4-A-stand-reversed",
+   "paid": false,
+   "source": "njb1-stand-A played backward",
+   "window_s": [
+    3.6,
+    4.1
+   ],
+   "then": "run home 4.1 to 4.5 s"
+  }
+ ],
+ "draft_lines_held": [
+  {
+   "line": "Up top!",
+   "start_s": 1.0,
+   "len_s": 0.5,
+   "pose": "njb-A to njb-Aopen mouth swap",
+   "status": "HELD, not approved, not baked"
+  },
+  {
+   "line": "Gotcha!",
+   "start_s": 2.5,
+   "len_s": 0.6,
+   "status": "HELD, not approved, not baked"
+  }
+ ],
+ "prompt_rules_checked": "physical motion words only; zero left/right words; zero emotion words or metaphors (script-checked); seed 1; prompt expansion off",
+ "after_bridges": {
+  "wait_for": "Tom's go on the spend, then Claude checks frames, then Tom's QA of the raw clips",
+  "bria": "on hold, $0.00, not priced until Tom approves both raw clips",
+  "wiring": "Battle 3, 5.0 s: game-drawn njb-prop-zap at her palm at 1.85 s with a short stop and a shake; the stolen buff pops off the monster and arcs high over the family 2.0 to 2.9 s"
+ },
+ "spent": {
+  "usd": 0.2944,
+  "ledger": "4 rows of $0.07 in claude/studio/fal-spend.json (two bridges x two tries; spend.py report shows $0.28)"
+ },
+ "sheets": [
+  "claude/studio/njb-bridge1-sheet.jpg",
+  "claude/studio/njb-bridge2-sheet.jpg",
+  "claude/studio/njb-bridge1-sheet-t2.jpg",
+  "claude/studio/njb-bridge2-sheet-t2.jpg"
+ ],
+ "split_plan": {
+  "status": "ran once each 2026-12-11 (Tom GO 09:50, cap $0.45), awaiting Tom QA; Bria on hold; lines held",
+  "midpoints": {
+   "njb-mid1": "art/raw/keyframes/rose-prankster/njb-mid1.png (trailing arm relaxed, leading hand behind back)",
+   "njb-mid2": "art/raw/keyframes/rose-prankster/njb-mid2.png (hand on hip, leading arm bent, upright open palm)"
+  },
+  "prep": "shifted 3 px up (dx 0), piccheck PASS both (feet rows 1097 and 1096), tools/polish/njb_mid_prep.py",
+  "spend_usd": 0.2944,
+  "bridges": {
+   "1a": {
+    "request_id": "01a2663b-3d25-7a10-9961-d9ceb3fc2a37",
+    "out": "art/raw/clips/njb-bridge1a-stand-mid1-t1.mp4",
+    "sheet": "claude/studio/njb-bridge1a-stand-mid1-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read (22 frames): arm tucks behind her back, trailing arm relaxed, feet flat, nothing appears. Eyes closed about frames 2 to 5, then open. Ends on mid1."
+   },
+   "1b": {
+    "request_id": "01a2663b-3d65-7c81-a4ac-b9dd97ce76fc",
+    "out": "art/raw/clips/njb-bridge1b-mid1-A-t1.mp4",
+    "sheet": "claude/studio/njb-bridge1b-mid1-A-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: buzzer comes up in her hand from beside the hip (frames 3 to 6), no glow or sparks, held in both hands by frame 9. Eyes closed about frames 4 to 6. Ends on njb-A."
+   },
+   "2a": {
+    "request_id": "01a2663b-3d5f-7641-96ed-27e782bc8509",
+    "out": "art/raw/clips/njb-bridge2a-A-mid2-t1.mp4",
+    "sheet": "claude/studio/njb-bridge2a-A-mid2-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: eyes closed about frames 4 to 7; from frame 9 the buzzer leaves her hand and floats above and beside her head until frame 20 (detached prop). Hand on hip and open palm reached. Ends on mid2."
+   },
+   "2b": {
+    "request_id": "01a2663b-3d25-7111-b8d1-b2a6775d81a3",
+    "out": "art/raw/clips/njb-bridge2b-mid2-B-t1.mp4",
+    "sheet": "claude/studio/njb-bridge2b-mid2-B-sheet-t1.jpg",
+    "seed": 1,
+    "duration": 0.92,
+    "frames_seen": "Claude's read: eyes closed about frames 2 to 4; hand sweeps straight forward at shoulder height, no buzzer, lunge with both soles flat, held. Ends on njb-B."
+   }
+  }
+ },
+ "bria": {
+  "requests": {
+   "1a": "01a26641-2f0b-7870-bfdb-ac48099d2557",
+   "1b": "01a26641-2ed3-7853-a939-777436295a1e",
+   "2b": "01a26641-2ed3-7dc1-a05c-91db70b51dab",
+   "prop_still": "01a26641-2ed4-72b2-9de7-f93e026a900c"
+  },
+  "spend_usd": 0.1554,
+  "status": "matted, baked, wired (rosekf7e)",
+  "note": "2a dropped by Tom 12-11 09:56; lines held; njb-Aopen not baked"
+ },
+ "total_usd": 0.7442
+}

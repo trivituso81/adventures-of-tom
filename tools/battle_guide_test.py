@@ -263,7 +263,7 @@ with sync_playwright() as p:
     check('C4 the check fails when a move loses its first effect', any('tom-ff-basic is missing effect' in b for b in crosswalk_missing(mut)))
     mut = json.loads(json.dumps(XM)); tomrow(mut)['moveId'] = None
     check('C5 the check fails when a move has no game match and is not reported as unmatched', any('not listed as unmatched' in b for b in crosswalk_missing(mut)))
-    check('C6 121 of the 123 moves match a game skill and the rest are listed as unmatched', XM['counts']['matched'] == 121 and len(XM['unmatched']) == 2 and XM['counts']['manifestMoves'] == 123, XM['counts'])
+    check('C6 120 of the 123 moves match a game skill and the rest are listed as unmatched', XM['counts']['matched'] == 120 and len(XM['unmatched']) == 3 and XM['counts']['manifestMoves'] == 123, XM['counts'])
     sk = {s['id'] for s in json.loads(subprocess.run(['node', '-e', r"""
 const fs=require('fs'),path=require('path'),vm=require('vm');const html=fs.readFileSync('index.html','utf8');
 const files=[...html.matchAll(/<script[^>]+src="(data\/b3-[^"?]+\.js)/g)].map(m=>m[1]);const ctx=vm.createContext({Math,JSON,Object,Array,String,Number,Error,console:{log(){},error(){}}});
@@ -756,6 +756,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     def all_is(text): pg.wait_for_function("t=>{const b=document.querySelector('#detail [data-qall] [data-qa=all]');return b&&b.textContent===t}", arg=text, timeout=20000)
     q_reset(); seedp(); QS['puts'].clear(); DISP['posts'].clear()
     pg.set_viewport_size({'width': 390, 'height': 844}); pg.goto(URL + '#anims/justin'); pg.wait_for_selector(ALLB, timeout=20000)
+    pg.evaluate("()=>{ANIMS.filter(a=>a.kind==='state'&&a.id.indexOf('body:justin:')===0).forEach(a=>{a.video=false;}); qPaint();}"); pg.wait_for_function("qMissing('justin').length===7", timeout=20000)   # snbpolish1: Justin's standard poses now have videos in the game; the Make all checks are about a person with none, so the page is told he has none
     check('M1 above the standard poses of a person with a start picture: "Make all 7 missing poses ($3.50)"', pg.locator(ALLB).inner_text() == 'Make all 7 missing poses ($3.50)' and pg.evaluate("document.querySelector('#detail [data-qall]').getBoundingClientRect().top<document.querySelector('#detail [data-qrow]').getBoundingClientRect().top"), pg.locator('#detail [data-qall]').inner_text())
     pg.screenshot(path=os.path.join(out, 'guideflow-upload-makeall-portrait.png'))
     pg.set_viewport_size({'width': 844, 'height': 390}); pg.evaluate("document.querySelector('#detail [data-qall]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(250); nowords('Make all, landscape'); pg.screenshot(path=os.path.join(out, 'guideflow-upload-makeall-landscape.png')); pg.set_viewport_size({'width': 390, 'height': 844}); pg.wait_for_timeout(200)
@@ -771,8 +772,10 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('M4 the button is hidden when none are missing (every pose now has a queued row)', pg.locator('#detail [data-qall] button').count() == 0 and pg.locator('#detail [data-qall]').inner_text().strip() == '')
     # TNB: the start picture is on main. The test reads from the page which standard poses of TNB have no video in the game, then seeds rows so that exactly 3 count as missing:
     # the first ones get a queued, a checking and a done row (not missing), the last three a failed, a cancelled and a done-but-left row (still missing).
+    def novid(who):
+        pg.evaluate("w=>{ANIMS.filter(a=>a.kind==='state'&&a.id.indexOf('body:'+w+':')===0).forEach(a=>{a.video=false;}); qPaint();}", who); pg.wait_for_function("w=>qMissing(w).length>=4", arg=who, timeout=20000)
     pg.set_viewport_size({'width': 390, 'height': 844}); q_reset(); QS['puts'].clear(); DISP['posts'].clear()
-    pg.goto(URL + '#anims/tnb'); pg.wait_for_selector(ALLB, timeout=20000); pg.wait_for_function("qMissing('tnb').length>=4"); MISS = pg.evaluate("qMissing('tnb').map(a=>a.id)")
+    pg.goto(URL + '#anims/tnb'); pg.wait_for_selector(ALLB, timeout=20000); novid('tnb'); MISS = pg.evaluate("qMissing('tnb').map(a=>a.id)")
     def seed_rows(ids, kinds):
         for aid, kd in zip(ids, kinds):
             rid = 'v-' + aid.replace(':', '-') + '-t1'; row = dict(kd); QS['doc']['items'][rid] = qrow(rid, 'video', lane='vid', anim=aid, who='tnb', take=1, route='wan', prompt='p', cap=1, **row)
@@ -790,7 +793,7 @@ for(const f of files)vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f})
     check('M5 each new row is the next take after the one that was there (take 2)', all(r['take'] == 2 for r in nv) and len(nv) == 3, [(r['id'], r['take']) for r in nv])
     # exactly $2.00 (4 poses) also goes at once
     q_reset(); QS['puts'].clear(); DISP['posts'].clear(); seed_rows(MISS[:len(MISS) - 4], [dict(state='queued')] * (len(MISS) - 4)); q_bump()
-    pg.goto(URL + '#anims/tnb'); all_is('Make all 4 missing poses ($2.00)'); t4 = pg.locator(ALLB).inner_text(); pg.click(ALLB); pg.wait_for_timeout(700)
+    pg.goto(URL + '#anims/tnb'); pg.wait_for_selector(ALLB, timeout=20000); novid('tnb'); all_is('Make all 4 missing poses ($2.00)'); t4 = pg.locator(ALLB).inner_text(); pg.click(ALLB); pg.wait_for_timeout(700)
     check('M6 four poses ($2.00) are not above $2: added at once with no confirm', t4 == 'Make all 4 missing poses ($2.00)' and len(QS['puts']) == 1 and len([r for r in QS['doc']['items'].values() if r['kind'] == 'video']) == len(MISS), (t4, len(QS['puts'])))
     # no start picture: no button; Tom has every pose: no button
     q_reset(); pg.goto(URL + '#anims/justin'); pg.wait_for_selector('#detail [data-qtop] [data-qa=pic]', timeout=20000)

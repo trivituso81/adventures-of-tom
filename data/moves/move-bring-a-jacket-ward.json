@@ -1,16 +1,269 @@
 {
  "v": 1,
  "id": "move:bring_a_jacket_ward",
- "rev": 2,
+ "rev": 5,
  "live": {
-  "body": {
-   "motion": "give"
-  },
   "timing": {
+   "budget": 7.0,
    "noHit": true,
-   "impactMs": 1900
+   "contact": {
+    "step": "land"
+   },
+   "impactMs": 3700,
+   "hitStop": 0
   },
-  "effects": []
+  "effects": [],
+  "body": {
+   "clip": "deedee_wbt_heldb",
+   "motion": "give",
+   "hand": [
+    20.0,
+    46.0
+   ]
+  },
+  "assembly": {
+   "assembling": false,
+   "budget": 7.0,
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_wbt_b1",
+     "budget": 0.6,
+     "pad": 0,
+     "speed": 0.9722,
+     "at": "home",
+     "first": "hero",
+     "action": "Standing to A: both hands bring the two folded blankets to chest height (bridge wbt1, pictures 1 to 14)."
+    },
+    {
+     "id": "talk",
+     "clip": "deedee_wbt_helda",
+     "budget": 1.9,
+     "pad": 0,
+     "at": "home",
+     "lipsync": {
+      "line": "deedee|Bundle up! Warm beats cold.",
+      "sec": 1.9,
+      "hold": 1.9,
+      "toggle": 0.1,
+      "skip": 0,
+      "windows": [
+       [
+        0.1,
+        0.23
+       ],
+       [
+        0.32,
+        0.45
+       ],
+       [
+        0.54,
+        0.67
+       ],
+       [
+        0.76,
+        0.89
+       ],
+       [
+        0.98,
+        1.11
+       ],
+       [
+        1.2,
+        1.33
+       ],
+       [
+        1.42,
+        1.55
+       ]
+      ]
+     },
+     "action": "A held, the mouth swapping with \"Bundle up! Warm beats cold.\" (0.7 to 2.3 s, Tom 20:20), ending closed."
+    },
+    {
+     "id": "flip",
+     "clip": "deedee_wbt_flip",
+     "budget": 0.25,
+     "pad": 0,
+     "speed": 1.0,
+     "at": "home",
+     "action": "Free canvas low-waist dip (Tom 20:37, replaces bridge wbt2): A dips low, then B snaps up past rest and settles; the game launches the blankets at the snap."
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_wbt_heldb",
+     "budget": 3.25,
+     "pad": 0,
+     "speed": 0.6154,
+     "at": "home",
+     "action": "B held: empty hands open, palms up, watching the blankets wrap."
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_wbt_b3",
+     "budget": 0.667,
+     "pad": 0,
+     "speed": 0.9995,
+     "at": "home",
+     "action": "B to standing (bridge wbt3, pictures 1 to 16)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     3.7
+    ]
+   },
+   "stage": {
+    "anchors": {
+     "hands": [
+      22.0,
+      48.0
+     ]
+    },
+    "objects": {
+     "deedee/wbt_folded": {
+      "name": "Tom's wbt-prop-folded: a folded white waffle blanket with a blue stripe",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.16,
+       "ar": 1.293
+      },
+      "entry": "stage-deedee-wbt_folded",
+      "words": "Tom's wbt-prop-folded.png (two folded layers, Tom 20:20), cut out locally (no Bria)"
+     },
+     "deedee/wbt_wrap": {
+      "name": "Tom's wbt-prop-wrap: the blanket wrapped into an open soft tube",
+      "kind": "prop",
+      "bg": "alpha",
+      "size": {
+       "h": 0.42,
+       "ar": 0.576
+      },
+      "entry": "stage-deedee-wbt_wrap",
+      "words": "Tom's wbt-prop-wrap.png: the same blanket as a waist-down wrap, cut out locally (no Bria)"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.7,
+      "do": "say",
+      "kind": "bundle_up"
+     },
+     {
+      "at": 2.67,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "at": 2.67,
+      "do": "fly",
+      "asset": "deedee/wbt_folded",
+      "from": "hands",
+      "to": "tgt_0",
+      "dur": 1.05,
+      "arc": 150,
+      "top": true,
+      "rot0": -10,
+      "rot1": 8,
+      "wob": 6
+     },
+     {
+      "at": 2.73,
+      "do": "fly",
+      "asset": "deedee/wbt_folded",
+      "from": "hands",
+      "to": "tgt_1",
+      "dur": 0.99,
+      "arc": 180,
+      "top": true,
+      "rot0": -10,
+      "rot1": 8,
+      "wob": 6
+     },
+     {
+      "id": "land",
+      "at": 3.7,
+      "do": "pop",
+      "asset": "deedee/wbt_wrap",
+      "on": "tgtfeet_0",
+      "sit": true,
+      "hold": 1.4,
+      "fade": 0.3,
+      "grow": [
+       0.7,
+       1.0
+      ],
+      "top": true
+     },
+     {
+      "at": 3.7,
+      "do": "pop",
+      "asset": "deedee/wbt_wrap",
+      "on": "tgtfeet_1",
+      "sit": true,
+      "hold": 1.4,
+      "fade": 0.3,
+      "grow": [
+       0.7,
+       1.0
+      ],
+      "top": true
+     },
+     {
+      "at": 3.7,
+      "do": "sfx",
+      "sfx": "heal"
+     },
+     {
+      "at": 3.75,
+      "do": "paint",
+      "fx": "heal-cleanse",
+      "on": "each_target",
+      "h": 1.2,
+      "dur": 1.1,
+      "tint": "#ffc65a",
+      "alpha": 0.35,
+      "back": true
+     },
+     {
+      "at": {
+       "step": "land"
+      },
+      "do": "status",
+      "all": true
+     },
+     {
+      "at": 3.7,
+      "do": "fx",
+      "preset": "T4-burst",
+      "only": [
+       "emitter"
+      ],
+      "flavor": "support",
+      "on": "each_target",
+      "scale": 0.8
+     },
+     {
+      "at": 3.7,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "each_target",
+      "flavor": "support",
+      "n": 2,
+      "dur": 0.45,
+      "scale": 0.8
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
  "finished": null,
@@ -26,6 +279,24 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "deedeekf7: Warm-Blanket Triage Ward on Tom's keyframes, two passed bridges (Bria v3) and a free canvas low-waist dip in place of bridge 2 (Tom 20:37): the blankets, the line \"Bundle up! Warm beats cold.\" (Tom 20:20), the dip and snap, two folded blankets off her hands to the pick and the most hurt, each wrapped from the waist down at 3.7 s with a warm glow, back to standing, 6.67 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (a ring and rising sparkles on each one wrapped). Nothing else changed."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

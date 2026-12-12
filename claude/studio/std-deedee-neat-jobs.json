@@ -1,0 +1,21 @@
+{
+ "endpoint": "minimax/h3-max/image-to-video",
+ "try": 1,
+ "requests": {
+  "idle": "01a26800-62f5-7a73-b4d0-45dba4ea6257",
+  "guard": "01a26800-62b3-7631-8e71-c8464efb4f7d",
+  "guardidle": "01a26800-62a5-7da3-9d62-c12a0e7a1bd2",
+  "hit": "01a26800-6283-7ec2-8f89-0e636feb72bc",
+  "dodge": "01a26800-62ab-7383-9981-01df711bf710",
+  "ko1": "01a26800-62f7-7043-b371-e0e912f517fc",
+  "ko2": "01a26800-62f7-7f62-9fe7-e387e9237001",
+  "victory": "01a26800-6358-7b53-9af2-90d04a08963d",
+  "levelup": "01a26800-6548-7623-8a0b-e92fb63006a3",
+  "runstart": "01a26800-658e-7921-b454-28897f924fa7",
+  "runab": "01a26800-6588-7cf2-a5a6-59d43882b5c9",
+  "runba": "01a26800-660d-7f90-98f9-eddee9f05fa3",
+  "give": "01a26800-660f-7d32-b1e3-c68da5296973",
+  "cast": "01a26800-6651-7900-838c-1ddaacb60fbb",
+  "tired": "01a26800-6604-7172-a361-19999ee93a84"
+ }
+}

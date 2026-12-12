@@ -18,7 +18,9 @@ const B3_RULES={
   halving:.5,                                 // each further push (or pull) on the same unit inside one round
   grantedPerRound:1,
   // Pep (spec 2.3)
-  pep:{min:0,max:10,start:4,basic:2,refundCap:3,costFloor:1,detonation:1,intercept:1},
+  // rank1pep (Tom 2026-12-11): a fight starts with `start` Pep (0), so the Basics build it; Rose Mode starts at `roseStart`. `testStart` is the old 4, kept only for what was
+  // written against it: the bare cfg.plain units (stage 1 to 3 rule tests, the Move Workbench bench) and a fight with cfg.testPep (the sim's check suite). The one reader is b3StartPep (engine/b3-core.js).
+  pep:{min:0,max:10,start:0,roseStart:4,testStart:4,basic:2,refundCap:3,costFloor:1,detonation:1,intercept:1},
   // Damage (spec 2.4). Damage = Attack x Skill Power x 100 / (100 + Defense) x modifiers.
   power:{light:.5,standard:1,heavy:1.6,capstone:2.2},
   aoeShare:.7,                                // a party Skill that hits all foes or a row uses 70% of its tier
@@ -48,9 +50,11 @@ const B3_RULES={
   // Vibe Mastery (spec section 1; engine/b3-progress.js). rankVp[k] is the VP that reaches Rank k+1; the last one is mastery.
   // v12.1 (spec 1.3 and 2.1, build v12kitsa): 60, 200, 420, 750 (live v11 was 60, 220, 450, 800).
   rankVp:[0,60,200,420,750],
-  // The Rank that unlocks each part of a Vibe. The Trait, the Basic, Skill 1 and Skill 2 come at Rank 1 (v12.1: s3 at 2, s4 and Quirk A at 3).
-  // Overpep opens at Rank 2 (`overpep`, v12overpep). v12ledger: the second star at Rank 3 (`stars2`, `stars.pot`) and the forks at Rank 5 (`fork`).
-  rankUnlock:{trait:1,basic:1,s1:1,s2:1,s3:2,s4:3,quirkA:3,cap:4,quirkB:5,overpep:2,stars2:3,fork:5},
+  // The Rank that unlocks each part of a Vibe. rank1pep (Tom 2026-12-11: "rank one should just be the basic move, and then one ability"): Rank 1 is the Trait, the Basic and
+  // Skill 1; each later Core Skill opens one Rank after the one before (s2 at 2, s3 at 3, s4 at 4, beside the Capstone). Overpep opens at Rank 2, Quirk A and the second star
+  // at Rank 3, Quirk B and the forks at Rank 5. A Skill row may carry its own `rank` (1 to 4) that wins over its slot's (b3SkillRank, engine/b3-progress.js): the slot keeps
+  // the move's length and Recovery, the `rank` only says when it opens. Was {s1:1,s2:1,s3:2,s4:3} (v12.1).
+  rankUnlock:{trait:1,basic:1,s1:1,s2:2,s3:3,s4:4,quirkA:3,cap:4,quirkB:5,overpep:2,stars2:3,fork:5},
   // v12ledger (spec 1.3). Two stars (Rank 3 and up): a Core Skill's damage, healing and shields are 10% bigger. There is no VP wallet. At Rank 5 each Core Skill has a fork,
   // Path A (the default) and Path B; the eight templates are the numbers of the paths that name one (engine/b3-fork.js, data/b3-forks.js).
   stars:{pot:1.10},

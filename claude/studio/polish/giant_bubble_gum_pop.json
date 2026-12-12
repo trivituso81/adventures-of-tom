@@ -1,0 +1,265 @@
+{
+ "move": "giant_bubble_gum_pop",
+ "rounds": [
+  {
+   "round": 2,
+   "when": "2026-12-10 22:57",
+   "changed": "pop held 1.0 s",
+   "saw": "With the sound off: a small girl in the family group stands nearly still with eyes shut, a modest pink bubble grows by her face, floats across the field and bursts on the blue fish monster with a pink flash, POP! and a goo puddle, then she keeps standing in the same small pose.",
+   "scores": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 5,
+    "L4": 2,
+    "L5": 3,
+    "L6": 4,
+    "L7": 4,
+    "L8": 5,
+    "L9": 6,
+    "L10": 7,
+    "L11": 6,
+    "L12": 4,
+    "L13": 6
+   },
+   "lowest": 2,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.75,
+     "why": "A stranger sees a bubble blown, floating over and popping on the monster (2.04 to 3.50 s), so the idea reads. But Rose's body barely changes from the group idle, the bubble is small, and the line beat is not visible at all.",
+     "fix": "Give Rose a clear lean-in blowing pose and a bigger bubble so the cause reads from her, not from the floating ball alone."
+    },
+    {
+     "id": "L2",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.3,
+     "why": "Setup is a pink bubble the size of a ball and payoff is a flash, POP! lettering and a 28 on the monster at 3.30 s. After the pop nothing happens on Rose, and the 'just ONE piece' reply has no visible pose or reaction; the monster flailing with a wide-open mouth at 3.75 s competes.",
+     "fix": "Make the bubble visibly giant before the pop and add a distinct Rose reply pose (straight, hands behind back, smile) at 3.5 s so the punchline lands on her."
+    },
+    {
+     "id": "L3",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.75,
+     "why": "Bubble appears at 1.49 s, floats from 2.5 s and bursts at about 3.26 s, close to the sheet. But Rose does not visibly move through lean, hold and straighten; she is in nearly the same standing pose from 0.04 s to 4.75 s, so the body is not driving anything and the move looks empty between 0 and 2 s.",
+     "fix": "Add the sheet's body poses (gumball to mouth, lean in, hold, straighten) on their seconds so Rose visibly drives the bubble."
+    },
+    {
+     "id": "L4",
+     "score": 2,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.25,
+     "why": "Between 3.5 and 4.5 s Rose is a tiny figure in the idle stance, face looking down or away and mouth not readable; no straight pose with hands behind her back is seen. Mouth movement cannot be judged from frames (sound and small size), and the required pose is absent.",
+     "fix": "Show the straight, hands-behind-back pose with the mouth-open and mouth-closed pictures alternating from 3.5 s, ending closed, and scale or cut-in so the mouth is readable."
+    },
+    {
+     "id": "L5",
+     "score": 3,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.44,
+     "why": "At 2.44 s Rose's eyes are closed with pursed lips beside the bubble, which fits blowing, but the head is about 30 px tall at this screen and elsewhere (3.26 s) she looks down with a neutral face. No acting face reads at the line beat.",
+     "fix": "Add a readable face per pose (round O blow face, open eyes smiling at the reply) and consider a face cut-in for the reply."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 1.3,
+     "why": "Rose is the same painted girl throughout, with natural limbs, but the pose at 1.30 s is the group idle with eyes shut, with no hand to mouth, lean, or hands behind back; no pose reads as its action.",
+     "fix": "Use the beat sheet's distinct poses: hand to lips, forward lean, straight with hands behind back, clasp."
+    },
+    {
+     "id": "L7",
+     "score": 4,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.5,
+     "why": "Bubble is 0.43 of Rose (57 px) at its largest, about the size of her head, not bigger than it; the sheet wanted a giant bubble and big comedy. The pop (120 px) and goo (118 px) are readable, but the goo is small and mostly a pink strip at the monster's feet in the big fight.",
+     "fix": "Grow the bubble to roughly 1.3 times head height before it floats, and enlarge the goo so it clearly pins the monster."
+    },
+    {
+     "id": "L8",
+     "score": 5,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.0,
+     "why": "Bubble leaves her lips near 2.5 s and floats to the monster's chest, where it bursts at 3.26 s; goo lies at the monster's feet behind people. But the bubble's journey is mostly hidden near Rose's legs at 2.50 s and the floating bubble drifts below mid-height, and no hand touches anything.",
+     "fix": "Keep the bubble's edge on her lips while it grows and fly it on a visible arc to the monster's middle."
+    },
+    {
+     "id": "L9",
+     "score": 6,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.25,
+     "why": "At 2.25 s and 2.50 s the bubble is in front of Tom's legs and Rose's body, which reads right; the goo is behind the monster's feet. No hand-covering issue is checkable because no hand holds anything.",
+     "fix": "Check the bubble overlaps Rose's face in front at the start of the blow."
+    },
+    {
+     "id": "L10",
+     "score": 7,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.5,
+     "why": "The bubble is on screen about 2 s, the pop about 0.9 s and the goo to the end; nothing is cut by the edge or hidden behind a panel in the facts. The bubble is small and the pop is brief but readable.",
+     "fix": ""
+    },
+    {
+     "id": "L11",
+     "score": 6,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 3.26,
+     "why": "The bubble, flash, goo and POP! lettering are painted and soft, in keeping with the scene, with no code shapes. But the burst at 3.30 s reads as a white-pink glow with spiky splat that looks slightly generic, and the 28 damage number is a plain bold figure sitting on the monster's face.",
+     "fix": "Retint or soften the burst so it reads as torn gum, and move the number off the monster's face."
+    },
+    {
+     "id": "L12",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.75,
+     "why": "The move starts and ends on the idle, so there is no jump, but the pose never changes in between so nothing is joined; the monster snaps from a flinch to open arms to rest, which is clean. Rose's final clasp is not visible.",
+     "fix": "Add the end clasp and make the body poses blend into each other."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.5,
+     "why": "At 3.30 s the screen jolts and shifts, there is a bright burst, POP! and number 28; at 3.50 s the monster is knocked left with goo below, which has weight. The camera push is slight and the monster's flailing arms and wide open mouth at 3.75 s is the most expressive part.",
+     "fix": "Strengthen the camera punch and add a short freeze on the hit frame."
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "when": "2026-12-10 23:09",
+   "changed": "four free fixes from Tom 12-10 23:02",
+   "saw": "A small girl in a lilac shirt blows a pink bubble that floats across the field and bursts on a blue fish monster, which flings its arms up and shouts while she stands with hands behind her back and a caption says she used one piece; Rose poses: standing hands clasped, blowing eyes shut, standing hands behind.",
+   "scores": {
+    "L1": 7,
+    "L2": 7,
+    "L3": 6,
+    "L4": 4,
+    "L5": 5,
+    "L6": 5,
+    "L7": 5,
+    "L8": 6,
+    "L9": 7,
+    "L10": 5,
+    "L11": 5,
+    "L12": 6,
+    "L13": 6
+   },
+   "lowest": 4,
+   "verdict": "STOP",
+   "why_stop": "stop-loss: L11, L13 under the bar two rounds running with no gain (L11 6 then 5, L13 6 then 6). Do not try a third time the same way: say what is going wrong and what has to change (a different method, a paid picture or clip through a priced Tom card, or Tom's word).",
+   "lines": [
+    {
+     "id": "L1",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.57,
+     "why": "Blowing girl, pink bubble, burst on the monster with POP! and goo is readable; a stranger would get 'girl blows gum bubble that pops on the monster'. Rose is small and her body barely changes pose, so the face and gesture carry little.",
+     "fix": ""
+    },
+    {
+     "id": "L2",
+     "score": 7,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 3.59,
+     "why": "Setup is the bubble growing at 1.3 to 2.5 s; payoff is the burst with POP!, a pink splash, a 28 and the monster's arms flung up with mouth open at 3.4 to 3.6 s. The caption then sits for over a second. The 'bigger than her head' joke is weak because the bubble is about her head size, not giant.",
+     "fix": ""
+    },
+    {
+     "id": "L3",
+     "score": 6,
+     "frame": "951x648-big-strip-2.jpg",
+     "second": 1.76,
+     "why": "Nothing visibly happens to Rose between 0.04 s and 1.0 s except a small change at her mouth, then the bubble crawls from 1.3 s to 3.0 s with little body drive; the pop and line start near their seconds but the first half feels static.",
+     "fix": "Give Rose a visible lean and chest push during the blow (1.3 to 2.5 s) and a hand-to-mouth beat at 0.4 s so the first 2.5 s has motion."
+    },
+    {
+     "id": "L4",
+     "score": 4,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 3.59,
+     "why": "The line is painted text floating on the grass at 3.5 to 4.7 s, not read from her; Rose stands with a closed-lip smile and the mouth does not visibly open on any word.",
+     "fix": "Make the mouth swap to the open picture on the syllables of the line and anchor the caption to Rose, close to her head, so the line is clearly hers."
+    },
+    {
+     "id": "L5",
+     "score": 5,
+     "frame": "951x648-big-sharp-1.jpg",
+     "second": 1.31,
+     "why": "Rose's face is tiny: at 1.31 s lips in a small O are barely visible, and at 2.57 s her eyes are shut but the face is a few pixels wide; at 3.59 s the smile is small and generic.",
+     "fix": "Hold the closed-eye O-face a little longer and add a visible cheek puff or brow during the blow so it reads at this size."
+    },
+    {
+     "id": "L6",
+     "score": 5,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.26,
+     "why": "Rose has only three poses (standing, leaning to blow, standing hands behind back) and the lean is slight, so the blow does not read as a big effort; limbs are natural and she is the same Rose in every frame.",
+     "fix": "Increase the lean of the blow pose and tilt her head back slightly at the burst."
+    },
+    {
+     "id": "L7",
+     "score": 5,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.57,
+     "why": "The bubble is about 56 px, roughly her head size, not a giant bubble; the pop is 110 px and the goo 118 px, which read well.",
+     "fix": "Grow the bubble to about 1.3x her height (around 120 px) by the end of the blow."
+    },
+    {
+     "id": "L8",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.57,
+     "why": "The bubble sits at her lips while she blows, floats across to the monster's belly and bursts on it; the goo lies on the ground at its feet. But the bubble overlaps Tom's leg at 2.57 s and the goo's edge looks jagged and cut off at the left.",
+     "fix": "Start the bubble slightly higher so it clears Tom and smooth the goo's alpha edge."
+    },
+    {
+     "id": "L9",
+     "score": 7,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 2.57,
+     "why": "The bubble is in front of Tom and Rose's mouth and the goo is behind the monster's feet; the POP and 28 sit in front of the monster. Nothing is on the wrong side.",
+     "fix": ""
+    },
+    {
+     "id": "L10",
+     "score": 5,
+     "frame": "951x648-big-sharp-6.jpg",
+     "second": 3.59,
+     "why": "The pop picture is on screen only 0.46 s, the bubble is on screen 2.07 s; goo and caption last longer. The burst is brief and the bubble starts as a tiny dot, so the key shape is little time on screen, though nothing is cut by edges or panels. The monster's goo sits partly under the status icons at its left.",
+     "fix": "Hold the pop picture for about 0.8 s and move the goo off the monster's status icons."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-7.jpg",
+     "second": 4.04,
+     "why": "The monster's knocked-back pose has jagged stair-stepped pixel edges on its left side and fins, and the goo edge is blocky at the left; the pink goo and burst are painted but the glow ball at 3.41 s looks like a code flare.",
+     "fix": "Re-cut the monster's hit frame with a smooth edge and replace the white glow ball with the painted burst."
+    },
+    {
+     "id": "L12",
+     "score": 6,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.74,
+     "why": "The monster returns to its idle by 5.01 s and Rose is back to standing, but the monster pops from arms-up to idle in about 0.25 s with visible pixel-edge frames, and Rose's pose changes are tiny so joins read as small jumps.",
+     "fix": "Add one in-between frame for the monster's recovery from 4.26 to 4.74 s."
+    },
+    {
+     "id": "L13",
+     "score": 6,
+     "frame": "951x648-big-sharp-4.jpg",
+     "second": 3.41,
+     "why": "At the burst there is a white-pink flare, POP! lettering, a damage number and the monster jolts with arms thrown up; the weight is decent but the burst is short and the camera push is not obvious in the frames.",
+     "fix": "Lengthen the burst to about 0.5 s and add a visible camera push of 5 to 8 percent."
+    }
+   ]
+  }
+ ]
+}

@@ -253,7 +253,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": true,
     "effectsBuilt": true,
     "sfxWired": false
@@ -290,7 +290,7 @@
     "inManifest": true,
     "inGame": true,
     "staged": true,
-    "clipWired": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -325,8 +325,8 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
-    "clipWired": true,
+    "staged": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -361,8 +361,8 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
-    "clipWired": true,
+    "staged": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -1544,7 +1544,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -1723,7 +1723,7 @@
     "inManifest": true,
     "inGame": true,
     "staged": true,
-    "clipWired": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -1795,8 +1795,8 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
-    "clipWired": true,
+    "staged": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }
@@ -1832,7 +1832,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -3106,7 +3106,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -3143,7 +3143,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -3179,7 +3179,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -3217,7 +3217,7 @@
    "check": {
     "inManifest": true,
     "inGame": true,
-    "staged": false,
+    "staged": true,
     "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
@@ -3397,7 +3397,7 @@
     "inManifest": true,
     "inGame": true,
     "staged": true,
-    "clipWired": true,
+    "clipWired": false,
     "effectsBuilt": true,
     "sfxWired": false
    }

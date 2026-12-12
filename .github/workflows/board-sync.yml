@@ -66,6 +66,8 @@ jobs:
             /tools/board_sync.py
             /tools/board_check.py
             /tools/board_archive.py
+            /tools/gamemap_check.py
+            /data/gamemap.json
             /tools/night/lastnight.py
             /tools/art-library/wangen-jobs.json
             /tools/art-library/wanbake.py

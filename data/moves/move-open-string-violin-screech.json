@@ -1,19 +1,279 @@
 {
  "v": 1,
  "id": "move:open_string_violin_screech",
- "rev": 2,
+ "rev": 14,
  "live": {
-  "body": {
-   "motion": "cast"
-  },
   "timing": {
-   "impactMs": 1450,
-   "hitStop": 4
+   "lift": true,
+   "budget": 5.0,
+   "contact": {
+    "step": "hit"
+   },
+   "impactMs": 1500,
+   "hitStop": 3
   },
-  "effects": []
+  "effects": [],
+  "assembly": {
+   "assembling": false,
+   "budget": 5.0,
+   "parts": [
+    {
+     "id": "reach",
+     "clip": "grace_ovs_reach",
+     "budget": 0.7,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.31,
+     "action": "Standing pose to A: the child violin and the bow come out from behind her back and the violin settles on her near shoulder (bridge ovs1, all 22 pictures)."
+    },
+    {
+     "id": "draw",
+     "clip": "grace_ovs_draw",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.834,
+     "action": "A to B: the far arm draws the bow out to full reach and both shoulders scrunch up (bridge ovs2, all 22 pictures)."
+    },
+    {
+     "id": "holdb",
+     "clip": "grace_ovs_holdb",
+     "budget": 1.0,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.0,
+     "action": "B held: the screech, shoulders up, bow at full reach (the ovs-B cut-out); the sound wave rolls across the monsters."
+    },
+    {
+     "id": "close",
+     "clip": "grace_ovs_close",
+     "budget": 0.5,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.834,
+     "action": "B to C: the shoulders drop and the bow and the violin come down to her sides (bridge ovs3, the retry t3, all 22 pictures)."
+    },
+    {
+     "id": "talk",
+     "clip": "grace_ovs_held",
+     "budget": 1.7,
+     "at": "home",
+     "pad": 0,
+     "lipsync": {
+      "line": "grace|I've only had six lessons, okay?",
+      "sec": 1.6,
+      "hold": 1.7,
+      "toggle": 0.1,
+      "skip": 0,
+      "trim": true,
+      "windows": [
+       [
+        0.1,
+        0.24
+       ],
+       [
+        0.28,
+        0.4
+       ],
+       [
+        0.42,
+        0.54
+       ],
+       [
+        0.58,
+        0.7
+       ],
+       [
+        0.74,
+        0.88
+       ],
+       [
+        0.92,
+        1.04
+       ],
+       [
+        1.06,
+        1.18
+       ],
+       [
+        1.26,
+        1.38
+       ],
+       [
+        1.42,
+        1.62
+       ]
+      ]
+     },
+     "action": "C held: I've only had six lessons, okay? from 2.8 s on the ovs-C / ovs-Copen mouth swap, ending closed, held to 4.4 s.",
+     "marks": {
+      "go": {
+       "f": 0.0
+      }
+     }
+    },
+    {
+     "id": "lower",
+     "clip": "grace_ovs_lower",
+     "budget": 0.6,
+     "at": "home",
+     "pad": 0,
+     "speed": 1.5283,
+     "action": "C to standing: the violin and the bow go behind her back and the arms come down (bridge ovs4, all 22 pictures)."
+    }
+   ],
+   "timing": {
+    "approach": "stay",
+    "settle": 0,
+    "tailSec": 0,
+    "spark": false,
+    "hits": [
+     1.5
+    ]
+   },
+   "stage": {
+    "anchors": {},
+    "objects": {
+     "grace/ovs_wave": {
+      "name": "the screech sound wave",
+      "kind": "prop",
+      "bg": "flat",
+      "size": {
+       "h": 0.5,
+       "ar": 3.5
+      },
+      "entry": "stage-grace-ovs_wave",
+      "words": "Tom's Gemini ovs-prop-screech.png: a purple and lime-green zigzag sound wave of a violin screech"
+     }
+    },
+    "steps": [
+     {
+      "at": 0.15,
+      "do": "sfx",
+      "sfx": "whoosh"
+     },
+     {
+      "id": "wave",
+      "at": 0.8,
+      "do": "roll",
+      "asset": "grace/ovs_wave",
+      "on": "each_target_near",
+      "front": true,
+      "rest": [
+       0,
+       90
+      ],
+      "keys": [
+       {
+        "t": 0,
+        "x": -170,
+        "y": -112,
+        "a": 0,
+        "sx": 0.5,
+        "sy": 0.5
+       },
+       {
+        "t": 0.15,
+        "x": -130,
+        "y": -112,
+        "a": 1,
+        "sx": 0.6,
+        "sy": 0.6,
+        "ease": "out"
+       },
+       {
+        "t": 0.9,
+        "x": -30,
+        "y": -112,
+        "a": 1,
+        "sx": 1.1,
+        "sy": 1.1,
+        "ease": "lin"
+       },
+       {
+        "t": 1.4,
+        "x": 70,
+        "y": -112,
+        "a": 0,
+        "sx": 1.5,
+        "sy": 1.5,
+        "ease": "in"
+       }
+      ]
+     },
+     {
+      "at": 1.5,
+      "do": "sfx",
+      "sfx": "ding"
+     },
+     {
+      "id": "hit",
+      "at": 1.5,
+      "do": "paint",
+      "fx": "racket-rings",
+      "on": "each_target",
+      "h": 0.5,
+      "dur": 0.5,
+      "tint": "#c6f03c"
+     },
+     {
+      "at": 1.58,
+      "do": "paint",
+      "fx": "detonation-pops",
+      "on": "each_target",
+      "h": 0.26,
+      "dur": 0.4,
+      "tint": "#7a2fd0",
+      "dx": -26,
+      "dy": -24
+     },
+     {
+      "at": 1.5,
+      "do": "shake",
+      "amp": 3,
+      "dur": 0.4
+     },
+     {
+      "at": 1.5,
+      "do": "glow",
+      "on": "each_target",
+      "color": "#c6f03c",
+      "dur": 0.7
+     },
+     {
+      "at": 1.5,
+      "do": "foe",
+      "react": "squash",
+      "sy": 0.9,
+      "sx": 1.05,
+      "dy": 3,
+      "dur": 0.3
+     },
+     {
+      "at": "talk.go",
+      "do": "say",
+      "kind": "open_strings"
+     },
+     {
+      "at": 0.62,
+      "do": "sfx",
+      "sfx": "violinScreech",
+      "id": "gf_violin"
+     }
+    ]
+   }
+  },
+  "stage": {
+   "steps": []
+  }
  },
  "draft": null,
- "finished": null,
+ "finished": {
+  "rev": 12,
+  "at": "2026-12-11T09:45:00-08:00",
+  "by": "tom",
+  "build": "ovskf5"
+ },
  "log": [
   {
    "rev": 1,
@@ -26,6 +286,84 @@
    "at": "2026-12-01T03:20:00Z",
    "by": "claude",
    "what": "Tom 11-30: removed every generic effect (vfx_* and proj_*); set pieces kept"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T09:10:00Z",
+   "by": "claude",
+   "what": "ovskf3: Open-String Violin Screech on Tom's keyframe bridges ovs1 to ovs4 (t1, t1, t3 retry, t1) and the stills ovs-B, ovs-C, ovs-Copen (six parts, 5.0 s: reach 0.0 to 0.7, draw 0.7 to 1.2, B held 1.2 to 2.2, close 2.2 to 2.7, line from 2.8 s on the C / Copen swap held to 4.4 s, lower 4.4 to 5.0; the sound wave rolls 0.8 to 2.2 s, hit at 1.5 s)."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-11T09:50:00-08:00",
+   "by": "claude",
+   "what": "ovs approved by Tom 12-11 09:45 at 5.0 s: no old body clip is played or kept; the assembly is the move"
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the amateur violin sound (violinScreech) plays from the draw and the line starts when the held screech ends (Tom 12-11 QA)"
+  },
+  {
+   "rev": 14,
+   "at": "2026-12-12T05:30:00Z",
+   "by": "claude",
+   "what": "gracefix1: the amateur violin sound (violinScreech) plays from the draw and the line starts when the held screech ends (Tom 12-11 QA)"
   }
  ]
 }

@@ -2,7 +2,7 @@
 """bake_stage.py: bake one stage asset of a staged move (claude/move-staging-plan.md section 5) for engine/b3-stage.js.
 
   python3 tools/clip-bake/bake_stage.py <picture.png | video.mp4> <asset key, e.g. tom/carryon> --kind prop|obj --bg magenta|black
-         [--loop] [--step 3] [--fps 24] [--px 256] [--tag stage0] [--quality 86] [--sheet contact.png]
+         [--loop] [--step 3] [--fps 24] [--px 256] [--tag stage0] [--quality 86] [--sheet contact.png] [--feather N]
 
   prop  one picture on flat magenta: keyed to a cutout, cropped to its pixels, scaled so its long side is --px.
         --bg alpha (studiowire1): the picture is already a transparent cut-out (the HEAVY bag of Overhead-Bin Bag Bash); its own transparency is used.
@@ -118,6 +118,14 @@ def only_part(c, part, of):
     out = c.copy(); out[..., 3] = np.where(lab == keep[part - 1], c[..., 3], 0)
     return out
 
+def feather(im, n):
+    """polishloop6f: the picture's alpha fades from full to clear over the n pixels nearest its edge (distance from the nearest clear pixel), so a big painted thing has no hard cut line."""
+    from scipy import ndimage as ndi
+    a = np.asarray(im).copy(); m = a[..., 3] > 40
+    d = ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
+    a[..., 3] = (a[..., 3].astype(float) * np.clip(d / float(n), 0, 1)).round().astype('uint8')
+    return Image.fromarray(a, 'RGBA')
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('key')
@@ -125,6 +133,7 @@ def main():
     ap.add_argument('--loop', action='store_true'); ap.add_argument('--step', type=int, default=3); ap.add_argument('--fps', type=float, default=24)
     ap.add_argument('--px', type=int, default=0); ap.add_argument('--tag', default='stage0'); ap.add_argument('--quality', type=int, default=86)
     ap.add_argument('--sheet', default=''); ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--feather', type=int, default=0)   # polishloop6f: a prop's edge fades to clear over this many pixels of the baked picture (a soft wave instead of a cut-paper edge)
     ap.add_argument('--part', type=int, default=0); ap.add_argument('--of', type=int, default=1)   # nerdstoss1c: one picture holds --of separate things in a row; this bake keeps the --part-th from the left (1 to --of)
     A = ap.parse_args()
     if A.kind == 'prop' and A.bg not in ('magenta', 'magentafill', 'exact', 'flat', 'flatkey', 'alpha'): sys.exit('a prop is on magenta, on a flat colour or already transparent (alpha)')
@@ -155,6 +164,7 @@ def main():
     cells = []
     for c in keyed:
         im = Image.fromarray(c, 'RGBA').crop((x0, y0, x1, y1)).resize((W, H), Image.LANCZOS)
+        if A.feather > 0: im = feather(im, A.feather)
         cells.append(im)
     boxes = [im.getchannel('A').getbbox() or (0, 0, 1, 1) for im in cells]
     sw, sh, at = bc.pack([(b[2] - b[0], b[3] - b[1]) for b in boxes])

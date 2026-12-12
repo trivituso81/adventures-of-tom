@@ -7,13 +7,13 @@ for every person with an idle clip, that the standing picture of their guard (fi
 of the median figure height of their idle loop. The guard idle is not checked against the idle: the stance bends the knees (the join with the guard's pose
 is what guardidle_test.py and the rise pose check cover).
 
-KNOWN are people whose guard is still baked at the wrong size, found by the same measure in the running game on 2026-12-06 (Rose +17.5 percent,
+KNOWN are people whose guard is still baked at the wrong size, found by the same measure in the running game on 2026-12-06 (Rose +17.5 percent (fixed by stdanim2c's new guard),
 Boppy +47.8, Justin -47, Olivia -53). They are listed with their card; the test FAILS when one of them is now within 3 percent (remove it from KNOWN)
 so the list only ever shrinks. Usage (repo root): python3 tools/clip_size_test.py   prints FAILS: [] when all pass."""
 import json, os, re, statistics, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 TOL = .03
-KNOWN = {'rose': 'c-gracefit2', 'boppy': 'c-gracefit2', 'justin': 'c-gracefit2', 'olivia': 'c-gracefit2'}
+KNOWN = {'boppy': 'c-gracefit2', 'justin': 'c-gracefit2', 'olivia': 'c-gracefit2'}
 fails, known_seen = [], {}
 
 def clip(person, state):

@@ -88,6 +88,9 @@ if lg.returncode: fails.append(lg.stdout.strip())
 # Battle 3 (docs/BATTLE3.md): the data check and the rule tests, with no screen (about half a second).
 b3=subprocess.run(['node',os.path.join(HERE,'b3-sim.js'),'check'],capture_output=True,text=True); print('b3 rules',b3.stdout.strip().replace('\n',' '))
 if b3.returncode: fails.append('battle 3 rules: '+(b3.stdout.strip() or b3.stderr.strip())[:400])
+# Battle pacing (animpace1, Tom 2026-12-11): every assembled move measured with no browser against its baseline: active character animation, dead air, the talk freeze, the payoff's effect layers (about 15 s).
+pc=subprocess.run([sys.executable,'-I',os.path.join(HERE,'movebench','pacing_test.py')],capture_output=True,text=True); print('\n'.join(l[:400] for l in pc.stdout.strip().split('\n')[-3:]) if pc.stdout.strip() else pc.stderr.strip()[-300:])
+if pc.returncode: fails.append('battle pacing: '+(pc.stdout.strip().split('\n')[-1] if pc.stdout.strip() else pc.stderr.strip())[:600])
 # The family's standing spots on the battle screen (lineup2): every party and every Front and Back setting, with no screen.
 ln=subprocess.run(['node',os.path.join(HERE,'b3_lineup_test.js')],capture_output=True,text=True); print('b3 lineup',ln.stdout.strip()[:300])
 if ln.returncode: fails.append('battle 3 lineup: '+(ln.stdout.strip() or ln.stderr.strip())[:400])

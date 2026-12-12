@@ -1,0 +1,251 @@
+{
+  "move": "open_string_violin_screech",
+  "move_code": "ovs",
+  "name": "Open-String Violin Screech",
+  "who": "grace",
+  "vibe": "craft_artist",
+  "slot": "skill2",
+  "length_s": 5.0,
+  "endpoint": "minimax/h3-max/image-to-video",
+  "status": "Bridges 1, 2, 4 PASS. Bridge 3: t1 and t2 failed Tom's QA; t3 (seed 2) made, waits on Tom's look. No matte spent.",
+  "blockers": [],
+  "warnings": [
+    "Voice line overlap: the line starts at 2.8 s and runs 1.6 s to 4.4 s, but bridge 4 starts at 4.2 s on ovs-C (mouth closed). The engine swaps ovs-C / ovs-Copen from 2.8 to 4.2 s only; the last 0.2 s of audio plays over bridge 4's first frames with the mouth closed. If that reads wrong, the fix is free (end the swaps closed, trim the clip) and does not change any bridge.",
+    "Bridge 1 shows the violin and bow appearing from behind her back: the anchor's hands are empty at her sides. If either falls in from above or pops in, or a second bow appears in any bridge, stop and report, no second seed on my own.",
+    "Matte rule (Tom 23:14): every bridge and still is matted and kept at the full 720x1280 frame, never cropped to the figure (ovs-B's bow tip is 104 px from the left edge, the prop is 29 px from the left)."
+  ],
+  "settings": {
+    "duration": 0.92,
+    "resolution": "768P",
+    "prompt_expansion_mode": "disabled",
+    "seed": 1,
+    "enable_safety_checker": true,
+    "duration_note": "0.92 s is the model's minimum; windows are 0.7, 0.5, 0.5 and 0.8 s, so each clip is sped to its window in the game (parts[].speed, free). Fastest is about 1.8x, under 4x."
+  },
+  "price": {
+    "per_bridge_usd": 0.0736,
+    "total_usd": 0.2944,
+    "basis": "fal estimate_cost on 2026-12-11, minimax/h3-max/image-to-video, 4 requests, confidence exact: 0.92 s x $0.08 = $0.0736 each, $0.2944 total, list price before account discounts",
+    "worst_case_usd": 0.5184,
+    "worst_case_basis": "if billed on delivered length (up to 1.62 s each, 1.62 x $0.08 = $0.1296)",
+    "log_each_with": "python3 tools/polish/spend.py add open_string_violin_screech <usd> \"bridge ovsN ...\" --endpoint minimax/h3-max/image-to-video --n 1"
+  },
+  "hands": "Hands are named by position: the bangle hand (near hand, wears three thin gold bangles) grips the violin neck; the far hand holds the bow. Near and far sides only. No left or right word in any prompt. The bow is named once in each prompt.",
+  "line": {
+    "text": "I've only had six lessons, okay?",
+    "voice": "ElevenLabs Ivy",
+    "from_s": 2.8,
+    "length_s": 1.6,
+    "frames": [
+      "ovs-C",
+      "ovs-Copen"
+    ],
+    "note": "new entry in data/lines.js with its say step when wired; pending Tom's approval of the wording; the engine alternates ovs-C / ovs-Copen while it plays and ends closed"
+  },
+  "prop": {
+    "file": "art/raw/keyframes/grace-craft-artist/ovs-prop-screech.png",
+    "roll_s": [
+      0.8,
+      2.2
+    ],
+    "note": "game-drawn, never in a video: copies roll slowly across the monster row from 0.8 to 2.2 s; content is 660 x 221 px (bbox x 29 to 688, y 528 to 748), canvas 720x1280"
+  },
+  "timeline": [
+    {
+      "s": [
+        0.0,
+        0.7
+      ],
+      "part": "bridge ovs1 standing to ovs-A"
+    },
+    {
+      "s": [
+        0.7,
+        1.2
+      ],
+      "part": "bridge ovs2 ovs-A to ovs-B"
+    },
+    {
+      "s": [
+        0.8,
+        2.2
+      ],
+      "part": "game rolls ovs-prop-screech across the monster row"
+    },
+    {
+      "s": [
+        1.2,
+        2.2
+      ],
+      "part": "hold ovs-B"
+    },
+    {
+      "s": [
+        2.2,
+        2.7
+      ],
+      "part": "bridge ovs3 ovs-B to ovs-C"
+    },
+    {
+      "s": [
+        2.7,
+        4.2
+      ],
+      "part": "hold ovs-C; line 2.8 to 4.4 s with ovs-C / ovs-Copen swapped by the engine from 2.8 to 4.2 s"
+    },
+    {
+      "s": [
+        4.2,
+        5.0
+      ],
+      "part": "bridge ovs4 ovs-C to standing"
+    }
+  ],
+  "bridges": [
+    {
+      "name": "ovs1-stand-A",
+      "window_s": [
+        0.0,
+        0.7
+      ],
+      "first": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+      "last": "art/raw/keyframes/grace-craft-artist/ovs-A.png",
+      "out": "art/raw/clips/ovs-bridge1-stand-A-t1.mp4",
+      "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. Both hands bring out from behind her back a small child's violin in the bangle hand and a single wooden bow in the far hand. The violin settles onto her near shoulder under her jaw with the bangle hand gripping its neck, and the far hand lays what it holds across the strings near the bridge. The motion ends in that playing pose.",
+      "plays": "played once at its window (0.7 s, sped about 1.3x)",
+      "input": {
+        "duration": 0.92,
+        "resolution": "768P",
+        "prompt_expansion_mode": "disabled",
+        "seed": 1,
+        "enable_safety_checker": true,
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing upright with both arms relaxed at her sides. Both hands bring out from behind her back a small child's violin in the bangle hand and a single wooden bow in the far hand. The violin settles onto her near shoulder under her jaw with the bangle hand gripping its neck, and the far hand lays what it holds across the strings near the bridge. The motion ends in that playing pose.",
+        "image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>",
+        "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-A.png>"
+      },
+      "request_id": "01a265e9-6578-77f2-9931-909fa42092d0",
+      "tom_qa": "waiting",
+      "claude_look": "22 frames, ends on ovs-A. Violin appears at her near side by frame 4 (not from behind her back), bow trails down in the far hand frames 6 to 8, bow raised vertical frame 12, both settle by frame 16. One violin, one bow throughout. Eyes closed frames 6 to 8 (not asked)."
+    },
+    {
+      "name": "ovs2-A-B",
+      "window_s": [
+        0.7,
+        1.2
+      ],
+      "first": "art/raw/keyframes/grace-craft-artist/ovs-A.png",
+      "last": "art/raw/keyframes/grace-craft-artist/ovs-B.png",
+      "out": "art/raw/clips/ovs-bridge2-A-B-t1.mp4",
+      "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the bangle hand gripping its neck, and a single wooden bow resting across the strings near the bridge in the far hand. The far arm draws it smoothly out to full reach across the strings while both shoulders scrunch upward, her eyelids squeeze shut and her teeth clench. The motion ends with the far arm at full reach and held.",
+      "plays": "played once at its window (0.5 s, sped about 1.8x, under the 4x limit); the screech and the rolling prop start at 0.8 s, inside this bridge",
+      "input": {
+        "duration": 0.92,
+        "resolution": "768P",
+        "prompt_expansion_mode": "disabled",
+        "seed": 1,
+        "enable_safety_checker": true,
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the bangle hand gripping its neck, and a single wooden bow resting across the strings near the bridge in the far hand. The far arm draws it smoothly out to full reach across the strings while both shoulders scrunch upward, her eyelids squeeze shut and her teeth clench. The motion ends with the far arm at full reach and held.",
+        "image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-A.png>",
+        "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-B.png>"
+      },
+      "request_id": "01a265e9-6570-7ad3-b774-b8050e789093",
+      "tom_qa": "waiting",
+      "claude_look": "22 frames, ends on ovs-B. Smooth draw to full reach, shoulders up, eyes shut and teeth clenched from about frame 10. One violin, one bow. No problems seen."
+    },
+    {
+      "name": "ovs3-B-C",
+      "window_s": [
+        2.2,
+        2.7
+      ],
+      "first": "art/raw/keyframes/grace-craft-artist/ovs-B.png",
+      "last": "art/raw/keyframes/grace-craft-artist/ovs-C.png",
+      "out": "art/raw/clips/ovs-bridge3-B-C-t1.mp4",
+      "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the far arm drawn out to full reach across the strings holding a single wooden bow, both shoulders scrunched upward, her eyes shut and her teeth clenched. Her shoulders drop and her eyes open toward the viewer. The bangle hand lowers the violin off her shoulder down to her near side by the neck, and the far hand lowers what it holds down to her far side. The motion ends standing with both hands hanging down at her sides.",
+      "plays": "played once at its window (0.5 s, sped about 1.8x, under the 4x limit)",
+      "input": {
+        "duration": 0.92,
+        "resolution": "768P",
+        "prompt_expansion_mode": "disabled",
+        "seed": 1,
+        "enable_safety_checker": true,
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the far arm drawn out to full reach across the strings holding a single wooden bow, both shoulders scrunched upward, her eyes shut and her teeth clenched. Her shoulders drop and her eyes open toward the viewer. The bangle hand lowers the violin off her shoulder down to her near side by the neck, and the far hand lowers what it holds down to her far side. The motion ends standing with both hands hanging down at her sides.",
+        "image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-B.png>",
+        "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-C.png>"
+      },
+      "request_id": "01a265e9-6576-7ec2-8bfe-17ff435fbcb2",
+      "tom_qa": "waiting",
+      "claude_look": "22 frames, ends on ovs-C. POSSIBLE FAIL: the bow swings up and crosses her face (closed eye and cheek) at frame 12, partly at 11 and 13; the violin looks stretched at frame 13 and bent at frame 14; her eyes stay shut until frame 13. Ends clean on ovs-C with the bow at her far side and the violin at her near side.",
+      "retry_t2": {
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder, the far arm drawn out to full reach across the strings holding a single wooden bow, both shoulders scrunched upward, her eyes shut and her teeth clenched. The far hand lifts it straight off the strings and drops its tip downward well below her chin and chest, clear of her face and eyes, as the far arm straightens down to her hip. At the same time her shoulders drop, her eyelids open looking forward, and her mouth closes into a tight line. The bangle hand lowers the violin straight down off her shoulder along her near side by the neck, the violin body staying clear of her apron. The motion ends standing with both hands hanging down at her sides.",
+        "seed": 1,
+        "request_id": "01a265ef-d47e-7e41-a4f2-c79dff006a69",
+        "out": "art/raw/clips/ovs-bridge3-B-C-t2.mp4",
+        "url": "https://v3b.fal.media/files/b/0ab603af/Gzg2UGCAVv7lqsuWCSPCs_minimax-h3.mp4",
+        "cost_usd": 0.0736,
+        "changed": "only the motion sentences: bow lifted off the strings and tip dropped well below chin and chest clear of face, far arm straight down to hip, violin lowered straight down by the neck clear of the apron, mouth closes into a tight line",
+        "claude_look": "22 frames, ends on ovs-C. Better, not clean. The bow no longer swings diagonally across her face, but it stands vertical in front of her face and cheek at frames 8 and 9, then drops clear by frame 10 and stays at her far side. The violin swings out horizontally at frame 10, its body hangs in front of her apron at frame 11, and it is small and garbled at the hand in frame 13 before ending right on ovs-C. Eyes open at frame 13."
+      },
+      "retry_t3": {
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts with a small child's violin under her jaw on her near shoulder and her far arm extended at full reach across the strings, holding a single wooden bow, both shoulders scrunched upward, her teeth clenched. In one slow, steady motion across the entire clip, her shoulders drop, her eyelids open looking forward, and her mouth closes into a tight frown. Without pulling inward first, the extended far arm drops straight downward from its outstretched reach to her far hip, as her wrist tilts the tip downward in a low arc below shoulder height toward the floor. At the same time, the bangle hand lowers the violin straight off her shoulder down along her near side by its neck, so the violin body hangs cleanly beside her hip. The motion ends standing with both hands hanging down at her sides.",
+        "seed": 2,
+        "request_id": "01a265f5-c9ce-7ad2-9392-49a0ae5d5743",
+        "out": "art/raw/clips/ovs-bridge3-B-C-t3.mp4",
+        "url": "https://v3b.fal.media/files/b/0ab603d6/yrzjmHF3i9FVjau06IPO6_minimax-h3.mp4",
+        "cost_usd": 0.0736,
+        "changed": "Tom 12-11 08:35: seed 2 (his call) and a new slow, low-arc motion prompt: far arm drops straight down to the hip with the bow tip tilted down below shoulder height, violin lowered straight down by the neck, no mention of face, eyes (except eyelids open) or chin",
+        "claude_look": "22 frames, ends on ovs-C. Best of three. The bow never crosses her face: it swings outward and down at frames 8 and 9, lies roughly horizontal at hip height at frame 10, and hangs at her far side from frame 12. Eyes open from frame 11. Remaining flaw: at frame 10 the violin lies horizontal across her apron with its neck pointing out, and at frame 11 its body hangs low in front of her thigh, before it settles by her hip at frame 13. No vanishing prop and no warp seen. Clean from frame 13 to the end."
+      }
+    },
+    {
+      "name": "ovs4-C-stand",
+      "window_s": [
+        4.2,
+        5.0
+      ],
+      "first": "art/raw/keyframes/grace-craft-artist/ovs-C.png",
+      "last": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+      "out": "art/raw/clips/ovs-bridge4-C-stand-t1.mp4",
+      "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing with a small child's violin hanging by its neck from the bangle hand at her near side and a single wooden bow hanging from the far hand at her far side. Both hands tuck what they hold behind her back and return empty-handed to her sides. Her feet come together and her lips close in a calm smile. The motion ends standing upright with both arms at her sides.",
+      "plays": "played once at its window (0.8 s, sped about 1.15x)",
+      "input": {
+        "duration": 0.92,
+        "resolution": "768P",
+        "prompt_expansion_mode": "disabled",
+        "seed": 1,
+        "enable_safety_checker": true,
+        "prompt": "Locked camera, flat grey background, feet planted in place. A girl with long wavy light-brown hair. She starts standing with a small child's violin hanging by its neck from the bangle hand at her near side and a single wooden bow hanging from the far hand at her far side. Both hands tuck what they hold behind her back and return empty-handed to her sides. Her feet come together and her lips close in a calm smile. The motion ends standing upright with both arms at her sides.",
+        "image_url": "<upload of art/raw/keyframes/grace-craft-artist/ovs-C.png>",
+        "end_image_url": "<upload of art/raw/keyframes/grace-craft-artist/gca-idle.png>"
+      },
+      "request_id": "01a265e9-653a-7fb0-92fe-94073475d091",
+      "tom_qa": "waiting",
+      "claude_look": "22 frames, ends on gca-idle. Violin swings out frames 4 to 8, bow gone by frame 8, both tucked behind her back by frame 10 (eyes shut frames 6 to 12), hands return empty, calm smile from frame 18. No second bow."
+    }
+  ],
+  "anchor": {
+    "file": "art/raw/keyframes/grace-craft-artist/gca-idle.png",
+    "note": "Craft Artist standing anchor, 720x1280, #808080, feet row 1095, feet x-centre 369.5, figure height 757"
+  },
+  "keyframes_prep": "claude/studio/ovs-keyframes-prep.md",
+  "result": {
+    "t1": "four bridges made 12-11 08:22, seed 1, 0.92 s, 768x1344, 22 frames at 24 fps, one pass each, no retry",
+    "spent_list_usd": 0.4416,
+    "ledger_usd": 0.28,
+    "ledger_note": "ledger rows are rounded to cents; exact list sum $0.368 (four first bridges $0.2944 plus retry $0.0736)",
+    "files": [
+      "art/raw/clips/ovs-bridge1-stand-A-t1.mp4",
+      "art/raw/clips/ovs-bridge2-A-B-t1.mp4",
+      "art/raw/clips/ovs-bridge3-B-C-t1.mp4",
+      "art/raw/clips/ovs-bridge4-C-stand-t1.mp4"
+    ],
+    "sheets": "claude/studio/ovs-bridges-raw-sheet.jpg, ovs-bridge1-t1-strip.jpg to ovs-bridge4-t1-strip.jpg, ovs-bridge3-zoom-f9-14.jpg"
+  },
+  "matte_quote": {
+    "video_each_usd": 0.0458,
+    "video_four_usd": 0.1833,
+    "stills_usd": 0.072,
+    "total_usd": 0.2553,
+    "basis": "same endpoints and clip length as sst (bria/video/background-removal/v3 $0.05 per second x 22 frames at 24 fps = 0.9167 s each; fal-ai/bria/background/remove $0.018 each for ovs-A, B, C, Copen); carried from sst, not re-priced; not run"
+  }
+}

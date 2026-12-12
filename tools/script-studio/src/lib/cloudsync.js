@@ -34,6 +34,19 @@ export function readToken() {
   }
 }
 
+// Saves (or, with an empty string, clears) the GitHub token on this device. Same key the Art Library uses, so one box serves both.
+// Returns true when the browser kept it.
+export function writeToken(value) {
+  const v = String(value || '').trim();
+  try {
+    if (v) window.localStorage.setItem(TOKEN_KEY, v);
+    else window.localStorage.removeItem(TOKEN_KEY);
+    return readToken() === v;
+  } catch {
+    return false;
+  }
+}
+
 export function loadCloud() {
   try {
     return { base: null, syncedHash: '', changedAt: '', ...(JSON.parse(window.localStorage.getItem(CLOUD_KEY)) || {}), token: readToken() };
