@@ -37735,6 +37735,26 @@
    "changed": "2026-12-11"
   },
   {
+   "id": "t-dmb-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-deedee-1",
+   "title": "Watch Deedee Makes It Better (Registered Nut Skill 1)",
+   "next": "Watch the real-fight video returned in chat (951 x 648, one big monster and one trio), then tap All good or Something is wrong here. Look at: the A-to-palm-kiss beats 2.7 to 3.35 s, the bandage flight and shoulder landing 3.35 to 4.2 s, and that she snaps to her red-top idle at 5.0 s (the game has no nurse idle yet).",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf1f."
+    }
+   ]
+  },
+  {
    "id": "t-svc-voice-gen",
    "lane": "tom",
    "col": "up",
@@ -37756,26 +37776,6 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
-  },
-  {
-   "id": "t-dmb-watch",
-   "lane": "tom",
-   "col": "up",
-   "theme": "Battle Animations",
-   "ask": "animations",
-   "fyi": true,
-   "thread": "anim-deedee-1",
-   "title": "Watch Deedee Makes It Better (Registered Nut Skill 1)",
-   "next": "Watch the real-fight video returned in chat (951 x 648, one big monster and one trio), then tap All good or Something is wrong here. Look at: the A-to-palm-kiss beats 2.7 to 3.35 s, the bandage flight and shoulder landing 3.35 to 4.2 s, and that she snaps to her red-top idle at 5.0 s (the game has no nurse idle yet).",
-   "blocks": [],
-   "created": "2026-12-11",
-   "changed": "2026-12-11",
-   "history": [
-    {
-     "d": "2026-12-11",
-     "t": "Added by deedeekf1f."
-    }
-   ]
   }
  ],
  "sessions": [
