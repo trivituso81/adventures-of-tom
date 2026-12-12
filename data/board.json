@@ -35202,6 +35202,39 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-bas2kf1",
+   "tag": "bas2kf1",
+   "lane": "claude",
+   "col": "prog",
+   "theme": "Battle Animations",
+   "night": false,
+   "thread": "anim-rose-1",
+   "title": "Rose bas turn 2: prep keyframes, quote the bridges",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "next": "Prepping bas-D, bas-Dopen and bas-E from Tom's three Gemini images (free), auditing props and the E12 ring check, writing claude/studio/bas-turn2-bridges.json and quoting the three paid bridges and the Bria matte. Spends nothing; stops for Tom's GO.",
+   "chat": {
+    "url": "",
+    "opening": "\"Keyframes for Rose Backup-Lamby Bait & Switch Turn 2 (code: bas, move id: backup_lamby_bait_and_switch, Prankster Skill 4, 7.0 s, remade 12-11) are attached as raw unrenamed Gemini images.\""
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 17:50): keyframes for bas turn 2 (leap-out D, shout Dopen, giggle E) attached, free prep, quote the three paid bridges and the Bria matte, STOP before spending. No session link was in context, so chat.url is blank. Card id is c-bas2kf1 because another session had already used c-rosekf24 (wct)."
+    }
+   ],
+   "prompt": {
+    "what": "Preps Rose's three turn 2 keyframes for Backup-Lamby Bait & Switch for free, audits props and the E12 ring rule, writes the three paid bridges and quotes the spend, then stops for Tom's GO.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the steps are written out, the checks catch mistakes)",
+    "effort": "medium (the steps are known and free)",
+    "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-bas2kf1 in data/board.json and claude/studio/bas-turn2-bridges.json. Your first push is the commit board: start c-bas2kf1. Spend nothing on fal or Bria unless Tom's GO is on card t-bas2-bridges-go; otherwise stop and write ended without shipping. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   }
   }
  ],
  "sessions": [
