@@ -35030,7 +35030,7 @@
    "id": "c-lgh2",
    "tag": "lghrun1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "thread": "anim-rose-2",
@@ -35039,7 +35039,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "after": "nothing for Tom: end",
-   "next": "Waits on Tom's GO (t-lgh-bridges-go). Then runs the three bridges once each and stops for his visual QA.",
+   "next": "Blocked on t-lgh-falcredits. Keyframes are prepped and uploaded; re-run: upload anchor, lgh-A, lgh-B, lgh-C to fal, submit the 3 bridges once each (prompts in claude/studio/lgh-bridges.json), log spend, look at the frames, add the QA card.",
    "history": [
     {
      "d": "2026-12-11",
@@ -35052,6 +35052,10 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "ended without shipping: fal account out of credits (403 balance_exhausted on all 3 submissions). Nothing spent ($0.00). Waits on t-lgh-falcredits; no retry, no other model without Tom's word."
     }
    ],
    "prompt": {
@@ -35062,7 +35066,8 @@
     "model": "Claude Sonnet 5.5 (row B: the steps are written in claude/studio/lgh-bridges.json, checks catch mistakes)",
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md, claude/handoff-rules.md, card c-lgh2 in data/board.json, claude/studio/lgh-bridges.json and claude/studio/lgh-keyframes-prep.md. Your first push is the commit board: start c-lgh2. Run the three paid bridges once each only if Tom has said GO (his words are on the card t-lgh-bridges-go); otherwise stop and write ended without shipping. Log each with tools/polish/spend.py, look at the real frames, no retry, no second seed, no Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
-   }
+   },
+   "waiting_on": "tom"
   },
   {
    "id": "c-rosekf24",
@@ -35334,6 +35339,28 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-12T02:00:03+00:00"
+  },
+  {
+   "id": "t-lgh-falcredits",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "setup",
+   "thread": "anim-rose-2",
+   "title": "Add fal credits so the lgh bridges can run",
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [
+    "c-lgh2"
+   ],
+   "next": "Open https://fal.ai/connect/credits, sign in as Tom Rivituso and add at least $1 of credit. You should see a balance above $0. Then tap Done here; c-lgh2 then runs the three bridges ($0.2208) once.",
+   "fyi": false,
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "fal refused all 3 bridge requests: balance exhausted (403). Nothing was submitted or spent."
+    }
+   ]
   }
  ],
  "sessions": [
