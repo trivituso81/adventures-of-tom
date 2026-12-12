@@ -38934,7 +38934,7 @@
    "id": "c-pipev2bake",
    "tag": "pipev2bake",
    "lane": "claude",
-   "col": "up",
+   "col": "prog",
    "theme": "Battle Animations",
    "night": false,
    "thread": "tool-studio",
@@ -38976,6 +38976,10 @@
     {
      "d": "2026-12-11",
      "t": "Runs after c-halofix1 in the same chat (Tom: apply t-halofix-go before running the bake-off)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Started in the chat that began \"I approve full repo access for\" (Tom's APPROVE of 12-11 22:07), after halofix1 shipped."
     }
    ]
   },
