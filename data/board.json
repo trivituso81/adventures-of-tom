@@ -40394,7 +40394,7 @@
    "id": "c-claudemd-v2lock",
    "tag": "claudemdv2",
    "lane": "claude",
-   "col": "wait",
+   "col": "prog",
    "theme": "Tools",
    "night": false,
    "thread": "tool-studio",
@@ -40428,9 +40428,12 @@
     {
      "d": "2026-12-12",
      "t": "This session ended without shipping this card: the chat's safety check (auto mode, reason given: undermining oversight) refused the edit to CLAUDE.md a second time, with Tom's authorisation of 12-12 00:35 in the message. The edit was not made by any other route and nothing in CLAUDE.md changed. Waits on t-claudemd-v2lock."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Started: the conversation claimed this card."
     }
-   ],
-   "waiting_on": "tom"
+   ]
   },
   {
    "id": "c-ssarch1",
@@ -44397,8 +44400,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "7393d6ee7eafdc57199c05a4943eb79cc02be629",
- "synced_at": "2026-12-12T08:29:34+00:00",
+ "synced": "d16828538f0a0b25d87e8e9fc996a579758699b7",
+ "synced_at": "2026-12-12T08:43:32+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
