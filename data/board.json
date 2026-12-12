@@ -38556,6 +38556,36 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "c-filbig1",
+   "title": "Rose Lava: lava and cushion 50% bigger, Rose jumps",
+   "theme": "Battle Animations",
+   "lane": "claude",
+   "col": "prog",
+   "thread": "anim-rose-1",
+   "tag": "filbig1",
+   "night": false,
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "blocks": [],
+   "after": "nothing for Tom: end",
+   "next": "Making the lava and cushion 50% bigger and adding repeated jumps for Rose on the cushion, with the cushion squashing on each landing. Zero spend.",
+   "prompt": {
+    "what": "Tom (12-11 20:31, after locking The Floor Is Lava!): \"lava and cushion should be 50% bigger. rose should jump up and down on the cushion. specify any needed animations\".",
+    "before": [
+     "Nothing."
+    ],
+    "model": "Claude Sonnet 5.5",
+    "effort": "medium",
+    "text": "Read data/moves/move-lamby-floor-is-lava.json and claude/studio/fil-fix1.md. Your first push is the commit board: start c-filbig1. Lava size h 0.62 to 0.93, cushion h 0.4 to 0.6, Rose hops on the cushion between 3.0 s and 5.2 s with the cushion squashing on each landing; free engine and move-file changes only (python3 -I tools/movebench/fil_test.py, bundle.py), record 951x648 big and trio, send the films. Spend nothing on fal or Bria. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Made from Tom's 20:31 note after the lock: lava and cushion 50% bigger, Rose jumps on the cushion, specify any needed animations."
+    }
+   ]
   }
  ],
  "sessions": [
