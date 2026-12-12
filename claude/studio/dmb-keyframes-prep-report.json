@@ -1,0 +1,112 @@
+{
+ "file_map": {
+  "dmb-A": "Gemini_Generated_Image_4lvfqw4lvfqw4lvf.jpeg",
+  "dmb-Aopen": "Gemini_Generated_Image_hyq6e6hyq6e6hyq6(1).jpeg",
+  "dmb-B": "Gemini_Generated_Image_hyq6e6hyq6e6hyq6.jpeg",
+  "dmb-prop-bandage": "Gemini_Generated_Image_hyq6e6hyq6e6hyq6(2).jpeg"
+ },
+ "anchor": {
+  "path": "art/raw/stage/studio-deedee-nurse-idle-grey.png",
+  "top": 337,
+  "feet": 1097,
+  "h": 761,
+  "fx": 360.0
+ },
+ "scale": 0.7542,
+ "dmb-A": {
+  "before": {
+   "top": 199,
+   "feet": 1207,
+   "h": 1009,
+   "fx": 346.5
+  },
+  "shift_after_scale": {
+   "dx": 14,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "offset_before_scale": {
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "dmb-Aopen": {
+  "before": {
+   "top": 199,
+   "feet": 1208,
+   "h": 1010,
+   "fx": 346.5
+  },
+  "shift_after_scale": {
+   "dx": 14,
+   "dy": -110
+  },
+  "after": {
+   "top": 337,
+   "feet": 1097,
+   "h": 761,
+   "fx": 360.0
+  },
+  "offset_before_scale": {
+   "dx": 13.5,
+   "dy": -111
+  }
+ },
+ "dmb-B": {
+  "before": {
+   "top": 200,
+   "feet": 1207,
+   "h": 1008,
+   "fx": 346.5
+  },
+  "shift_after_scale": {
+   "dx": 14,
+   "dy": -110
+  },
+  "after": {
+   "top": 338,
+   "feet": 1097,
+   "h": 760,
+   "fx": 360.0
+  },
+  "offset_before_scale": {
+   "dx": 13.5,
+   "dy": -110
+  }
+ },
+ "dmb-Aopen-registration": {
+  "dx": 0,
+  "dy": 0,
+  "upper_face_mean_diff": 0.487
+ },
+ "mouth_mask": {
+  "px": 4925,
+  "bbox": [
+   305,
+   529,
+   406,
+   594
+  ]
+ },
+ "changes_over_18_outside_face_box_px": 0,
+ "outside_mask_identical_to_A": true,
+ "outside_px": 916675,
+ "dmb-prop-bandage": {
+  "top": 204,
+  "bottom": 1075,
+  "x": [
+   236,
+   483
+  ],
+  "size": [
+   720,
+   1280
+  ],
+  "resized_only": true
+ }
+}

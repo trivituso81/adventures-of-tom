@@ -22585,7 +22585,7 @@
    "id": "c-deedeekf1",
    "tag": "deedeekf1",
    "lane": "claude",
-   "col": "prog",
+   "col": "wait",
    "theme": "Battle Animations",
    "night": false,
    "title": "Deedee: prep her keyframes, quote and make the bridges",
@@ -22593,7 +22593,7 @@
    "changed": "2026-12-11",
    "blocks": [],
    "thread": "anim-deedee-1",
-   "next": "Waits for Tom's first zip (t-keyframes-deedee). Then prep that move free, write its bridges JSON and a priced plan, and stop for his Go.",
+   "next": "dmb prepped and quoted (deedeekf1a): keyframes in art/raw/keyframes/deedee-registered-nut/ (dmb-A, dmb-Aopen, dmb-B, dmb-prop-bandage), claude/studio/dmb-keyframes-prep.md, claude/studio/dmb-bridges.json (3 H3 Max 768P bridges, $0.2208, Bria v3 mattes about $0.39 held until the raw clips pass QA). Nothing spent. Waits for Tom's GO on t-dmb-bridges-go, then runs the 3 bridges once each, logs the spend and stops for his visual QA.",
    "prompt": {
     "what": "Takes one Deedee move from Tom's zip of keyframes to priced bridges, then (after his OK) the H3 Max bridges, his QA, the Bria cut-outs, the bake and the wiring.",
     "before": [
@@ -22619,12 +22619,18 @@
     {
      "d": "2026-12-11",
      "t": "Started: the conversation claimed this card."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Tom (12-11 18:12, in chat): sent the dmb zip and prep order. Prepped free: 4 pictures identified, pictures scaled by one factor 0.7542 then shifted (they came 33% larger than the anchor, so the 6 px stop rule tripped; reported), mouth-only composite, piccheck PASS, 3 bridges quoted $0.2208, nothing spent (deedeekf1a)."
     }
    ],
    "chat": {
     "url": "none in context (chat link not available)",
     "opening": "unknown"
-   }
+   },
+   "after": "t-dmb-bridges-go",
+   "waiting_on": "tom"
   },
   {
    "id": "c-tnbbrief1",
@@ -36259,6 +36265,35 @@
    "changed": "2026-12-11",
    "reruns": 1,
    "rerun_at": "2026-12-12T02:25:14+00:00"
+  },
+  {
+   "id": "t-dmb-bridges-go",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "decide",
+   "thread": "anim-deedee-1",
+   "title": "Deedee Makes It Better: go for 3 bridges, $0.22?",
+   "next": "dmb (Registered Nut Skill 1): 3 bridges quoted at 3 x $0.0736 = $0.2208 (H3 Max 768P, seed 1, expansion off, cap $0.23). Bria v3 mattes (about $0.39 at the ledger rate, $0.1375 at fal's list rate) are a separate GO after you have seen the raw clips. $0.00 spent. Tap one answer. This unblocks c-deedeekf1.",
+   "choices": [
+    "GO: run the 3 bridges once each, up to $0.23 (Recommended)",
+    "Change it: my note says how"
+   ],
+   "leads": [
+    "Claude runs each bridge once, logs the spend, shows the real frames and stops before Bria.",
+    "Nothing is spent. Claude reads your note and changes the plan first."
+   ],
+   "blocks": [
+    "c-deedeekf1"
+   ],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by c-deedeekf1 (deedeekf1a)."
+    }
+   ]
   }
  ],
  "sessions": [
