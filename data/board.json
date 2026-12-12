@@ -35969,7 +35969,6 @@
    "blocks": [],
    "after": "nothing for Tom: end",
    "next": "Waits on t-lgh-matte-go. After GO follow claude/studio/lgh-matte-plan.md, section What the run does after Tom's GO.",
-   "waiting_on": null,
    "prompt": {
     "what": "Run the three Bria mattes once each, fit, cut the prop locally",
     "before": "Read the answer on t-lgh-matte-go and claude/studio/lgh-matte-plan.md",
@@ -39973,8 +39972,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "40479a496f3769554c3f4db0139cb801d0bd24fa",
- "synced_at": "2026-12-12T02:19:45+00:00",
+ "synced": "ac1efd64c7511c9e68ee63df749d67be15cb893f",
+ "synced_at": "2026-12-12T02:21:02+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
