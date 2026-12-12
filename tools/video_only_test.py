@@ -7,9 +7,10 @@
 #   V3 a whole NEW BATTLE fight with the four of them, played by pressing A until it ends (portrait), then the same in landscape: only clip
 #      pictures are drawn for them
 #   V4 nothing is drawn for them before their idle video is loaded (no painted stand-in while loading)
-#   V5 (tier0std1, Tom's ruling of 2026-12-11 21:09) the one kind of still that may be drawn for them in a fight is a Tier 0 picture: a cut-out of the person's own keyframe
-#      (a clip of B3C_TIER0, data/b3-clips.js), and only for hit, dodge, ko2 and levelup (guard_out is video). In this whole test, which plays the game as Tom plays it
-#      (review switch off), none is drawn: a kit's videos stay until he says swap. tools/tier0_test.py plays the five states with the switch on.
+#   V5 (tier0std1, Tom's ruling of 2026-12-11 21:09, narrowed by him on 2026-12-12 00:55 after his watch) the one still that may be drawn for them in a fight is the Tier 0 dodge
+#      picture: a cut-out of the person's own dodge keyframe (a clip of B3C_TIER0, data/b3-clips.js). The hit, the knock-out and the level up are video; guard_out and runstop are
+#      videos played backward. In this whole test, which plays the game as Tom plays it (review switch off), none is drawn: a kit's videos stay until he says swap.
+#      tools/tier0_test.py plays the dodge and the guard lowering with the switch on.
 # Pictures: video-only-<id>.png (one strip per fighter: stance, low, dodge, strike, cast, give, knock-out), video-only-fight-portrait.png,
 # video-only-fight-landscape.png.
 import threading, http.server, socketserver, functools, os, io
@@ -107,7 +108,7 @@ with sync_playwright() as pw:
         pg.evaluate("()=>{ window.__bad={}; window.__n={}; }")
     need(not errs,f'page errors: {errs[:3]}')
     src=open(os.path.join(ROOT,'engine/b3-tier0.js'),encoding='utf-8').read(); tbl=open(os.path.join(ROOT,'data/b3-clips.js'),encoding='utf-8').read()
-    need("const B3T0_STATES=['hit','dodge','ko2','guard_out','levelup'];" in src and "const B3T0_PIC={stand:0,hit:1,dodge:2,ko2:3,levelup:4};" in src,'V5 the Tier 0 states are not exactly hit, dodge, ko2, guard_out, levelup')
+    need("const B3T0_STATES=['guard_out','runstop','dodge'];" in src and "const B3T0_PIC={stand:0,dodge:1};" in src,'V5 the Tier 0 states are not exactly guard_out, runstop, dodge (Tom 2026-12-12 00:55), with the dodge the one picture')
     need('B3C_TIER0=' in tbl and all('review:true' in row for row in __import__('re').findall(r'\w+:\{clip:[^}]*\}',tbl[tbl.index('B3C_TIER0='):tbl.index('B3C_TIER0=')+2000].split(';')[0]) if any(w in row for w in ('tom','grace','rose','deedee'))),'V5 a kit of Tom, Grace, Rose or Deedee is Tier 0 in story fights without review:true (their videos stay until Tom says swap)')
     br.close()
 print('FAILS:',fails)

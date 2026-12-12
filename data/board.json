@@ -40314,17 +40314,17 @@
   {
    "id": "t-tier0-watch",
    "lane": "tom",
-   "col": "wait",
+   "col": "up",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "std-shared",
-   "title": "Watch the five Tier 0 states on Deedee",
+   "title": "Re-check Deedee: the Tier 0 dodge and her knock-out",
    "created": "2026-12-11",
    "changed": "2026-12-12",
    "blocks": [
     "c-tier0swap1"
    ],
-   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1 on the Duo unfolded sideways. Deedee (Registered Nut) stands in a Solo fight and shows her standard states one after another, each named in a label over her head: guard, hit, dodge, give, cast, knocked out, victory, level up. Then she plays her moves and the fight is yours. Judge the five that are now pictures moved by the game, not videos: the hit (a wince with a recoil and a flash), the dodge (a lunge to the side with two ghosts), the knock-out's second half (she sits down after the kneel, with stars), lowering the guard (the rise played backward) and the level up (fists up with a hop in the glow). All good means they may replace her videos for those states; Something is wrong takes your words to a fix card. Nothing in a story fight has changed yet. This unblocks c-tier0swap1.",
+   "next": "Open https://trivituso81.github.io/adventures-of-tom/battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1 on the Duo unfolded sideways. Deedee (Registered Nut) shows her standard states one after another, each named in a label over her head. A 5 second check of three things. The dodge: one crisp picture of her, no second head, no blur; she snaps to the side and comes home. The knock-out: she kneels and goes straight on down to the floor with no pause, and nothing floats over her. Lowering the guard: the rise played backward. The hit and the level up are her videos again and need no look. All good means the dodge picture and the backward guard may replace her dodge video and guard lowering in story fights (c-tier0swap1); Something is wrong takes your words to a fix card. The knock-out change is already in every fight; the rest is still behind this link. This unblocks c-tier0swap1.",
    "history": [
     {
      "d": "2026-12-11",
@@ -40337,9 +40337,12 @@
     {
      "d": "2026-12-12",
      "t": "Tom watched the reel and said what is wrong, in chat (12-12 00:55): the hit, the knock-out's second half and the level up go back to video; the dodge blurs (two heads, four eyes) from its cross-fade; the knock-out freezes between the kneel and the floor; square boxes float over her when she is down. Fix card: c-tier0fix1."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Back from the fix card c-tier0fix1 (shipped as tier0fix1): what to look at again is written above."
     }
    ],
-   "waiting_on": "claude",
    "note": "Tom (12-12 00:55, in chat, after his watch of the reel): \"Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0. Fix the dodge blur bug in engine/b3-tier0.js: completely delete ALL alpha crossfade blending between idle and ddg (which created double-head/four-eye ghosting at 00:08.75s and 00:09.375s-00:09.50s). Use crisp 1-frame hard cuts into and out of ddg.png paired with snappy ease-out lateral lunge and crisp ease-in return (zero overlapping semi-transparent pose sprites on top of each other). Fix knockout continuity in Battle 3 playback: chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor so knockout reads as one smooth continuous collapse. Also clean up or remove any blocky placeholder square boxes floating over the knocked-out sprite if Tier 0 introduced them. Keep B3C_TIER0 behind ?tier0=1 for one quick re-check on battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1\""
   },
   {
@@ -40363,7 +40366,7 @@
      "t": "Tom (12-12 00:55, in chat, after his watch of the reel): \"Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0. Fix the dodge blur bug in engine/b3-tier0.js: completely delete ALL alpha crossfade blending between idle and ddg (which created double-head/four-eye ghosting at 00:08.75s and 00:09.375s-00:09.50s). Use crisp 1-frame hard cuts into and out of ddg.png paired with snappy ease-out lateral lunge and crisp ease-in return (zero overlapping semi-transparent pose sprites on top of each other). Fix knockout continuity in Battle 3 playback: chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor so knockout reads as one smooth continuous collapse. Also clean up or remove any blocky placeholder square boxes floating over the knocked-out sprite if Tier 0 introduced them. Keep B3C_TIER0 behind ?tier0=1 for one quick re-check on battle-lab.html?reel=std_deedee&vibes=deedee_nurse&tier0=1\""
     }
    ],
-   "next": "In progress: Tier 0 keeps only the dodge (one picture, hard cuts in and out, no cross-fade, no ghosts) and lowering the guard; the hit, the knock-out and the level up play their videos; the knock-out clip skips the held pictures between the kneel and the floor. Behind the review switch. $0.00.",
+   "next": "Shipped as tier0fix1: Tier 0 keeps only the dodge (one picture, cut in and out in one frame, no cross-fade, no ghosts) and the guard lowering; the hit, the knock-out and the level up are her videos again; every kit's knock-out clip now skips the pictures it held between the kneel and the floor. Behind the review switch but for the knock-out join. Back to Tom for a short re-check (t-tier0-watch).",
    "prompt": {
     "what": "Fixes what Tom found on his watch of the Tier 0 reel. Spends nothing.",
     "before": [
@@ -40381,8 +40384,13 @@
     {
      "d": "2026-12-12",
      "t": "Started in the same chat."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Shipped as tier0fix1: 33 of 33 in a real fight (one opaque sprite of her on every frame of the dodge; knock-out pictures 0 to 13 then 20 to 38, none up longer than 100 ms before she is down; no stars). Found on the look at the nine kits' joins: Deedee Home Cook's figure is 15% taller on the first picture of her fall than on the last of her kneel, in her baked clip from before this build; card c-cookkopop1."
     }
-   ]
+   ],
+   "after": "t-tier0-watch"
   },
   {
    "id": "c-route3lock1",
@@ -40419,6 +40427,36 @@
    "after": "nothing for Tom: c-tnbkf1"
   },
   {
+   "id": "c-cookkopop1",
+   "tag": "cookkopop1",
+   "lane": "claude",
+   "col": "up",
+   "theme": "Battle Animations",
+   "thread": "std-shared",
+   "night": false,
+   "title": "Deedee Home Cook: size jump in her knock-out",
+   "created": "2026-12-12",
+   "changed": "2026-12-12",
+   "blocks": [],
+   "next": "Her knock-out clip (deedee_cook_std_ko) shows her 15% taller on the first picture of the fall than on the last picture of the kneel (362 rows, then 416). Find why, rebake the second half so the two match, and update her row of the knock-out join table. $0.00.",
+   "prompt": {
+    "what": "Removes the size jump in the middle of Deedee Home Cook's knock-out by a free rebake. Spends nothing.",
+    "before": [
+     "Nothing to do first."
+    ],
+    "model": "Claude Sonnet 5.5 (row B: the fault and the steps are written here; a measure catches mistakes)",
+    "effort": "medium (one clip rebaked and measured)",
+    "text": "Read CLAUDE.md (No painted poses in battle; Purge replaced files completely; Fix a miss with the smallest change), docs/CHANGES.md tier0fix1 (the Home Cook note) and the stdanimdeedeew entry, tools/clip-bake/std_deedee_bake.py, tools/studio/ko_join.py and card c-cookkopop1 in data/board.json. Your first push is the commit board: start c-cookkopop1. Spend nothing and send nothing to fal. The fault: in data/clips/deedee_cook_std_ko.js picture 19 (the last of ko1) is 175 x 362 and picture 20 (the first of ko2) is 202 x 416, so she grows 15% in one picture. The bake notes say ko2 is scaled about its feet by 0.930 and eased back over 12 pictures; the jump is there all the same. Measure the two source clips (art/raw/clips/std-deedee-cook-ko1-*.mp4, ko2) to find the real ratio at the join, change ONE thing in the bake, rebake only this clip, and check pictures 19 and 20 are within 2% in height and width and her full size at the end is unchanged. Then run python3 -I tools/studio/ko_join.py deedee_cook_std_ko, put its row in B3C_KO_JOIN (data/b3-clips.js), run python3 -I tools/studio/ko_join.py --check, python3 -I tools/tier0_test.py, python3 -I tools/video_only_test.py and python3 tools/smoke.py, look at the pictures either side of the join (ko_join.py --sheet), and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+   },
+   "history": [
+    {
+     "d": "2026-12-12",
+     "t": "Added by tier0fix1 (card c-tier0fix1): found on the look at the nine kits' knock-out joins. In the baked clip from before that build; not caused or fixed by it."
+    }
+   ],
+   "after": "nothing for Tom: end"
+  },
+  {
    "id": "c-tier0swap1",
    "tag": "tier0swap1",
    "lane": "claude",
@@ -40429,22 +40467,26 @@
    "thread": "std-shared",
    "title": "Tier 0: swap Deedee's Registered Nut after Tom's watch",
    "created": "2026-12-11",
-   "changed": "2026-12-11",
+   "changed": "2026-12-12",
    "blocks": [],
-   "next": "Waits for Tom's All good on t-tier0-watch. Then take review off Deedee's Registered Nut row so her hit, dodge, knock-out part 2, guard lowering and level up are the Tier 0 pictures in every fight. $0.00.",
+   "next": "Waits for Tom's All good on t-tier0-watch. Then take review off Deedee's Registered Nut row so her dodge is the Tier 0 picture and her guard lowers by the rise played backward in every fight. $0.00.",
    "prompt": {
-    "what": "After Tom's All good on t-tier0-watch, turns the Tier 0 states on for Deedee's Registered Nut in every fight. Spends nothing.",
+    "what": "After Tom's All good on t-tier0-watch, turns the Tier 0 dodge and guard lowering on for Deedee's Registered Nut in every fight. Spends nothing.",
     "before": [
      "Answer the Tom card t-tier0-watch (All good)."
     ],
     "model": "Claude Sonnet 5.5 (row B: the steps are written here; a test catches mistakes)",
     "effort": "medium (one small change with its tests)",
-    "text": "Read CLAUDE.md (No painted poses in battle with Tom's ruling of 2026-12-11; Animation pipeline 2.0), claude/studio/standard-animations-brief.md (Tier 0 is built), engine/b3-tier0.js, data/b3-clips.js (B3C_TIER0) and card c-tier0swap1 with the answer and note on t-tier0-watch in data/board.json. Your first push is the commit board: start c-tier0swap1. Spend nothing. In data/b3-clips.js remove review:true from the deedee_nurse row of B3C_TIER0 and say in the comment above it that Tom said swap (his words, the date). Change tools/tier0_test.py so its switch-off part expects the row to be live in every fight, and tools/video_only_test.py V5 so Deedee's Registered Nut is the one kit of the four allowed without review. Do not bake or wire Tier 0 for any other kit unless his note names it. Run python3 -I tools/tier0_test.py, python3 -I tools/video_only_test.py and python3 tools/smoke.py, look at tools/shots/tier0_strip.png, and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
+    "text": "Read CLAUDE.md (No painted poses in battle with Tom's ruling of 2026-12-11 and his narrowing of 2026-12-12; Animation pipeline 2.0), claude/studio/standard-animations-brief.md (Tier 0 is built), engine/b3-tier0.js, data/b3-clips.js (B3C_TIER0) and card c-tier0swap1 with the answer and note on t-tier0-watch in data/board.json. Your first push is the commit board: start c-tier0swap1. Spend nothing. In data/b3-clips.js remove review:true from the deedee_nurse row of B3C_TIER0 and say in the comment above it that Tom said swap (his words, the date). Change tools/tier0_test.py so its switch-off part expects the row to be live in every fight (the dodge is the picture, the guard lowers backward), and tools/video_only_test.py V5 so Deedee's Registered Nut is the one kit of the four allowed without review. Do not bake or wire Tier 0 for any other kit unless his note names it. Run python3 -I tools/tier0_test.py, python3 -I tools/video_only_test.py and python3 tools/smoke.py, look at tools/shots/tier0_strip.png, and ship with tools/ship.py. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "history": [
     {
      "d": "2026-12-11",
      "t": "Added by tier0std1 (card c-tier0std1). Waits for Tom's answer on t-tier0-watch."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Rewritten by tier0fix1: Tier 0 is the dodge and the guard lowering only (Tom 12-12 00:55)."
     }
    ]
   },

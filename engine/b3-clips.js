@@ -146,7 +146,17 @@ const b3cReady=id=>!!id&&!!BCLIPS[id]&&bclipReady(id);
 // Ask for a clip to be loaded (and kept for a few seconds). True when the clip exists at all.
 function b3cWant(id,ms) { if(!id||!BCLIPS[id]) return false; B3C.need.set(id,performance.now()+(ms||B3C_KEEP)); return true; }
 // The clip of an owner's state if it is loaded now (asking for it either way), else null.
-function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return null; b3cWant(id,ms); return bclipReady(id)?b3cCut(BCLIPS[id],b3cStateCut(owner,state)):null; }
+// tier0fix1 (Tom 2026-12-12 00:55: "chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor"): a kit's knock-out clip is two
+// bridges baked one after the other, and the first one holds the kneel for about half a second before the second starts. B3C_KO_JOIN (data/b3-clips.js, measured by tools/studio/ko_join.py) names the
+// pictures that repeat the one before them; the clip is played without them, as a cut like the ones the Move Workbench saves. A cut Tom saved on the state itself wins.
+function b3cKoJoin(C) {
+  const J=C&&typeof B3C_KO_JOIN!=='undefined'?B3C_KO_JOIN[C.id]:null; if(!J||J.n!==C.n||!Array.isArray(J.drop)||!J.drop.length) return null;
+  const parts=[]; let at=0;
+  for(const [a,b] of J.drop) { if(!(a>at&&b>=a&&b<C.n-1)) return null; parts.push({from:at,to:a-1,speed:1,hold:0,del:false},{from:a,to:b,speed:1,hold:0,del:true}); at=b+1; }
+  parts.push({from:at,to:C.n-1,speed:1,hold:0,del:false});
+  return {n:C.n,lo:0,hi:C.n-1,hit:null,parts};
+}
+function b3cGet(owner,state,ms) { const id=b3cOf(owner,state); if(!id) return null; b3cWant(id,ms); if(!bclipReady(id)) return null; const C=BCLIPS[id],K=b3cStateCut(owner,state); return b3cCut(C,K&&K.n===C.n?K:state==='ko'?b3cKoJoin(C):K); }
 // What the fight wants loaded right now (engine/clips.js bclipWanted): every fighter's idle loop, the guard video of whoever is guarding,
 // plus what was asked for lately.
 function b3cWanted() {

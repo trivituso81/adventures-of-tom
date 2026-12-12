@@ -1,3 +1,42 @@
+## tier0fix1 (2026-12-12): after Tom's watch, Tier 0 keeps only the dodge and the guard lowering; the dodge is one crisp picture with hard cuts (no cross-fade, no ghosts); the hit, the knock-out and the level up are video again; a knock-out no longer freezes between the kneel and the floor. $0.00, no fal call
+
+Card c-tier0fix1, Tom's findings on t-tier0-watch (12-12 00:55): "Remove hit, ko2, and lvl (levelup) from Tier 0 playback so they always play real bridged video animations. Keep ONLY guard_out (reversed guard), runstop (reversed runstart), and ddg (dodge) in Tier 0."
+
+**The dodge** (`engine/b3-tier0.js`, rewritten). Tom: "completely delete ALL alpha crossfade blending between idle and ddg (which created double-head/four-eye ghosting at 00:08.75s and 00:09.375s-00:09.50s). Use crisp 1-frame hard cuts into and out of ddg.png paired with snappy ease-out lateral lunge and crisp ease-in return (zero overlapping semi-transparent pose sprites on top of each other)."
+
+| | Before | Now |
+|---|---|---|
+| Into the dodge | the idle video and the dodge picture cross-faded for 0.12 s | the frame the dodge starts, the picture replaces the idle video, whole and opaque |
+| Sprites of her on one frame | up to four (idle, picture, two ghosts) | one, always |
+| The lunge | eased the same both ways | out in 0.12 s, fast first and slowing; held 0.35 s; home in 0.45 s, slow first and quickening |
+| Out of the dodge | cross-faded back over 0.45 s | the frame she is home, the idle video is back |
+
+Kept: the 26 px lunge, the 7 px hop, the 0.92 s length, the shadow. The file's code has no alpha, no ghost and one `drawSprite`.
+
+**Back to video.** The hit beat no longer asks Tier 0 (`b3Show`, engine/b3-play.js), and the knock-out and level-up branches are gone from `b3t0Draw`, so those three play the kit's own clips in every fight, with or without the review switch. The square boxes over her when she was down were the three stars Tier 0 drew on its down picture (`b3Stars`); they went with it. The stars the older rule draws on a video-only person whose knock-out video is not loaded yet are not Tier 0's and are unchanged.
+
+**The knock-out join.** Tom: "chain ko1 (idle -> koa) directly into ko2 (koa -> kob) with ZERO hold/freeze gap between kneeling and collapsing to the floor so knockout reads as one smooth continuous collapse." Cause, measured on the baked pictures: a kit's knock-out clip is two bridges baked one after the other, and the first one reaches the kneel early and holds it to its end. On all nine kits the clip stood still for 6 to 9 pictures (0.50 to 0.75 s) in the middle. `tools/studio/ko_join.py` (new) measures the change between each picture and the one before it and names the pictures that repeat (under 3.0% of the figure; a still pair reads 1.0 to 2.0); `B3C_KO_JOIN` (data/b3-clips.js) holds them, and `b3cKoJoin` (engine/b3-clips.js) plays the clip without them, as a cut like the ones the Move Workbench saves (a cut Tom saved on the state wins). No picture is rebaked or changed. This is not behind the review switch: it is in every fight.
+
+| Kit | Pictures skipped | Plays |
+|---|---|---|
+| Deedee Registered Nut | 14 to 19 | 33 of 39, 2.75 s (was 3.25 s) |
+| Deedee Home Cook | 14 to 19, 32 to 35 | 29 of 39 |
+| Deedee Neat Freak | 12 to 19 | 31 of 39 |
+| Rose Prankster | 13 to 19 | 32 of 39 |
+| Rose Lamby Lover | 14 to 19, 33 | 32 of 39 |
+| Grace Craft Artist | 14 to 20, 23 | 31 of 39 |
+| Grace Performer | 12 to 19, 21, 33 | 29 of 39 |
+| Tom Frequent Flier | 14 to 19 | 33 of 39 |
+| Tom Star Baker | 11 to 19 | 30 of 39 |
+
+Looked at: the three pictures either side of each kit's cut, side by side. Eight continue smoothly. **Deedee Home Cook does not:** her figure is 15% taller on picture 20 than on picture 19 (362 rows, then 416). That size jump is in her baked clip and was there before this build; the cut neither causes nor fixes it. Card c-cookkopop1.
+
+**The Tier 0 clip** is rebaked with two pictures (the standing anchor, never drawn, and the dodge): `tools/studio/bake_tier0.py` now takes only `ddg.png`; the hit, down and level-up pictures are purged from `deedee_nurse_std_t0` (93 KB to 38 KB). `B3C_TIER0` keeps Deedee's Registered Nut as a review row (no `ko1`): nothing of Tier 0 plays in a story fight.
+
+**runstop.** Tom keeps it in Tier 0 as the runstart clip played backward. No kit has its runstart wired (baked, not wired), so nothing plays a run stop today; it is on the list so no video is ever bought for it.
+
+**Tests.** `tools/tier0_test.py` is rewritten: 33 of 33 in a real fight at 951 x 648, from a log of every sprite of her the game draws. Dodge (figures of one run): one sprite on each of 95 frames, each fully opaque; the frames read idle video x9, dodge picture x55, idle video x31, nothing between; out 26 px in 0.08 s with the first step the biggest, held 0.42 s, home quickening, 0.90 s. Knock-out: pictures 0 to 13 then 20 to 38, the six held ones never drawn; no picture up longer than 100 ms before she is down (a tick is 83 ms; the hold was 583 ms); down in 2.65 s; `b3Stars` called 0 times; one opaque sprite per frame. Hit and level up: her video's pictures, no Tier 0 picture. `ko_join.py --check` 9 of 9 kits. `reel_test.py` 13 of 13, `video_only_test.py` passes (V5 now names the dodge as the one still).
+
 ## ssarch1 (2026-12-12): Script Studio gets Stage 0 Chapter Architect (starter to 5-Zone Pacing Spine), red BLOCKED only when a run cannot go and amber WARNING (Not Blocked) for everything else, beatId join sync with the Chapter 1 and 2 seed fix, Wipe Chapter Drafts, and a 4-iteration Stage 4 refinement loop with a trait cooldown
 
 Tom's work order ssarch1 (card c-ssarch1). Tom: "no need for any testing as part of this change", so no test was written or run; the existing Script Studio tests (pipeline_test.mjs, stage4_test.mjs and the e2e tests) still describe the old Critic and the old gate and were not updated.
