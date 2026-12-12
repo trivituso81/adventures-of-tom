@@ -1,3 +1,7 @@
+## board-deedeeclose (2026-12-11): Deedee's three standard animation cards closed after Tom's live QA
+
+Tom 12-11 19:12: All good on Home Cook, Neat Freak and Registered Nut in the Battle Lab. Full smoke on merged main (stdanimdeedeew, 9e6fa31) passed. Board only, $0.00 additional spend.
+
 ## bas2fix1 (2026-12-11): Rose's Bait & Switch turn 2 fixed after Tom's watch
 
 Tom (12-11 18:56): see-through crouch and slide, target X, high-arc lamb return, no pink-hoodie run video, puff and BOOOOO! weight. Engine: ghost `hard` (stays faint until the puff), timing `standoff`; the old `returnRun` is gone. Move rewired (rev 12). Zero fal or Bria spend. Frames: tools/shots/polish/backup_lamby_bait_and_switch/r27.

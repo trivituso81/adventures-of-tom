@@ -34702,17 +34702,18 @@
      "d": "2026-12-11",
      "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-deedee-cook-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-3",
    "title": "Deedee Home Cook standard clips: go for 15 clips, $2.06?",
-   "next": "Deedee Home Cook: 12 keyframes prepped (claude/studio/std-deedee-cook-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-cook-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-cook-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-cook.",
+   "next": "Done: GO was given and the clips ran; the Vibe shipped as stdanimdeedeew.",
    "choices": [
     "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
     "Change it: my note says how"
@@ -34730,9 +34731,14 @@
     {
      "d": "2026-12-11",
      "t": "Added by this conversation with c-stdanim-deedee-cook."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed with the Vibe it started: shipped as stdanimdeedeew, Tom QA All good. $0.00 additional spend."
     }
    ],
-   "answer": "GO given 2026-12-11 17:54 for H3 Max only; Bria held."
+   "answer": "GO given 2026-12-11 17:54 for H3 Max only; Bria held.",
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanim-deedee-neat",
@@ -34791,17 +34797,18 @@
      "d": "2026-12-11",
      "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-deedee-neat-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-2",
    "title": "Deedee Neat Freak standard clips: go for 15 clips, $2.06?",
-   "next": "Deedee Neat Freak: 12 keyframes prepped (claude/studio/std-deedee-neat-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-neat-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-neat-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-neat.",
+   "next": "Done: GO was given and the clips ran; the Vibe shipped as stdanimdeedeew.",
    "choices": [
     "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
     "Change it: my note says how"
@@ -34819,8 +34826,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by this conversation with c-stdanim-deedee-neat."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed with the Vibe it started: shipped as stdanimdeedeew, Tom QA All good. $0.00 additional spend."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "c-stdanim-deedee-nurse",
@@ -34875,17 +34887,18 @@
      "d": "2026-12-11",
      "t": "Tom 12-11 19:12: Live Battle Lab QA passed for Home Cook, Neat Freak and Registered Nut (All good). Final full smoke on merged main (build stdanimdeedeew, commit 9e6fa31) passed. Closed, $0.00 additional spend."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-deedee-nurse-go",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "decide",
    "thread": "anim-deedee-1",
    "title": "Deedee School Nurse standard clips: go for 15, $2.06?",
-   "next": "Deedee Registered Nut (School Nurse): 12 keyframes prepped (claude/studio/std-deedee-nurse-keyframes-prep.md) and 15 clip inputs written (claude/studio/std-deedee-nurse-clips.json). Quote: H3 Max 768P 25.8 s at $0.08 a second = $2.06; Bria v3 cut-outs 25.8 s at $0.05 a second = $1.29 (about $1.52 if clips run as long as Rose Cozy's did); combined $3.35. Bria stays held after H3 Max until the raw clip check passes. $0.00 is spent. One thing is missing: the idle picture art/raw/stage/studio-deedee-nurse-idle-grey.png was not in the zip. Attach it with or before your tap. Tap one answer. This unblocks c-stdanim-deedee-nurse.",
+   "next": "Done: GO was given and the clips ran; the Vibe shipped as stdanimdeedeew.",
    "choices": [
     "GO: run the 15 raw clips once, up to $2.06 (Recommended)",
     "Change it: my note says how"
@@ -34903,8 +34916,13 @@
     {
      "d": "2026-12-11",
      "t": "Added by this conversation with c-stdanim-deedee-nurse."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed with the Vibe it started: shipped as stdanimdeedeew, Tom QA All good. $0.00 additional spend."
     }
-   ]
+   ],
+   "done": "2026-12-11"
   },
   {
    "id": "t-stdanim-perf-qa",
@@ -37166,7 +37184,8 @@
     }
    ],
    "answer": "All good",
-   "note": "Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut."
+   "note": "Live Battle Lab QA passed across Home Cook, Neat Freak and Registered Nut.",
+   "done": "2026-12-11"
   },
   {
    "id": "b-stdanimdeedeew",
