@@ -1,0 +1,135 @@
+{
+ "move": "deedee_makes_it_better",
+ "rounds": [
+  {
+   "round": 3,
+   "when": "2026-12-11 19:32",
+   "changed": "first wiring of Tom's keyframes; bandage start, arc and shoulder landing fixed in rounds 1 to 3 (shown to the critic round 3 only)",
+   "saw": "Deedee stands with hands on hips and smiles, closes her eyes and presses her hands together near her chin, a tiny bandage appears above Grace's head, a green glow rises around Grace, '+23 HP' and two SHIELD labels pop up, and at the very last frame Deedee suddenly appears in a different red-top outfit. Poses: hands-on-hips stand; eyes-closed hands-together; red-top idle.",
+   "scores": {
+    "L1": 4,
+    "L2": 3,
+    "L3": 3,
+    "L4": 0,
+    "L5": 6,
+    "L6": 4,
+    "L7": 2,
+    "L8": 2,
+    "L9": 5,
+    "L10": 3,
+    "L11": 5,
+    "L12": 2,
+    "L13": 4
+   },
+   "lowest": 0,
+   "verdict": "FIX",
+   "why_stop": null,
+   "lines": [
+    {
+     "id": "L1",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.49,
+     "why": "A stranger sees a green glow on Grace and heal numbers, but Deedee only stands with folded hands; no gesture or prop shows what she does to Grace (a bandage 33 px tall is barely visible).",
+     "fix": "Show Deedee reaching to Grace with a clear bandage or hand action, bandage at least 0.4 of her height."
+    },
+    {
+     "id": "L2",
+     "score": 3,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.49,
+     "why": "Setup is Deedee standing still for about 3 s, then a glow and labels appear; there is no distinct payoff action and two competing numbers (SHIELD +8, +15, +23 HP) crowd it.",
+     "fix": "Give one clear gesture at 3.4 s that drives the glow, and show one number only."
+    },
+    {
+     "id": "L3",
+     "score": 3,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.26,
+     "why": "Almost nothing moves for the first 3 s (hands on hips), the bandage starts at 3.36 s and the glow at 4.17 s, so the action arrives late and fills the length with idle.",
+     "fix": "Start Deedee's gesture within 0.3 s of the turn and have the glow land by about 2 s."
+    },
+    {
+     "id": "L4",
+     "score": 0,
+     "frame": "951x648-big-strip-3.jpg",
+     "second": 2.26,
+     "why": "No mouth movement or line is visible in the frames; the mouth stays a small smile (sound is not judged).",
+     "fix": "Add a spoken line from the first beat with the mouth moving and ending closed."
+    },
+    {
+     "id": "L5",
+     "score": 6,
+     "frame": "951x648-big-sharp-2.jpg",
+     "second": 3.36,
+     "why": "Deedee's face is warm and readable, a gentle smile then closed eyes with a soft smile; it stays calm and does not change much between poses.",
+     "fix": "Add a clearer expression change, e.g. a concerned brow before the heal and a pleased grin after."
+    },
+    {
+     "id": "L6",
+     "score": 4,
+     "frame": "951x648-big-strip-4.jpg",
+     "second": 3.26,
+     "why": "The hands-together pose near her chin reads as praying or thinking, not as healing; and at 4.99 s she is in a different outfit (red tank top, pink pants, no lab coat) with a hand-down stance.",
+     "fix": "Use a clip where she tends to Grace in the same lab-coat figure all the way, and end on the same idle."
+    },
+    {
+     "id": "L7",
+     "score": 2,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 3.99,
+     "why": "The bandage is about 33 px tall (0.14 of her height) and hovers in the air above Grace's head, near unreadable; only the glow (242 px) is big.",
+     "fix": "Draw the bandage about 0.4 to 0.5 of her height, on Grace's arm or head."
+    },
+    {
+     "id": "L8",
+     "score": 2,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 3.99,
+     "why": "The bandage floats above Grace's head at 3.99 s with no hand touching it and nothing travelling from Deedee to Grace; the glow sits at Grace's feet.",
+     "fix": "Fly the bandage from Deedee's hand to the spot it heals and put the glow on Grace's body."
+    },
+    {
+     "id": "L9",
+     "score": 5,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.49,
+     "why": "The glow is drawn over Grace and half over Tom beside her; Deedee holds nothing, so there is little to layer, but the glow covers Grace's face and body.",
+     "fix": "Keep the glow behind Grace's face and Tom, over her feet only."
+    },
+    {
+     "id": "L10",
+     "score": 3,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.49,
+     "why": "The SHIELD +8 and SHIELD +15 labels sit on top of Tom's head and the bandage is lost, so what the move needs is covered; the heal glow lasts less than 1 s before the move ends.",
+     "fix": "Move the labels clear of the figures and keep the glow for over a second."
+    },
+    {
+     "id": "L11",
+     "score": 5,
+     "frame": "951x648-big-sharp-3.jpg",
+     "second": 4.17,
+     "why": "The green glow is a soft painted burst and the labels are storybook lettering, but the bandage is a tiny pink rectangle that looks like a placeholder.",
+     "fix": "Paint a real adhesive bandage picture at readable size."
+    },
+    {
+     "id": "L12",
+     "score": 2,
+     "frame": "951x648-big-strip-6.jpg",
+     "second": 4.99,
+     "why": "At 4.99 s Deedee suddenly changes from the lab coat figure to a red tank top and pink pants with arm down; it is a pop between two different standing figures.",
+     "fix": "End on the same idle figure as the start (lab coat, hands on hips)."
+    },
+    {
+     "id": "L13",
+     "score": 4,
+     "frame": "951x648-big-strip-5.jpg",
+     "second": 4.49,
+     "why": "The glow flash with white core and sparkles has some presence, but there is no camera push or stop on the heal and the stacked SHIELD labels crowd the number.",
+     "fix": "Add a small camera push on the heal frame and show one clean number."
+    }
+   ]
+  }
+ ]
+}

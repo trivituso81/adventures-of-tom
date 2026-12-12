@@ -9250,15 +9250,6 @@
      "promptFile": "tools/art-library/prompts/stage-rose-cushionflat-v1.txt",
      "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one object for a game: a giant, trampoline-sized whoopee cushion made of bubblegum-pink rubber, completely deflated after it burst: flattened into a limp, wrinkled pink rubber pancake lying flat on the ground, with soft folds and creases. It is seen from ground level in a three-quarter view, the way a battle scene camera sees it, so it is a wide, very thin oval, much wider than tall. Fine dark-brown ink wrinkle lines, one simple round ink star emblem crumpled in the middle of its top, and its short rubber neck and round nozzle flopped limp on the ground at the right end.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the cushion centered with a margin and filling most of the width. Crisp, clean outlines all the way around so it can be cut out. No people, no ground, no shadow, no glow, no other objects, no text.\n\nFamily friendly for ages 6 and up.",
      "job": null
-    },
-    {
-     "key": "rose/tubaburst",
-     "name": "whoopee_racket_shockwave_burst",
-     "entry": "stage-rose-tubaburst",
-     "made": true,
-     "promptFile": "tools/art-library/prompts/stage-rose-tubaburst-v1.txt",
-     "prompt": "IMAGE EDIT REQUEST: ONE IMAGE. Return exactly one image, nothing else.\n\nATTACH: the picture is for the drawing style only; do not draw the girl or anything else from it.\n\nMake one new picture of one effect for a game: a wide burst of sound spreading out across the ground. Three golden brass-colored concentric sound wave rings, drawn as wide flat ovals as if lying on the ground seen from low, one inside the other around an open middle, with a few crooked storybook musical notes flying outward and small round comic dust puffs and air puff clouds at the outer edge. It is much wider than tall.\n\nDrawn in hand-drawn colored pencil with fine dark-brown ink contours, visible pencil hatching and paper grain, and a warm storybook palette, the same as the picture. Flat pure magenta (hex FF00FF) background, edge to edge, the burst centered with a margin. Crisp, clean outlines all the way around so it can be cut out. No people, no animals, no glow, no blur, no shadow, no text.\n\nFamily friendly for ages 6 and up.",
-     "job": null
     }
    ],
    "price": 0.5,
@@ -10786,6 +10777,75 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "talk",
+     "clip": "deedee_lps_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "poke",
+     "clip": "deedee_lps_poke",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_lps_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "back",
+     "clip": "deedee_lps_poke",
+     "reverse": true,
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "hold2",
+     "clip": "deedee_lps_holda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/lps_burst",
+     "name": "Tom's lps-prop-pinch burst: a white and gold starburst",
+     "entry": "stage-deedee-lps_burst",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",
@@ -10798,7 +10858,7 @@
     "flavor": [
      "clobber"
     ],
-    "shape": "strike",
+    "shape": "",
     "target": "one monster",
     "does": "Light Clobber jab. Attacks against that monster crit 15% more often for 1 turn. (1 hit)",
     "listRow": {
@@ -10814,9 +10874,9 @@
    "owner": "deedee",
    "kind": "move",
    "name": "Deedee Makes It Better",
-   "clip": null,
+   "clip": "deedee_dmb_b2b",
    "video": false,
-   "newClip": "deedee_deedee_makes_it_better",
+   "newClip": "deedee_dmb_b2b",
    "route": "wan",
    "job": null,
    "entry": null,
@@ -10829,6 +10889,85 @@
    "canStart": false,
    "canMake": true,
    "missing": "",
+   "parts": [
+    {
+     "id": "b1",
+     "clip": "deedee_dmb_b1",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "helda",
+     "clip": "deedee_dmb_helda",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2a",
+     "clip": "deedee_dmb_b2a",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b2b",
+     "clip": "deedee_dmb_b2b",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "heldb",
+     "clip": "deedee_dmb_heldb",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    },
+    {
+     "id": "b3",
+     "clip": "deedee_dmb_b3",
+     "job": null,
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "seconds": null,
+     "speed": null,
+     "price": null
+    }
+   ],
+   "stills": [
+    {
+     "key": "deedee/dmb_bandage",
+     "name": "Bandage",
+     "entry": "stage-deedee-dmb_bandage",
+     "made": true,
+     "promptFile": null,
+     "prompt": "",
+     "job": null
+    }
+   ],
    "price": 0.5,
    "priceNote": "Wan 3.0, 5 seconds at 720p",
    "recipe": "strike",

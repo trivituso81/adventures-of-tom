@@ -22663,13 +22663,17 @@
     {
      "d": "2026-12-11",
      "t": "Part shipped as deedeekf1e: Deedee dmb Bria matte quote, trims and bake and wiring plan written, $0 spent"
+    },
+    {
+     "d": "2026-12-11",
+     "t": "deedeekf1f (Tom 19:04 GO on the matte quote, t-dmb-matte-go was never on the board so nothing to close): Bria v3 run once on 4 trims and 4 stills ($0.1845), baked, wired 5.0 s, recorded at 951 x 648; critic round 3 scored under 7 on every line (bandage small, mouth not visible, red-top idle at the end); not fixed, flagged for Tom's eye."
     }
    ],
    "chat": {
     "url": "none in context (chat link not available)",
     "opening": "unknown"
    },
-   "after": "t-lps-bridges-go"
+   "after": "t-dmb-watch"
   },
   {
    "id": "c-tnbbrief1",
@@ -37074,12 +37078,12 @@
   {
    "id": "t-dmb-bridges2ab-qa",
    "lane": "tom",
-   "col": "up",
+   "col": "done",
    "theme": "Battle Animations",
    "ask": "animations",
    "thread": "anim-deedee-1",
    "title": "Deedee dmb: look at the two half-bridges 2a and 2b",
-   "next": "Watch art/raw/clips/dmb-bridge2a-A-M-t1.mp4 and dmb-bridge2b-M-B-t1.mp4 (strips beside them in claude/studio/). My look: the hand never covers her mouth or nose, and both ends land on their keyframes; risks are a 0.2 s blink in each and the move finishing early (2a by 0.46 s, 2b by 0.33 s). Tap All good to have me quote Bria v3 for bridges 1, 2a, 2b and 3, or Something is wrong and say which clip and what. Your answer unblocks c-deedeekf1.",
+   "next": "Closed by Tom's answer in chat. Your answer unblocks c-deedeekf1.",
    "blocks": [
     "c-deedeekf1"
    ],
@@ -37089,8 +37093,15 @@
     {
      "d": "2026-12-11",
      "t": "Added by the dmb half-bridges session (deedeekf1d)."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Closed from chat (Tom 19:00 All good on both half-bridges)."
     }
-   ]
+   ],
+   "done": "2026-12-11",
+   "answer": "All good (Tom 12-11 19:00): both half-bridges pass; trims 2a frames 1 to 12, 2b frames 1 to 11.",
+   "note": "Tom 12-11 19:00: \"All good ... Close t-dmb-bridges2ab-qa in chat without a board tap.\""
   },
   {
    "id": "t-lghwatch",
@@ -37741,6 +37752,26 @@
    "blocks": [],
    "created": "2026-12-11",
    "changed": "2026-12-11"
+  },
+  {
+   "id": "t-dmb-watch",
+   "lane": "tom",
+   "col": "up",
+   "theme": "Battle Animations",
+   "ask": "animations",
+   "fyi": true,
+   "thread": "anim-deedee-1",
+   "title": "Watch Deedee Makes It Better (Registered Nut Skill 1)",
+   "next": "Watch the real-fight video returned in chat (951 x 648, one big monster and one trio), then tap All good or Something is wrong here. Look at: the A-to-palm-kiss beats 2.7 to 3.35 s, the bandage flight and shoulder landing 3.35 to 4.2 s, and that she snaps to her red-top idle at 5.0 s (the game has no nurse idle yet).",
+   "blocks": [],
+   "created": "2026-12-11",
+   "changed": "2026-12-11",
+   "history": [
+    {
+     "d": "2026-12-11",
+     "t": "Added by deedeekf1f."
+    }
+   ]
   }
  ],
  "sessions": [
