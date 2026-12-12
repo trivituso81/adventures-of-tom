@@ -37442,7 +37442,7 @@
    "id": "c-stdanimpathb",
    "tag": "stdanimpathb",
    "lane": "claude",
-   "col": "prog",
+   "col": "done",
    "theme": "Battle Animations",
    "night": false,
    "thread": "std-shared",
@@ -37463,6 +37463,10 @@
     {
      "d": "2026-12-11",
      "t": "Shipped stdanimpathb, $0.00. runb kept the opposite stride phase: Tom's sample line matched runa's layout, which would make the two strides one pose."
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Shipped as stdanimpathb: the standard animations brief locks in Path B, the 3-Vibe Mega-Batch, $0.00 spent"
     }
    ],
    "prompt": {
@@ -37474,7 +37478,8 @@
     "effort": "medium (the steps are known)",
     "text": "Read CLAUDE.md and claude/studio/standard-animations-brief.md. Add Tom's Path B 3-Vibe Mega-Batch sections (12-11): hardened prompt guardrails for runb, trd, ko1, guard and cast; the pre-flight fal balance gate (100% of the quote plus 10% retake buffer); risk-tiered QA (Tier 1 manual watch: ko1, cast, guard, runstart, runab, runba and any clip failing the automated checks; Tier 2 auto-cleared: hit, ddg, giv, trd, vic, lvl); and the one-handoff rule for all 3 Vibes of a person. Keep every existing spec. Push to main with a docs/CHANGES.md heading. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
-   "after": "nothing for Tom: end"
+   "after": "nothing for Tom: end",
+   "done": "2026-12-11"
   },
   {
    "id": "c-wctpolish1",
@@ -41500,8 +41505,8 @@
    "takes/20261211T215352-e8m/state.json"
   ]
  },
- "synced": "875cc609871e78770f008e0416718171ee437ddf",
- "synced_at": "2026-12-12T03:23:15+00:00",
+ "synced": "0368478a683df7e3d7147651172f50a925674633",
+ "synced_at": "2026-12-12T03:25:34+00:00",
  "routines": [
   {
    "id": "sonnet-medium",
