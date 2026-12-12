@@ -35250,7 +35250,7 @@
     "text": "Read CLAUDE.md, claude/handoff-rules.md, claude/studio/ssr-bake-notes.md and card c-rosekf25 in data/board.json, then change only what Tom's note on t-ssr-play names in data/moves/move-supersonic-raspberry.json through tools/polish/ssr_wire.py, test, record at 951x648 and push. Spend nothing on fal or ElevenLabs. Attach trivituso81/adventures-of-tom with push access (add_repo)."
    },
    "id": "c-rosekf25",
-   "col": "done",
+   "col": "up",
    "tag": "rosekf25",
    "created": "2026-12-11",
    "changed": "2026-12-11",
@@ -35260,7 +35260,7 @@
     "url": "",
     "opening": "\"Both OK. t-ssr-bridges-qa PASSED on both bridges ... Bria v3 matting spend is approved.\""
    },
-   "next": "Matted, baked and wired the 5.0 s Supersonic Raspberry (no rings). Next: Tom watches the recording on t-ssr-play.",
+   "next": "Waits on Tom: t-wct-retry-go. Then run bridges 1 and 5 once each and stop for his look.",
    "history": [
     {
      "d": "2026-12-11",
