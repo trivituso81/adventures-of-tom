@@ -8,7 +8,7 @@
 // Assets (data/stage/*.js, baked by tools/clip-bake/bake_stage.py) are lazy atlases named clip_stage_<owner>-<name>: they are asked for through B3C.need like a clip,
 // so they count toward the clip memory limit (b3cLoaded) and are released with the clips.
 // Field: the monsters stand on the LEFT, the party on the right; a fighter faces left.
-const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,spr:[],shake:null,glows:[],lflash:[],hops:[],tfs:[],run:null,hits:0,guest:null,held:[],rolls:[],ghosts:{}};
+const B3G={at:null,stand:{},A:{},els:[],ins:[],words:[],cutins:[],dim:{from:0,to:0,t0:0,dur:0},spot:null,dip:null,shake:null,hops:[],tfs:[],run:null,hits:0,guest:null,held:[],rolls:[],ghosts:{}};
 const B3G_KEEP=9000;   // ms an asset stays wanted after it was last asked for
 
 // The baked stage assets (data/stage/*.js, written by tools/clip-bake/bake_stage.py) call b3gDefine; those files load right after this one (index.html).
@@ -250,7 +250,8 @@ function b3gDo(a,ctx0,t0) {
     // sundaestack1: icfinisher1: the show of Ice Cream Fling (camera, step out, sky wash, launch, shadows, scoop pictures that stack, the cone hat, the burst) lives in engine/b3-sundae.js
     case 'hug': if(typeof b3hgDo==='function') b3hgDo(a,ctx,now); break;   // lambyhug1: Lamby Group Hug's three acts (engine/b3-hug.js)
     case 'whoopee': if(typeof b3wpDo==='function') b3wpDo(a,ctx,now); break;   // whoopee1: Mega Whoopee-Cushion Trap's three acts (engine/b3-whoopee.js)
-    case 'punch': case 'impact': case 'beat': case 'slow': case 'takeover': case 'paint': b3xDo(a,ctx,now); break;   // polishloop1: the polish kit (end of this file)
+    case 'punch': case 'impact': case 'beat': case 'slow': case 'takeover': case 'paint': b3xDo(a,ctx,now); break;
+    case 'fx': if(typeof b3fDo==='function') b3fDo(a,ctx,now); break;   // animpace1b: a painted effects preset (T1-tap ... T5-limit) or one primitive of engine/b3-fxkit.js   // polishloop1: the polish kit (end of this file)
     case 'cam': case 'stepout': case 'wash': case 'launch': case 'shadow': case 'scoop': case 'conehat': case 'detonate': if(typeof b3sdDo==='function') b3sdDo(a,ctx,now); break;
     // candystagea: the status beats the move held back (b3PlayMove, env.held) show now: the buff lands on the one who caught the first bar.
     case 'status': { const hb=B3G.held.filter(b=>(b.t==='pull')===(a.pull===true)); B3G.held=B3G.held.filter(b=>!hb.includes(b)); for(const b of hb) { b._sh=true; b3Show(b); } if(hb.length&&typeof b3ViewSync==='function') b3ViewSync(); break; }   // gspkf4: a step with pull:true shows only the turn-bar jump; one without it shows the rest, as before
@@ -287,13 +288,13 @@ function b3gDo(a,ctx0,t0) {
     case 'cutin': { b3Sfx('banner'); if(a.story===true) { const V=b3gVictoryOf(a.asset); if(V) b3cWant(V.cid,B3G_KEEP); }   // capvictory1   // icfbanner1 (Tom: "a cool sound effect for this and all capstone banners")
       const o=R.assets[a.asset]; B3G.cutins.push({t0:now,dur:a.dur||1.6,asset:a.asset,name:(o||{}).name||'cut-in',text:a.text||'',story:a.story===true,color:a.color||'#fff1cb',size:b3gSize(a.asset,(o&&o.size)||{sw:.38},ctx)}); break; }
     case 'shake': B3G.shake={t0:now,dur:a.dur||.3,amp:a.amp||3,axis:a.axis==='y'||a.axis==='x'?a.axis:null,curve:a.curve||null,freq:a.freq>0?a.freq:0}; break;   // polishloop1: `curve` jolt (hard, gone in a third of the time), rumble (swells then dies) or even; `freq` (shakes a second) makes it a steady judder instead of a random one   // icfinisher1: `axis: 'y'` shakes up and down only (a slam from above)
-    case 'flash':
-      if(a.on==='anchor'&&a.anchor) { try { const P0=b3gPts(a.anchor,ctx)[0]; if(P0) B3G.lflash.push({x:P0.x,y:P0.y,r:Math.max(30,b3gH(ctx.src)*(a.r||.75)),t0:now,dur:a.dur||.1,color:a.color||'#ffffff'}); } catch(e) {} }   // lpspolish1 (Tom 12-11: the white flash fogged the whole battlefield): `on: anchor` is a white flash on one place, an anchor of the move (the mover's chest), `r` its radius as a share of the mover's height, and the rest of the field is untouched
-      else if(a.on==='carrier'&&ctx.carrier) B3G.glows.push({key:ctx.carrier,t0:now,dur:a.dur||.3,color:a.color||'#ffffff'});
-      else B3P.flash={t0:now,dur:a.dur||.3,color:a.color||'#ffffff',a:.55};
+    case 'flash':   // animpace1b (Tom's override O3): a flash is the kit's painted light pulse, never a flat colour over the field. `on: anchor` puts it on one place of the move (lpspolish1), `on: carrier` is a quick aura on the one who got the buff
+      if(a.on==='anchor'&&a.anchor) { let P0=null; try { P0=b3gPts(a.anchor,ctx)[0]; } catch(e) {} if(P0) b3fFlash(Object.assign({},a,{r:Math.max(30,b3gH(ctx.src)*(a.r||.75))}),{x:P0.x,y:P0.y},now); }
+      else if(a.on==='carrier'&&ctx.carrier) b3fGlow([ctx.carrier],{dur:a.dur||.3,color:a.color||'#ffffff'},now);
+      else b3fFlash(a,null,now);
       break;
     case 'dim': { const cur=b3gDimAt(now); B3G.dim={from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.3),solo:a.solo?ctx.src:(B3G.dim.solo||null)}; break; }   // sundaestack1: `solo: true` puts the dim over the other family members too, so the mover stands alone in the light (b3gSoloKey)
-    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='each_foe'||a.on==='most_hurt'||a.on==='lowest_pep'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; for(const k of ks) B3G.glows.push({key:k,t0:now,dur:a.dur||1,color:a.color||'#ffd27a',under:a.under===true,a:a.under===true&&a.alpha>0?a.alpha:null}); break; }   // filfix1: `under: true` draws the glow in the back layer, a soft pool of light on the ground under the member (behind the people, so nobody is washed out); `alpha` (0.05 to 0.55) is its strength   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
+    case 'glow': { const ks=a.on==='target'||a.on==='each_target'||a.on==='each_foe'||a.on==='most_hurt'||a.on==='lowest_pep'||a.on==='family'?b3gKeysOf(a.on,ctx):a.on==='self'?[ctx.src]:a.on==='carrier'&&ctx.carrier?[ctx.carrier]:[ctx.src]; b3fGlow(ks,a,now); break; }   // animpace1b: a glow is the kit's painted aura (a pulsing painted light with sparkles; `under` a pool of painted light on the ground)   // filfix1: `under: true` draws the glow in the back layer, a soft pool of light on the ground under the member (behind the people, so nobody is washed out); `alpha` (0.05 to 0.55) is its strength   // throwstage1: on 'target' the glow is on whoever the move is for (the one a passed thing lands on)
     // tts (kfttsx4, Tom 12-10 17:26): `sway` is a transform of the mover's own pictures about his feet, never a new picture: kind 'bob' (a gentle breath: `amp` percent of his height, `hz` times a second, for `dur`
     // seconds, eased in and out) or kind 'pitch' (a lean of `deg` degrees toward the monsters, in over `in`, held, out over `out`, ending at `dur`). b3gMemberTf answers b3DrawMember.
     case 'sway': B3G.tfs.push({key:ctx.src,t0:now,dur:a.dur||1,kind:a.kind==='pitch'?'pitch':'bob',amp:(a.amp==null?1.2:a.amp)/100,hz:a.hz||.8,deg:a.deg==null?4.5:a.deg,inn:a.in||.4,out:a.out||.5}); break;
@@ -341,10 +342,10 @@ function b3gDo(a,ctx0,t0) {
  if(a.on&&/^each_/.test(a.on)) { for(const P of b3gPts(a.on,ctx)) B3G.rolls.push({asset,name:R.assets[asset].name,key:rk,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front==='top'?'top':a.front===true,pivot:null,base:{cx:P.x,base:P.y},flip:a.flip===true}); break; }   // ovskf4: `on: each_target_near` sends a copy over every target
  if(a.on) { const P=b3gPts(a.on,ctx)[0]; if(P) base={cx:P.x,base:P.y}; } else if(a.home) { const u=b3Unit(B3.F,rk); if(u&&!b3gIsFoe(rk)) { const h0=b3PartyHome0(u); base={cx:h0.cx,base:h0.base}; } }   // milertransfer1: `on` stands the thing at an anchor (where it is when the step starts: the monsters' back edge), `home` at the mover's home spot even while he has stepped out of it
       B3G.rolls.push({asset,name:R.assets[asset].name,key:rk,rest:a.rest||[0,0],keys,t0:now,size:sz,front:a.front==='mover'?'mover':a.front==='top'?'top':a.front===true,pivot:a.pivot==='front'?'front':null,base,flip:a.flip===true}); break; }   // polishloop5: `flip` draws the picture mirrored (a staircase made facing the other way)
-    case 'ribbon': push({kind:'ribbon',from:b3gPt(a.from||'target',ctx),to:b3gPt(a.to||'self',ctx),dur:a.dur||.8,arc:a.arc!=null?a.arc:46,color:a.color||'#ffe27a'}); break;
-    case 'rings': push({kind:'rings',at:b3gPt(a.on||a.from||'self_front',ctx),dur:a.dur||1,r:a.px||190,n:Math.max(1,Math.min(6,a.n||3)),color:a.color||'#ffb3d9'}); break;
-    case 'poof': push({kind:'poof',at:b3gPt(a.on||'self',ctx),dur:a.dur||.7,r:a.px||46,color:a.color||'#eadfc7'}); break;
-    case 'heart': { const f=b3gPt(a.from||'self',ctx); for(const t2 of (a.to==='family'?b3gPts('family',ctx):[b3gPt(a.to||'most_hurt',ctx)])) push({kind:'heart',from:f,to:t2,dur:a.dur||.7,arc:a.arc!=null?a.arc:40,color:a.color||'#ff7aa8',size:{h:a.h||14}}); break; }   // to: family sends one to everyone
+    case 'ribbon': b3fRibbon(b3gPt(a.from||'target',ctx),b3gPt(a.to||'self',ctx),a,now); break;   // animpace1b: the four old code-drawn steps draw painted cells now (engine/b3-fxkit.js): a ribbon is a painted light with a trail,
+    case 'rings': b3fRings(b3gPt(a.on||a.from||'self_front',ctx),a,now); break;   // rings are staggered painted rings,
+    case 'poof': b3fPoof(b3gPt(a.on||'self',ctx),a,now); break;   // a poof is a painted puff of dust,
+    case 'heart': { const f=b3gPt(a.from||'self',ctx); for(const t2 of (a.to==='family'?b3gPts('family',ctx):[b3gPt(a.to||'most_hurt',ctx)])) b3fHeart(f,t2,a,now); break; }   // and a heart is a stream of painted heal sparkles. to: family sends one to everyone
     case 'fly': case 'drop': case 'cross': {
       const asset=a.asset||(ctx.el&&ctx.el.L.asset); if(!asset||!R.assets[asset]) break;
       if(/^(fam|tgt)(head|feet)?_\d$/.test(a.to||'')&&!b3gPts(a.to,ctx).length) break;   // deedeekf7: no fourth family member, no fourth cup
@@ -368,7 +369,7 @@ function b3gDo(a,ctx0,t0) {
     case 'spot': { const cur=b3gSpotAt(now); B3G.spot={key:ctx.src,from:cur,to:a.amount||0,t0:now,dur:Math.max(.01,a.in||a.out||.4),rgb:a.rgb||(B3G.spot&&B3G.spot.rgb)||null,wide:a.wide!=null?!!a.wide:!!(B3G.spot&&B3G.spot.wide),radial:a.radial!=null?!!a.radial:!!(B3G.spot&&B3G.spot.radial),cx:a.cx!=null?a.cx:(B3G.spot&&B3G.spot.cx)||330,cy:a.cy!=null?a.cy:(B3G.spot&&B3G.spot.cy)||175,r:a.r!=null?a.r:(B3G.spot&&B3G.spot.r)||205}; break; }   // lambyhug1: `wide: true` spreads the light over the whole family   // sundaestack1: `rgb` is the light's colour as "r,g,b" (the warm yellow when left out)
     // candystageb: rainbow sprinkles that rain down over the whole screen (the cone's hit): `n` of them (default 60) start over `dur` seconds (default 1.4) and each falls for about a second, tumbling.
     // kfttsx4: `embers: true` makes them rise instead of fall, gold, around screen x `cx` (576 wide) with `spread`, starting at screen y `y0` and rising `rise` (Tom 12-10 17:26: rising gold confetti above the cake)
-    case 'sprinkles': { const n=Math.min(120,a.n||60),dur=a.dur||1.4; if(a.embers) { const cx=a.cx==null?270:a.cx,sp=a.spread==null?90:a.spread,y0=a.y0==null?190:a.y0,rise=a.rise==null?150:a.rise; for(let i=0;i<n;i++) B3G.spr.push({x:cx+(Math.random()-.5)*2*sp,y0:y0-Math.random()*30,t0:now+Math.random()*dur,fall:1+Math.random()*.7,hue:38+Math.round(Math.random()*16),up:rise*(.6+Math.random()*.6),rot:Math.random()*6.28,vr:(Math.random()-.5)*8,sway:(Math.random()-.5)*40,w:2+Math.random()*2}); break; } for(let i=0;i<n;i++) B3G.spr.push({x:Math.random()*576,y0:-12-Math.random()*30,t0:now+Math.random()*dur,fall:.8+Math.random()*.5,hue:Math.round(Math.random()*360),rot:Math.random()*6.28,vr:(Math.random()-.5)*10,sway:(Math.random()-.5)*50,w:3+Math.random()*3}); break; }
+    case 'sprinkles': b3fSprinkles(a,now); break;   // animpace1b: painted cells from the kit's emitter (falling, or rising gold with embers: true), not coloured bars
     // candystageb: a move's own music (Ice Cream Fling's truck jingle). `track` is a Music Library track id: it plays like a jingle (the battle track steps aside for its length), `stop: true` puts it out. A track with no mp3 yet plays nothing.
     case 'music': { if(typeof mcMoveMusic!=='function') break; if(a.stop) { mcMoveMusic(null,false); break; } const tr=a.track; if(typeof MC_TRACKS!=='undefined'&&!MC_TRACKS[tr]) break; const go=k=>{ if(mcMoveMusic(tr,true)||k>=8) return; b3After(.25,()=>go(k+1)); }; if(tr) go(0); break; }
     case 'rain': {
@@ -483,7 +484,7 @@ function b3gPlay(R,env) {
   if(hitName0&&marks[hitName0]!=null) hit0=marks[hitName0]; else if(!hitName0&&!R.hitsAt) { try { hit0=b3cLandAt(CL,msTiming(head))+O; } catch(e) { hit0=null; } }
   if(hit0!=null) ids.$hit=hit0;
   let hitT=null,lastEnd=dur+O;
-  for(const s of steps) { const T=b3gAt(R,CL,s.at,ids,O); if(s.id) ids[s.id]=T; s._T=T; if(!s.while_ghost&&s.do!=='ghost') lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }   // bait2: a pop that waits for the see-through to end never holds the move open
+  for(const s of steps) { const T=b3gAt(R,CL,s.at,ids,O); if(s.id) ids[s.id]=T; s._T=T; if(!s.while_ghost&&s.do!=='ghost'&&s.do!=='fx') lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }   // bait2: a pop that waits for the see-through to end never holds the move open; animpace1b: nor does a painted kit effect (its sparks finish after the move hands over)
   const hitName=R.hit;
   if(hitName&&hitName!=='late') hitT=ids[hitName]!=null?ids[hitName]:(marks[hitName]!=null?marks[hitName]:null);
   for(const s of steps) { if(s.hit===true&&hitT==null) hitT=s._T+(s.dur||0); if(s.hit==='first'&&hitT==null) hitT=s._T+(s.dur||2)*.35; }
@@ -510,7 +511,7 @@ function b3gPlay(R,env) {
   const SE=R.timing&&typeof R.timing.settle==='number'?Math.max(0,Math.min(.15,R.timing.settle)):null;   // zoneone1: timing.settle is the time kept after the move's own end before it hands over (.1 and .15 when left out); a move that is exactly its length (Zone One Blockade, 5.00 s) says 0
   const end=Math.max(O+dur+(SE==null?.1:SE),lastEnd+(SE==null?.15:SE),(env.hits.length?hitMoment(env.hits.length-1):lateT)+.3,R.setpiece?R.setpiece.dur:0);
   run.len=end;
-  b3After(end,()=>{ run.end=B3P.t-run.t0; run.extra=B3X.extra-(run.x0||0); b3xEnd(); b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
+  b3After(end,()=>{ run.end=B3P.t-run.t0; run.extra=B3X.extra-(run.x0||0); b3xEnd(); if(typeof b3fEnd==='function') b3fEnd(); b3gCleanup(B3P.t,src); if(typeof b3sdEnd==='function') b3sdEnd(); if(typeof b3hgEnd==='function') b3hgEnd(); if(typeof b3wpEnd==='function') b3wpEnd(); B3G.dim.solo=null; b3gLetGo(R); B3G.at=null; B3G.pinkRun=false; B3G.guest=null; for(const b of B3G.held.splice(0)) b3Show(b); try { if(steps.some(s=>s.do==='music')&&typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} env.finishNow(); });
   return true;
 }
 
@@ -650,16 +651,10 @@ function b3gDrawSpot(t) {
   gfx.translate(x,base); gfx.scale(hw/64,.28); const r=gfx.createRadialGradient(0,0,4,0,0,80); r.addColorStop(0,'rgba('+C+','+(.6*k)+')'); r.addColorStop(1,'rgba('+C+',0)'); gfx.fillStyle=r; gfx.beginPath(); gfx.arc(0,0,80,0,Math.PI*2); gfx.fill();
   gfx.restore();
 }
-// candystageb: the sprinkles of step `sprinkles`: small rainbow bars that fall and tumble across the whole screen, fading in the last tenth of their fall.
-function b3gDrawSprinkles(t) {
-  if(!B3G.spr.length) return;
-  const keep=[]; for(const p of B3G.spr) {
-    const e=t-p.t0; if(e<0) { keep.push(p); continue; } if(e>p.fall) continue;
-    const q=e/p.fall,x=p.x+Math.sin(q*5+p.rot)*p.sway*.3,y=p.up?p.y0-p.up*(1-(1-q)*(1-q)):p.y0+(340-p.y0)*q*q;
-    gfx.save(); gfx.translate(x,y); gfx.rotate(p.rot+p.vr*e); gfx.globalAlpha=q>.9?Math.max(0,(1-q)/.1):1; gfx.fillStyle='hsl('+p.hue+',90%,'+(p.up?'64%':'60%')+')'; gfx.fillRect(-p.w,-1.2,p.w*2,2.4); gfx.restore(); keep.push(p); }
-  B3G.spr=keep;
-}
-function b3gDrawDim(t) { const d=b3gDimAt(t); if(d>.001) { gfx.globalAlpha=Math.min(.95,d); rect(0,0,576,324,'#02030a'); gfx.globalAlpha=1; } }
+function b3gDrawDim(t) { const d=b3gDimAt(t)+b3gDipAt(t); if(d>.001) { gfx.globalAlpha=Math.min(.95,d); rect(0,0,576,324,'#02030a'); gfx.globalAlpha=1; } }
+// animpace1b: a dim DIP is the light primitive's quick darkening at a hit (engine/b3-fxkit.js b3fLight): the backdrop dims by `amount` in a tenth of its time and comes back, on top of whatever dim the move holds.
+function b3gDimDip(amount,dur,t0) { B3G.dip={t0:t0==null?B3P.t:t0,dur:Math.max(.08,dur||.4),a:Math.max(0,Math.min(.6,amount||0))}; }
+function b3gDipAt(t) { const d=B3G.dip; if(!d) return 0; const q=(t-d.t0)/d.dur; if(q>=1) { B3G.dip=null; return 0; } if(q<0) return 0; return d.a*Math.min(1,q*10)*(1-q); }
 function b3gPosOf(i,q) {   // position of a flying instance at q (0 to 1) with the arc
   let x=i.from.x+(i.to.x-i.from.x)*q,y=i.from.y+(i.to.y-i.from.y)*q;
   if(i.arc) y-=Math.sin(Math.PI*q)*i.arc; return {x,y};
@@ -693,14 +688,7 @@ function b3gDrawIns(t,under,topPass) {   // polishloop7c: the back pass (under t
     let x,y,alpha=1,rot=0,sq=1,flip=false,drawSz=null;
     if(i.ghost) { if(B3G.ghosts[i.ghost]) i.seen=true; else if(i.seen) i.dur=Math.min(i.dur,e+(i.fadeOut||.12)); }   // bait2: `while_ghost` keeps a pop on screen until the mover's see-through ends (Backup Lamby sits where she landed while Rose hides)
     const total=i.settle!=null?Math.max(i.dur,i.settle-i.t0):i.back?i.dur*2+(i.hold||0):i.dur;   // tte-fall (round 6): a settled rose stays until its settle time
-    if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; B3P.fx.push({kind:'burst',x:i.to.x,y:i.to.y,color:'#ffd27a',t0:t,dur:.35}); } continue; }
-    if(i.kind==='ribbon') { const q=Math.min(1,e/i.dur),pt=u=>{ const z=b3gEase(Math.max(0,Math.min(1,u))); return {x:i.from.x+(i.to.x-i.from.x)*z,y:i.from.y+(i.to.y-i.from.y)*z-Math.sin(Math.PI*z)*i.arc}; },al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
-      gfx.save(); gfx.globalAlpha=al; gfx.lineCap='round'; for(let k=0;k<14;k++) { const a0=pt(q-k*.03),a1=pt(q-(k+1)*.03),w=Math.max(1,6-k*.4); gfx.strokeStyle='rgba(60,34,15,'+(.9-k*.05)+')'; gfx.lineWidth=w+2.4; gfx.beginPath(); gfx.moveTo(a0.x,a0.y); gfx.lineTo(a1.x,a1.y); gfx.stroke(); gfx.strokeStyle=i.color; gfx.globalAlpha=al*(1-k/15); gfx.lineWidth=w; gfx.beginPath(); gfx.moveTo(a0.x,a0.y); gfx.lineTo(a1.x,a1.y); gfx.stroke(); }
-      const h=pt(q); gfx.globalAlpha=al; gfx.fillStyle='#fffbe0'; gfx.strokeStyle=i.color; gfx.lineWidth=2; gfx.beginPath(); gfx.arc(h.x,h.y,5,0,Math.PI*2); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
-    if(i.kind==='rings') { gfx.save(); for(let k=0;k<i.n;k++) { const q=(e-k*.13)/i.dur; if(q<=0||q>=1) continue; const r=8+(i.r-8)*Math.sqrt(q); gfx.globalAlpha=Math.min(1,(1-q)*1.4); gfx.lineWidth=5; gfx.strokeStyle='#3c220f'; gfx.beginPath(); gfx.ellipse(i.at.x,i.at.y,r,r*.62,0,-1.25,1.25); gfx.stroke(); gfx.beginPath(); gfx.ellipse(i.at.x,i.at.y,r,r*.62,0,Math.PI-1.25,Math.PI+1.25); gfx.stroke(); gfx.lineWidth=2.6; gfx.strokeStyle=i.color; gfx.beginPath(); gfx.ellipse(i.at.x,i.at.y,r,r*.62,0,-1.25,1.25); gfx.stroke(); gfx.beginPath(); gfx.ellipse(i.at.x,i.at.y,r,r*.62,0,Math.PI-1.25,Math.PI+1.25); gfx.stroke(); } gfx.restore(); keep.push(i); continue; }
-    if(i.kind==='poof') { const q=Math.min(1,e/i.dur); gfx.save(); for(let k=0;k<7;k++) { const ang=k*Math.PI*2/7+.4,d=i.r*(.25+.75*Math.sqrt(q))*(k%2?1:.7),rr=i.r*(.28+.34*q)*(k%3?1:1.2); gfx.globalAlpha=Math.max(0,(1-q)*.85); gfx.fillStyle=k%2?i.color:'#fffaf0'; gfx.strokeStyle='rgba(90,70,45,.5)'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.arc(i.at.x+Math.cos(ang)*d,i.at.y+Math.sin(ang)*d*.6-q*10,rr,0,Math.PI*2); gfx.fill(); gfx.stroke(); } gfx.restore(); keep.push(i); continue; }
-    if(i.kind==='heart') { const q=b3gEase(Math.min(1,e/i.dur)),hx=i.from.x+(i.to.x-i.from.x)*q,hy=i.from.y+(i.to.y-i.from.y)*q-Math.sin(Math.PI*q)*i.arc,hs=i.size.h*(.8+.3*Math.sin(q*Math.PI)),al=e>i.dur-.15?Math.max(0,(i.dur-e)/.15):1;
-      gfx.save(); gfx.globalAlpha=al; gfx.translate(hx,hy); gfx.scale(hs/14,hs/14); gfx.fillStyle=i.color; gfx.strokeStyle='#fff'; gfx.lineWidth=1.5; gfx.beginPath(); gfx.moveTo(0,5); gfx.bezierCurveTo(-12,-3,-6,-12,0,-5); gfx.bezierCurveTo(6,-12,12,-3,0,5); gfx.closePath(); gfx.fill(); gfx.stroke(); gfx.restore(); keep.push(i); continue; }
+    if(e>total+(i.kind==='pop'?0:.05)) { if(i.kind==='fall'&&i.burst&&!i.burstDone) { i.burstDone=true; b3fTap(i.to.x,i.to.y,'clobber'); /* animpace1b: a painted burst where it lands */ } continue; }
     if(i.kind==='place'||i.kind==='hover'||i.kind==='surround') { b3gDrawHeld(i,t,e); keep.push(i); continue; }
     if(i.kind==='pop') { x=i.x; y=i.y; flip=!!i.flip; alpha=e<.08?e/.08:1; const fo=i.fadeOut||.12; if(i.dur>0&&e>i.dur-fo) alpha=Math.max(0,(i.dur-e)/fo); if(i.grow) { const gk=.4+.6*b3gEase(Math.min(1,e/(i.dur*.4))); drawSz={w:i.size.w*gk,h:i.size.h*gk}; } }
     else if(i.kind==='fall') { const q=Math.min(1,e/i.dur); ({x,y}=b3gPosOf(i,q*q)); rot=i.settle!=null?q*.4:q*2; if(i.settle!=null&&t>i.settle-.2) alpha=Math.max(0,(i.settle-t)/.2); }   // tte-fall (round 6): a settled rose tilts 0.4 rad as it lands and fades out over its last 0.2 s
@@ -880,16 +868,8 @@ function b3gMemberTf(key,t) {
 function b3gHidden(u) { const vu=B3.view&&B3.view.u&&B3.view.u[u.key]; return vu&&vu.st?vu.st.some(id=>B3_STATUS[id]&&B3_STATUS[id].flags.includes('untargetable')):b3HasFlag(u,'untargetable'); }   // bait2: what the screen shows (the view), not the rules' state that is already a turn ahead
 function b3gGhostA(u,t) { const g=B3G.ghosts[u.key]; if(!g) return 1; if(t<g.t0) return 1; if((g.hard||!b3gHidden(u))&&t>g.t0+g.dur) { delete B3G.ghosts[u.key]; return 1; } return 1-(1-g.a)*Math.min(1,(t-g.t0)/g.inn); }
 function b3gHopOf(key,t) { let h=0; for(const o of B3G.hops) if(o.key===key&&t>=o.t0&&t<o.t0+o.dur) h+=o.px*Math.sin(Math.PI*(t-o.t0)/o.dur); return h; }
-function b3gDrawGlows(t,under) {   // filfix1: the front pass (under falsy) draws the glows over the people; the back pass (under true) draws only the `under` ones, a pool on the ground behind them
-  if(!under) { B3G.glows=B3G.glows.filter(g=>t-g.t0<g.dur); B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur); }
-  // mpmkf5: the filled square covers the whole gradient (it was a fixed 160 px box that cut a big monster's glow into a light rectangle)
-  if(!under) { B3G.lflash=B3G.lflash.filter(f=>t-f.t0<f.dur); for(const f of B3G.lflash) { if(t<f.t0) continue; const q=(t-f.t0)/f.dur,al=Math.min(1,q*5,(1-q)*2.5)*.95; gfx.save(); gfx.globalAlpha=al; const r=gfx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r); r.addColorStop(0,f.color); r.addColorStop(.35,f.color); r.addColorStop(1,'rgba(255,255,255,0)'); gfx.fillStyle=r; gfx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2); gfx.restore(); } }
-  for(const g of B3G.glows) { if(!!g.under!==!!under||t<g.t0||t-g.t0>=g.dur) continue; const s=b3Spot(g.key),q=(t-g.t0)/g.dur; gfx.save(); gfx.globalCompositeOperation='lighter';
-    const c=g.color==='rainbow'?'hsl('+Math.round(t*180%360)+',90%,60%)':g.color;
-    if(g.under) { const R=Math.max(34,b3gH(g.key)*.6),cy=s.base-4,fade=Math.min(1,q*6,(1-q)*3); gfx.globalAlpha=Math.min(g.a||.3,.55)*fade; gfx.translate(s.x,cy); gfx.scale(1,.42); const r=gfx.createRadialGradient(0,0,2,0,0,R); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(-R,-R,R*2,R*2); gfx.restore(); continue; }
-    gfx.globalAlpha=Math.min(.55,(1-q)*1.2);
-    const R=Math.max(40,b3gH(g.key)*.85),r=gfx.createRadialGradient(s.x,s.y,4,s.x,s.y,R); r.addColorStop(0,c); r.addColorStop(1,'rgba(0,0,0,0)'); gfx.fillStyle=r; gfx.fillRect(s.x-R,s.y-R,R*2,R*2); gfx.restore(); }
-}
+// animpace1b: the glows, the local flash and the sprinkles are drawn by the painted kit (engine/b3-fxkit.js b3fDrawBack, b3fDrawFront); only the hop list is kept here.
+function b3gHopsClean(t) { B3G.hops=B3G.hops.filter(o=>t-o.t0<o.dur); }
 // Called by b3Draw: before the monsters (the backdrop's dim) and after the things in flight (props, glows, words).
 // candystagea: the guest, behind the party (she stands beside and behind the mover): her baked video at the mover's picture scale, mirrored when she faces the other way.
 function b3gDrawGuest(t) {
@@ -930,9 +910,9 @@ function b3gDrawRolls(t,front,only) {   // polishloop3d: `only` (a unit key) dra
 // polishloop3d (rule E39, Tom 12-05 16:37: "the doors should not cover any party members that are standing in front of it"): the mover layer. The fight draws the family back to front;
 // right after a unit it draws that unit's rolls with front 'mover' and its lasting things with layer 'mover', so whoever stands in front of the mover is drawn over them and whoever stands behind is not.
 function b3gDrawAfter(key,t) { try { b3gDrawRolls(t,true,key); b3gDrawEls(t,key); } catch(e) { gameFault('stage',e); } }
-function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3gDrawGlows(t,true); b3xDrawPaints(t,true); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
-function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); b3gDrawRolls(t,'top'); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gDrawGlows(t); if(B3G.ins.some(i=>i.top)) b3gDrawIns(t,false,true); b3gDrawCutins(t); b3gDrawSprinkles(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
-function b3gReset() { B3G.quietHit=0; B3G.ghosts={}; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.glows=[]; B3G.lflash=[]; B3G.hops=[]; B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.spr=[]; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
+function b3gDrawBack(t) { try { b3gReconcile(t); b3gDrawDim(t); b3gDrawSpot(t); b3gDrawRolls(t); if(B3G.ins.some(i=>i.under)) b3gDrawIns(t,true); b3xDrawPaints(t,true); if(typeof b3fDrawBack==='function') b3fDrawBack(t); if(typeof b3sdDrawBack==='function') b3sdDrawBack(t); if(typeof b3hgDrawBack==='function') b3hgDrawBack(t); if(typeof b3wpDrawBack==='function') b3wpDrawBack(t); b3gDrawGuest(t); } catch(e) { gameFault('stage',e); } }
+function b3gDrawFront(t) { try { b3gDrawRolls(t,true); b3gDrawEls(t); b3gDrawIns(t); b3gDrawRolls(t,'top'); if(typeof b3sdDrawFront==='function') b3sdDrawFront(t); if(typeof b3hgDrawFront==='function') b3hgDrawFront(t); if(typeof b3wpDrawFront==='function') b3wpDrawFront(t); b3xDrawPaints(t,false); b3gHopsClean(t); if(typeof b3fDrawFront==='function') b3fDrawFront(t); if(B3G.ins.some(i=>i.top)) b3gDrawIns(t,false,true); b3gDrawCutins(t); b3gDrawWords(t); } catch(e) { gameFault('stage',e); } }
+function b3gReset() { B3G.quietHit=0; B3G.ghosts={}; if(typeof b3sdReset==='function') b3sdReset(); if(typeof b3hgReset==='function') b3hgReset(); if(typeof b3wpReset==='function') b3wpReset(); B3G.guest=null; B3G.held=[]; B3G.rolls=[]; B3G.pinkRun=false; B3G.cutins=[]; B3G.banner=null; B3G.els=[]; B3G.ins=[]; B3G.words=[]; B3G.hops=[]; B3G.dip=null; if(typeof b3fReset==='function') b3fReset(); B3G.tfs=[]; B3G.dim={from:0,to:0,t0:0,dur:0}; B3G.spot=null; B3G.shake=null; B3G.run=null; b3xReset(); try { if(typeof mcMoveMusic==='function') mcMoveMusic(null,false); } catch(e) {} }
 
 // ---------- polishloop1: the polish kit (claude/studio/polish-loop.md section 6; Tom 2026-12-05: "I want polish. I want the timing to be perfect ... the capstone needs to be epic") ----------
 // Six stage actions any move file may use, so a move is staged like a finished animation and not only moved around the field:
@@ -1052,7 +1032,7 @@ function b3xTakeEnd(out) {
 }
 const b3xTakeOn=()=>!!B3X.take;
 // A move starts: its painted effects are asked for (a picture not loaded draws nothing), and the run notes the kit's clock so its extra seconds can be read at the end.
-function b3xBegin(steps,run) { try { run.x0=B3X.extra; if(typeof vpPreload==='function') vpPreload(steps.filter(s=>s.do==='paint'&&s.fx).map(s=>s.fx),steps.filter(s=>s.do==='paint'&&s.fx&&s.tint).map(s=>({id:s.fx,hex:s.tint}))); } catch(e) {} }
+function b3xBegin(steps,run) { try { if(typeof b3fWarm==='function') b3fWarm(steps.filter(s=>s.do==='fx'&&s.flavor).map(s=>s.flavor).concat([typeof B3_SKILLS!=='undefined'&&B3_SKILLS[run.id]&&B3_SKILLS[run.id].flavor?B3_SKILLS[run.id].flavor[0]:'clobber'])); } catch(e) {} try { run.x0=B3X.extra; if(typeof vpPreload==='function') vpPreload(steps.filter(s=>s.do==='paint'&&s.fx).map(s=>s.fx),steps.filter(s=>s.do==='paint'&&s.fx&&s.tint).map(s=>({id:s.fx,hex:s.tint}))); } catch(e) {} }
 // A move ends: nothing of the kit outlives it (the clock runs at full speed again, the panels come back).
 function b3xEnd() { B3X.rate=null; B3X.impact=null; B3X.punch=null; if(B3X.take) b3xTakeEnd(.3); }
 function b3xReset() { B3X.rate=null; B3X.impact=null; B3X.punch=null; B3X.paints=[]; B3X.log=[]; if(B3X.take) b3xTakeEnd(.05); try { const app=document.getElementById('b3-app'); if(app) app.classList.remove('b3x-take','b3x-out'); } catch(e) {} }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:cartridge_blow",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "tom_cartridge",
@@ -36,7 +36,8 @@
      "where": "over:hand",
      "size": 2,
      "color": "#e8ecf4",
-     "hold": 0.8
+     "hold": 0.8,
+     "retro": true
     },
     {
      "at": "blow",
@@ -357,6 +358,12 @@
    "at": "2026-12-10T20:30:00Z",
    "by": "claude",
    "what": "kfclips1: up, blow, lower and settle rebuilt from the keyframe bridge clips (23, 39, 29 and 25 pictures)"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11): the Gamer Geek pixel words stay drawn in code and are marked retro: true (the one exception to rule E12)"
   }
  ]
 }

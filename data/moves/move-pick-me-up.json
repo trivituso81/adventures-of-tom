@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:pick_me_up",
- "rev": 9,
+ "rev": 11,
  "live": {
   "timing": {
    "budget": 5.0,
@@ -176,6 +176,16 @@
       "on": "target",
       "h": 0.7,
       "dur": 0.9
+     },
+     {
+      "at": 3.0,
+      "do": "fx",
+      "preset": "T2-strike",
+      "only": [
+       "shockwave"
+      ],
+      "flavor": "support",
+      "on": "target"
      }
     ]
    }
@@ -269,6 +279,18 @@
    "at": "2026-12-11T05:00:00Z",
    "by": "claude",
    "what": "pmu1d (free): Tom's Pick-Me-Up wired on his keyframe bridge (reach, talk, hold, lower, rest = 5.0 s), plays only for Tom; the sparkle is the approved Art Library picture stage-tom-sparkle."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 3 for a Skill): painted kit layers added at the payoff (a gold ring on the ground under the one picked up). Nothing else changed."
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

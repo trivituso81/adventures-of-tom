@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:gate_podium_mic_change",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "clip": "tom_fcx_cross",
@@ -36,7 +36,8 @@
      "where": "over:target",
      "size": 2,
      "color": "#ff6a55",
-     "hold": 1.1
+     "hold": 1.1,
+     "style": "story"
     }
    ],
    "objects": {
@@ -528,6 +529,12 @@
    "at": "2026-12-10T22:30:00-08:00",
    "by": "claude",
    "what": "fcmic1 (card t-polish5-fix): Flight Canceled gets the microphone: the X comes apart (settle clip fast), the mic comes up (tom_fc_micup, forward), the line is said on the two microphone pictures (tom_fc_mic, mouth swap), the mic clip plays backward at the end. Line at 2.0 s and boom at 5.3 s unchanged. Bria cut-out $0.23."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:three_tier_showstopper",
- "rev": 16,
+ "rev": 18,
  "live": {
   "body": {
    "motion": "cast"
@@ -570,6 +570,45 @@
       "do": "spot",
       "amount": 0,
       "in": 0.35
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "preset": "T5-limit",
+      "only": [
+       "shockwave",
+       "emitter"
+      ],
+      "flavor": "shield",
+      "on": "family",
+      "scale": 0.6
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "light",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.5
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "cam",
+      "on": "self",
+      "flavor": "shield",
+      "zoom": 1.06,
+      "in": 0.12,
+      "hold": 0.3,
+      "out": 0.5
+     },
+     {
+      "at": 5.4,
+      "do": "fx",
+      "prim": "aura",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.9
      }
     ]
    },
@@ -731,6 +770,18 @@
    "at": "2026-12-10T18:00:00Z",
    "by": "claude",
    "what": "kfttsx3: assembly built from Tom's two bridges (tools/polish/tts_wire.py), the animatic pose stand-ins removed, the line Cake for everyone! on the mouth swap from 5.05 s, four slices from 5.05 s, the cake leaves 8.8 to 9.6 s"
+  },
+  {
+   "rev": 17,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 6 for a Capstone): painted kit layers added at the payoff (as the buff lands on the family: a ring, gold sparks, a soft light, a small camera push and a short aura on each). Nothing else changed."
+  },
+  {
+   "rev": 18,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

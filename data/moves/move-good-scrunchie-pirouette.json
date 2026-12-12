@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:good_scrunchie_pirouette",
- "rev": 4,
+ "rev": 6,
  "live": {
   "timing": {
    "noHit": true,
@@ -181,6 +181,26 @@
       "at": 5.4,
       "do": "status",
       "pull": true
+     },
+     {
+      "at": 2.95,
+      "do": "fx",
+      "preset": "T4-burst",
+      "only": [
+       "emitter"
+      ],
+      "flavor": "support",
+      "on": "self",
+      "scale": 0.9
+     },
+     {
+      "at": 2.95,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "self",
+      "flavor": "support",
+      "n": 2,
+      "dur": 0.45
      }
     ]
    }
@@ -220,6 +240,18 @@
    "at": "2026-12-12T05:30:00Z",
    "by": "claude",
    "what": "gracefix1: a shimmer sound on the scrunchie instead of a ding (Tom 12-11 QA)"
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (a ring and rising sparkles on Grace as Poise lands). Nothing else changed."
+  },
+  {
+   "rev": 6,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

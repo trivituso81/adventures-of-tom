@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:to_the_moon_and_back",
- "rev": 3,
+ "rev": 5,
  "live": {
   "timing": {
    "budget": 10.0,
@@ -352,6 +352,17 @@
       "do": "takeover",
       "end": true,
       "out": 0.4
+     },
+     {
+      "at": 5.3,
+      "do": "fx",
+      "preset": "T5-limit",
+      "only": [
+       "emitter",
+       "light"
+      ],
+      "flavor": "sizzle",
+      "on": "each_foe"
      }
     ]
    }
@@ -380,6 +391,18 @@
    "at": "2026-12-12T05:30:00Z",
    "by": "claude",
    "what": "deedeekf7: To the Moon & Back on Tom's keyframes and four passed bridges (Bria v3), after the engine's 1.5 s banner: night and the takeover, the moon rising over the monsters, arms open with \"I love you to the moon...\", hands to the heart in the line's pause, \"AND BACK!\", a flare, the moonlight wave over every monster (the hit at 5.3 s, 0.5 s slow motion), the beam on the chosen one, the moon setting and the battle back, 10.0 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 6 for a Capstone): painted kit layers added at the payoff (the beam landing: a painted burst, rings on the ground, sparks and a light pulse with a dim dip). Nothing else changed."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T06:44:22Z",
+   "by": "claude",
+   "what": "animpace1b: the added layers go on the monsters the beam hits (each_foe), and are the sparks and the light pulse only: the hit's own painted burst and ring are already drawn there by the engine (its damage is shown through the move's late moment)"
   }
  ]
 }

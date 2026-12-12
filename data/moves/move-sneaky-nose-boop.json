@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sneaky_nose_boop",
- "rev": 6,
+ "rev": 7,
  "live": {
   "body": {
    "motion": "strike"
@@ -23,7 +23,8 @@
      "where": "over:target",
      "size": 2,
      "color": "#ffb3d9",
-     "hold": 0.8
+     "hold": 0.8,
+     "style": "story"
     },
     {
      "at": "boop",
@@ -176,7 +177,8 @@
       "where": "over:target",
       "size": 2,
       "color": "#ffb3d9",
-      "hold": 0.8
+      "hold": 0.8,
+      "style": "story"
      },
      {
       "at": 2.0,
@@ -247,6 +249,12 @@
    "at": "2026-12-11T17:30:00Z",
    "by": "claude",
    "what": "rosekf6d (Tom 12-11 08:51): Sneaky Nose Boop on Tom's keyframes: bridge 1 (standing to A) forward and backward, A and B as snap cuts, she creeps to the monster in A, the boop at 1.8 s with a hit stop, squash, BOOP! and the Boop! line on the B / Bopen mouth swap, the speed arrow flies from the monster to her with a pink glow, 5 parts over 4.0 s. The old prank-boop clip is gone."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
   }
  ]
 }

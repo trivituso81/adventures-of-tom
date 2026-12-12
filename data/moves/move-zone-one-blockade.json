@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:zone_one_blockade",
- "rev": 10,
+ "rev": 13,
  "live": {
   "body": {
    "clip": "tom_idle",
@@ -133,7 +133,8 @@
         "text": "PLEASE WAIT TO BE CALLED",
         "where": "over:attacker",
         "size": 2,
-        "hold": 1.2
+        "hold": 1.2,
+        "style": "story"
        }
       ]
      }
@@ -390,6 +391,25 @@
       "at": 2.7,
       "do": "beat",
       "sec": 0.25
+     },
+     {
+      "at": 0.85,
+      "do": "fx",
+      "preset": "T2-strike",
+      "only": [
+       "burst",
+       "shockwave"
+      ],
+      "flavor": "shield",
+      "on": "self"
+     },
+     {
+      "at": 0.85,
+      "do": "fx",
+      "prim": "aura",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.7
      }
     ],
     "lasting": [
@@ -639,6 +659,24 @@
    "at": "2026-12-10T21:00:00-08:00",
    "by": "claude",
    "what": "bbfix1 (card c-bbfix1): free fixes for round 4: the mouth opens and shuts on each syllable of I may have overpacked. (lipsync windows with force), the last picture dissolves into the guard idle over 0.2 s (timing.blendSec), a ground shadow under each bag (shadow: true). No fal spend, the shrug clip is untouched."
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 3 for Skill 1): painted kit layers added at the payoff (the ward going up on Tom: a painted ward bubble, a ring on the ground, a short aura). Nothing else changed."
+  },
+  {
+   "rev": 13,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

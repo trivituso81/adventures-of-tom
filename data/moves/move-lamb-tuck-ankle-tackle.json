@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:lamb_tuck_ankle_tackle",
- "rev": 14,
+ "rev": 15,
  "live": {
   "body": {
    "clip": "rose_tackle",
@@ -333,7 +333,8 @@
       "where": "over:target",
       "size": 2,
       "color": "#ffe08a",
-      "hold": 0.7
+      "hold": 0.7,
+      "style": "story"
      }
     ],
     "objects": {
@@ -443,6 +444,12 @@
    "at": "2026-12-11T23:30:00Z",
    "by": "claude",
    "what": "candyfix1: Tom 12-11 14:08 \"start her voiceclip 1 second earlier\": the line starts 1.0 s before the second whack's hit"
+  },
+  {
+   "rev": 15,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
   }
  ]
 }

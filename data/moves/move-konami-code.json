@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:konami_code",
- "rev": 7,
+ "rev": 8,
  "live": {
   "body": {
    "clip": "tom_konami",
@@ -1569,7 +1569,8 @@
       "size": 4,
       "color": "#fff1cb",
       "each": 0.2,
-      "hold": 0.6
+      "hold": 0.6,
+      "retro": true
      },
      {
       "at": "arms",
@@ -1584,7 +1585,8 @@
       "where": "screen_center",
       "size": 3,
       "color": "#ffe27a",
-      "hold": 1
+      "hold": 1,
+      "retro": true
      },
      {
       "at": "arms",
@@ -1638,7 +1640,8 @@
       "where": "over:self",
       "size": 2,
       "color": "#9be39a",
-      "hold": 1.2
+      "hold": 1.2,
+      "retro": true
      },
      {
       "at": 7.1,
@@ -1723,6 +1726,12 @@
    "at": "2026-12-10",
    "who": "claude",
    "what": "kfkc3 (free): the controller is 0.65 and 18 rows up, Tom lands further from the family, the wave dx +20, he steps to the middle of the controller under the flash, the arms are down by 8.48 s and the controller clears by 8.55 s; kfkc2: wired on Tom's keyframe bridges kc1 to kc4 (free): the seven clips rebaked, speeds and the pump cut set, the floor controller is his flat picture drawn at sy 0.55, the ten step-outs put each landing in the middle of its pad (the hop travels about 12.5 game px sideways between A and A2)."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11): the Gamer Geek pixel words stay drawn in code and are marked retro: true (the one exception to rule E12)"
   }
  ]
 }

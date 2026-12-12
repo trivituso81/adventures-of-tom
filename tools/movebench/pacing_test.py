@@ -134,11 +134,8 @@ def layers_of(m):
         elif d == 'foe': L.append(('squash', T, T + (s.get('dur') or .5)))
         elif d == 'pop': L.append(('pop:' + str(s.get('asset')), T, T + (s.get('hold') or .8)))
         elif d in ('sprinkles', 'rain'): L.append(('emitter', T, T + (s.get('dur') or 1.4)))
-        elif d in ('rings',): L.append(('code:rings', T, T + (s.get('dur') or 1)))
-        elif d in ('poof',): L.append(('code:poof', T, T + (s.get('dur') or .7)))
-        elif d in ('ribbon', 'heart'): L.append(('code:' + d, T, T + (s.get('dur') or .8)))
         elif d in ('hug', 'whoopee', 'scoop', 'detonate', 'conehat', 'launch'): L.append(('show:' + d, T, T + (s.get('dur') or .6)))
-    for x in (m.get('fx') or {}).get('layers') or []: L.append((x['k'], x['a'], x['b']))
+    for x in (m.get('fx') or {}).get('layers') or []: L.append((x['k'], x['a'], x['b']))   # fx presets, and the old rings, poof, ribbon and heart steps as what the kit draws for them now (engine/b3-fxkit.js b3fLayersOf)
     if m.get('spark') and m.get('hasHit') and not (m.get('fx') or {}).get('auto'):
         for h in (m.get('hits') or [m['payoff']]): L.append(('burst', h, h + .35))   # the engine's default hit burst (before animpace1b: eight squares)
     return L

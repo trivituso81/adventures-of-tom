@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_snuggle_tuck",
- "rev": 10,
+ "rev": 12,
  "live": {
   "body": {
    "clip": "rose_bst_b2",
@@ -264,6 +264,16 @@
       "size": 2,
       "color": "#ffd6e8",
       "hold": 1.0
+     },
+     {
+      "at": 3.4,
+      "do": "fx",
+      "preset": "T2-strike",
+      "only": [
+       "shockwave"
+      ],
+      "flavor": "support",
+      "on": "target"
      }
     ],
     "lasting": [
@@ -314,6 +324,18 @@
    "at": "2026-12-12T04:45:00Z",
    "by": "claude",
    "what": "rosesize1: Tom 12-11 20:33: bst rebaked at her idle size (99 rows, was 83); hand and anchors release x99/83"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 3 for Skill 2): painted kit layers added at the payoff (a gold ring on the ground under the one tucked in). Nothing else changed."
+  },
+  {
+   "rev": 12,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

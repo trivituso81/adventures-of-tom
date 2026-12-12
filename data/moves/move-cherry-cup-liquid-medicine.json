@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:cherry_cup_liquid_medicine",
- "rev": 1,
+ "rev": 3,
  "draft": null,
  "finished": null,
  "live": {
@@ -282,6 +282,26 @@
       },
       "do": "status",
       "all": true
+     },
+     {
+      "at": 4.2,
+      "do": "fx",
+      "preset": "T3-slam",
+      "only": [
+       "shockwave"
+      ],
+      "flavor": "support",
+      "on": "family",
+      "scale": 0.8
+     },
+     {
+      "at": 4.2,
+      "do": "fx",
+      "prim": "emitter",
+      "on": "family",
+      "flavor": "support",
+      "n": 6,
+      "dur": 0.7
      }
     ]
    }
@@ -296,6 +316,18 @@
    "at": "2026-12-12T05:30:00Z",
    "by": "claude",
    "what": "deedeekf7: Cherry-Cup Liquid Medicine on Tom's keyframes, two passed bridges (Bria v3) and a free canvas tray bump in place of bridge 2 (Tom 20:37): the tray, the line, the bump, four cups off the tray at the snap over every head, tipped above each family member at 4.2 s with the heal glow and the clear, back to standing, 6.35 s."
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 3): painted kit layers added at the payoff (a ring and rising heal sparkles on each family member as the cups land). Nothing else changed."
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

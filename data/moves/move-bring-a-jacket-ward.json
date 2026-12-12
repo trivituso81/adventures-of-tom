@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:bring_a_jacket_ward",
- "rev": 3,
+ "rev": 5,
  "live": {
   "timing": {
    "budget": 7.0,
@@ -236,6 +236,27 @@
       },
       "do": "status",
       "all": true
+     },
+     {
+      "at": 3.7,
+      "do": "fx",
+      "preset": "T4-burst",
+      "only": [
+       "emitter"
+      ],
+      "flavor": "support",
+      "on": "each_target",
+      "scale": 0.8
+     },
+     {
+      "at": 3.7,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "each_target",
+      "flavor": "support",
+      "n": 2,
+      "dur": 0.45,
+      "scale": 0.8
      }
     ]
    }
@@ -264,6 +285,18 @@
    "at": "2026-12-12T05:30:00Z",
    "by": "claude",
    "what": "deedeekf7: Warm-Blanket Triage Ward on Tom's keyframes, two passed bridges (Bria v3) and a free canvas low-waist dip in place of bridge 2 (Tom 20:37): the blankets, the line \"Bundle up! Warm beats cold.\" (Tom 20:20), the dip and snap, two folded blankets off her hands to the pick and the most hurt, each wrapped from the waist down at 3.7 s with a warm glow, back to standing, 6.67 s."
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (a ring and rising sparkles on each one wrapped). Nothing else changed."
+  },
+  {
+   "rev": 5,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

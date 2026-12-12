@@ -77,7 +77,7 @@ function planOf(file,spec) {
   const contact=st.contact&&typeof st.contact==='object'&&typeof st.contact.sec==='number'?st.contact.sec:null;
   if(!(typeof at.late==='string'&&at.late)&&!(Array.isArray(at.hits)&&at.hits.length)) ids.$hit=contact!=null?contact:CL0.dur/2000;
   const steps=[]; let lastEnd=total;
-  for(const s of steps0) { const T=atOf(s.at,ids); if(s.id) ids[s.id]=T; steps.push(Object.assign({},s,{T:+T.toFixed(4)})); if(!s.while_ghost&&s.do!=='ghost') lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }
+  for(const s of steps0) { const T=atOf(s.at,ids); if(s.id) ids[s.id]=T; steps.push(Object.assign({},s,{T:+T.toFixed(4)})); if(!s.while_ghost&&s.do!=='ghost'&&s.do!=='fx') lastEnd=Math.max(lastEnd,T+(s.dur||s.hold||0)); }
   let hits=Array.isArray(at.hits)&&at.hits.length?at.hits.map(a=>atOf(a,ids)):null;
   const lateT=typeof at.late==='string'&&at.late?atOf(at.late,ids):(ids.$hit!=null?ids.$hit:0);
   // THE PAYOFF is the first hit. A move with no hit: the moment its timing names (assembly.timing.late, or the spec's contact when that is a step or a mark of the assembly), else the step that

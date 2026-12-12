@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:suite_door_slide",
- "rev": 7,
+ "rev": 10,
  "live": {
   "body": {
    "clip": "tom_sds_slide",
@@ -52,7 +52,8 @@
         "text": "REDIRECTED TO TOM",
         "where": "over:carrier",
         "size": 2,
-        "hold": 1.1
+        "hold": 1.1,
+        "style": "story"
        },
        {
         "do": "shake",
@@ -617,6 +618,34 @@
      {
       "at": 6.3,
       "do": "status"
+     },
+     {
+      "at": 6.3,
+      "do": "fx",
+      "preset": "T3-slam",
+      "only": [
+       "burst",
+       "shockwave"
+      ],
+      "flavor": "shield",
+      "on": "self",
+      "scale": 0.8
+     },
+     {
+      "at": 6.3,
+      "do": "fx",
+      "prim": "light",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.4
+     },
+     {
+      "at": 6.3,
+      "do": "fx",
+      "prim": "aura",
+      "on": "self",
+      "flavor": "shield",
+      "dur": 0.6
      }
     ],
     "lasting": [
@@ -907,6 +936,24 @@
    "at": "2026-12-05T19:30:00-08:00",
    "by": "claude",
    "what": "polishloop4 (card c-polishloop4, batch 2 pictures): the grey panels are now two classic hotel doors (tom/hoteldoor, and tom/hoteldoorm mirrored so both levers meet at the seam), also on the redirect; the painted DO NOT DISTURB hanger (0.4 of Tom, comically big) drops onto the left door's lever after the slam and its beat (3.55 s), swings, rides out with the door (rule E38); the right door's open stop 32 px further in (clear of Tom while he talks), so it stands inside the screen (round 2 L10)."
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 3): painted kit layers added at the payoff (the ward settling on Tom as its status shows: ward bubble, ring, soft light, short aura). Nothing else changed."
+  },
+  {
+   "rev": 10,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

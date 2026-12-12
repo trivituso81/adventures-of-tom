@@ -39649,6 +39649,10 @@
     {
      "d": "2026-12-12",
      "t": "Still running in its first conversation (00:15 Los Angeles time). Part b (engine/b3-fxkit.js, the painted effects kit, the retro purge, 13 moves raised to their payoff layers) is built and tested and is being put on top of tier0std1 before its push; parts c, d and e follow in the same conversation. Note for the rescue session: this card did not stop. Change nothing on it and build none of it."
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Part animpace1b shipped: engine/b3-fxkit.js, one painted effects kit (aura, trail, light, cam, shockwave, emitter, hitstop; presets T1-tap to T5-limit at 2, 3, 4, 4, 6 layers). The eight-square burst, the code ball, the white blink, the flat flash, and the code glows, rings, poof, ribbon, heart and sprinkle bars now draw painted cells; pixel words are storybook lettering except the Gamer Geek retro steps (retro: true). 13 moves raised to their payoff layer minimum and looked at in real fights (16 under it before, 3 now: Ice Cream Fling, Lamby Group Hug, Mega Whoopee, bespoke shows left alone). Found: ten night tests already fail on main from earlier cards (fx_test, golden_test, timing_test, stage_test, assembly_test, zoneone_test, gsp_test, capbanner_test, realfight_test, spec_test); same failures before and after this build."
     }
    ],
    "after": "nothing for Tom: end",

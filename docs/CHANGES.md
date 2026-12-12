@@ -1,3 +1,55 @@
+## animpace1b (2026-12-12): every battle effect is now drawn from the painted sheets by one shared kit, with a preset per tier; the square burst, the code ball, the white blink and the flat flash are gone. Part 2 of 5 of the battle pacing card, $0.00
+
+Card c-animpace1. Tom's override O3 (12-11 21:45): rule E12 stays, every effect draws the baked painted sheets of `data/vfx-paint.js`, no ring, puff, ribbon, heart, confetti bar or pixel word drawn in code, except the Gamer Geek retro steps.
+
+**The kit: `engine/b3-fxkit.js`** (loaded after the effects library, before the stage engine). It draws only through `vpDraw`, plus a person's own baked pictures for an afterimage; it makes no drawing call of its own, and `tools/movebench/fxkit_test.py` holds it to that.
+
+| Primitive | What it draws |
+|---|---|
+| burst | the flavor's painted impact sheet at the hit |
+| hitstop | the mover and the ones hit hold their picture: 2, 3, 4, 5, 8 pictures by tier, plus one impact frame for a Capstone |
+| shockwave | 2 to 4 staggered painted rings on a ground ellipse |
+| emitter | painted cells with velocity, gravity, spin and a lifetime (a hit's sparks fall and bounce once; a heal's or a ward's rise) |
+| light | a dim dip (the stage's own dim), one painted light pulse at the hit, a rim of light behind each one hit |
+| cam | a push in that follows its unit and eases back; a reveal (starts pushed in, eases out); a slow drift (used by part c) |
+| aura | a pulsing painted light behind a unit with painted stars orbiting it; `under` is a pool of light on the ground |
+| trail | a body's own last pictures fading behind it; a thing in flight as a painted light with fading copies |
+
+| Preset | Slot | Layers (exactly the tier's minimum) |
+|---|---|---|
+| T1-tap | Basic | burst, hitstop (2) |
+| T2-strike | Skill 1, Skill 2 | burst, hitstop, shockwave (3) |
+| T3-slam | Skill 3 | burst, hitstop, shockwave, cam (4) |
+| T4-burst | Skill 4 | burst, hitstop, emitter, light (4) |
+| T5-limit | Capstone | burst, hitstop with an impact frame, shockwave, emitter, light, cam (6) |
+
+Flavors pick the sheets: clobber (clobber-impact), racket (racket-rings), sizzle (sizzle-wave), drench (drench-splash), razzle (razzle-arc), detonation (detonation-pops), support (heal-cleanse), shield (shield-ward; its bubble is drawn half see-through so the person inside stays readable). A move file step `{do: "fx", preset: "T3-slam", at, on}` plays one; `only` plays some of its layers; `{do: "fx", prim: "aura"}` plays one primitive. A fault in an effect drops that effect and never reaches the fight.
+
+**What was drawn in code, and what it is now**
+
+| Was | Where | Now |
+|---|---|---|
+| The eight-square hit burst | `engine/b3-play.js` (every unstaged hit, every monster attack), `engine/b3-stage.js` (a falling thing landing) | The preset of the move's power in the hit's flavor, by itself (`b3fHit`): T1-tap for a light hit up to T4-burst, drawing only (it never holds twice); a painted tap for a landing |
+| The code ball in flight | `engine/b3-play.js` (4 places) | A painted light with fading copies behind it |
+| The monster's white blink, and the white blink on a family member who is hit | `engine/b3-play.js` | The painted burst on them, a squash of the monster, the move's own hit-stop |
+| The flat colour over the whole field (BREAK, PHASE, a Detonation, and the `flash` step: 23 in move files) | `engine/b3-play.js`, `engine/b3-stage.js` | A painted light pulse. BREAK bursts the painted composure-break sheet on the monster with a ring on the ground; a Detonation adds a painted pop |
+| `glow` (21 steps) | `engine/b3-stage.js` | The aura |
+| `heart` (2 steps, Lamby Group Hug) | | A stream of painted heal sparkles with a small burst where it lands |
+| `rings`, `poof`, `ribbon` | | Staggered painted rings, a painted puff of dust, a painted light with a trail |
+| `sprinkles` (coloured bars) | | The emitter: small painted cells falling, or rising gold with `embers` |
+| The two generic code effects (`vfx_core_clobber_impact`, `vfx_red_stud_led_ping`) | `engine/b3-vfx.js` | Deleted there. The clobber impact was already the library's painted one; the stud finder's ping is a small red painted ping |
+| The code props of the three projectile engines (a clay ball, seeds, a ball) | `engine/vfx-library.js` `vlProp` | A painted light of the effect's colour |
+| Pixel words: LOLLIPOP WHACK!, BOOP! (2), FORT TIME!, CANCELED, PLEASE WAIT TO BE CALLED, REDIRECTED TO TOM | 7 move files | Storybook lettering (`style: story`) |
+
+Kept as pixel words and marked `retro: true` (Tom's Gamer Geek Vibe only): Konami Code's glyphs, CHEAT ACCEPTED and +30 LIVES in its older rows, Cartridge Blow's PFFFFT. The schema now refuses a pixel `words` step without that mark, and the Workbench's new Words step is storybook lettering.
+
+**Payoff layers.** 13 moves were under their tier's minimum and got painted layers at their payoff, sized to their own tier and looked at in real fights at 951 x 648: Backup-Lamby Snuggle Tuck, Deedee Makes It Better, Pick-Me-Up, Baggage Blockade (zone_one_blockade), Cherry-Cup Liquid Medicine, Suite Door Slide, Backup-Lamby Bait & Switch, Bring-a-Jacket Ward, Good-Scrunchie Pirouette, Sofa-Cushion Citadel, Colossal Diamond-Gold Dumpling, Three-Tier Showstopper, To the Moon & Back. Three of these files carry an older Finished mark of Tom's (Good-Scrunchie Pirouette, the Dumpling, and Lamb Tuck Ankle Tackle for its lettering); each was already past its Finished revision on main. 3 Capstones stay under the minimum by this count and were not touched: Ice Cream Fling, Lamby Group Hug and Mega Whoopee-Cushion Trap are bespoke painted shows whose own drawings the counter cannot see inside. Moves under the layer minimum: 16 before, 3 now.
+
+Decisions made on the frames: the first try put a Capstone-sized ward bubble on a Skill 1 and one light pulse per family member, which washed the family out; layers now use the move's own tier size, a preset plays ONE light pulse and one camera push for all its points, and the ward bubble is half see-through. A kit effect never lengthens a move (its sparks finish after the hand-over).
+
+Not changed: the white fade of a defeated monster that has no defeat video, the level-up glow, the hug, whoopee and sundae shows' own drawings, Michael's sprint (it stays until its painted sheet exists), Battle 2.
+
+Tests: `python3 -I tools/movebench/fxkit_test.py` (new: K1 to K8 run the kit with no page, S1 to S4 scan the engine and the move files; FAILS: []), `python3 -I tools/movebench/pacing_test.py` (baseline rewritten, no move worse), `python3 -I tools/polish/kit_test.py`, `python3 tools/vfx_paint_test.py`, `python3 -I tools/movebench/acts_test.py`, `python3 tools/lambyhug_test.py`, `python3 -I tools/video_only_test.py`, the suitedoor, three_tier, bas, bst and konami move tests, `python3 tools/smoke.py`. Already failing on main before this build, with the same failures after it (compared line by line on an untouched tree): `fx_test`, `golden_test`, `timing_test`, `stage_test`, `assembly_test`, `zoneone_test`, `gsp_test`, `capbanner_test`, `realfight_test`, `spec_test`. They are other cards' leftovers and are not fixed here.
 ## reellink1 (2026-12-11): one link now plays a whole review reel in the Battle Lab: a standard kit (every Vibe's standard states, then its moves) or a batch of moves. The dispatcher prints that one link. $0.00
 
 Card c-reellink1. Tom (12-11 22:46): "Add ?reel= query parameter support in Battle Lab so fal_dispatch.py batch review links load the exact reel cleanly while keeping existing per-Vibe links working." No fal call.

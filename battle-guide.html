@@ -578,7 +578,7 @@ async function boot(){
     for(const s of data) await addScript(s);   // in the game's own order: rules first, then statuses, kits, monsters
     for(const s of srcs) if(/^data\/move-specs\.js/.test(s)) await addScript(s).catch(()=>{});   // movebench5: what the game plays for each animation (MOVE_SPECS), read by msLive for the workbench's read-only sections
     for(const s of srcs) if(/^engine\/b3-spec\.js/.test(s)) await addScript(s).catch(()=>{});
-    for(const s of srcs) if(/^(engine\/(b3-vfx|vfx-library|vfx-paint)\.js|data\/vfx-paint\.js)/.test(s)) await addScript(s).catch(()=>{});   // movebench7: the game's own effect drawers (P1_VFX), for the samples of the Effects section
+    for(const s of srcs) if(/^(engine\/(b3-vfx|vfx-library|vfx-paint|b3-fxkit)\.js|data\/vfx-paint\.js)/.test(s)) await addScript(s).catch(()=>{});   // movebench7: the game's own effect drawers (P1_VFX), for the samples of the Effects section
     FX_P=fetch('data/movebench-fx.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{FXD=j;return j;}).catch(()=>null);   // movebench7: the 37 effects and their settings (tools/movebench/fxparams.py)
     WORDS_P=fetch('data/movebench-words.json?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.json():null).then(j=>{WORDS=j;return j;}).catch(()=>null);   // movebench5: every label of the workbench
     await addScript('data/portrait-ver.js?t='+Date.now()).catch(()=>{});   // portrait1: PORTRAIT_V, the stamp of the face pictures
@@ -3585,7 +3585,7 @@ const STG_ICON={
  surround:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="7" height="22" rx="2" fill="currentColor"/><rect x="30" y="9" width="7" height="22" rx="2" fill="currentColor"/><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
  pop:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="13" width="14" height="14" rx="3" fill="currentColor"/><path d="M20 3v5M8 8l4 4M32 8l-4 4M3 20h5M32 20h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'};
 const STG_NUM={n:{lo:1,hi:40,st:1,def:12},arc:{lo:0,hi:120,st:5,def:0},hold:{lo:.1,hi:8,st:.1,def:1},dur:{lo:.05,hi:6,st:.05,def:.3},amp:{lo:1,hi:12,st:1,def:3},amount:{lo:0,hi:.95,st:.05,def:0},in:{lo:.05,hi:4,st:.05,def:.3},size:{lo:1,hi:4,st:1,def:2},px:{lo:1,hi:40,st:2,def:14}};
-const STG_NEW={words:{do:'words',text:'BOOM',where:'over:target',size:2,color:'#eab308',hold:1.1},shake:{do:'shake',amp:6,dur:.3},flash:{do:'flash',color:'#f8fafc',dur:.3},dim:{do:'dim',amount:.35,in:.3},
+const STG_NEW={words:{do:'words',text:'BOOM',where:'over:target',size:2,color:'#eab308',hold:1.1,style:'story'},shake:{do:'shake',amp:6,dur:.3},flash:{do:'flash',color:'#f8fafc',dur:.3},dim:{do:'dim',amount:.35,in:.3},
  glow:{do:'glow',color:'#eab308',dur:1},foe:{do:'foe',react:'knock',px:14},sfx:{do:'sfx',sfx:'thud'},
  fly:{do:'fly',from:'hand',to:'target',arc:40,dur:.4},drop:{do:'drop',onto:'target',dur:.5},cross:{do:'cross',from:'screen_right',to:'screen_left',lane:'floor',dur:1.5},rain:{do:'rain',n:12,dur:2},
  place:{do:'place',on:'self',hold:2},hover:{do:'hover',on:'self',hold:2},surround:{do:'surround',on:'self',hold:2,pair:true},pop:{do:'pop',on:'target',hold:.8}};
@@ -4124,7 +4124,7 @@ function lsThenDo(r,d){
 function lsAlso(r,kind,on){
   const th=r.then;if(!th)return;let al=(th.also||[]).filter(s=>s.do!==kind);
   if(on){const who=th.beat==='intercept'?'carrier':'attacker';
-    if(kind==='words')al.push({do:'words',text:'NOT TODAY',where:'over:'+who,size:2,hold:1.1});
+    if(kind==='words')al.push({do:'words',text:'NOT TODAY',where:'over:'+who,size:2,hold:1.1,style:'story'});
     else if(kind==='shake')al.push({do:'shake',amp:5,dur:.35});
     else if(kind==='flash')al.push({do:'flash',color:'#7aa8ff',dur:.3});
     else if(kind==='foe')al.push({do:'foe',react:'knock',px:18});}

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:backup_lamby_bait_and_switch",
- "rev": 16,
+ "rev": 18,
  "live": {
   "body": {
    "clip": "rose_bas_b3",
@@ -558,6 +558,28 @@
       "a": 0.38,
       "in": 0.3,
       "dur": 2.5
+     },
+     {
+      "at": 3.02,
+      "do": "fx",
+      "preset": "T4-burst",
+      "only": [
+       "emitter",
+       "light"
+      ],
+      "flavor": "racket",
+      "on": "foes_floor",
+      "scale": 0.8
+     },
+     {
+      "at": 3.02,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "foes_floor",
+      "flavor": "racket",
+      "n": 2,
+      "dur": 0.45,
+      "scale": 0.8
      }
     ]
    }
@@ -631,6 +653,18 @@
    "at": "2026-12-12T04:45:00Z",
    "by": "claude",
    "what": "rosesize1: Tom 12-11 20:33: bas and bas2 rebaked at her idle size (99 rows, was 83); hand x99/83"
+  },
+  {
+   "rev": 17,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (where Backup Lamby lands: a ring, sparks and a soft light). Nothing else changed."
+  },
+  {
+   "rev": 18,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

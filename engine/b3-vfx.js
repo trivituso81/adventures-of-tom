@@ -21,11 +21,7 @@ function b3vReset(){ B3V.cues.length=0; B3V.holds.length=0; B3V.shake=null; }
 // The library effects register themselves here (engine/vfx-library.js): how long each draws (ms, or a function of its params), whether it draws on the member, not the foe, how many ms before the contact it starts (a projectile in flight; 0 when
 // not named), the layer of the draw order it belongs to, and the `on` it has when a spec says auto (each_target, each_ally; nothing here means the target, or the member for an effect that draws on the member).
 const P1_VFX_MS={}, P1_VFX_SELF={}, P1_VFX_LEAD={}, P1_VFX_LAYER={}, P1_VFX_ON={};
-const P1_VFX={   // (g,x,y,u,z,p): z scales the effect so it reads on a phone; p is its params or null
-  vfx_core_clobber_impact:(g,x,y,u,z)=>{ g.save(); g.globalAlpha=1-u; g.strokeStyle='#ffd23a'; g.lineWidth=4*z;
-    for(let k=0;k<8;k++){ const a=k*Math.PI/4,r0=(10+u*14)*z,r1=(24+u*40)*z; g.beginPath(); g.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0); g.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1); g.stroke(); } g.restore(); },
-  vfx_red_stud_led_ping:(g,x,y,u,z)=>{ g.save(); g.globalAlpha=1-u; g.fillStyle='#ff3030'; g.beginPath(); g.arc(x,y,(5+u*4)*z,0,7); g.fill(); g.strokeStyle='#ff3030'; g.lineWidth=3*z; g.beginPath(); g.arc(x,y,(8+u*30)*z,0,7); g.stroke(); g.restore(); }
-};
+const P1_VFX={};   // (g,x,y,u,z,p): z scales the effect so it reads on a phone; p is its params or null. animpace1b: the two effects that were drawn in code here are painted now: the clobber impact is engine/vfx-library.js vlClobber, the stud finder's red ping is engine/b3-fxkit.js b3fStudPing
 // P1_VFX_LAYER: where in a fight's draw order an effect belongs, the library's own `layer` (data/stage2/vfx-library-v11.json; tools/movebench/timing_test.py checks the two agree):
 // ground_decal and behind_units draw under the units, unit_overlay over them, foreground_sweep over the whole field and screen_lighting last, under the numbers. An id with no layer is a unit_overlay.
 const P1_LAYERS=['ground_decal','behind_units','unit_overlay','foreground_sweep','screen_lighting'];

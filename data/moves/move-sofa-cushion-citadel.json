@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:sofa_cushion_citadel",
- "rev": 6,
+ "rev": 9,
  "live": {
   "body": {
    "clip": "rose_citadel",
@@ -42,7 +42,8 @@
      "where": "over:each_ally",
      "size": 2,
      "color": "#ffe9b0",
-     "hold": 1.2
+     "hold": 1.2,
+     "style": "story"
     }
    ],
    "lasting": [
@@ -272,6 +273,16 @@
       "do": "dim",
       "amount": 0,
       "out": 0.5
+     },
+     {
+      "at": 4.5,
+      "do": "fx",
+      "prim": "shockwave",
+      "on": "family",
+      "flavor": "shield",
+      "n": 2,
+      "dur": 0.5,
+      "scale": 0.8
      }
     ],
     "lasting": [
@@ -413,6 +424,24 @@
    "at": "2026-12-11T20:45:00-08:00",
    "by": "claude",
    "what": "rosekf31 (Tom 12-11 20:29): the falling lamb pillows are medium, large and extra large (h .40, .62, .90 of Rose's height, nine drops, was .22 teeny); the pixel dust bursts and the two flat glows are replaced by the painted shield ward and heal cleanse; FORT! is storybook lettering over Rose (as Snuggle Tuck and Power Up), not pixel letters over each of the four; the +25% MAX HP SHIELD line is dropped, the fight's SHIELD pills say it. Timeline, clips, line, sounds, wall and status unchanged."
+  },
+  {
+   "rev": 7,
+   "at": "2026-12-12T06:37:20Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O3, 2026-12-11; rule E12): pixel words are storybook lettering now (style story); nothing else changed"
+  },
+  {
+   "rev": 8,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 4 for Skill 4): painted kit layers added at the payoff (a ring on the ground under each family member as the fort goes up). Nothing else changed."
+  },
+  {
+   "rev": 9,
+   "at": "2026-12-12T06:47:56Z",
+   "by": "claude",
+   "what": "animpace1b: the payoff layers resized to the move's own tier (a Skill 1 gets a Skill 1 sized ring, not a Capstone's), one light pulse for the whole move instead of one per person, the aura on the mover only. Looked at in a real fight at 951 x 648."
   }
  ]
 }

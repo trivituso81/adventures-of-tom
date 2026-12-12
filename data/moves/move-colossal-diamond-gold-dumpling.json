@@ -1,7 +1,7 @@
 {
  "v": 1,
  "id": "move:colossal_diamond_gold_dumpling",
- "rev": 10,
+ "rev": 11,
  "live": {
   "timing": {
    "noHit": true,
@@ -499,6 +499,18 @@
       "do": "spot",
       "amount": 0,
       "out": 0.4
+     },
+     {
+      "at": 6.0,
+      "do": "fx",
+      "preset": "T5-limit",
+      "only": [
+       "emitter",
+       "light"
+      ],
+      "flavor": "shield",
+      "on": "target",
+      "scale": 0.9
      }
     ]
    }
@@ -580,6 +592,12 @@
    "by": "claude",
    "what": "gracekf2e: polish (landing burst, rings, punch and 0.35 s fade, copy 0.65, ally glow and motes, Grace's sway and sparkles in the hold) on gracekf2d: assembly from Tom's keyframe bridges (lift, held with the spoken line from 1.0 s, squeeze, hold, cheek, hug, lower, 10.0 s) and the game-drawn golden light-copy flying to the chosen member (4.0 to 6.0 s), their glow 6.0 to 7.5 s.",
    "build": "gracekf2e"
+  },
+  {
+   "rev": 11,
+   "at": "2026-12-12T06:39:03Z",
+   "by": "claude",
+   "what": "animpace1b (Tom's override O2, 2026-12-11: effect layers live at the payoff, 6 for a Capstone): painted kit layers added at the payoff (gold sparks and a soft light as the dumpling lands). Nothing else changed."
   }
  ]
 }
